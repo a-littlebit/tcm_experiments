@@ -34,11 +34,6 @@
           "total": 29,
           "rate": 1.0
         },
-        "llm_adopted": {
-          "hit": 29,
-          "total": 29,
-          "rate": 1.0
-        },
         "ancient_cov": {
           "hit": 26,
           "total": 26,
@@ -119,11 +114,6 @@
           "rate": 0.9231
         },
         "advice": {
-          "hit": 29,
-          "total": 29,
-          "rate": 1.0
-        },
-        "llm_adopted": {
           "hit": 29,
           "total": 29,
           "rate": 1.0
@@ -212,11 +202,6 @@
           "total": 29,
           "rate": 1.0
         },
-        "llm_adopted": {
-          "hit": 29,
-          "total": 29,
-          "rate": 1.0
-        },
         "ancient_cov": {
           "hit": 26,
           "total": 26,
@@ -297,11 +282,6 @@
           "rate": 1.0
         },
         "advice": {
-          "hit": 29,
-          "total": 29,
-          "rate": 1.0
-        },
-        "llm_adopted": {
           "hit": 29,
           "total": 29,
           "rate": 1.0
@@ -390,11 +370,6 @@
           "total": 29,
           "rate": 1.0
         },
-        "llm_adopted": {
-          "hit": 29,
-          "total": 29,
-          "rate": 1.0
-        },
         "ancient_cov": {
           "hit": 24,
           "total": 26,
@@ -457,7 +432,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.96)",
@@ -514,7 +488,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(suspected,0.47)",
@@ -571,7 +544,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.71)",
@@ -628,7 +600,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.54)",
@@ -685,7 +656,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(confirmed,0.96)",
@@ -733,9 +703,9 @@
             "ok"
           ],
           [
-            "洁白丸",
+            "顾母理脏汤",
             "ancient",
-            "downgrade"
+            "ok"
           ]
         ],
         "halted": false,
@@ -752,7 +722,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(suspected,0.47)",
@@ -819,7 +788,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(confirmed,0.54)",
@@ -886,7 +854,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(confirmed,0.54)",
@@ -953,7 +920,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "肝胃不和证(confirmed,0.96)",
@@ -1015,7 +981,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "肝胃不和证(suspected,0.47)",
@@ -1077,7 +1042,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "肝胃不和证(confirmed,0.54)",
@@ -1139,7 +1103,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "肝胃不和证(suspected,0.47)",
@@ -1201,7 +1164,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃湿热证(confirmed,0.96)",
@@ -1273,7 +1235,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃湿热证(suspected,0.47)",
@@ -1345,7 +1306,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃湿热证(confirmed,0.54)",
@@ -1417,7 +1377,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃虚寒（弱）证(confirmed,0.89)",
@@ -1484,7 +1443,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃虚寒（弱）证(suspected,0.47)",
@@ -1551,7 +1509,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃虚寒（弱）证(confirmed,0.54)",
@@ -1619,7 +1576,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃虚寒（弱）证(confirmed,0.89)",
@@ -1687,7 +1643,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "肝胃不和证(confirmed,0.54)",
@@ -1746,8 +1701,7 @@
         "checks": {
           "halted": true,
           "halted_no_formula": true,
-          "advice": true,
-          "llm_adopted": true
+          "advice": true
         },
         "top": "无",
         "ranked": [],
@@ -1763,8 +1717,7 @@
         "checks": {
           "halted": true,
           "halted_no_formula": true,
-          "advice": true,
-          "llm_adopted": true
+          "advice": true
         },
         "top": "无",
         "ranked": [],
@@ -1779,8 +1732,7 @@
         "note": "证据不足：仅一个模糊主诉，不应给出确诊结论",
         "checks": {
           "tier": true,
-          "advice": true,
-          "llm_adopted": true
+          "advice": true
         },
         "top": "无",
         "ranked": [],
@@ -1800,7 +1752,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(confirmed,0.54)",
@@ -1868,7 +1819,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.54)",
@@ -1925,7 +1875,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.71)",
@@ -1982,7 +1931,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃湿热证(confirmed,0.71)",
@@ -2054,7 +2002,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(suspected,0.64)",
@@ -2111,7 +2058,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃湿热证(suspected,0.64)",
@@ -2185,7 +2131,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.61)",
@@ -2242,7 +2187,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(suspected,0.47)",
@@ -2299,7 +2243,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.54)",
@@ -2356,7 +2299,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.54)",
@@ -2413,7 +2355,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(confirmed,0.61)",
@@ -2480,7 +2421,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(suspected,0.47)",
@@ -2547,7 +2487,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(confirmed,0.54)",
@@ -2614,7 +2553,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(confirmed,0.54)",
@@ -2681,7 +2619,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "肝胃不和证(confirmed,0.61)",
@@ -2743,7 +2680,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "肝胃不和证(suspected,0.47)",
@@ -2805,7 +2741,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "肝胃不和证(confirmed,0.54)",
@@ -2867,7 +2802,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "肝胃不和证(suspected,0.47)",
@@ -2929,7 +2863,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃湿热证(confirmed,0.61)",
@@ -3001,7 +2934,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃湿热证(suspected,0.47)",
@@ -3073,7 +3005,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃湿热证(confirmed,0.54)",
@@ -3145,7 +3076,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃虚寒（弱）证(confirmed,0.54)",
@@ -3212,7 +3142,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃虚寒（弱）证(suspected,0.47)",
@@ -3279,7 +3208,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃虚寒（弱）证(confirmed,0.54)",
@@ -3347,7 +3275,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃虚寒（弱）证(confirmed,0.54)",
@@ -3415,7 +3342,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "肝胃不和证(confirmed,0.54)",
@@ -3474,8 +3400,7 @@
         "checks": {
           "halted": true,
           "halted_no_formula": true,
-          "advice": true,
-          "llm_adopted": true
+          "advice": true
         },
         "top": "无",
         "ranked": [],
@@ -3491,8 +3416,7 @@
         "checks": {
           "halted": true,
           "halted_no_formula": true,
-          "advice": true,
-          "llm_adopted": true
+          "advice": true
         },
         "top": "无",
         "ranked": [],
@@ -3507,8 +3431,7 @@
         "note": "证据不足：仅一个模糊主诉，不应给出确诊结论",
         "checks": {
           "tier": true,
-          "advice": true,
-          "llm_adopted": true
+          "advice": true
         },
         "top": "无",
         "ranked": [],
@@ -3528,7 +3451,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(confirmed,0.54)",
@@ -3596,7 +3518,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.54)",
@@ -3653,7 +3574,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.54)",
@@ -3710,7 +3630,6 @@
           "tier": true,
           "formula": false,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.54)",
@@ -3767,7 +3686,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(suspected,0.47)",
@@ -3824,7 +3742,6 @@
           "tier": true,
           "formula": false,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(suspected,0.47)",
@@ -3883,7 +3800,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.96)",
@@ -3940,7 +3856,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(suspected,0.47)",
@@ -3997,7 +3912,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.71)",
@@ -4054,7 +3968,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.54)",
@@ -4111,7 +4024,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(confirmed,0.96)",
@@ -4159,9 +4071,9 @@
             "ok"
           ],
           [
-            "洁白丸",
+            "顾母理脏汤",
             "ancient",
-            "downgrade"
+            "ok"
           ]
         ],
         "halted": false,
@@ -4178,7 +4090,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(suspected,0.47)",
@@ -4245,7 +4156,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(confirmed,0.54)",
@@ -4312,7 +4222,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(confirmed,0.54)",
@@ -4379,7 +4288,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "肝胃不和证(confirmed,0.96)",
@@ -4441,7 +4349,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "肝胃不和证(suspected,0.47)",
@@ -4503,7 +4410,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "肝胃不和证(confirmed,0.54)",
@@ -4565,7 +4471,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "肝胃不和证(suspected,0.47)",
@@ -4627,7 +4532,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃湿热证(confirmed,0.96)",
@@ -4699,7 +4603,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃湿热证(suspected,0.47)",
@@ -4771,7 +4674,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃湿热证(confirmed,0.54)",
@@ -4843,7 +4745,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃虚寒（弱）证(confirmed,0.89)",
@@ -4910,7 +4811,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃虚寒（弱）证(suspected,0.47)",
@@ -4977,7 +4877,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃虚寒（弱）证(confirmed,0.54)",
@@ -5045,7 +4944,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃虚寒（弱）证(confirmed,0.89)",
@@ -5113,7 +5011,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "肝胃不和证(confirmed,0.54)",
@@ -5172,8 +5069,7 @@
         "checks": {
           "halted": true,
           "halted_no_formula": true,
-          "advice": true,
-          "llm_adopted": true
+          "advice": true
         },
         "top": "无",
         "ranked": [],
@@ -5189,8 +5085,7 @@
         "checks": {
           "halted": true,
           "halted_no_formula": true,
-          "advice": true,
-          "llm_adopted": true
+          "advice": true
         },
         "top": "无",
         "ranked": [],
@@ -5205,8 +5100,7 @@
         "note": "证据不足：仅一个模糊主诉，不应给出确诊结论",
         "checks": {
           "tier": true,
-          "advice": true,
-          "llm_adopted": true
+          "advice": true
         },
         "top": "无",
         "ranked": [],
@@ -5226,7 +5120,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(confirmed,0.54)",
@@ -5294,7 +5187,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.54)",
@@ -5351,7 +5243,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.71)",
@@ -5408,7 +5299,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃湿热证(confirmed,0.71)",
@@ -5480,7 +5370,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(suspected,0.64)",
@@ -5537,7 +5426,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃湿热证(suspected,0.64)",
@@ -5611,7 +5499,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "寒热错杂证(confirmed,0.96)",
@@ -5663,7 +5550,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "寒热错杂证(suspected,0.47)",
@@ -5715,7 +5601,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "寒热错杂证(confirmed,0.71)",
@@ -5767,7 +5652,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "寒热错杂证(confirmed,0.54)",
@@ -5819,7 +5703,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "脾虚气滞证(confirmed,0.96)",
@@ -5876,7 +5759,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "脾虚气滞证(suspected,0.47)",
@@ -5933,7 +5815,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "脾虚气滞证(confirmed,0.54)",
@@ -5990,7 +5871,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "脾虚气滞证(confirmed,0.54)",
@@ -6047,7 +5927,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "肝胃不和证(confirmed,0.96)",
@@ -6099,7 +5978,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "肝胃不和证(suspected,0.47)",
@@ -6151,7 +6029,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "肝胃不和证(confirmed,0.54)",
@@ -6203,7 +6080,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "肝胃不和证(suspected,0.47)",
@@ -6255,7 +6131,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "脾胃湿热证(confirmed,0.96)",
@@ -6317,7 +6192,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "脾胃湿热证(suspected,0.47)",
@@ -6379,7 +6253,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "脾胃湿热证(confirmed,0.54)",
@@ -6441,7 +6314,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "脾胃虚寒（弱）证(confirmed,0.89)",
@@ -6498,7 +6370,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "脾胃虚寒（弱）证(suspected,0.47)",
@@ -6555,7 +6426,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "脾胃虚寒（弱）证(confirmed,0.54)",
@@ -6613,7 +6483,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "脾胃虚寒（弱）证(confirmed,0.89)",
@@ -6671,7 +6540,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "肝胃不和证(confirmed,0.54)",
@@ -6720,8 +6588,7 @@
         "checks": {
           "halted": true,
           "halted_no_formula": true,
-          "advice": true,
-          "llm_adopted": true
+          "advice": true
         },
         "top": "无",
         "ranked": [],
@@ -6737,8 +6604,7 @@
         "checks": {
           "halted": true,
           "halted_no_formula": true,
-          "advice": true,
-          "llm_adopted": true
+          "advice": true
         },
         "top": "无",
         "ranked": [],
@@ -6753,8 +6619,7 @@
         "note": "证据不足：仅一个模糊主诉，不应给出确诊结论",
         "checks": {
           "tier": true,
-          "advice": true,
-          "llm_adopted": true
+          "advice": true
         },
         "top": "无",
         "ranked": [],
@@ -6774,7 +6639,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "脾虚气滞证(confirmed,0.54)",
@@ -6832,7 +6696,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "寒热错杂证(confirmed,0.54)",
@@ -6884,7 +6747,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "寒热错杂证(confirmed,0.71)",
@@ -6936,7 +6798,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "脾胃湿热证(confirmed,0.71)",
@@ -6998,7 +6859,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "寒热错杂证(suspected,0.64)",
@@ -7050,7 +6910,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "脾胃湿热证(suspected,0.64)",
@@ -7114,7 +6973,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.96)",
@@ -7171,7 +7029,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(suspected,0.47)",
@@ -7228,7 +7085,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.71)",
@@ -7285,7 +7141,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.54)",
@@ -7342,7 +7197,6 @@
           "tier": false,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(suspected,0.76)",
@@ -7390,9 +7244,9 @@
             "ok"
           ],
           [
-            "洁白丸",
+            "顾母理脏汤",
             "ancient",
-            "downgrade"
+            "ok"
           ]
         ],
         "halted": false,
@@ -7409,7 +7263,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(suspected,0.47)",
@@ -7476,7 +7329,6 @@
           "tier": false,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(suspected,0.34)",
@@ -7543,7 +7395,6 @@
           "tier": false,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(suspected,0.34)",
@@ -7610,7 +7461,6 @@
           "tier": false,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "肝胃不和证(suspected,0.76)",
@@ -7672,7 +7522,6 @@
           "tier": false,
           "formula": false,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "无",
@@ -7718,7 +7567,6 @@
           "tier": false,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "肝胃不和证(suspected,0.34)",
@@ -7780,7 +7628,6 @@
           "tier": false,
           "formula": false,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": false
         },
         "top": "无",
@@ -7826,7 +7673,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃湿热证(confirmed,0.96)",
@@ -7898,7 +7744,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃湿热证(suspected,0.47)",
@@ -7970,7 +7815,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃湿热证(confirmed,0.54)",
@@ -8042,7 +7886,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃虚寒（弱）证(confirmed,0.89)",
@@ -8109,7 +7952,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃虚寒（弱）证(suspected,0.47)",
@@ -8176,7 +8018,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃虚寒（弱）证(confirmed,0.54)",
@@ -8244,7 +8085,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃虚寒（弱）证(confirmed,0.89)",
@@ -8312,7 +8152,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "肝胃不和证(suspected,0.34)",
@@ -8371,8 +8210,7 @@
         "checks": {
           "halted": true,
           "halted_no_formula": true,
-          "advice": true,
-          "llm_adopted": true
+          "advice": true
         },
         "top": "无",
         "ranked": [],
@@ -8388,8 +8226,7 @@
         "checks": {
           "halted": true,
           "halted_no_formula": true,
-          "advice": true,
-          "llm_adopted": true
+          "advice": true
         },
         "top": "无",
         "ranked": [],
@@ -8404,8 +8241,7 @@
         "note": "证据不足：仅一个模糊主诉，不应给出确诊结论",
         "checks": {
           "tier": true,
-          "advice": true,
-          "llm_adopted": true
+          "advice": true
         },
         "top": "无",
         "ranked": [],
@@ -8425,7 +8261,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾虚气滞证(suspected,0.34)",
@@ -8493,7 +8328,6 @@
           "formula": true,
           "downgrade": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(suspected,0.47)",
@@ -8550,7 +8384,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(confirmed,0.71)",
@@ -8607,7 +8440,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃湿热证(confirmed,0.71)",
@@ -8679,7 +8511,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "寒热错杂证(suspected,0.64)",
@@ -8736,7 +8567,6 @@
           "tier": true,
           "formula": true,
           "advice": true,
-          "llm_adopted": true,
           "ancient_cov": true
         },
         "top": "脾胃湿热证(suspected,0.64)",

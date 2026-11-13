@@ -138,6 +138,44 @@ def main() -> None:
         if scope.get("source_count") != len(scope.get("sources") or []):
             err("scope.source_count 与 sources 长度不符")
 
+    # ---- 2b. v0.2 溯源结构 ----
+    docs = syn.get("documents") or {}
+    manual = "本项目补充"
+    if not docs:
+        err("缺少 documents 文档注册表（v0.2 结构）")
+    if scope.get("document_ids") is not None:
+        if set(scope["document_ids"]) != set(docs):
+            err(f"scope.document_ids 与 documents 不一致：{sorted(docs)}")
+
+    def check_src(src: str, where: str) -> None:
+        if not src:
+            err(f"{where}: 缺少 src，无法溯源")
+        elif src != manual and src not in docs:
+            err(f"{where}: src「{src}」不在 documents 注册表中")
+
+    for s in syn["syndromes"]:
+        where = f"{s['id']} {s['name']}"
+        if not s.get("diseases"):
+            err(f"{where}: 缺少 diseases，无法判断该证型适用哪些病种")
+        for src in s.get("sources") or []:
+            if src.get("doc") not in docs:
+                err(f"{where}: sources.doc「{src.get('doc')}」不在注册表中")
+            if not src.get("syndrome_clause"):
+                err(f"{where}: sources 缺少 syndrome_clause")
+        for kind in ("primary", "secondary"):
+            for item in s[kind]:
+                check_src(item.get("src", ""), f"{where}.{kind}{item['no']}")
+        for which in ("color", "coating"):
+            check_src(s["tongue"][which].get("src", ""), f"{where}.tongue.{which}")
+        check_src(s["pulse"].get("src", ""), f"{where}.pulse")
+        for f in s["formulas"]:
+            check_src(f.get("src", ""), f"{where} 方剂「{f['name']}」")
+
+    for item in syn.get("lifestyle") or []:
+        check_src(item.get("src", ""), f"lifestyle {item.get('no')}")
+    for item in syn.get("red_flags") or []:
+        check_src(item.get("src", ""), f"red_flag {item.get('id')}")
+
     # ---- 3. safety_rules 引用检查 ----
     for rule in safety["symptom_taboo"]["rules"]:
         for lid in rule.get("l1_ids") or []:

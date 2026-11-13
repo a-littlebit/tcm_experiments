@@ -322,6 +322,40 @@ class TestPipeline(unittest.TestCase):
         self.assertTrue(r.advice.patient_text)
 
 
+class TestProvenanceSchema(unittest.TestCase):
+    """v0.2 溯源结构：每条判据都要能指回具体文档。"""
+
+    def test_documents_registry(self):
+        docs = KB.syndromes.get("documents")
+        self.assertTrue(docs, "缺少 documents 注册表")
+        for did, doc in docs.items():
+            self.assertIn("title", doc)
+            self.assertIn("issuer", doc)
+
+    def test_every_evidence_has_src(self):
+        docs = KB.syndromes["documents"]
+        for syn in KB.syndromes["syndromes"]:
+            for kind in ("primary", "secondary"):
+                for item in syn[kind]:
+                    self.assertTrue(item.get("src"), f"{syn['id']}.{kind} 缺 src")
+                    self.assertIn(item["src"], list(docs) + ["本项目补充"])
+            for which in ("color", "coating"):
+                self.assertIn(syn["tongue"][which]["src"], list(docs) + ["本项目补充"])
+            self.assertIn(syn["pulse"]["src"], list(docs) + ["本项目补充"])
+
+    def test_syndrome_declares_diseases(self):
+        for syn in KB.syndromes["syndromes"]:
+            self.assertTrue(syn.get("diseases"), f"{syn['id']} 缺 diseases")
+            self.assertTrue(syn.get("sources"), f"{syn['id']} 缺 sources")
+
+    def test_candidate_carries_provenance(self):
+        cands = diagnose(hits("L1-S008", "L1-S022", "L1-S014", "L1-S001"), KB)
+        top = cands[0]
+        self.assertTrue(top.diseases)
+        self.assertTrue(top.sources)
+        self.assertTrue(all(e.src for e in top.evidence if e.src is not None))
+
+
 class TestScopeDeclaration(unittest.TestCase):
     """范围声明必须与实际证型一致。
 

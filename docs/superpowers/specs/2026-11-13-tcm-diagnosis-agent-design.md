@@ -97,58 +97,66 @@
 
 两层之间是 `l1_symptoms.json` 里的 `l2_expansions` 字段，单向依赖：L1 → L2。
 
-### 2.4 syndromes.json 结构
+### 2.4 syndromes.json 结构（schema v0.2）
+
+v0.1 假设"一个系统、一个病种、一份文档"，所以 `disease` 与 `source` 都在文件顶层。
+扩到第二个病种时会失效：同名证型（如脾胃湿热）在不同病种下判据不同。
+v0.2 把病种下沉、把溯源细化到**判据级**。
 
 ```jsonc
 {
-  "syndrome_id": "FD-01",
-  "name": "寒热错杂证",
-  "disease": "功能性消化不良",
-  "source": {
-    "doc": "国际中医临床实践指南 功能性消化不良",
-    "issuer": "世界中医药学会联合会",
-    "clauses": ["5.2.1", "6.1"]
-  },
-  "treatment_principle": "辛开苦降，和胃开痞",
-  "primary": [
-    { "text": "胃脘痞满或疼痛，遇冷加重",
-      "l1_ids": ["L1-胃脘痞满", "L1-胃脘疼痛"],
-      "modifiers": ["L1-遇冷加重"] },
-    { "text": "口干或口苦", "l1_ids": ["L1-口干", "L1-口苦"] }
-  ],
-  "secondary": [
-    { "text": "纳呆", "l1_ids": ["L1-纳呆"] },
-    { "text": "嘈杂", "l1_ids": ["L1-嘈杂"] },
-    { "text": "恶心或呕吐", "l1_ids": ["L1-恶心", "L1-呕吐"] },
-    { "text": "肠鸣", "l1_ids": ["L1-肠鸣"] },
-    { "text": "便溏", "l1_ids": ["L1-便溏"] }
-  ],
-  "tongue": [ { "text": "舌淡", "l1_ids": ["L1-舌淡"] },
-              { "text": "苔黄", "l1_ids": ["L1-苔黄"] } ],
-  "pulse":  [ { "text": "脉弦细滑", "l1_ids": ["L1-脉弦", "L1-脉细", "L1-脉滑"],
-                "composite": true } ],
-  "diagnostic_rule": "主症≥2 且 次症≥2，参考舌脉",
-  "formulas": [
-    {
-      "name": "半夏泻心汤",
-      "type": "汤剂",
-      "evidence": "Ⅲ级",
-      "strength": "强推荐",
-      "composition": ["半夏","干姜","黄芩","黄连","党参","炙甘草","大枣"],
-      "modifications": [
-        { "when": "嗳气", "add": ["代赭石","旋覆花"] },
-        { "when": "情绪抑郁", "add": ["郁金","合欢花"] },
-        { "when": "便秘", "add": ["大黄","枳实","厚朴"] },
-        { "when": "腹痛", "add": ["白芍","延胡索"] }
-      ],
-      "dosage": "每日1剂，水煎2次，取汁300-400ml，分早晚2次饭前服，每次150-200ml",
-      "course": "4周"
+  "version": "0.2.0",
+  "documents": {                        // 文档注册表：证型/判据/方剂都通过 id 引用
+    "WFCMS-FD": {
+      "title": "国际中医临床实践指南 功能性消化不良",
+      "issuer": "世界中医药学会联合会（WFCMS）",
+      "clauses": { "syndrome_diagnosis": "5.2.1-5.2.5", "treatment": "6.1-6.5", "lifestyle": "8.1-8.4" }
     }
-  ]
+  },
+  "syndromes": [{
+    "id": "FD-01",
+    "name": "寒热错杂证",
+    "diseases": [{ "name": "功能性消化不良", "doc": "WFCMS-FD" }],
+    "sources": [{ "doc": "WFCMS-FD", "syndrome_clause": "5.2.1", "treatment_clause": "6.1" }],
+    "treatment_principle": "辛开苦降，和胃开痞",
+    "primary": [
+      { "no": 1, "text": "胃脘痞满或疼痛，遇冷加重", "src": "WFCMS-FD",
+        "alternatives": [{ "group": "G_胃脘痞胀" }, { "atom": "L1-S003" }],
+        "modifiers": [{ "atom": "L1-S006", "label": "遇冷加重" }] }
+    ],
+    "tongue": {
+      "raw": "①舌淡，苔黄",
+      "color":   { "text": "舌淡", "atoms": ["L1-T002"], "src": "WFCMS-FD" },
+      "coating": { "text": "苔黄", "atoms": ["L1-T014"], "src": "WFCMS-FD" }
+    },
+    "pulse": { "text": "脉弦细滑", "atoms": ["L1-P001","L1-P002","L1-P003"],
+               "match": "all", "src": "WFCMS-FD" },
+    "formulas": [{
+      "name": "半夏泻心汤", "type": "汤剂", "src": "WFCMS-FD",
+      "evidence": "Ⅲ级", "strength": "强推荐",
+      "composition": ["半夏","干姜","黄芩","黄连","党参","炙甘草","大枣"],
+      "modifications": [{ "when": "嗳气", "when_atoms": ["L1-S010"], "add": ["代赭石","旋覆花"] }],
+      "dosage": "每日1剂，水煎2次，取汁300-400ml，分早晚2次饭前服",
+      "course": "4周"
+    }]
+  }]
 }
 ```
 
+三个字段的用途：
+
+| 字段 | 用途 |
+|---|---|
+| `documents` | 文档注册表。加第二份指南时只增条目，不改结构 |
+| `syndromes[].diseases` | 该证型适用于哪些病种。同名证型跨病种时，这是唯一区分依据 |
+| `*.src` | 每条判据、每首方、每条生活指导各指向一份文档。临床端可逐条追溯 |
+
+`src` 除文档 id 外还允许 `"本项目补充"`——红旗症状是我们自己拟的，不是指南原文，
+出处必须如实标注，不能挂在指南名下。
+
 `formulas` 与本地库的关系：`name` 先在 `prescriptions.json` 中精确匹配，命中则挂载本地 `usage` 与 `source` 作为古籍佐证；未命中或 `items` 为空（如枳实消痞丸）则仅用指南给出的 `composition`。**指南组成是权威来源，本地库是佐证，二者不冲突。**
+
+迁移由 `etl/migrate_schema_v2.py` 完成（幂等，已是 v0.2 则跳过）。
 
 ### 2.5 指南 5 证型完整摘录
 

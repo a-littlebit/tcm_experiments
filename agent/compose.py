@@ -200,18 +200,41 @@ def clinician_body(result: DiagnosisResult, kb: Knowledge) -> str:
     return "\n".join(lines)
 
 
-def clinician_tail(kb: Knowledge) -> str:
-    src = kb.syndromes["source"]
-    return "\n".join([
-        "",
-        "【出处】",
-        f"  {src['doc']}（{src['issuer']}），条款 {src['clauses']['syndrome_diagnosis']}、"
-        f"{src['clauses']['treatment']}、{src['clauses']['lifestyle']}",
-        "  朱文锋. 中医常见证诊断标准. 湖南中医药大学学报, 2008（赋权方法学参考）",
-        "",
-        "【声明】",
-        "  本系统为辅助决策工具，最终处方由医师判断。",
-    ])
+def _doc_refs(kb: Knowledge, result: DiagnosisResult | None) -> list[tuple[dict, dict]]:
+    """返回本次判定实际用到的 (证型来源, 文档) 对，保持确定性顺序。"""
+    docs = kb.syndromes.get("documents") or {}
+    top = result.top if result else None
+    pairs: list[tuple[dict, dict]] = []
+    if top and top.sources:
+        for s in top.sources:
+            doc = docs.get(s["doc"])
+            if doc:
+                pairs.append((s, doc))
+    if not pairs:
+        pairs = [({}, d) for d in docs.values()]
+    return pairs
+
+
+def clinician_tail(kb: Knowledge, result: DiagnosisResult | None = None) -> str:
+    lines: list[str] = ["", "【判据来源】"]
+    for src, doc in _doc_refs(kb, result):
+        lines.append(f"  {doc.get('title', '')}（{doc.get('issuer', '')}）")
+        if src.get("syndrome_clause"):
+            lines.append(
+                f"    本证型 §{src['syndrome_clause']}，治法与方剂 "
+                f"§{src.get('treatment_clause') or '—'}"
+            )
+        clauses = doc.get("clauses") or {}
+        if clauses:
+            lines.append(
+                f"    诊断标准 §{clauses.get('syndrome_diagnosis', '—')}，"
+                f"生活指导 §{clauses.get('lifestyle', '—')}"
+            )
+    lines.append("  朱文锋. 中医常见证诊断标准. 湖南中医药大学学报, 2008（赋权方法学参考）")
+    lines.append("")
+    lines.append("【声明】")
+    lines.append("  本系统为辅助决策工具，最终处方由医师判断。")
+    return "\n".join(lines)
 
 
 # --------------------------------------------------------------------------
@@ -222,7 +245,7 @@ def patient_text(result: DiagnosisResult, kb: Knowledge) -> str:
 
 
 def clinician_text(result: DiagnosisResult, kb: Knowledge) -> str:
-    return clinician_body(result, kb) + "\n" + clinician_tail(kb)
+    return clinician_body(result, kb) + "\n" + clinician_tail(kb, result)
 
 
 def compose(
@@ -256,14 +279,22 @@ def compose(
         if "clinician" in rewrite_targets:
             try:
                 c_rewritten = rewriter(clinician_body(result, kb), "clinician")
-                c_text = c_rewritten + "\n" + clinician_tail(kb)
+                c_text = c_rewritten + "\n" + clinician_tail(kb, result)
             except Exception as e:
                 degraded.append(f"医生端改写失败，已退回模板：{type(e).__name__}: {e}")
 
-    citations = [
-        f"{kb.syndromes['source']['doc']} §{kb.syndromes['source']['clauses']['syndrome_diagnosis']}",
-        f"{kb.syndromes['source']['doc']} §{kb.syndromes['source']['clauses']['treatment']}",
-        f"{kb.syndromes['source']['doc']} §{kb.syndromes['source']['clauses']['lifestyle']}",
+    citations: list[str] = []
+    for src, doc in _doc_refs(kb, result):
+        parts = [f"{doc.get('title', '')}"]
+        if src.get("syndrome_clause"):
+            parts.append(f"§{src['syndrome_clause']}")
+            if src.get("treatment_clause"):
+                parts.append(f"§{src['treatment_clause']}")
+        clauses = doc.get("clauses") or {}
+        if clauses.get("lifestyle"):
+            parts.append(f"§{clauses['lifestyle']}")
+        citations.append(" ".join(parts))
+    citations += [
         "GB/T 40665.1-2021 §5.2.13（舌象四轴）",
         "GB/T 16751.2-2021（证候命名）",
     ]

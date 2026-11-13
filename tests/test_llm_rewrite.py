@@ -111,7 +111,7 @@ class TestComposeWithLLM(unittest.TestCase):
         doc = compose(res, KB, rewriter=make_rewriter(KB, LLMConfig(), chat_fn=faithful))
         self.assertIn("【生活调理】", doc.patient_text)
         self.assertIn("不构成医学诊断", doc.patient_text)
-        self.assertIn("【出处】", doc.clinician_text)
+        self.assertIn("【判据来源】", doc.clinician_text)
         self.assertIn("最终处方由医师判断", doc.clinician_text)
 
     def test_patient_leak_falls_back_only_patient(self):

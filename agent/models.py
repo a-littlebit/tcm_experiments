@@ -43,6 +43,7 @@ class EvidenceItem:
     no: int
     text: str
     satisfied: bool
+    src: str = ""
     matched_atoms: list[str] = field(default_factory=list)
     satisfied_by: list[str] = field(default_factory=list)
     missing: list[str] = field(default_factory=list)
@@ -57,6 +58,8 @@ class SyndromeCandidate:
     m: int
     s: int
     t_ratio: float
+    diseases: list[str] = field(default_factory=list)
+    sources: list[dict] = field(default_factory=list)
     evidence: list[EvidenceItem] = field(default_factory=list)
     missing_for_confirm: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
