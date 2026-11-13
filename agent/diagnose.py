@@ -70,29 +70,45 @@ def _eval_item(kb: Knowledge, item: dict, by_atom: dict[str, list[SymptomHit]],
 
 def _eval_tongue_pulse(
     kb: Knowledge,
-    color: dict,
-    coating: dict,
-    pulse: dict,
+    specs: list[tuple[str, dict]],
     by_atom: dict[str, list[SymptomHit]],
 ) -> tuple[list[EvidenceItem], float]:
-    """舌色/苔/脉三项。项级 cap = 该项原子有效 cap 的最小值。"""
+    """舌色 / 苔 / 舌形 / 脉。返回 (证据项, t_ratio)。
+
+    项级 cap = 该项原子有效 cap 的最小值；t_ratio 是各项的加权平均，
+    因此项数不同不影响可比性。
+
+    两类特殊项：
+    - atoms 为空（如原文只规定舌质未规定舌苔）：跳过，不参与打分
+    - optional=True（如「或有齿痕」「或有裂纹」）：只在患者确实具备时才计入，
+      缺失不扣分——指南用的是「或」，不是必要条件
+    """
     entries: list[EvidenceItem] = []
     caps: list[float] = []
     hits_flag: list[int] = []
 
-    for kind, spec in (("tongue", color), ("tongue", coating), ("pulse", pulse)):
-        atoms = spec["atoms"]
+    for kind, spec in specs:
+        atoms = spec.get("atoms") or []
+        if not atoms:
+            continue
+
         present = [a for a in atoms if a in by_atom]
         satisfied = len(present) == len(atoms)
+
+        if spec.get("optional") and not present:
+            # 可选特征缺失不计分也不扣分，仅在医生端留一行说明
+            entries.append(EvidenceItem(
+                kind=kind, no=0, text=spec.get("text", ""), satisfied=False,
+                src=spec.get("src", ""), matched_atoms=list(atoms),
+                satisfied_by=[], missing=[],
+            ))
+            continue
+
         caps.append(min(_effective_cap(kb, a, by_atom) for a in atoms))
         hits_flag.append(1 if satisfied else 0)
         entries.append(EvidenceItem(
-            kind=kind,  # type: ignore[arg-type]
-            no=0,
-            text=spec.get("text", ""),
-            satisfied=satisfied,
-            src=spec.get("src", ""),
-            matched_atoms=list(atoms),
+            kind=kind, no=0, text=spec.get("text", ""), satisfied=satisfied,
+            src=spec.get("src", ""), matched_atoms=list(atoms),
             satisfied_by=present,
             missing=[kb.atom(a)["name"] for a in atoms if a not in present],
         ))
@@ -108,13 +124,15 @@ def diagnose(hits: list[SymptomHit], kb: Knowledge,
     by_atom = _hits_by_atom(hits)
     out: list[SyndromeCandidate] = []
 
-    # 归一分母取全数据集的上限，而不是每个证型自己的项数：
-    # 用自身项数会让次症少的证型（如 3 项）天然占优，跨证型不可比；
-    # 用固定 5 又会让 3 项主症的证型永远拿不到满分。
-    # 取全局上限两头都兼顾：当前数据下与固定 2/5 完全等价，扩展后自动适配。
-    all_syn = kb.syndromes["syndromes"]
-    n_primary_max = max((len(x["primary"]) for x in all_syn), default=2) or 2
-    n_secondary_max = max((len(x["secondary"]) for x in all_syn), default=5) or 5
+    # 归一口径：按指南阈值（主症 2 项、次症 5 项）归一并截顶 1.0。
+    #
+    # 为什么不用"证型自身项数"：会让条目少的证型天然占优（2/2 永远满分）。
+    # 为什么不用"全数据集上限"：合并后主症最多 4 项，所有证型都被压到 m/4，
+    #   2 项主症的证型永远拿不到满分。
+    # 按阈值归一 + 截顶：命中 2 项主症即视为主症证据充分（与指南判据一致），
+    #   超出部分不再加分——"满足 4 项"不等于"比满足 2 项更确定"，指南本身是二分判据。
+    PRIMARY_REF = 2.0
+    SECONDARY_REF = 5.0
 
     for syn in kb.syndromes["syndromes"]:
         evidence: list[EvidenceItem] = []
@@ -135,9 +153,12 @@ def diagnose(hits: list[SymptomHit], kb: Knowledge,
 
         tp_entries, t_ratio = _eval_tongue_pulse(
             kb,
-            syn["tongue"]["color"],
-            syn["tongue"]["coating"],
-            syn["pulse"],
+            [
+                ("tongue", syn["tongue"]["color"]),
+                ("tongue", syn["tongue"]["coating"]),
+                ("tongue", syn["tongue"].get("shape") or {}),
+                ("pulse", syn["pulse"]),
+            ],
             by_atom,
         )
         evidence.extend(tp_entries)
@@ -145,15 +166,24 @@ def diagnose(hits: list[SymptomHit], kb: Knowledge,
         m = sum(1 for e in primary_items if e.satisfied)
         s = sum(1 for e in secondary_items if e.satisfied)
 
-        if m >= 2 and s >= 2:
+        # 判据门槛默认「主症≥2 且 次症≥2」（三份文档通用规则）。
+        # 极少数证型原文只列 1 项主症（如 CG-2023 的胃络瘀阻），
+        # 可在证型上用 gate 覆盖，并必须在 note 里说明这是结构适配而非放宽判据。
+        gate = syn.get("gate") or {}
+        min_p = gate.get("min_primary", 2)
+        min_s = gate.get("min_secondary", 2)
+
+        if m >= min_p and s >= min_s:
             tier = "confirmed"
-        elif m >= 2 or s >= 2:
+        elif m >= min_p or s >= min_s:
             tier = "suspected"
         else:
             tier = "excluded"
 
-        score = (W_PRIMARY * (m / n_primary_max)
-                 + W_SECONDARY * (s / n_secondary_max)
+        p_ratio = min(m / PRIMARY_REF, 1.0)
+        s_ratio = min(s / SECONDARY_REF, 1.0)
+        score = (W_PRIMARY * p_ratio
+                 + W_SECONDARY * s_ratio
                  + W_TONGUE_PULSE * t_ratio)
 
         notes: list[str] = []
@@ -176,13 +206,13 @@ def diagnose(hits: list[SymptomHit], kb: Knowledge,
         if tier == "suspected":
             miss_p = [e.text for e in primary_items if not e.satisfied]
             miss_s = [e.text for e in secondary_items if not e.satisfied]
-            if m < 2:
-                need = 2 - m
+            if m < min_p:
+                need = min_p - m
                 missing_for_confirm.append(
                     f"主症缺 {need} 项：{'、'.join(miss_p[:need]) or '（无可用项）'}"
                 )
-            if s < 2:
-                need = 2 - s
+            if s < min_s:
+                need = min_s - s
                 missing_for_confirm.append(
                     f"次症缺 {need} 项：{'、'.join(miss_s[:need]) or '（无可用项）'}"
                 )

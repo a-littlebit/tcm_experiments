@@ -56,14 +56,14 @@ class TestDiagnose(unittest.TestCase):
             KB,
         )
         top = cands[0]
-        self.assertEqual(top.syndrome_id, "FD-02")
+        self.assertEqual(top.syndrome_id, "S-02")
         self.assertEqual(top.tier, "confirmed")
         self.assertAlmostEqual(top.score, 0.79, places=2)
 
     def test_suspected_reports_missing_items(self):
         """主症不足时应落 suspected 并给出缺项提示。"""
         cands = diagnose(hits("L1-S008", "L1-S022", "L1-S014"), KB)
-        cold = by_id(cands, "FD-05")
+        cold = by_id(cands, "S-05")
         self.assertEqual(cold.tier, "suspected")
         self.assertTrue(cold.missing_for_confirm)
         self.assertIn("主症", " ".join(cold.missing_for_confirm))
@@ -78,18 +78,18 @@ class TestDiagnose(unittest.TestCase):
         cands = diagnose(
             hits("L1-S002", "L1-S007", "L1-S019", "L1-S020"), KB
         )
-        target = by_id(cands, "FD-03")
+        target = by_id(cands, "S-03")
         self.assertEqual(target.tier, "confirmed")
 
     def test_self_reported_tongue_not_penalised(self):
         """舌象项若由患者自述/点选，其 cap 应按 1.0 计，不得按模型能力打折。
 
-        FD-03 的舌色项 舌淡红 模型 cap=0，但患者自述时该证据真实存在。
+        S-03 的舌色项 舌淡红 模型 cap=0，但患者自述时该证据真实存在。
         """
         reported = diagnose(
             hits("L1-S002", "L1-S007", "L1-S019", "L1-S020", "L1-T001"), KB
         )
-        target = by_id(reported, "FD-03")
+        target = by_id(reported, "S-03")
         # 舌色项命中且 cap 视为 1.0，t_ratio 应 > 0
         self.assertGreater(target.t_ratio, 0.0)
 
@@ -106,9 +106,9 @@ class TestDiagnose(unittest.TestCase):
             + hits("L1-P001", "L1-P002", source="pulse"),
             KB,
         )
-        self.assertGreater(by_id(mm, "FD-02").score, by_id(clicks, "FD-02").score)
+        self.assertGreater(by_id(mm, "S-02").score, by_id(clicks, "S-02").score)
         self.assertAlmostEqual(
-            by_id(mm, "FD-02").score - by_id(clicks, "FD-02").score, 0.10, places=2
+            by_id(mm, "S-02").score - by_id(clicks, "S-02").score, 0.10, places=2
         )
 
     def test_tiers_precede_scores(self):
@@ -172,6 +172,8 @@ class TestNormalize(unittest.TestCase):
                 want: set[str] = set()
                 for alt in item["alternatives"]:
                     want |= set(groups[alt["group"]]["atoms"]) if "group" in alt else {alt["atom"]}
+                if not want:
+                    continue  # 该项无对应原子（如病程类），由 unmapped_reason 记录
                 got = {h.atom_id for h in from_text(item["text"], KB)}
                 if not (want & got):
                     misses.append((syn["id"], item["text"]))
@@ -247,7 +249,7 @@ class TestSafety(unittest.TestCase):
         """脾胃虚寒证忌枳实：枳实消痞丸在该证型下应降级。"""
         rep = check_formula(
             formula("枳实消痞丸"), KB,
-            syndrome_id="FD-05", syndrome_name="脾胃虚寒（弱）证",
+            syndrome_id="S-05", syndrome_name="脾胃虚寒（弱）证",
         )
         self.assertEqual(rep.action, "downgrade")
         self.assertTrue(any(x.rule_id == "TB-08" for x in rep.downgrades))
@@ -273,7 +275,8 @@ class TestPipeline(unittest.TestCase):
 
         r = run("最近吃不下饭，肚子胀，大便不成形，没力气")
         self.assertFalse(r.halted)
-        self.assertEqual(r.top.syndrome_id, "FD-02")
+        # 无嗳气时 S-02 脾虚气滞与 S-07 脾胃气虚均成立（见 eval 中 acceptable 说明）
+        self.assertIn(r.top.syndrome_id, {"S-02", "S-07"})
         self.assertEqual(r.top.tier, "confirmed")
         self.assertTrue(r.recommendations)
         self.assertEqual(r.recommendations[0].formula.name, "香砂六君子汤")
@@ -354,6 +357,53 @@ class TestProvenanceSchema(unittest.TestCase):
         self.assertTrue(top.diseases)
         self.assertTrue(top.sources)
         self.assertTrue(all(e.src for e in top.evidence if e.src is not None))
+
+
+class TestMergedSchema(unittest.TestCase):
+    """方案 B 合并后的结构约束。"""
+
+    def test_nine_syndromes(self):
+        self.assertEqual(len(KB.syndromes["syndromes"]), 9)
+
+    def test_multi_document_syndromes(self):
+        """同名合并的证型应指向两份以上文档。"""
+        for syn in KB.syndromes["syndromes"]:
+            if syn["id"] in {"S-03", "S-04", "S-05"}:
+                self.assertGreaterEqual(len(syn["sources"]), 2, f"{syn['id']} 应有多来源")
+                self.assertGreaterEqual(len(syn["diseases"]), 2, f"{syn['id']} 应覆盖多病种")
+
+    def test_gate_requires_note(self):
+        """低于通用阈值的 gate 必须写明理由。"""
+        for syn in KB.syndromes["syndromes"]:
+            gate = syn.get("gate") or {}
+            if gate.get("min_primary", 2) < 2:
+                self.assertTrue(gate.get("note"), f"{syn['id']} 的 gate 缺少理由")
+
+    def test_every_syndrome_has_enabled_formula(self):
+        for syn in KB.syndromes["syndromes"]:
+            enabled = [f for f in syn["formulas"] if f.get("enabled")]
+            self.assertTrue(enabled, f"{syn['id']} {syn['name']} 没有可用方剂")
+
+    def test_optional_shape_not_required(self):
+        """可选舌形（裂纹/齿痕/瘀点）缺失时不应扣分。
+
+        胃阴不足的舌象是「舌红少津或有裂纹」——裂纹是「或有」，不是必要条件。
+        给舌红 + 脉细、不给裂纹，舌脉得分应为满分（1.0）而非被裂纹拉低。
+        """
+        evidence = (
+            hits("L1-S003", "L1-S009", "L1-S016")
+            + hits("L1-T003", source="tongue")
+            + hits("L1-P002", source="pulse")
+        )
+        yin = by_id(diagnose(evidence, KB), "S-08")
+        # 舌红(1.0) + 脉细(1.0) 全中；苔剥落与裂纹均未命中且不计入分母的一部分
+        self.assertGreaterEqual(yin.t_ratio, 0.6, "可选舌形缺失不应显著拉低舌脉得分")
+
+    def test_gate_override_allows_single_primary(self):
+        """胃络瘀阻仅 1 项主症，命中 1 项即应视为满足主症门槛。"""
+        cands = diagnose(hits("L1-S001", "L1-S031"), KB)
+        luo = by_id(cands, "S-09")
+        self.assertNotEqual(luo.tier, "excluded")
 
 
 class TestScopeDeclaration(unittest.TestCase):

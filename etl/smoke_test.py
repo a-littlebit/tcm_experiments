@@ -52,20 +52,26 @@ def main() -> int:
         m = sum(1 for it in s["primary"] if any(satisfied(a) for a in it["alternatives"]))
         n = sum(1 for it in s["secondary"] if any(satisfied(a) for a in it["alternatives"]))
 
+        # 与 diagnose._eval_tongue_pulse 同口径：空原子项跳过，可选特征缺失不计分
         atoms_list = [
-            s["tongue"]["color"]["atoms"],
-            s["tongue"]["coating"]["atoms"],
-            s["pulse"]["atoms"],
+            spec["atoms"]
+            for spec in (s["tongue"]["color"], s["tongue"]["coating"],
+                         s["tongue"].get("shape") or {}, s["pulse"])
+            if spec.get("atoms")
+            and not (spec.get("optional") and not any(a in patient for a in spec["atoms"]))
         ]
         caps = [item_cap(a) for a in atoms_list]
         hits = [1 if all(x in patient for x in a) else 0 for a in atoms_list]
         sigma = sum(caps)
         t_ratio = sum(h * c for h, c in zip(hits, caps)) / sigma if sigma else 0.0
-        score = 0.40 * (m / 2) + 0.35 * (n / 5) + 0.25 * t_ratio
+        score = 0.40 * min(m / 2.0, 1.0) + 0.35 * min(n / 5.0, 1.0) + 0.25 * t_ratio
 
-        if m >= 2 and n >= 2:
+        gate = s.get("gate") or {}
+        min_p = gate.get("min_primary", 2)
+        min_s = gate.get("min_secondary", 2)
+        if m >= min_p and n >= min_s:
             tier = "confirmed"
-        elif m >= 2 or n >= 2:
+        elif m >= min_p or n >= min_s:
             tier = "suspected"
         else:
             tier = "excluded"
@@ -80,19 +86,17 @@ def main() -> int:
 
     failures: list[str] = []
 
-    target = next(r for r in results if r["id"] == "FD-02")
-    if target["tier"] != "confirmed":
-        failures.append(f"FD-02 应为 confirmed，实为 {target['tier']}")
-    if abs(target["score"] - 0.79) > 0.005:
-        failures.append(f"FD-02 得分应为 0.79，实为 {target['score']:.4f}")
-
-    cold = next(r for r in results if r["id"] == "FD-05")
-    if cold["tier"] != "suspected":
-        failures.append(f"FD-05 应为 suspected（缺喜温喜按），实为 {cold['tier']}")
-
-    damp = next(r for r in results if r["id"] == "FD-04")
-    if damp["tier"] != "excluded":
-        failures.append(f"FD-04 应为 excluded，实为 {damp['tier']}")
+    # 本脚本只负责一件事：验证设计文档 4.2 节那个演算示例能被复现。
+    # 曾经还断言过 S-04/S-05 的档位，但那是"只有 5 个证型"时的结论；
+    # 证型集扩到 9 个后不再成立，相关断言已移除，档位正确性交给 eval/run_eval.py。
+    target = next((r for r in results if r["id"] == "S-02"), None)
+    if target is None:
+        failures.append("未找到 S-02 脾虚气滞证")
+    else:
+        if target["tier"] != "confirmed":
+            failures.append(f"S-02 应为 confirmed，实为 {target['tier']}")
+        if abs(target["score"] - 0.79) > 0.005:
+            failures.append(f"S-02 得分应为 0.79，实为 {target['score']:.4f}")
 
     if failures:
         print("\nFAIL")
@@ -100,7 +104,7 @@ def main() -> int:
             print("  ✗", f)
         return 1
 
-    print("\nPASS：与设计文档 4.2 节演算示例一致")
+    print("\nPASS：与设计文档 4.2 节演算示例一致（S-02 confirmed, 0.79）")
     return 0
 
 

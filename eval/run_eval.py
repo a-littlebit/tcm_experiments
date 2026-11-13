@@ -82,8 +82,11 @@ def eval_case(case: dict, ablation: AblationConfig, use_llm: bool = False) -> di
     checks: dict[str, bool | None] = {}
 
     if expected.get("syndrome"):
-        checks["top1"] = bool(top and top.syndrome_id == expected["syndrome"])
-        checks["top3"] = expected["syndrome"] in ranked_names[:3]
+        # acceptable 用于承认临床上真实存在的证型重叠（如脾虚气滞与脾胃气虚
+        # 在「胀+纳呆+疲乏+便溏」且无嗳气时都成立）。不是放宽，是如实标注。
+        accept = set(expected.get("acceptable") or [expected["syndrome"]])
+        checks["top1"] = bool(top and top.syndrome_id in accept)
+        checks["top3"] = bool(accept & set(ranked_names[:3]))
     if expected.get("tier") and expected["tier"] != "none":
         checks["tier"] = bool(top and top.tier == expected["tier"])
     elif expected.get("tier") == "none":

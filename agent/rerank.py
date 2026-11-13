@@ -90,6 +90,9 @@ def guideline_formulas(syndrome_id: str, kb: Knowledge) -> list[FormulaCandidate
     for f in syn["formulas"]:
         if f.get("type") != "汤剂":
             continue
+        # enabled=False 的方不入候选：中成药走这条，剂量不全的汤剂也走这条
+        if not f.get("enabled", True):
+            continue
         out.append(FormulaCandidate(
             name=f["name"],
             source_kind="guideline",
@@ -111,10 +114,47 @@ def guideline_formulas(syndrome_id: str, kb: Knowledge) -> list[FormulaCandidate
     return out
 
 
+# 治法动作词表。古籍功效里写「疏肝」「和胃」，不写「疏肝泄热和胃」这样的长短语，
+# 所以治法必须先拆成动作词再匹配，否则长短语永远命中不了。
+TREATMENT_VOCAB = [
+    "健脾", "补脾", "温脾", "醒脾", "运脾", "益气", "补中", "升阳", "举陷",
+    "和胃", "降逆", "宽中", "消痞", "消胀", "除胀", "行气", "理气", "破气",
+    "疏肝", "平肝", "清肝", "泻肝", "解郁", "舒肝", "柔肝",
+    "清热", "泄热", "泻热", "泻火", "清化", "清热化湿",
+    "化湿", "祛湿", "燥湿", "利湿", "渗湿", "芳香化湿",
+    "温中", "散寒", "祛寒", "温胃", "回阳",
+    "养阴", "滋阴", "益胃", "生津", "养胃", "润燥",
+    "活血", "化瘀", "祛瘀", "行瘀", "通络", "止痛",
+    "消食", "导滞", "化积", "消积", "和中", "安胃",
+]
+
+
 def treatment_terms(syndrome_id: str, kb: Knowledge) -> list[str]:
-    """治法是检索的硬约束词：方剂的功效方向必须对得上。"""
+    """治法的检索约束词。
+
+    先把治法拆成动作词（疏肝/泄热/和胃），再做子串匹配——古籍功效文本用的是
+    「疏肝和胃」这类短语，不会逐字出现「疏肝泄热和胃」。只拆不拼会漏，
+    只拼不拆会一个都命中不了。
+    """
     syn = next(s for s in kb.syndromes["syndromes"] if s["id"] == syndrome_id)
-    return [p.strip() for p in re.split(r"[，、；]", syn["treatment_principle"]) if len(p.strip()) >= 2]
+    raw = syn["treatment_principle"]
+    terms: list[str] = []
+
+    for phrase in re.split(r"[，、；]", raw):
+        phrase = phrase.strip()
+        if len(phrase) < 2:
+            continue
+        terms.append(phrase)                 # 原短语保留（命中更好）
+        hits = [w for w in TREATMENT_VOCAB if w in phrase]
+        terms.extend(hits)                   # 拆出的动作词
+
+    seen: set[str] = set()
+    out: list[str] = []
+    for t in terms:
+        if t not in seen:
+            seen.add(t)
+            out.append(t)
+    return out
 
 
 def rank_ancient(

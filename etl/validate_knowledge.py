@@ -85,11 +85,17 @@ def main() -> None:
             err(f"{where}: 引用既无 atom 也无 group")
 
     for s in syn["syndromes"]:
-        # 不同指南的主症项数不同（FD 均为 2；慢性胃炎有 3 项者），故只做区间校验
-        if not 2 <= len(s["primary"]) <= 3:
-            err(f"{s['id']} {s['name']}: 主症项数为 {len(s['primary'])}，应为 2-3")
-        if not 2 <= len(s["secondary"]) <= 6:
-            err(f"{s['id']} {s['name']}: 次症项数为 {len(s['secondary'])}，应为 2-6")
+        # 主症/次症项数因文档而异（多文档并集后主症最多 4 项），只做区间校验。
+        # 若证型声明了 gate 覆盖，则以 gate 的阈值为准（如 CG-2023 胃络瘀阻仅 1 项主症）。
+        gate = s.get("gate") or {}
+        min_p = gate.get("min_primary", 2)
+        min_s = gate.get("min_secondary", 2)
+        if min_p < 2 and not gate.get("note"):
+            err(f"{s['id']} {s['name']}: gate.min_primary={min_p} 低于通用阈值，必须在 note 中说明理由")
+        if len(s["primary"]) < min_p or len(s["primary"]) > 6:
+            err(f"{s['id']} {s['name']}: 主症项数为 {len(s['primary'])}，应 ≥{min_p} 且 ≤6")
+        if len(s["secondary"]) < min_s or len(s["secondary"]) > 8:
+            err(f"{s['id']} {s['name']}: 次症项数为 {len(s['secondary'])}，应 ≥{min_s} 且 ≤8")
 
         for kind in ("primary", "secondary"):
             for item in s[kind]:
@@ -160,8 +166,9 @@ def main() -> None:
         for src in s.get("sources") or []:
             if src.get("doc") not in docs:
                 err(f"{where}: sources.doc「{src.get('doc')}」不在注册表中")
-            if not src.get("syndrome_clause"):
-                err(f"{where}: sources 缺少 syndrome_clause")
+            # 允许"只提供方药"的文档条目：没有证型条款但必须有治法条款
+            if not src.get("syndrome_clause") and not src.get("treatment_clause"):
+                err(f"{where}: sources 条目既无 syndrome_clause 也无 treatment_clause")
         for kind in ("primary", "secondary"):
             for item in s[kind]:
                 check_src(item.get("src", ""), f"{where}.{kind}{item['no']}")
@@ -224,18 +231,29 @@ def main() -> None:
         names = [f"{i}({l1_index[i]['name']})" for i in sorted(orphans)]
         warn(f"未被 5 证型判据引用的 L1 {len(orphans)} 项（舌形/苔质扩展项，按设计保留）：{names}")
 
-    # 证型舌脉可及性（项级 cap = 该项原子 cap 的最小值；舌色/苔/脉 三项，上限 3.0）
-    print("\n证型舌脉可及上限 Σcap（项级取原子最小值，三项上限 3.0）：")
+    # 证型舌脉可及性（与 diagnose._eval_tongue_pulse 同口径：
+    # 项级 cap = 该项原子 cap 的最小值；空原子项跳过；可选舌形缺失不计入）
+    print("\n证型舌脉可及上限 Σcap（项级取原子最小值）：")
     for s in syn["syndromes"]:
         def item_cap(atoms: list[str]) -> float:
-            return min(l1_index[a]["recognition_cap"] for a in atoms)
+            return min(l1_index[a]["recognition_cap"] for a in atoms) if atoms else 0.0
 
-        c_color = item_cap(s["tongue"]["color"]["atoms"])
-        c_coat = item_cap(s["tongue"]["coating"]["atoms"])
-        c_pulse = item_cap(s["pulse"]["atoms"])
-        sigma = round(c_color + c_coat + c_pulse, 2)
+        parts: list[str] = []
+        caps: list[float] = []
+        for label, spec in (("舌色", s["tongue"]["color"]),
+                            ("苔", s["tongue"]["coating"]),
+                            ("舌形", s["tongue"].get("shape") or {}),
+                            ("脉", s["pulse"])):
+            atoms = spec.get("atoms") or []
+            if not atoms:
+                continue
+            cap = item_cap(atoms)
+            caps.append(cap)
+            mark = "?".replace("?", "") if not spec.get("optional") else "*"
+            parts.append(f"{label}{cap}{mark}")
+        sigma = round(sum(caps), 2)
         flag = "  ← 全部不可得，卸掉权重" if sigma == 0 else ""
-        print(f"  {s['id']} {s['name']:<12} 舌色{c_color} 苔{c_coat} 脉{c_pulse} → Σcap={sigma}{flag}")
+        print(f"  {s['id']} {s['name']:<14} {' '.join(parts)} → Σcap={sigma}{flag}")
 
     print(f"\n药材 {herbs['counts']['total']} 味，有毒 {herbs['counts']['toxic']} 味")
     print(f"L1 症状 {l1['counts']['total']} 项，被证型引用 {len(used_atoms)} 项")
