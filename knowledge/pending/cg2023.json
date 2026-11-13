@@ -1,0 +1,1200 @@
+{
+  "status": "pending_merge",
+  "note": "《慢性胃炎中医诊疗专家共识(2023)》7 证型的完整摘录，结构与 syndromes.json v0.2 一致，待确定同名证型合并策略后并入。本文件不被 agent 加载。",
+  "blocking_decision": "同名证型跨病种如何处理（方案 A 病种前置 / 方案 B 证型不绑病种、判据取并集）。未定之前不合并。",
+  "documents": {
+    "CG-2023": {
+      "title": "慢性胃炎中医诊疗专家共识(2023)",
+      "issuer": "中华中医药学会脾胃病分会",
+      "source": "中华中医药杂志, 2023, 38(12): 5904-5911",
+      "clauses": {
+        "syndrome_diagnosis": "辨证分型 1.1-1.5",
+        "treatment": "临床治疗 2.1-2.5"
+      }
+    },
+    "CAG-PLGC": {
+      "title": "萎缩性胃炎胃癌前病变中西医结合诊疗专家共识",
+      "issuer": "中国中西医结合学会",
+      "source": "caim.org.cn",
+      "clauses": {
+        "treatment": "8.3 辨证论治 (6)(7)"
+      },
+      "note": "仅用于补充 胃阴不足、胃络瘀阻 的推荐方药与剂量。证型判据仍出自 CG-2023。两份文档对这两个证型的方药指向一致（一贯煎 / 失笑散合丹参饮）。"
+    }
+  },
+  "syndromes": [
+    {
+      "id": "CG-01",
+      "name": "肝胃气滞证",
+      "diseases": [
+        {
+          "name": "慢性胃炎",
+          "doc": "CG-2023"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "CG-2023",
+          "syndrome_clause": "1.1.1",
+          "treatment_clause": "2.1.1"
+        }
+      ],
+      "treatment_principle": "疏肝和胃，理气止痛",
+      "overlaps_with": "FD-03 肝胃不和证（主症几乎逐字相同，次症由 4 项减为 2 项）",
+      "primary": [
+        {
+          "no": 1,
+          "text": "胃脘胀满或胀痛",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "group": "G_胃脘痞胀"
+            },
+            {
+              "atom": "L1-S003"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "胁肋部胀满不适或疼痛",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S007"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "症状因情绪诱发或加重",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S021"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "嗳气频作",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S010"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "①舌淡红，苔薄白",
+        "color": {
+          "text": "舌淡红",
+          "atoms": [
+            "L1-T001"
+          ],
+          "src": "CG-2023"
+        },
+        "coating": {
+          "text": "苔薄白",
+          "atoms": [
+            "L1-T016",
+            "L1-T013"
+          ],
+          "match": "all",
+          "src": "CG-2023"
+        }
+      },
+      "pulse": {
+        "raw": "②脉弦",
+        "text": "脉弦",
+        "atoms": [
+          "L1-P001"
+        ],
+        "match": "all",
+        "src": "CG-2023"
+      },
+      "formulas": [
+        {
+          "name": "柴胡疏肝散",
+          "type": "汤剂",
+          "src": "CG-2023",
+          "composition": [
+            "柴胡",
+            "陈皮",
+            "枳壳",
+            "白芍",
+            "香附",
+            "川芎",
+            "甘草"
+          ],
+          "composition_dose": "柴胡6~9g，陈皮6~12g，枳壳9~12g，白芍9~15g，香附6~12g，川芎6~12g，甘草3~6g",
+          "modifications": [
+            {
+              "when": "胃痛明显",
+              "when_atoms": [
+                "L1-S003"
+              ],
+              "add": [
+                "醋延胡索",
+                "川楝子",
+                "乌药"
+              ]
+            },
+            {
+              "when": "痞满明显",
+              "when_atoms": [
+                "L1-S001"
+              ],
+              "add": [
+                "紫苏梗",
+                "香橼",
+                "佛手"
+              ]
+            },
+            {
+              "when": "嗳气明显",
+              "when_atoms": [
+                "L1-S010"
+              ],
+              "add": [
+                "柿蒂",
+                "丁香"
+              ]
+            }
+          ],
+          "enabled": true,
+          "data_status": "complete"
+        }
+      ],
+      "patent_medicines": [
+        "气滞胃痛颗粒(片)",
+        "胃苏颗粒(无糖型)",
+        "快胃片"
+      ]
+    },
+    {
+      "id": "CG-02",
+      "name": "肝胃郁热证",
+      "diseases": [
+        {
+          "name": "慢性胃炎",
+          "doc": "CG-2023"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "CG-2023",
+          "syndrome_clause": "1.1.2",
+          "treatment_clause": "2.1.2"
+        }
+      ],
+      "treatment_principle": "疏肝泄热和胃",
+      "overlaps_with": "无对应 FD 证型（纯新增）",
+      "primary": [
+        {
+          "no": 1,
+          "text": "胃脘灼痛",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S003"
+            }
+          ],
+          "modifiers": [
+            {
+              "atom": "L1-S009",
+              "label": "灼痛/嘈杂"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "两胁胀闷或疼痛",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S007"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "心烦易怒",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S019"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "反酸",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S025"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "口干",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S016"
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "text": "口苦",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S017"
+            }
+          ]
+        },
+        {
+          "no": 5,
+          "text": "大便干燥",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S026"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "①舌质红，苔黄",
+        "color": {
+          "text": "舌红",
+          "atoms": [
+            "L1-T003"
+          ],
+          "src": "CG-2023"
+        },
+        "coating": {
+          "text": "苔黄",
+          "atoms": [
+            "L1-T014"
+          ],
+          "src": "CG-2023"
+        }
+      },
+      "pulse": {
+        "raw": "②脉弦或弦数",
+        "text": "脉弦或弦数",
+        "atoms": [
+          "L1-P001"
+        ],
+        "match": "any",
+        "src": "CG-2023"
+      },
+      "formulas": [
+        {
+          "name": "化肝煎",
+          "type": "汤剂",
+          "src": "CG-2023",
+          "composition": [
+            "青皮",
+            "陈皮",
+            "白芍",
+            "牡丹皮",
+            "炒山栀",
+            "泽泻",
+            "浙贝母",
+            "黄连",
+            "吴茱萸",
+            "甘草"
+          ],
+          "composition_dose": "青皮6~12g，陈皮9~12g，白芍12~15g，牡丹皮9~12g，炒山栀6~12g，泽泻6~12g，浙贝母12~18g，黄连3~6g，吴茱萸1~3g，甘草3~6g",
+          "modifications": [
+            {
+              "when": "嗳气呃逆明显",
+              "when_atoms": [
+                "L1-S010"
+              ],
+              "add": [
+                "旋覆花(包煎)",
+                "赭石(先煎)",
+                "丁香",
+                "柿蒂"
+              ]
+            },
+            {
+              "when": "嘈杂反酸明显",
+              "when_atoms": [
+                "L1-S009"
+              ],
+              "add": [
+                "乌贼骨",
+                "煅瓦楞子(先煎)"
+              ]
+            },
+            {
+              "when": "胸闷胁胀",
+              "when_atoms": [
+                "L1-S007"
+              ],
+              "add": [
+                "柴胡",
+                "郁金"
+              ]
+            }
+          ],
+          "enabled": true,
+          "data_status": "complete"
+        }
+      ],
+      "patent_medicines": [
+        "达立通颗粒",
+        "加味左金丸",
+        "金胃泰胶囊"
+      ]
+    },
+    {
+      "id": "CG-03",
+      "name": "脾胃湿热证",
+      "diseases": [
+        {
+          "name": "慢性胃炎",
+          "doc": "CG-2023"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "CG-2023",
+          "syndrome_clause": "1.2",
+          "treatment_clause": "2.2"
+        }
+      ],
+      "treatment_principle": "清热化湿，和中醒脾",
+      "overlaps_with": "FD-04 脾胃湿热证（同名但判据不同：本证 3 项主症，FD 为 2 项）",
+      "primary": [
+        {
+          "no": 1,
+          "text": "脘腹痞满或疼痛",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "group": "G_胃脘痞胀"
+            },
+            {
+              "atom": "L1-S003"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "身体困重",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S028"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "大便黏滞或溏滞",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S014"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "食少纳呆",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S008"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "口苦",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S017"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "口臭",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S027"
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "text": "精神困倦",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S022"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "①舌质红，苔黄腻",
+        "color": {
+          "text": "舌红",
+          "atoms": [
+            "L1-T003"
+          ],
+          "src": "CG-2023"
+        },
+        "coating": {
+          "text": "苔黄腻",
+          "atoms": [
+            "L1-T014",
+            "L1-T018"
+          ],
+          "match": "all",
+          "src": "CG-2023"
+        }
+      },
+      "pulse": {
+        "raw": "②脉滑或数",
+        "text": "脉滑或数",
+        "atoms": [
+          "L1-P003"
+        ],
+        "match": "any",
+        "src": "CG-2023"
+      },
+      "formulas": [
+        {
+          "name": "黄连温胆汤",
+          "type": "汤剂",
+          "src": "CG-2023",
+          "composition": [
+            "法半夏",
+            "陈皮",
+            "苍术",
+            "茯苓",
+            "枳实",
+            "竹茹",
+            "黄连",
+            "黄芩",
+            "滑石",
+            "甘草"
+          ],
+          "composition_dose": "法半夏6~9g，陈皮6~12g，制苍术12~15g，茯苓12~18g，枳实6~12g，竹茹6~9g，黄连3~6g，黄芩6~12g，滑石(包煎)6~9g，甘草3~6g",
+          "modifications": [
+            {
+              "when": "痞闷口黏苔白腻",
+              "when_atoms": [
+                "L1-S001",
+                "L1-S018"
+              ],
+              "add": [
+                "佩兰",
+                "白蔻仁(后下)"
+              ]
+            },
+            {
+              "when": "腹胀",
+              "when_atoms": [
+                "L1-S002"
+              ],
+              "add": [
+                "厚朴",
+                "槟榔"
+              ]
+            },
+            {
+              "when": "嗳食酸腐",
+              "when_atoms": [
+                "L1-S010"
+              ],
+              "add": [
+                "莱菔子",
+                "神曲",
+                "焦山楂"
+              ]
+            },
+            {
+              "when": "大便黏滞不畅、嘈杂反酸",
+              "when_atoms": [
+                "L1-S014",
+                "L1-S009"
+              ],
+              "add": [
+                "全瓜蒌",
+                "煅瓦楞子(先煎)"
+              ]
+            }
+          ],
+          "enabled": true,
+          "data_status": "complete"
+        }
+      ],
+      "patent_medicines": [
+        "三九胃泰颗粒(胶囊)",
+        "七蕊胃舒胶囊",
+        "延参健胃胶囊"
+      ]
+    },
+    {
+      "id": "CG-04",
+      "name": "脾胃气虚证",
+      "diseases": [
+        {
+          "name": "慢性胃炎",
+          "doc": "CG-2023"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "CG-2023",
+          "syndrome_clause": "1.3.1",
+          "treatment_clause": "2.3.1"
+        }
+      ],
+      "treatment_principle": "健脾益气，和胃止痛",
+      "overlaps_with": "≈ FD-02 脾虚气滞证（同名不同实：本证把「餐后加重」「疲倦乏力」提为主症）",
+      "primary": [
+        {
+          "no": 1,
+          "text": "胃脘胀满或胃痛隐隐",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "group": "G_胃脘痞胀"
+            },
+            {
+              "atom": "L1-S004"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "餐后加重",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S029"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "疲倦乏力",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S022"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "纳呆",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S008"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "四肢倦怠",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S022"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "大便溏薄",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S014"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "①舌淡或有齿痕，苔薄白",
+        "color": {
+          "text": "舌淡",
+          "atoms": [
+            "L1-T002"
+          ],
+          "src": "CG-2023"
+        },
+        "coating": {
+          "text": "苔薄白",
+          "atoms": [
+            "L1-T016",
+            "L1-T013"
+          ],
+          "match": "all",
+          "src": "CG-2023"
+        },
+        "shape": {
+          "text": "或有齿痕",
+          "atoms": [
+            "L1-T007"
+          ],
+          "optional": true,
+          "src": "CG-2023"
+        }
+      },
+      "pulse": {
+        "raw": "②脉虚弱",
+        "text": "脉虚弱",
+        "atoms": [
+          "L1-P004"
+        ],
+        "match": "all",
+        "src": "CG-2023"
+      },
+      "formulas": [
+        {
+          "name": "香砂六君子汤",
+          "type": "汤剂",
+          "src": "CG-2023",
+          "composition": [
+            "党参",
+            "炒白术",
+            "茯苓",
+            "陈皮",
+            "法半夏",
+            "木香",
+            "砂仁",
+            "炙甘草"
+          ],
+          "composition_dose": "党参12~15g，炒白术12~15g，茯苓12~15g，陈皮9~12g，法半夏6~9g，木香6~9g，砂仁(后下)3~6g，炙甘草3~6g",
+          "modifications": [
+            {
+              "when": "痞满",
+              "when_atoms": [
+                "L1-S001"
+              ],
+              "add": [
+                "佛手",
+                "香橼"
+              ]
+            },
+            {
+              "when": "气短汗出",
+              "when_atoms": [],
+              "add": [
+                "炙黄芪"
+              ]
+            },
+            {
+              "when": "四肢不温",
+              "when_atoms": [
+                "L1-S023"
+              ],
+              "add": [
+                "桂枝",
+                "当归"
+              ]
+            },
+            {
+              "when": "夜间痛",
+              "when_atoms": [
+                "L1-S003"
+              ],
+              "add": [
+                "九香虫",
+                "延胡索",
+                "煅瓦楞子(先煎)"
+              ]
+            }
+          ],
+          "enabled": true,
+          "data_status": "complete"
+        }
+      ],
+      "patent_medicines": [
+        "香砂养胃丸(浓缩丸)",
+        "枳术宽中胶囊",
+        "养胃颗粒",
+        "益气和胃胶囊",
+        "甘海胃康胶囊"
+      ]
+    },
+    {
+      "id": "CG-05",
+      "name": "脾胃虚寒证",
+      "diseases": [
+        {
+          "name": "慢性胃炎",
+          "doc": "CG-2023"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "CG-2023",
+          "syndrome_clause": "1.3.2",
+          "treatment_clause": "2.3.2"
+        }
+      ],
+      "treatment_principle": "温中健脾",
+      "overlaps_with": "≈ FD-05 脾胃虚寒证（本证判据更严：要求「绵绵不休」「大便稀溏或完谷不化」）",
+      "primary": [
+        {
+          "no": 1,
+          "text": "胃痛隐隐，绵绵不休",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S004"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "喜温喜按",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S005"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "劳累或受凉后发作或加重",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S006"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "泛吐清水",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S013"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "精神疲倦",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S022"
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "text": "四肢不温",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S023"
+            }
+          ]
+        },
+        {
+          "no": 5,
+          "text": "大便稀溏或完谷不化",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S014"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "①舌淡胖，边有齿痕，苔白滑",
+        "color": {
+          "text": "舌淡",
+          "atoms": [
+            "L1-T002"
+          ],
+          "src": "CG-2023"
+        },
+        "coating": {
+          "text": "苔白滑",
+          "atoms": [
+            "L1-T013",
+            "L1-T020"
+          ],
+          "match": "all",
+          "src": "CG-2023"
+        },
+        "shape": {
+          "text": "舌淡胖，边有齿痕",
+          "atoms": [
+            "L1-T011",
+            "L1-T007"
+          ],
+          "optional": true,
+          "src": "CG-2023"
+        }
+      },
+      "pulse": {
+        "raw": "②脉沉弱",
+        "text": "脉沉弱",
+        "atoms": [
+          "L1-P004"
+        ],
+        "match": "all",
+        "src": "CG-2023"
+      },
+      "formulas": [
+        {
+          "name": "黄芪建中汤合理中汤",
+          "type": "汤剂",
+          "src": "CG-2023",
+          "composition": [
+            "炙黄芪",
+            "桂枝",
+            "白芍",
+            "干姜",
+            "党参",
+            "白术",
+            "炙甘草",
+            "大枣",
+            "饴糖"
+          ],
+          "composition_dose": "炙黄芪15~30g，党参9~15g（原文剂量段被截断，其余药味剂量待补）",
+          "modifications": [],
+          "enabled": false,
+          "data_status": "incomplete",
+          "data_note": "共识原文该条在“党参9~1”处被截断，组成中的剂量未取全。按本项目原则，剂量不全不入库，故 enabled=false。可先沿用 FD-05 的附子理中汤/四君子汤。"
+        }
+      ],
+      "patent_medicines": [
+        "虚寒胃痛颗粒",
+        "温胃舒胶囊(颗粒、片)",
+        "胃复春片(胶囊)"
+      ]
+    },
+    {
+      "id": "CG-06",
+      "name": "胃阴不足证",
+      "diseases": [
+        {
+          "name": "慢性胃炎",
+          "doc": "CG-2023"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "CG-2023",
+          "syndrome_clause": "1.4",
+          "treatment_clause": null
+        },
+        {
+          "doc": "CAG-PLGC",
+          "syndrome_clause": null,
+          "treatment_clause": "8.3(6)"
+        }
+      ],
+      "treatment_principle": "养阴生津，益胃和中",
+      "treatment_principle_note": "CG-2023 的中成药篇作「养阴生津，益胃止痛」，CAG-PLGC 作「养阴生津，益胃和中」。二者方向一致，此处取后者。",
+      "overlaps_with": "无对应 FD 证型（纯新增）",
+      "primary": [
+        {
+          "no": 1,
+          "text": "胃脘灼热疼痛",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S003"
+            }
+          ],
+          "modifiers": [
+            {
+              "atom": "L1-S009",
+              "label": "灼热/嘈杂"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "胃中嘈杂",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S009"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "似饥而不欲食",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S030"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "口干舌燥",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S016"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "大便干结",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S026"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "①舌红少津或有裂纹，苔少或无",
+        "color": {
+          "text": "舌红少津",
+          "atoms": [
+            "L1-T003"
+          ],
+          "src": "CG-2023"
+        },
+        "coating": {
+          "text": "苔少或无",
+          "atoms": [
+            "L1-T019"
+          ],
+          "match": "any",
+          "src": "CG-2023"
+        },
+        "shape": {
+          "text": "或有裂纹",
+          "atoms": [
+            "L1-T008"
+          ],
+          "optional": true,
+          "src": "CG-2023"
+        }
+      },
+      "pulse": {
+        "raw": "②脉细或数",
+        "text": "脉细或数",
+        "atoms": [
+          "L1-P002"
+        ],
+        "match": "any",
+        "src": "CG-2023"
+      },
+      "formulas": [
+        {
+          "name": "一贯煎",
+          "type": "汤剂",
+          "src": "CAG-PLGC",
+          "composition": [
+            "北沙参",
+            "麦冬",
+            "地黄",
+            "当归",
+            "枸杞子",
+            "川楝子"
+          ],
+          "composition_dose": "北沙参9~15g，麦冬9~15g，地黄12~15g，当归9~15g，枸杞子12~15g，川楝子6~9g",
+          "modifications": [],
+          "enabled": true,
+          "data_status": "complete",
+          "data_note": "CG-2023 原文未给出该证型的汤剂主方（仅列中成药）。此处采用 CAG-PLGC 的推荐方药，两份共识对该证型指向一致。"
+        }
+      ],
+      "patent_medicines": [
+        "养胃舒胶囊(颗粒、片)",
+        "阴虚胃痛颗粒(胶囊)"
+      ]
+    },
+    {
+      "id": "CG-07",
+      "name": "胃络瘀阻证",
+      "diseases": [
+        {
+          "name": "慢性胃炎",
+          "doc": "CG-2023"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "CG-2023",
+          "syndrome_clause": "1.5",
+          "treatment_clause": null
+        },
+        {
+          "doc": "CAG-PLGC",
+          "syndrome_clause": null,
+          "treatment_clause": "8.3(7)"
+        }
+      ],
+      "treatment_principle": "活血通络，理气化瘀",
+      "treatment_principle_note": "CG-2023 的中成药篇作「活血理气，化瘀止痛」，CAG-PLGC 作「活血通络，理气化瘀」。此处取后者。",
+      "overlaps_with": "无对应 FD 证型（纯新增）",
+      "primary": [
+        {
+          "no": 1,
+          "text": "胃脘痞满或痛有定处",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "group": "G_胃脘痞胀"
+            },
+            {
+              "atom": "L1-S003"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "胃痛日久不愈",
+          "src": "CG-2023",
+          "alternatives": [],
+          "unmapped_reason": "L1 无「病程长」类原子，需由问诊补充"
+        },
+        {
+          "no": 2,
+          "text": "痛如针刺",
+          "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S031"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "①舌质暗红或有瘀点、瘀斑",
+        "color": {
+          "text": "舌暗红",
+          "atoms": [
+            "L1-T005"
+          ],
+          "src": "CG-2023"
+        },
+        "coating": {
+          "text": "—",
+          "atoms": [],
+          "src": "CG-2023"
+        },
+        "shape": {
+          "text": "或有瘀点、瘀斑",
+          "atoms": [
+            "L1-T009",
+            "L1-T010"
+          ],
+          "optional": true,
+          "src": "CG-2023"
+        }
+      },
+      "pulse": {
+        "raw": "②脉弦涩",
+        "text": "脉弦涩",
+        "atoms": [
+          "L1-P001"
+        ],
+        "match": "any",
+        "src": "CG-2023"
+      },
+      "formulas": [
+        {
+          "name": "失笑散合丹参饮",
+          "type": "汤剂",
+          "src": "CAG-PLGC",
+          "composition": [
+            "丹参",
+            "砂仁",
+            "蒲黄",
+            "莪术",
+            "五灵脂",
+            "三七粉",
+            "延胡索",
+            "川芎",
+            "当归"
+          ],
+          "composition_dose": "丹参15~30g，砂仁3~6g(后下)，蒲黄6~9g，莪术6~9g，五灵脂6~9g，三七粉3g(冲)，元胡12~15g，川芎12~15g，当归12~15g",
+          "modifications": [
+            {
+              "when": "气短乏力",
+              "when_atoms": [
+                "L1-S022"
+              ],
+              "add": [
+                "黄芪",
+                "党参"
+              ]
+            },
+            {
+              "when": "疼痛加剧",
+              "when_atoms": [
+                "L1-S003"
+              ],
+              "add": [
+                "郁金",
+                "延胡索"
+              ]
+            }
+          ],
+          "enabled": true,
+          "data_status": "complete",
+          "data_note": "CG-2023 原文未给出该证型的汤剂主方（仅列中成药）。此处采用 CAG-PLGC 的推荐方药。含五灵脂，注意与人参属十九畏。"
+        }
+      ],
+      "patent_medicines": [
+        "元胡止痛颗粒(片)",
+        "荜铃胃痛颗粒",
+        "摩罗丹"
+      ]
+    }
+  ],
+  "known_gaps": [
+    "L1 词表已补齐 7 个原子（反酸/大便干结/口臭/身体困重/餐后加重/饥不欲食/刺痛），57 项",
+    "CG-05 脾胃虚寒的黄芪建中汤合理中汤剂量不全，enabled=false",
+    "CG-07 胃络瘀阻含五灵脂，五灵脂不在《中国药典》与 SymMap 中，毒性数据缺失；十九畏配对仍可生效",
+    "CG-07「胃痛日久不愈」属病程信息，无法用症状原子表达，需在输入侧增加病程字段",
+    "同名证型合并策略未定：CG-01/03/04/05 分别与 FD-03/04/02/05 重名或近似"
+  ]
+}

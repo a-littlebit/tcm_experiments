@@ -53,6 +53,9 @@ SYNONYMS = {
     "豆豉": "淡豆豉",
     "荷叶梗": "荷梗",
     "谷麦芽": "麦芽",
+    "三七粉": "三七",
+    "山栀": "栀子",
+    "炒山栀": "栀子",
 }
 
 # 炮制前缀（按长到短匹配，避免「炒白」误切）
@@ -72,6 +75,13 @@ SUPPLEMENT = {
         "flavors": ["甘"], "nature": "温", "meridians": ["脾", "胃"],
         "herb_class": "消食药",
         "function": "消食和中，健脾开胃。",
+        "needs_review": True,
+        "source": "人工补录（SymMap 未收录）",
+    },
+    "饴糖": {
+        "flavors": ["甘"], "nature": "温", "meridians": ["脾", "胃", "肺"],
+        "herb_class": "补虚药",
+        "function": "补脾益气，缓急止痛，润肺止咳。",
         "needs_review": True,
         "source": "人工补录（SymMap 未收录）",
     },
