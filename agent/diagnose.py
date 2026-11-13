@@ -38,18 +38,20 @@ def _effective_cap(kb: Knowledge, atom_id: str, by_atom: dict[str, list[SymptomH
     return kb.recognition_cap(atom_id)
 
 
-def _ref_atoms(kb: Knowledge, ref: dict) -> list[str]:
+def _ref_atoms(kb: Knowledge, ref: dict, strict_groups: bool = False) -> list[str]:
     if "atom" in ref:
         return [ref["atom"]]
-    return list(kb.groups[ref["group"]]["atoms"])
+    atoms = list(kb.groups[ref["group"]]["atoms"])
+    return atoms[:1] if strict_groups else atoms
 
 
-def _eval_item(kb: Knowledge, item: dict, by_atom: dict[str, list[SymptomHit]]) -> EvidenceItem:
+def _eval_item(kb: Knowledge, item: dict, by_atom: dict[str, list[SymptomHit]],
+               strict_groups: bool = False) -> EvidenceItem:
     """一项判据是否满足：alternatives 之间取或，组内原子取或。"""
     matched: list[str] = []
     satisfied_by: list[str] = []
     for ref in item.get("alternatives", []):
-        atoms = _ref_atoms(kb, ref)
+        atoms = _ref_atoms(kb, ref, strict_groups)
         present = [a for a in atoms if a in by_atom]
         matched.extend(atoms)
         if present:
@@ -98,7 +100,8 @@ def _eval_tongue_pulse(
     return entries, ratio
 
 
-def diagnose(hits: list[SymptomHit], kb: Knowledge) -> list[SyndromeCandidate]:
+def diagnose(hits: list[SymptomHit], kb: Knowledge,
+             strict_groups: bool = False) -> list[SyndromeCandidate]:
     """返回按得分排序的证型候选（含 excluded，由调用方决定是否展示）。"""
     by_atom = _hits_by_atom(hits)
     out: list[SyndromeCandidate] = []
@@ -108,14 +111,14 @@ def diagnose(hits: list[SymptomHit], kb: Knowledge) -> list[SyndromeCandidate]:
 
         primary_items = []
         for item in syn["primary"]:
-            ev = _eval_item(kb, item, by_atom)
+            ev = _eval_item(kb, item, by_atom, strict_groups)
             ev.kind = "primary"
             evidence.append(ev)
             primary_items.append(ev)
 
         secondary_items = []
         for item in syn["secondary"]:
-            ev = _eval_item(kb, item, by_atom)
+            ev = _eval_item(kb, item, by_atom, strict_groups)
             ev.kind = "secondary"
             evidence.append(ev)
             secondary_items.append(ev)

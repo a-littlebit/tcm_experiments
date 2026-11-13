@@ -143,6 +143,16 @@ class AdviceDocument:
 
 
 @dataclass
+class AblationConfig:
+    """消融开关。仅用于评测，生产路径保持默认（全部 False）。"""
+
+    no_multimodal: bool = False   # 丢弃舌象/脉象输入，模拟多模态缺失
+    no_gating: bool = False       # 排序不看档位，纯得分排序
+    no_ancient: bool = False      # 不做古籍同类方检索
+    strict_groups: bool = False   # 合并组只认第一个原子，模拟"不做痞满/胀满合并"
+
+
+@dataclass
 class DiagnosisResult:
     """一次完整推理的产出。"""
 

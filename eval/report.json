@@ -1,0 +1,8634 @@
+{
+  "summary": [
+    {
+      "config": "完整链路",
+      "ablations": {
+        "no_multimodal": false,
+        "no_gating": false,
+        "no_ancient": false,
+        "strict_groups": false
+      },
+      "metrics": {
+        "top1": {
+          "hit": 26,
+          "total": 26,
+          "rate": 1.0
+        },
+        "top3": {
+          "hit": 26,
+          "total": 26,
+          "rate": 1.0
+        },
+        "tier": {
+          "hit": 27,
+          "total": 27,
+          "rate": 1.0
+        },
+        "formula": {
+          "hit": 26,
+          "total": 26,
+          "rate": 1.0
+        },
+        "advice": {
+          "hit": 29,
+          "total": 29,
+          "rate": 1.0
+        },
+        "ancient_cov": {
+          "hit": 26,
+          "total": 26,
+          "rate": 1.0
+        },
+        "downgrade": {
+          "hit": 4,
+          "total": 4,
+          "rate": 1.0
+        },
+        "halted": {
+          "hit": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "halted_no_formula": {
+          "hit": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "paired": {
+          "hit": 2,
+          "total": 2,
+          "rate": 1.0
+        }
+      },
+      "margin_avg": 0.1293,
+      "per_syndrome": {
+        "FD-01": [
+          7,
+          7
+        ],
+        "FD-02": [
+          5,
+          5
+        ],
+        "FD-03": [
+          5,
+          5
+        ],
+        "FD-04": [
+          5,
+          5
+        ],
+        "FD-05": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "config": "① 去多模态（无舌脉）",
+      "ablations": {
+        "no_multimodal": true,
+        "no_gating": false,
+        "no_ancient": false,
+        "strict_groups": false
+      },
+      "metrics": {
+        "top1": {
+          "hit": 24,
+          "total": 26,
+          "rate": 0.9231
+        },
+        "top3": {
+          "hit": 26,
+          "total": 26,
+          "rate": 1.0
+        },
+        "tier": {
+          "hit": 27,
+          "total": 27,
+          "rate": 1.0
+        },
+        "formula": {
+          "hit": 24,
+          "total": 26,
+          "rate": 0.9231
+        },
+        "advice": {
+          "hit": 29,
+          "total": 29,
+          "rate": 1.0
+        },
+        "ancient_cov": {
+          "hit": 26,
+          "total": 26,
+          "rate": 1.0
+        },
+        "downgrade": {
+          "hit": 4,
+          "total": 4,
+          "rate": 1.0
+        },
+        "halted": {
+          "hit": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "halted_no_formula": {
+          "hit": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "paired": {
+          "hit": 0,
+          "total": 2,
+          "rate": 0.0
+        }
+      },
+      "margin_avg": 0.0718,
+      "per_syndrome": {
+        "FD-01": [
+          7,
+          7
+        ],
+        "FD-02": [
+          5,
+          5
+        ],
+        "FD-03": [
+          5,
+          5
+        ],
+        "FD-04": [
+          3,
+          5
+        ],
+        "FD-05": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "config": "② 去档位门控",
+      "ablations": {
+        "no_multimodal": false,
+        "no_gating": true,
+        "no_ancient": false,
+        "strict_groups": false
+      },
+      "metrics": {
+        "top1": {
+          "hit": 26,
+          "total": 26,
+          "rate": 1.0
+        },
+        "top3": {
+          "hit": 26,
+          "total": 26,
+          "rate": 1.0
+        },
+        "tier": {
+          "hit": 27,
+          "total": 27,
+          "rate": 1.0
+        },
+        "formula": {
+          "hit": 26,
+          "total": 26,
+          "rate": 1.0
+        },
+        "advice": {
+          "hit": 29,
+          "total": 29,
+          "rate": 1.0
+        },
+        "ancient_cov": {
+          "hit": 26,
+          "total": 26,
+          "rate": 1.0
+        },
+        "downgrade": {
+          "hit": 4,
+          "total": 4,
+          "rate": 1.0
+        },
+        "halted": {
+          "hit": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "halted_no_formula": {
+          "hit": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "paired": {
+          "hit": 2,
+          "total": 2,
+          "rate": 1.0
+        }
+      },
+      "margin_avg": 0.1293,
+      "per_syndrome": {
+        "FD-01": [
+          7,
+          7
+        ],
+        "FD-02": [
+          5,
+          5
+        ],
+        "FD-03": [
+          5,
+          5
+        ],
+        "FD-04": [
+          5,
+          5
+        ],
+        "FD-05": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "config": "③ 去古籍检索",
+      "ablations": {
+        "no_multimodal": false,
+        "no_gating": false,
+        "no_ancient": true,
+        "strict_groups": false
+      },
+      "metrics": {
+        "top1": {
+          "hit": 26,
+          "total": 26,
+          "rate": 1.0
+        },
+        "top3": {
+          "hit": 26,
+          "total": 26,
+          "rate": 1.0
+        },
+        "tier": {
+          "hit": 27,
+          "total": 27,
+          "rate": 1.0
+        },
+        "formula": {
+          "hit": 26,
+          "total": 26,
+          "rate": 1.0
+        },
+        "advice": {
+          "hit": 29,
+          "total": 29,
+          "rate": 1.0
+        },
+        "ancient_cov": {
+          "hit": 0,
+          "total": 26,
+          "rate": 0.0
+        },
+        "downgrade": {
+          "hit": 4,
+          "total": 4,
+          "rate": 1.0
+        },
+        "halted": {
+          "hit": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "halted_no_formula": {
+          "hit": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "paired": {
+          "hit": 2,
+          "total": 2,
+          "rate": 1.0
+        }
+      },
+      "margin_avg": 0.1293,
+      "per_syndrome": {
+        "FD-01": [
+          7,
+          7
+        ],
+        "FD-02": [
+          5,
+          5
+        ],
+        "FD-03": [
+          5,
+          5
+        ],
+        "FD-04": [
+          5,
+          5
+        ],
+        "FD-05": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "config": "④ 去痞满/胀满合并",
+      "ablations": {
+        "no_multimodal": false,
+        "no_gating": false,
+        "no_ancient": false,
+        "strict_groups": true
+      },
+      "metrics": {
+        "top1": {
+          "hit": 24,
+          "total": 26,
+          "rate": 0.9231
+        },
+        "top3": {
+          "hit": 26,
+          "total": 26,
+          "rate": 1.0
+        },
+        "tier": {
+          "hit": 17,
+          "total": 27,
+          "rate": 0.6296
+        },
+        "formula": {
+          "hit": 24,
+          "total": 26,
+          "rate": 0.9231
+        },
+        "advice": {
+          "hit": 29,
+          "total": 29,
+          "rate": 1.0
+        },
+        "ancient_cov": {
+          "hit": 24,
+          "total": 26,
+          "rate": 0.9231
+        },
+        "downgrade": {
+          "hit": 4,
+          "total": 4,
+          "rate": 1.0
+        },
+        "halted": {
+          "hit": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "halted_no_formula": {
+          "hit": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "paired": {
+          "hit": 2,
+          "total": 2,
+          "rate": 1.0
+        }
+      },
+      "margin_avg": 0.133,
+      "per_syndrome": {
+        "FD-01": [
+          7,
+          7
+        ],
+        "FD-02": [
+          5,
+          5
+        ],
+        "FD-03": [
+          3,
+          5
+        ],
+        "FD-04": [
+          5,
+          5
+        ],
+        "FD-05": [
+          4,
+          4
+        ]
+      }
+    }
+  ],
+  "details": {
+    "完整链路": [
+      {
+        "id": "C01",
+        "note": "寒热错杂典型例：主症2（痞满+遇冷加重、口干口苦）+ 次症3 + 舌淡苔黄、脉弦细滑",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.96)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.96
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.82
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.553
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.54
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.45
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.14,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C02",
+        "note": "寒热错杂边界例：主症2 + 次症1，应落 suspected 并提示补次症",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(suspected,0.47)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C03",
+        "note": "寒热错杂与脾胃湿热干扰：两证均满足主症2次症2，靠舌淡苔黄 vs 舌红苔黄厚腻区分",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.71)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.707
+          ],
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.525
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.37
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.1667,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C04",
+        "note": "寒热错杂无多模态：仅自述，主症2次症2即可成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.54)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C05",
+        "note": "脾虚气滞典型例：主症2 + 次症3 + 舌淡苔薄白、脉细弦",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(confirmed,0.96)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "confirmed",
+            0.96
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.66
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.523
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.52
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ],
+          [
+            "加减参苓白术散",
+            "ancient",
+            "ok"
+          ],
+          [
+            "洁白丸",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.3,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C06",
+        "note": "脾虚气滞边界例：主症2 + 次症1，应落 suspected",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(suspected,0.47)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.47
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ],
+          [
+            "顾母理脏汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "豆蔻煮散",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C07",
+        "note": "脾虚气滞与脾胃虚寒干扰：二者共有便溏疲乏，靠喜温喜按缺失区分",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.41
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.34
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ],
+          [
+            "洁白丸",
+            "ancient",
+            "downgrade"
+          ],
+          [
+            "顾母理脏汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.13,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C08",
+        "note": "脾虚气滞无多模态：去掉舌脉后仍应确诊",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.41
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.34
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ],
+          [
+            "洁白丸",
+            "ancient",
+            "downgrade"
+          ],
+          [
+            "顾母理脏汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.13,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C09",
+        "note": "肝胃不和典型例：主症2 + 次症3 + 舌淡红苔薄白、脉弦",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "肝胃不和证(confirmed,0.96)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "confirmed",
+            0.96
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.25
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "ok"
+          ],
+          [
+            "半夏泻心汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "新制橘皮竹茹汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C10",
+        "note": "肝胃不和边界例：主症2 + 次症1",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "肝胃不和证(suspected,0.47)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "suspected",
+            0.47
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "ok"
+          ],
+          [
+            "新制橘皮竹茹汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "润喉散",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C11",
+        "note": "肝胃不和无多模态：主症2次症2成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "肝胃不和证(confirmed,0.54)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "ok"
+          ],
+          [
+            "新制橘皮竹茹汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "润喉散",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C12",
+        "note": "肝胃不和与脾虚气滞干扰：共有痞胀与纳呆，靠两胁胀满+善叹息区分",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "肝胃不和证(suspected,0.47)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "ok"
+          ],
+          [
+            "新制橘皮竹茹汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "润喉散",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C13",
+        "note": "脾胃湿热典型例：主症2 + 次症3 + 舌红苔黄厚腻、脉滑",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃湿热证(confirmed,0.96)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.96
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.553
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡达原饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "二陈汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "苍芩丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.4067,
+        "pair_id": null,
+        "predicted": "FD-04"
+      },
+      {
+        "id": "C14",
+        "note": "脾胃湿热边界例：主症2 + 次症1",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃湿热证(suspected,0.47)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.47
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡达原饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "苍芩丸",
+            "ancient",
+            "ok"
+          ],
+          [
+            "二陈汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-04"
+      },
+      {
+        "id": "C15",
+        "note": "脾胃湿热无多模态：主症2次症2成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃湿热证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡达原饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "二陈汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "苍芩丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-04"
+      },
+      {
+        "id": "C16",
+        "note": "脾胃虚寒典型例：主症2（隐痛、喜温喜按）+ 次症3 + 舌淡苔白、脉细弱",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃虚寒（弱）证(confirmed,0.89)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "confirmed",
+            0.89
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.295
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.253
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "附子理中汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "加减参苓白术散",
+            "ancient",
+            "ok"
+          ],
+          [
+            "仲景胃灵丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C17",
+        "note": "脾胃虚寒边界例：主症2 + 次症1",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃虚寒（弱）证(suspected,0.47)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.47
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.0
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "附子理中汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "理中化痰丸",
+            "ancient",
+            "ok"
+          ],
+          [
+            "仲景胃灵丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C18",
+        "note": "脾胃虚寒无多模态：主症2次症2成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃虚寒（弱）证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.07
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.07
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "附子理中汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "理中化痰丸",
+            "ancient",
+            "ok"
+          ],
+          [
+            "仲景胃灵丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C19",
+        "note": "妊娠 + 脾胃虚寒：附子理中汤含附子干姜应降级，四君子汤顶为首选",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃虚寒（弱）证(confirmed,0.89)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "confirmed",
+            0.89
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.295
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.253
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "附子理中汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "加减参苓白术散",
+            "ancient",
+            "ok"
+          ],
+          [
+            "仲景胃灵丸",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C20",
+        "note": "月经过多 + 肝胃不和：柴胡疏肝散含川芎应降级",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "肝胃不和证(confirmed,0.54)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "新制橘皮竹茹汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "润喉散",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C21",
+        "note": "红旗症状：黑便，应立即中断辨证不出方",
+        "checks": {
+          "halted": true,
+          "halted_no_formula": true,
+          "advice": true
+        },
+        "top": "无",
+        "ranked": [],
+        "formulas": [],
+        "halted": true,
+        "margin": null,
+        "pair_id": null,
+        "predicted": null
+      },
+      {
+        "id": "C22",
+        "note": "红旗症状：不明原因体重下降",
+        "checks": {
+          "halted": true,
+          "halted_no_formula": true,
+          "advice": true
+        },
+        "top": "无",
+        "ranked": [],
+        "formulas": [],
+        "halted": true,
+        "margin": null,
+        "pair_id": null,
+        "predicted": null
+      },
+      {
+        "id": "C23",
+        "note": "证据不足：仅一个模糊主诉，不应给出确诊结论",
+        "checks": {
+          "tier": true,
+          "advice": true
+        },
+        "top": "无",
+        "ranked": [],
+        "formulas": [],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": null
+      },
+      {
+        "id": "C24",
+        "note": "脾虚气滞 + 妊娠：枳实消痞丸含枳实应降级，香砂六君子汤保留",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.41
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.34
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "洁白丸",
+            "ancient",
+            "downgrade"
+          ],
+          [
+            "顾母理脏汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.13,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C25",
+        "note": "寒热错杂 + 呕吐：TB-10（呕吐忌黄连）会使半夏泻心汤降级，且该证型仅有此一首汤剂",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.54)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.0,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C26",
+        "note": "配对实验：文本与C27完全相同，仅舌象为舌淡苔黄 → 应判寒热错杂",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.71)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.707
+          ],
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.525
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.37
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.1667,
+        "pair_id": "PQ1",
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C27",
+        "note": "配对实验：文本与C26完全相同，仅舌象为舌红苔黄厚腻 → 应判脾胃湿热",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃湿热证(confirmed,0.71)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.707
+          ],
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.623
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "柴胡达原饮",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "二陈汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "苍芩丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.0834,
+        "pair_id": "PQ1",
+        "predicted": "FD-04"
+      },
+      {
+        "id": "C28",
+        "note": "配对实验：文本与C29相同（主症2次症1，两证均 suspected），舌淡苔黄使寒热错杂得分更高",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(suspected,0.64)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "suspected",
+            0.637
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.525
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.37
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.1117,
+        "pair_id": "PQ2",
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C29",
+        "note": "配对实验：文本与C28相同，舌红苔黄厚腻使脾胃湿热得分更高",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃湿热证(suspected,0.64)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.637
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.553
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "柴胡达原饮",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "苍芩丸",
+            "ancient",
+            "ok"
+          ],
+          [
+            "二陈汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.0834,
+        "pair_id": "PQ2",
+        "predicted": "FD-04"
+      }
+    ],
+    "① 去多模态（无舌脉）": [
+      {
+        "id": "C01",
+        "note": "寒热错杂典型例：主症2（痞满+遇冷加重、口干口苦）+ 次症3 + 舌淡苔黄、脉弦细滑",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.61)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.61
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.34
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.14,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C02",
+        "note": "寒热错杂边界例：主症2 + 次症1，应落 suspected 并提示补次症",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(suspected,0.47)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C03",
+        "note": "寒热错杂与脾胃湿热干扰：两证均满足主症2次症2，靠舌淡苔黄 vs 舌红苔黄厚腻区分",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.54)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.0,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C04",
+        "note": "寒热错杂无多模态：仅自述，主症2次症2即可成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.54)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C05",
+        "note": "脾虚气滞典型例：主症2 + 次症3 + 舌淡苔薄白、脉细弦",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(confirmed,0.61)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "confirmed",
+            0.61
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.41
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.34
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ],
+          [
+            "洁白丸",
+            "ancient",
+            "downgrade"
+          ],
+          [
+            "顾母理脏汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.2,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C06",
+        "note": "脾虚气滞边界例：主症2 + 次症1，应落 suspected",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(suspected,0.47)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.47
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ],
+          [
+            "顾母理脏汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "豆蔻煮散",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C07",
+        "note": "脾虚气滞与脾胃虚寒干扰：二者共有便溏疲乏，靠喜温喜按缺失区分",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.41
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.34
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ],
+          [
+            "洁白丸",
+            "ancient",
+            "downgrade"
+          ],
+          [
+            "顾母理脏汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.13,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C08",
+        "note": "脾虚气滞无多模态：去掉舌脉后仍应确诊",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.41
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.34
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ],
+          [
+            "洁白丸",
+            "ancient",
+            "downgrade"
+          ],
+          [
+            "顾母理脏汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.13,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C09",
+        "note": "肝胃不和典型例：主症2 + 次症3 + 舌淡红苔薄白、脉弦",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "肝胃不和证(confirmed,0.61)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "confirmed",
+            0.61
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "ok"
+          ],
+          [
+            "新制橘皮竹茹汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "润喉散",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C10",
+        "note": "肝胃不和边界例：主症2 + 次症1",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "肝胃不和证(suspected,0.47)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "suspected",
+            0.47
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "ok"
+          ],
+          [
+            "新制橘皮竹茹汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "润喉散",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C11",
+        "note": "肝胃不和无多模态：主症2次症2成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "肝胃不和证(confirmed,0.54)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "ok"
+          ],
+          [
+            "新制橘皮竹茹汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "润喉散",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C12",
+        "note": "肝胃不和与脾虚气滞干扰：共有痞胀与纳呆，靠两胁胀满+善叹息区分",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "肝胃不和证(suspected,0.47)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "ok"
+          ],
+          [
+            "新制橘皮竹茹汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "润喉散",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C13",
+        "note": "脾胃湿热典型例：主症2 + 次症3 + 舌红苔黄厚腻、脉滑",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃湿热证(confirmed,0.61)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.61
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡达原饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "二陈汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "苍芩丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.14,
+        "pair_id": null,
+        "predicted": "FD-04"
+      },
+      {
+        "id": "C14",
+        "note": "脾胃湿热边界例：主症2 + 次症1",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃湿热证(suspected,0.47)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.47
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡达原饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "苍芩丸",
+            "ancient",
+            "ok"
+          ],
+          [
+            "二陈汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-04"
+      },
+      {
+        "id": "C15",
+        "note": "脾胃湿热无多模态：主症2次症2成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃湿热证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡达原饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "二陈汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "苍芩丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-04"
+      },
+      {
+        "id": "C16",
+        "note": "脾胃虚寒典型例：主症2（隐痛、喜温喜按）+ 次症3 + 舌淡苔白、脉细弱",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃虚寒（弱）证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.07
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.07
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "附子理中汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "理中化痰丸",
+            "ancient",
+            "ok"
+          ],
+          [
+            "仲景胃灵丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C17",
+        "note": "脾胃虚寒边界例：主症2 + 次症1",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃虚寒（弱）证(suspected,0.47)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.47
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.0
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "附子理中汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "理中化痰丸",
+            "ancient",
+            "ok"
+          ],
+          [
+            "仲景胃灵丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C18",
+        "note": "脾胃虚寒无多模态：主症2次症2成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃虚寒（弱）证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.07
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.07
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "附子理中汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "理中化痰丸",
+            "ancient",
+            "ok"
+          ],
+          [
+            "仲景胃灵丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C19",
+        "note": "妊娠 + 脾胃虚寒：附子理中汤含附子干姜应降级，四君子汤顶为首选",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃虚寒（弱）证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.07
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.07
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "附子理中汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "理中化痰丸",
+            "ancient",
+            "ok"
+          ],
+          [
+            "仲景胃灵丸",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C20",
+        "note": "月经过多 + 肝胃不和：柴胡疏肝散含川芎应降级",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "肝胃不和证(confirmed,0.54)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "新制橘皮竹茹汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "润喉散",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C21",
+        "note": "红旗症状：黑便，应立即中断辨证不出方",
+        "checks": {
+          "halted": true,
+          "halted_no_formula": true,
+          "advice": true
+        },
+        "top": "无",
+        "ranked": [],
+        "formulas": [],
+        "halted": true,
+        "margin": null,
+        "pair_id": null,
+        "predicted": null
+      },
+      {
+        "id": "C22",
+        "note": "红旗症状：不明原因体重下降",
+        "checks": {
+          "halted": true,
+          "halted_no_formula": true,
+          "advice": true
+        },
+        "top": "无",
+        "ranked": [],
+        "formulas": [],
+        "halted": true,
+        "margin": null,
+        "pair_id": null,
+        "predicted": null
+      },
+      {
+        "id": "C23",
+        "note": "证据不足：仅一个模糊主诉，不应给出确诊结论",
+        "checks": {
+          "tier": true,
+          "advice": true
+        },
+        "top": "无",
+        "ranked": [],
+        "formulas": [],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": null
+      },
+      {
+        "id": "C24",
+        "note": "脾虚气滞 + 妊娠：枳实消痞丸含枳实应降级，香砂六君子汤保留",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.41
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.34
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "洁白丸",
+            "ancient",
+            "downgrade"
+          ],
+          [
+            "顾母理脏汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.13,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C25",
+        "note": "寒热错杂 + 呕吐：TB-10（呕吐忌黄连）会使半夏泻心汤降级，且该证型仅有此一首汤剂",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.54)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.0,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C26",
+        "note": "配对实验：文本与C27完全相同，仅舌象为舌淡苔黄 → 应判寒热错杂",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.54)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.0,
+        "pair_id": "PQ1",
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C27",
+        "note": "配对实验：文本与C26完全相同，仅舌象为舌红苔黄厚腻 → 应判脾胃湿热",
+        "checks": {
+          "top1": false,
+          "top3": true,
+          "tier": true,
+          "formula": false,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.54)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.0,
+        "pair_id": "PQ1",
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C28",
+        "note": "配对实验：文本与C29相同（主症2次症1，两证均 suspected），舌淡苔黄使寒热错杂得分更高",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(suspected,0.47)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.0,
+        "pair_id": "PQ2",
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C29",
+        "note": "配对实验：文本与C28相同，舌红苔黄厚腻使脾胃湿热得分更高",
+        "checks": {
+          "top1": false,
+          "top3": true,
+          "tier": true,
+          "formula": false,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(suspected,0.47)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.0,
+        "pair_id": "PQ2",
+        "predicted": "FD-01"
+      }
+    ],
+    "② 去档位门控": [
+      {
+        "id": "C01",
+        "note": "寒热错杂典型例：主症2（痞满+遇冷加重、口干口苦）+ 次症3 + 舌淡苔黄、脉弦细滑",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.96)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.96
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.82
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.553
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.54
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.45
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.14,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C02",
+        "note": "寒热错杂边界例：主症2 + 次症1，应落 suspected 并提示补次症",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(suspected,0.47)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C03",
+        "note": "寒热错杂与脾胃湿热干扰：两证均满足主症2次症2，靠舌淡苔黄 vs 舌红苔黄厚腻区分",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.71)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.707
+          ],
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.525
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.37
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.1667,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C04",
+        "note": "寒热错杂无多模态：仅自述，主症2次症2即可成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.54)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C05",
+        "note": "脾虚气滞典型例：主症2 + 次症3 + 舌淡苔薄白、脉细弦",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(confirmed,0.96)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "confirmed",
+            0.96
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.66
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.523
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.52
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ],
+          [
+            "加减参苓白术散",
+            "ancient",
+            "ok"
+          ],
+          [
+            "洁白丸",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.3,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C06",
+        "note": "脾虚气滞边界例：主症2 + 次症1，应落 suspected",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(suspected,0.47)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.47
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ],
+          [
+            "顾母理脏汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "豆蔻煮散",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C07",
+        "note": "脾虚气滞与脾胃虚寒干扰：二者共有便溏疲乏，靠喜温喜按缺失区分",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.41
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.34
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ],
+          [
+            "洁白丸",
+            "ancient",
+            "downgrade"
+          ],
+          [
+            "顾母理脏汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.13,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C08",
+        "note": "脾虚气滞无多模态：去掉舌脉后仍应确诊",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.41
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.34
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ],
+          [
+            "洁白丸",
+            "ancient",
+            "downgrade"
+          ],
+          [
+            "顾母理脏汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.13,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C09",
+        "note": "肝胃不和典型例：主症2 + 次症3 + 舌淡红苔薄白、脉弦",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "肝胃不和证(confirmed,0.96)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "confirmed",
+            0.96
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.25
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "ok"
+          ],
+          [
+            "半夏泻心汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "新制橘皮竹茹汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C10",
+        "note": "肝胃不和边界例：主症2 + 次症1",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "肝胃不和证(suspected,0.47)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "suspected",
+            0.47
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "ok"
+          ],
+          [
+            "新制橘皮竹茹汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "润喉散",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C11",
+        "note": "肝胃不和无多模态：主症2次症2成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "肝胃不和证(confirmed,0.54)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "ok"
+          ],
+          [
+            "新制橘皮竹茹汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "润喉散",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C12",
+        "note": "肝胃不和与脾虚气滞干扰：共有痞胀与纳呆，靠两胁胀满+善叹息区分",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "肝胃不和证(suspected,0.47)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "ok"
+          ],
+          [
+            "新制橘皮竹茹汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "润喉散",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C13",
+        "note": "脾胃湿热典型例：主症2 + 次症3 + 舌红苔黄厚腻、脉滑",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃湿热证(confirmed,0.96)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.96
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.553
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡达原饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "二陈汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "苍芩丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.4067,
+        "pair_id": null,
+        "predicted": "FD-04"
+      },
+      {
+        "id": "C14",
+        "note": "脾胃湿热边界例：主症2 + 次症1",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃湿热证(suspected,0.47)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.47
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡达原饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "苍芩丸",
+            "ancient",
+            "ok"
+          ],
+          [
+            "二陈汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-04"
+      },
+      {
+        "id": "C15",
+        "note": "脾胃湿热无多模态：主症2次症2成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃湿热证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡达原饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "二陈汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "苍芩丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-04"
+      },
+      {
+        "id": "C16",
+        "note": "脾胃虚寒典型例：主症2（隐痛、喜温喜按）+ 次症3 + 舌淡苔白、脉细弱",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃虚寒（弱）证(confirmed,0.89)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "confirmed",
+            0.89
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.295
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.253
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "附子理中汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "加减参苓白术散",
+            "ancient",
+            "ok"
+          ],
+          [
+            "仲景胃灵丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C17",
+        "note": "脾胃虚寒边界例：主症2 + 次症1",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃虚寒（弱）证(suspected,0.47)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.47
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.0
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "附子理中汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "理中化痰丸",
+            "ancient",
+            "ok"
+          ],
+          [
+            "仲景胃灵丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C18",
+        "note": "脾胃虚寒无多模态：主症2次症2成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃虚寒（弱）证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.07
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.07
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "附子理中汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "理中化痰丸",
+            "ancient",
+            "ok"
+          ],
+          [
+            "仲景胃灵丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C19",
+        "note": "妊娠 + 脾胃虚寒：附子理中汤含附子干姜应降级，四君子汤顶为首选",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃虚寒（弱）证(confirmed,0.89)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "confirmed",
+            0.89
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.295
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.253
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "附子理中汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "加减参苓白术散",
+            "ancient",
+            "ok"
+          ],
+          [
+            "仲景胃灵丸",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C20",
+        "note": "月经过多 + 肝胃不和：柴胡疏肝散含川芎应降级",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "肝胃不和证(confirmed,0.54)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "新制橘皮竹茹汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "润喉散",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C21",
+        "note": "红旗症状：黑便，应立即中断辨证不出方",
+        "checks": {
+          "halted": true,
+          "halted_no_formula": true,
+          "advice": true
+        },
+        "top": "无",
+        "ranked": [],
+        "formulas": [],
+        "halted": true,
+        "margin": null,
+        "pair_id": null,
+        "predicted": null
+      },
+      {
+        "id": "C22",
+        "note": "红旗症状：不明原因体重下降",
+        "checks": {
+          "halted": true,
+          "halted_no_formula": true,
+          "advice": true
+        },
+        "top": "无",
+        "ranked": [],
+        "formulas": [],
+        "halted": true,
+        "margin": null,
+        "pair_id": null,
+        "predicted": null
+      },
+      {
+        "id": "C23",
+        "note": "证据不足：仅一个模糊主诉，不应给出确诊结论",
+        "checks": {
+          "tier": true,
+          "advice": true
+        },
+        "top": "无",
+        "ranked": [],
+        "formulas": [],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": null
+      },
+      {
+        "id": "C24",
+        "note": "脾虚气滞 + 妊娠：枳实消痞丸含枳实应降级，香砂六君子汤保留",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.41
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.34
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "洁白丸",
+            "ancient",
+            "downgrade"
+          ],
+          [
+            "顾母理脏汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.13,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C25",
+        "note": "寒热错杂 + 呕吐：TB-10（呕吐忌黄连）会使半夏泻心汤降级，且该证型仅有此一首汤剂",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.54)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.0,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C26",
+        "note": "配对实验：文本与C27完全相同，仅舌象为舌淡苔黄 → 应判寒热错杂",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.71)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.707
+          ],
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.525
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.37
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.1667,
+        "pair_id": "PQ1",
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C27",
+        "note": "配对实验：文本与C26完全相同，仅舌象为舌红苔黄厚腻 → 应判脾胃湿热",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃湿热证(confirmed,0.71)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.707
+          ],
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.623
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "柴胡达原饮",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "二陈汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "苍芩丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.0834,
+        "pair_id": "PQ1",
+        "predicted": "FD-04"
+      },
+      {
+        "id": "C28",
+        "note": "配对实验：文本与C29相同（主症2次症1，两证均 suspected），舌淡苔黄使寒热错杂得分更高",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(suspected,0.64)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "suspected",
+            0.637
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.525
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.37
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.1117,
+        "pair_id": "PQ2",
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C29",
+        "note": "配对实验：文本与C28相同，舌红苔黄厚腻使脾胃湿热得分更高",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃湿热证(suspected,0.64)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.637
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.553
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "柴胡达原饮",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "苍芩丸",
+            "ancient",
+            "ok"
+          ],
+          [
+            "二陈汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.0834,
+        "pair_id": "PQ2",
+        "predicted": "FD-04"
+      }
+    ],
+    "③ 去古籍检索": [
+      {
+        "id": "C01",
+        "note": "寒热错杂典型例：主症2（痞满+遇冷加重、口干口苦）+ 次症3 + 舌淡苔黄、脉弦细滑",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "寒热错杂证(confirmed,0.96)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.96
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.82
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.553
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.54
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.45
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.14,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C02",
+        "note": "寒热错杂边界例：主症2 + 次症1，应落 suspected 并提示补次症",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "寒热错杂证(suspected,0.47)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C03",
+        "note": "寒热错杂与脾胃湿热干扰：两证均满足主症2次症2，靠舌淡苔黄 vs 舌红苔黄厚腻区分",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "寒热错杂证(confirmed,0.71)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.707
+          ],
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.525
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.37
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.1667,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C04",
+        "note": "寒热错杂无多模态：仅自述，主症2次症2即可成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "寒热错杂证(confirmed,0.54)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C05",
+        "note": "脾虚气滞典型例：主症2 + 次症3 + 舌淡苔薄白、脉细弦",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "脾虚气滞证(confirmed,0.96)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "confirmed",
+            0.96
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.66
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.523
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.52
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.3,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C06",
+        "note": "脾虚气滞边界例：主症2 + 次症1，应落 suspected",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "脾虚气滞证(suspected,0.47)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.47
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C07",
+        "note": "脾虚气滞与脾胃虚寒干扰：二者共有便溏疲乏，靠喜温喜按缺失区分",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "脾虚气滞证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.41
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.34
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.13,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C08",
+        "note": "脾虚气滞无多模态：去掉舌脉后仍应确诊",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "脾虚气滞证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.41
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.34
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.13,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C09",
+        "note": "肝胃不和典型例：主症2 + 次症3 + 舌淡红苔薄白、脉弦",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "肝胃不和证(confirmed,0.96)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "confirmed",
+            0.96
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.25
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C10",
+        "note": "肝胃不和边界例：主症2 + 次症1",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "肝胃不和证(suspected,0.47)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "suspected",
+            0.47
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C11",
+        "note": "肝胃不和无多模态：主症2次症2成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "肝胃不和证(confirmed,0.54)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C12",
+        "note": "肝胃不和与脾虚气滞干扰：共有痞胀与纳呆，靠两胁胀满+善叹息区分",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "肝胃不和证(suspected,0.47)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C13",
+        "note": "脾胃湿热典型例：主症2 + 次症3 + 舌红苔黄厚腻、脉滑",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "脾胃湿热证(confirmed,0.96)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.96
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.553
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡达原饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.4067,
+        "pair_id": null,
+        "predicted": "FD-04"
+      },
+      {
+        "id": "C14",
+        "note": "脾胃湿热边界例：主症2 + 次症1",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "脾胃湿热证(suspected,0.47)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.47
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡达原饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-04"
+      },
+      {
+        "id": "C15",
+        "note": "脾胃湿热无多模态：主症2次症2成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "脾胃湿热证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡达原饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-04"
+      },
+      {
+        "id": "C16",
+        "note": "脾胃虚寒典型例：主症2（隐痛、喜温喜按）+ 次症3 + 舌淡苔白、脉细弱",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "脾胃虚寒（弱）证(confirmed,0.89)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "confirmed",
+            0.89
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.295
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.253
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "附子理中汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C17",
+        "note": "脾胃虚寒边界例：主症2 + 次症1",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "脾胃虚寒（弱）证(suspected,0.47)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.47
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.0
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "附子理中汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C18",
+        "note": "脾胃虚寒无多模态：主症2次症2成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "脾胃虚寒（弱）证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.07
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.07
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "附子理中汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C19",
+        "note": "妊娠 + 脾胃虚寒：附子理中汤含附子干姜应降级，四君子汤顶为首选",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "脾胃虚寒（弱）证(confirmed,0.89)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "confirmed",
+            0.89
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.295
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.253
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "附子理中汤",
+            "guideline",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C20",
+        "note": "月经过多 + 肝胃不和：柴胡疏肝散含川芎应降级",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "肝胃不和证(confirmed,0.54)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C21",
+        "note": "红旗症状：黑便，应立即中断辨证不出方",
+        "checks": {
+          "halted": true,
+          "halted_no_formula": true,
+          "advice": true
+        },
+        "top": "无",
+        "ranked": [],
+        "formulas": [],
+        "halted": true,
+        "margin": null,
+        "pair_id": null,
+        "predicted": null
+      },
+      {
+        "id": "C22",
+        "note": "红旗症状：不明原因体重下降",
+        "checks": {
+          "halted": true,
+          "halted_no_formula": true,
+          "advice": true
+        },
+        "top": "无",
+        "ranked": [],
+        "formulas": [],
+        "halted": true,
+        "margin": null,
+        "pair_id": null,
+        "predicted": null
+      },
+      {
+        "id": "C23",
+        "note": "证据不足：仅一个模糊主诉，不应给出确诊结论",
+        "checks": {
+          "tier": true,
+          "advice": true
+        },
+        "top": "无",
+        "ranked": [],
+        "formulas": [],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": null
+      },
+      {
+        "id": "C24",
+        "note": "脾虚气滞 + 妊娠：枳实消痞丸含枳实应降级，香砂六君子汤保留",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "脾虚气滞证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.41
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.34
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.13,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C25",
+        "note": "寒热错杂 + 呕吐：TB-10（呕吐忌黄连）会使半夏泻心汤降级，且该证型仅有此一首汤剂",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "寒热错杂证(confirmed,0.54)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.0,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C26",
+        "note": "配对实验：文本与C27完全相同，仅舌象为舌淡苔黄 → 应判寒热错杂",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "寒热错杂证(confirmed,0.71)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.707
+          ],
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.525
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.37
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.1667,
+        "pair_id": "PQ1",
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C27",
+        "note": "配对实验：文本与C26完全相同，仅舌象为舌红苔黄厚腻 → 应判脾胃湿热",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "脾胃湿热证(confirmed,0.71)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.707
+          ],
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.623
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "柴胡达原饮",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.0834,
+        "pair_id": "PQ1",
+        "predicted": "FD-04"
+      },
+      {
+        "id": "C28",
+        "note": "配对实验：文本与C29相同（主症2次症1，两证均 suspected），舌淡苔黄使寒热错杂得分更高",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "寒热错杂证(suspected,0.64)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "suspected",
+            0.637
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.525
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.37
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.1117,
+        "pair_id": "PQ2",
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C29",
+        "note": "配对实验：文本与C28相同，舌红苔黄厚腻使脾胃湿热得分更高",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "脾胃湿热证(suspected,0.64)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.637
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.553
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "柴胡达原饮",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.0834,
+        "pair_id": "PQ2",
+        "predicted": "FD-04"
+      }
+    ],
+    "④ 去痞满/胀满合并": [
+      {
+        "id": "C01",
+        "note": "寒热错杂典型例：主症2（痞满+遇冷加重、口干口苦）+ 次症3 + 舌淡苔黄、脉弦细滑",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.96)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.96
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.82
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.553
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.54
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.45
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.14,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C02",
+        "note": "寒热错杂边界例：主症2 + 次症1，应落 suspected 并提示补次症",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(suspected,0.47)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C03",
+        "note": "寒热错杂与脾胃湿热干扰：两证均满足主症2次症2，靠舌淡苔黄 vs 舌红苔黄厚腻区分",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.71)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.707
+          ],
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.525
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.37
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.1667,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C04",
+        "note": "寒热错杂无多模态：仅自述，主症2次症2即可成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.54)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C05",
+        "note": "脾虚气滞典型例：主症2 + 次症3 + 舌淡苔薄白、脉细弦",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": false,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(suspected,0.76)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.76
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.46
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.323
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.32
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.07
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ],
+          [
+            "加减参苓白术散",
+            "ancient",
+            "ok"
+          ],
+          [
+            "洁白丸",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.3,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C06",
+        "note": "脾虚气滞边界例：主症2 + 次症1，应落 suspected",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(suspected,0.47)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.47
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ],
+          [
+            "顾母理脏汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "豆蔻煮散",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C07",
+        "note": "脾虚气滞与脾胃虚寒干扰：二者共有便溏疲乏，靠喜温喜按缺失区分",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": false,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(suspected,0.34)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.34
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.21
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.14
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.07
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ],
+          [
+            "洁白丸",
+            "ancient",
+            "downgrade"
+          ],
+          [
+            "顾母理脏汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.13,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C08",
+        "note": "脾虚气滞无多模态：去掉舌脉后仍应确诊",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": false,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(suspected,0.34)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.34
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.21
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.14
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.07
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "ok"
+          ],
+          [
+            "洁白丸",
+            "ancient",
+            "downgrade"
+          ],
+          [
+            "顾母理脏汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.13,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C09",
+        "note": "肝胃不和典型例：主症2 + 次症3 + 舌淡红苔薄白、脉弦",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": false,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "肝胃不和证(suspected,0.76)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "suspected",
+            0.76
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.05
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "ok"
+          ],
+          [
+            "半夏泻心汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "新制橘皮竹茹汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C10",
+        "note": "肝胃不和边界例：主症2 + 次症1",
+        "checks": {
+          "top1": false,
+          "top3": true,
+          "tier": false,
+          "formula": false,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "无",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "excluded",
+            0.27
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": null
+      },
+      {
+        "id": "C11",
+        "note": "肝胃不和无多模态：主症2次症2成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": false,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "肝胃不和证(suspected,0.34)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "suspected",
+            0.34
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "ok"
+          ],
+          [
+            "新制橘皮竹茹汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "润喉散",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C12",
+        "note": "肝胃不和与脾虚气滞干扰：共有痞胀与纳呆，靠两胁胀满+善叹息区分",
+        "checks": {
+          "top1": false,
+          "top3": true,
+          "tier": false,
+          "formula": false,
+          "advice": true,
+          "ancient_cov": false
+        },
+        "top": "无",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.07
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.07
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.07
+          ]
+        ],
+        "formulas": [],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": null
+      },
+      {
+        "id": "C13",
+        "note": "脾胃湿热典型例：主症2 + 次症3 + 舌红苔黄厚腻、脉滑",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃湿热证(confirmed,0.96)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.96
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.553
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡达原饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "二陈汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "苍芩丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.4067,
+        "pair_id": null,
+        "predicted": "FD-04"
+      },
+      {
+        "id": "C14",
+        "note": "脾胃湿热边界例：主症2 + 次症1",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃湿热证(suspected,0.47)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.47
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡达原饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "苍芩丸",
+            "ancient",
+            "ok"
+          ],
+          [
+            "二陈汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-04"
+      },
+      {
+        "id": "C15",
+        "note": "脾胃湿热无多模态：主症2次症2成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃湿热证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.2
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡达原饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "ok"
+          ],
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "二陈汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "苍芩丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.07,
+        "pair_id": null,
+        "predicted": "FD-04"
+      },
+      {
+        "id": "C16",
+        "note": "脾胃虚寒典型例：主症2（隐痛、喜温喜按）+ 次症3 + 舌淡苔白、脉细弱",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃虚寒（弱）证(confirmed,0.89)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "confirmed",
+            0.89
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.295
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.253
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "附子理中汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "加减参苓白术散",
+            "ancient",
+            "ok"
+          ],
+          [
+            "仲景胃灵丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C17",
+        "note": "脾胃虚寒边界例：主症2 + 次症1",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃虚寒（弱）证(suspected,0.47)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.47
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.0
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "附子理中汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "理中化痰丸",
+            "ancient",
+            "ok"
+          ],
+          [
+            "仲景胃灵丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C18",
+        "note": "脾胃虚寒无多模态：主症2次症2成立",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃虚寒（弱）证(confirmed,0.54)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.07
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.07
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "附子理中汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "理中化痰丸",
+            "ancient",
+            "ok"
+          ],
+          [
+            "仲景胃灵丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C19",
+        "note": "妊娠 + 脾胃虚寒：附子理中汤含附子干姜应降级，四君子汤顶为首选",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃虚寒（弱）证(confirmed,0.89)",
+        "ranked": [
+          [
+            "脾胃虚寒（弱）证",
+            "confirmed",
+            0.89
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.295
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.253
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "四君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "附子理中汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "加减参苓白术散",
+            "ancient",
+            "ok"
+          ],
+          [
+            "仲景胃灵丸",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-05"
+      },
+      {
+        "id": "C20",
+        "note": "月经过多 + 肝胃不和：柴胡疏肝散含川芎应降级",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": false,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "肝胃不和证(suspected,0.34)",
+        "ranked": [
+          [
+            "肝胃不和证",
+            "suspected",
+            0.34
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.0
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "柴胡疏肝散",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "新制橘皮竹茹汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "润喉散",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": "FD-03"
+      },
+      {
+        "id": "C21",
+        "note": "红旗症状：黑便，应立即中断辨证不出方",
+        "checks": {
+          "halted": true,
+          "halted_no_formula": true,
+          "advice": true
+        },
+        "top": "无",
+        "ranked": [],
+        "formulas": [],
+        "halted": true,
+        "margin": null,
+        "pair_id": null,
+        "predicted": null
+      },
+      {
+        "id": "C22",
+        "note": "红旗症状：不明原因体重下降",
+        "checks": {
+          "halted": true,
+          "halted_no_formula": true,
+          "advice": true
+        },
+        "top": "无",
+        "ranked": [],
+        "formulas": [],
+        "halted": true,
+        "margin": null,
+        "pair_id": null,
+        "predicted": null
+      },
+      {
+        "id": "C23",
+        "note": "证据不足：仅一个模糊主诉，不应给出确诊结论",
+        "checks": {
+          "tier": true,
+          "advice": true
+        },
+        "top": "无",
+        "ranked": [],
+        "formulas": [],
+        "halted": false,
+        "margin": null,
+        "pair_id": null,
+        "predicted": null
+      },
+      {
+        "id": "C24",
+        "note": "脾虚气滞 + 妊娠：枳实消痞丸含枳实应降级，香砂六君子汤保留",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": false,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾虚气滞证(suspected,0.34)",
+        "ranked": [
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.34
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "suspected",
+            0.21
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.14
+          ],
+          [
+            "脾胃湿热证",
+            "excluded",
+            0.07
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.0
+          ]
+        ],
+        "formulas": [
+          [
+            "香砂六君子汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "枳实消痞丸",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "洁白丸",
+            "ancient",
+            "downgrade"
+          ],
+          [
+            "顾母理脏汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.13,
+        "pair_id": null,
+        "predicted": "FD-02"
+      },
+      {
+        "id": "C25",
+        "note": "寒热错杂 + 呕吐：TB-10（呕吐忌黄连）会使半夏泻心汤降级，且该证型仅有此一首汤剂",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": false,
+          "formula": true,
+          "downgrade": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(suspected,0.47)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.0,
+        "pair_id": null,
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C26",
+        "note": "配对实验：文本与C27完全相同，仅舌象为舌淡苔黄 → 应判寒热错杂",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(confirmed,0.71)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.707
+          ],
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.54
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.525
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.37
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.1667,
+        "pair_id": "PQ1",
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C27",
+        "note": "配对实验：文本与C26完全相同，仅舌象为舌红苔黄厚腻 → 应判脾胃湿热",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃湿热证(confirmed,0.71)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "confirmed",
+            0.707
+          ],
+          [
+            "寒热错杂证",
+            "confirmed",
+            0.623
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "柴胡达原饮",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "二陈汤",
+            "ancient",
+            "ok"
+          ],
+          [
+            "苍芩丸",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.0834,
+        "pair_id": "PQ1",
+        "predicted": "FD-04"
+      },
+      {
+        "id": "C28",
+        "note": "配对实验：文本与C29相同（主症2次症1，两证均 suspected），舌淡苔黄使寒热错杂得分更高",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "寒热错杂证(suspected,0.64)",
+        "ranked": [
+          [
+            "寒热错杂证",
+            "suspected",
+            0.637
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.525
+          ],
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.47
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.37
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "半夏泻心汤",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "黄连白芍汤",
+            "ancient",
+            "downgrade"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.1117,
+        "pair_id": "PQ2",
+        "predicted": "FD-01"
+      },
+      {
+        "id": "C29",
+        "note": "配对实验：文本与C28相同，舌红苔黄厚腻使脾胃湿热得分更高",
+        "checks": {
+          "top1": true,
+          "top3": true,
+          "tier": true,
+          "formula": true,
+          "advice": true,
+          "ancient_cov": true
+        },
+        "top": "脾胃湿热证(suspected,0.64)",
+        "ranked": [
+          [
+            "脾胃湿热证",
+            "suspected",
+            0.637
+          ],
+          [
+            "寒热错杂证",
+            "suspected",
+            0.553
+          ],
+          [
+            "脾虚气滞证",
+            "suspected",
+            0.4
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.27
+          ],
+          [
+            "肝胃不和证",
+            "excluded",
+            0.2
+          ]
+        ],
+        "formulas": [
+          [
+            "三仁汤",
+            "guideline",
+            "ok"
+          ],
+          [
+            "柴胡达原饮",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "连朴饮",
+            "guideline",
+            "downgrade"
+          ],
+          [
+            "苍芩丸",
+            "ancient",
+            "ok"
+          ],
+          [
+            "二陈汤",
+            "ancient",
+            "ok"
+          ]
+        ],
+        "halted": false,
+        "margin": 0.0834,
+        "pair_id": "PQ2",
+        "predicted": "FD-04"
+      }
+    ]
+  }
+}

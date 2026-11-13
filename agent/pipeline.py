@@ -8,6 +8,7 @@ from __future__ import annotations
 from .compose import compose
 from .diagnose import detect_composite, diagnose
 from .models import (
+    AblationConfig,
     DiagnosisResult,
     FormulaCandidate,
     FormulaRecommendation,
@@ -84,10 +85,12 @@ def run(
     top_k_ancient: int = 2,
     kb: Knowledge | None = None,
     corpus: Corpus | None = None,
+    ablation: AblationConfig | None = None,
 ) -> DiagnosisResult:
     kb = kb or _resources()[0]
     corpus = corpus or _resources()[1]
     profile = profile or PatientProfile()
+    ablation = ablation or AblationConfig()
     result = DiagnosisResult()
 
     # 1. 红旗症状 —— 优先级高于一切
@@ -101,6 +104,9 @@ def run(
 
     # 2. 归一
     hits = normalize(text=text or "", clicked=clicked, modality=modality, kb=kb)
+    if ablation.no_multimodal:
+        hits = [h for h in hits if h.source in ("text", "click")]
+        result.trace.append("消融：已丢弃多模态证据")
     result.hits = hits
     result.trace.append(f"归一得到 {len(hits)} 个症状")
 
@@ -110,7 +116,10 @@ def run(
         return result
 
     # 3. 辨证
-    candidates = diagnose(hits, kb)
+    candidates = diagnose(hits, kb, strict_groups=ablation.strict_groups)
+    if ablation.no_gating:
+        candidates.sort(key=lambda c: -c.score)
+        result.trace.append("消融：排序忽略档位门控")
     result.candidates = candidates
     top = result.top
     if top is None:
@@ -140,7 +149,7 @@ def run(
             result.trace.append("全部推荐方命中禁忌，不出方")
 
     # 5. 古籍同类方（佐证链）
-    if top.tier in ("confirmed", "suspected"):
+    if top.tier in ("confirmed", "suspected") and not ablation.no_ancient:
         if corpus.available:
             exclude = {r.formula.name for r in result.recommendations}
             query = build_query(top, hits, kb)
