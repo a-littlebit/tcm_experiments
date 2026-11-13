@@ -1,0 +1,569 @@
+"""构建 L1 标准症状层。
+
+设计原则
+--------
+1. L1 是「面向前端点选与多模态映射」的原子症状表，不是古籍词表。
+2. L1 -> L2 是单向的：L1 供人用，L2 供检索时做同义扩展。
+3. L2 别名存在污染（如 便溏 -> 腹泻痢疾 id 4720），因此 `l2_ids` 只收录
+   语义等价的项，错配项记入 `l2_conflict`，绝不进入 id 列表。
+4. 舌象原子的 `recognition_cap` 描述「当前舌象模型对该项的可识别能力」，
+   由 etl/derive_caps.py 依模型评估结果覆写，本脚本只写初始值。
+
+运行
+----
+    uv run python etl/build_l1.py
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SYMPTOMS_L2 = ROOT / "data" / "symptoms.json"
+OUT = ROOT / "knowledge" / "l1_symptoms.json"
+
+# ---------------------------------------------------------------------------
+# L1 定义
+# axis: 问诊 / 舌象 / 脉象
+# cap : 舌象原子对当前模型的识别可及度。1.0 可识别；0.5 弱；0.0 不可识别。
+#       当前值基于队友的 15 标签模型（见 docs/.../tongue-label-mapping.md）。
+# ---------------------------------------------------------------------------
+L1: list[dict] = [
+    # ---------------- 问诊 · 脘腹 ----------------
+    dict(
+        id="L1-S001", name="胃脘痞满", axis="问诊", category="脘腹",
+        definition="胃脘部痞塞胀闷，按之柔软不痛。",
+        colloquial=["胃里堵得慌", "心口下面闷得慌", "胃里发闷", "胃部胀闷"],
+        l2=["痞满", "脘闷", "胸膈痞闷", "腹中虚满", "脘腹痞满", "心下痞"],
+        l2_reject=["脘腹痞满"],  # 解析为「脘腹胀满」(1739)，已归 L1-S002，避免重复挂载
+        note="指南中「胃脘痞满」「胃脘痞闷」「脘腹痞满」均归入此项；「胃脘胀满」另立 L1-S002，"
+             "因指南在肝胃不和证中单用「胃脘胀满」，二者临床有别（痞为无形，胀为有形）。",
+    ),
+    dict(
+        id="L1-S002", name="胃脘胀满", axis="问诊", category="脘腹",
+        definition="胃脘部胀大满闷，甚则外见胀形。",
+        colloquial=["胃胀", "肚子胀", "吃一点就胀", "胃部胀大"],
+        l2=["脘腹胀满", "胀满", "腹满", "胸腹胀满", "胃脘胀"],
+        note="肝胃不和证主症。",
+    ),
+    dict(
+        id="L1-S003", name="胃脘疼痛", axis="问诊", category="脘腹",
+        definition="胃脘部疼痛，性质不限。",
+        colloquial=["胃疼", "胃痛", "心口窝疼", "胃部疼痛"],
+        l2=["胃脘疼痛", "胃痛", "胃脘痛", "心下痛", "胃疼"],
+    ),
+    dict(
+        id="L1-S004", name="胃脘隐痛", axis="问诊", category="脘腹",
+        definition="胃脘部隐隐作痛，绵绵不休，喜按。",
+        colloquial=["胃隐隐作痛", "胃部隐隐疼", "隐隐地疼"],
+        l2=["隐痛", "绵绵作痛", "胃脘隐痛"],
+        note="脾胃虚寒证主症。与 L1-S003 为包含关系，命中隐痛时二者可同时置位。",
+    ),
+    dict(
+        id="L1-S005", name="喜温喜按", axis="问诊", category="脘腹",
+        definition="胃脘部得温、得按则舒。",
+        colloquial=["捂一捂舒服", "按着舒服点", "喝热水能缓解", "热敷好受些"],
+        l2=["喜温喜按", "喜按", "喜温", "得温则减", "按之则舒"],
+        note="脾胃虚寒证主症，是与其他证型的关键鉴别点。",
+    ),
+    dict(
+        id="L1-S006", name="遇冷加重", axis="问诊", category="脘腹",
+        definition="症状遇寒冷或进冷食后加重。",
+        colloquial=["受凉就加重", "吃凉的更难受", "天冷时更明显"],
+        l2=["遇冷加重", "遇寒加重", "得寒则甚"],
+        note="寒热错杂证主症的修饰条件。按指南计项口径，与痞满/疼痛同属一个编号项，不单独计分。",
+    ),
+    dict(
+        id="L1-S007", name="两胁胀满", axis="问诊", category="脘腹",
+        definition="两侧胁肋部胀满不舒。",
+        colloquial=["两边肋骨下面胀", "胁肋发胀", "两侧肚子胀"],
+        l2=["两胁胀满", "胁胀", "胸胁胀满", "胁下胀满"],
+        l2_reject=["胁胀"],  # 解析为「胁腹痛」(5329)，属疼痛而非胀满
+        note="肝胃不和证主症。",
+    ),
+
+    # ---------------- 问诊 · 饮食 ----------------
+    dict(
+        id="L1-S008", name="纳呆", axis="问诊", category="饮食",
+        definition="食欲减退，不思饮食，进食量减少。",
+        colloquial=["不想吃饭", "吃不下", "没胃口", "吃得比以前少", "没食欲"],
+        l2=["纳呆", "纳差", "食欲不振", "食少", "少食", "不食", "厌食",
+            "饮食减少", "不思饮食", "饮食不香", "口淡无味"],
+        note="指南「食少或纳呆」为同一编号项，合并为一项。",
+    ),
+    dict(
+        id="L1-S009", name="嘈杂", axis="问诊", category="饮食",
+        definition="胃中空虚、似饥非饥、似痛非痛、莫可名状。",
+        colloquial=["胃里烧得慌又不是烧心", "胃里空落落难受", "胃里说不出的难受"],
+        l2=["嘈杂", "胃中嘈杂", "心嘈"],
+        note="寒热错杂证次症。需与「烧心/反酸」区分，后者不属于本项。",
+    ),
+    dict(
+        id="L1-S010", name="嗳气", axis="问诊", category="饮食",
+        definition="胃中气体上逆，经口排出，声长而缓。",
+        colloquial=["打嗝", "打饱嗝", "总往上返气", "嗳气频繁"],
+        l2=["嗳气", "噫气", "嗳气频作", "噫气吞酸"],
+    ),
+    dict(
+        id="L1-S011", name="恶心", axis="问诊", category="饮食",
+        definition="胃中不适，欲吐不吐。",
+        colloquial=["想吐但吐不出来", "犯恶心", "胃里翻腾"],
+        l2=["恶心", "恶心欲吐", "泛恶"],
+    ),
+    dict(
+        id="L1-S012", name="呕吐", axis="问诊", category="饮食",
+        definition="胃内容物上逆经口而出。",
+        colloquial=["吐了", "呕吐", "吃完就吐"],
+        l2=["呕吐", "恶心呕吐", "呕逆", "呕吐不止"],
+    ),
+    dict(
+        id="L1-S013", name="泛吐清水", axis="问诊", category="饮食",
+        definition="口中泛吐清稀涎水，无明显食物。",
+        colloquial=["吐清水", "嘴里冒清口水", "反清水"],
+        l2=["泛吐清水", "呕吐清水", "吐清水", "泛清水"],
+        note="脾胃虚寒证次症。L2 无独立项，检索扩展词仍可用于 BM25。",
+    ),
+
+    # ---------------- 问诊 · 二便 ----------------
+    dict(
+        id="L1-S014", name="便溏", axis="问诊", category="二便",
+        definition="大便稀软不成形，或便次增多而质稀。",
+        colloquial=["大便不成形", "大便稀", "拉稀", "大便软烂", "不成条"],
+        l2=["便溏", "大便溏", "溏泄", "大便稀", "便下溏薄"],
+        l2_reject=["便溏"],   # 解析为「腹泻痢疾」(4720)，二者不可等同
+        l2_conflict="L2 中「便溏」被错误归为「腹泻痢疾」(id 4720)。便溏指大便稀软不成形，"
+                    "泄泻痢疾为病名，二者不可等同，故不收录该 id。",
+        note="指南中出现在寒热错杂、脾虚气滞、脾胃虚寒三证次症，是本平台最高频症状之一。",
+    ),
+    dict(
+        id="L1-S015", name="小便短黄", axis="问诊", category="二便",
+        definition="尿量减少、颜色深黄。",
+        colloquial=["尿少又黄", "小便黄", "尿色深"],
+        l2=["小便短黄", "尿短黄", "尿黄", "小便黄赤"],
+    ),
+
+    # ---------------- 问诊 · 口腔 ----------------
+    dict(
+        id="L1-S016", name="口干", axis="问诊", category="口腔",
+        definition="自觉口中干燥。",
+        colloquial=["嘴干", "口渴", "嘴里发干"],
+        l2=["口干", "口渴", "口燥", "咽干口燥"],
+        note="与 L1-S018「口干不欲饮」为包含关系：后者是前者的子类型，判定时需先问饮水意愿。",
+    ),
+    dict(
+        id="L1-S017", name="口苦", axis="问诊", category="口腔",
+        definition="自觉口中味苦。",
+        colloquial=["嘴里苦", "口里发苦", "早上起来口苦"],
+        l2=["口苦", "口苦咽干"],
+    ),
+    dict(
+        id="L1-S018", name="口干不欲饮", axis="问诊", category="口腔",
+        definition="口干但不欲饮水，或饮水不多。",
+        colloquial=["嘴干但不想喝水", "口干不想喝", "含着水不想咽"],
+        l2=["口干不欲饮", "口干不喜饮", "口腻不渴", "口渴不欲饮"],
+        note="脾胃湿热证次症，是与单纯燥热鉴别的关键。命中本项时应在结果中标明与「口干」的区别。",
+    ),
+
+    # ---------------- 问诊 · 情志与全身 ----------------
+    dict(
+        id="L1-S019", name="心烦", axis="问诊", category="情志",
+        definition="心中烦热、情绪不宁。",
+        colloquial=["心里烦", "烦躁", "静不下来", "容易急躁"],
+        l2=["心烦", "烦躁", "心烦易怒", "心躁"],
+    ),
+    dict(
+        id="L1-S020", name="善叹息", axis="问诊", category="情志",
+        definition="频频叹气，长吁短叹以觉舒。",
+        colloquial=["总叹气", "爱长叹气", "不自觉叹气"],
+        l2=["善太息", "善叹息", "太息", "喜叹息"],
+        note="肝胃不和证次症。",
+    ),
+    dict(
+        id="L1-S021", name="情志不畅加重", axis="问诊", category="情志",
+        definition="症状每因情绪不畅而发作或加重。",
+        colloquial=["生气后更明显", "心情不好就犯", "压力大时加重", "一着急就难受"],
+        l2=["情志不畅", "情志不遂", "恼怒加重", "气恼则甚"],
+        note="肝胃不和证次症的修饰条件，按指南计项口径与主症同项，不单独计分但用于证型加权。",
+    ),
+    dict(
+        id="L1-S022", name="疲乏", axis="问诊", category="全身",
+        definition="精神疲倦、肢体乏力。",
+        colloquial=["没力气", "浑身乏力", "容易累", "精神差"],
+        l2=["疲乏", "乏力", "神疲", "倦怠", "四肢倦怠", "精神倦怠", "体倦乏力"],
+    ),
+    dict(
+        id="L1-S023", name="手足不温", axis="问诊", category="全身",
+        definition="手足温度偏低，触之发凉。",
+        colloquial=["手脚凉", "手脚冰凉", "手脚不暖和"],
+        l2=["手足不温", "四肢不温", "手足厥冷"],
+        l2_reject=["手足不温", "四肢不温"],  # 分别解析为「四肢厥冷」(467)、「手脚逆冷」(746)
+        l2_conflict="L2「四肢厥冷」(id 467) 程度远重于手足不温（厥冷指冷过肘膝），"
+                    "「四肢不温」亦被归入「手脚逆冷」(id 746)。二者均不作等价项收录，"
+                    "仅在文本扩展时保留该词。",
+        note="脾胃虚寒证次症。",
+    ),
+    dict(
+        id="L1-S024", name="肠鸣", axis="问诊", category="脘腹",
+        definition="腹中漉漉有声。",
+        colloquial=["肚子咕咕叫", "肚子里响", "肠子响"],
+        l2=["肠鸣", "腹中雷鸣", "肠鸣漉漉"],
+        note="寒热错杂证次症。",
+    ),
+
+    # ---------------- 舌象 · 舌色 ----------------
+    dict(
+        id="L1-T001", name="舌淡红", axis="舌象", category="舌色",
+        definition="舌质颜色淡红润泽，为正常舌色。",
+        colloquial=["舌色正常", "舌头淡红"],
+        l2=["舌淡红"],
+        cap=0.0,
+        cap_basis="当前 15 标签模型无此项（仅 1 张「正常」样本），不可识别；"
+                  "百度舌象集可提供 1,270 张，重训后可升至 1.0。",
+    ),
+    dict(
+        id="L1-T002", name="舌淡", axis="舌象", category="舌色",
+        definition="舌质颜色较正常浅淡。",
+        colloquial=["舌头发白", "舌色淡"],
+        l2=["舌淡", "舌质淡"],
+        cap=1.0,
+        cap_basis="模型以「舌淡白」标注，经队友确认等同于舌淡，全权重计入。",
+        note="L1 层面合并「舌淡」与「舌淡白」，但保留 sub_label 以便对接模型原始标签。",
+        sub_labels=["舌淡白"],
+    ),
+    dict(
+        id="L1-T003", name="舌红", axis="舌象", category="舌色",
+        definition="舌质颜色鲜红。",
+        colloquial=["舌头红"],
+        l2=["舌红", "舌质红"],
+        cap=1.0,
+        cap_basis="模型可从「舌红苔黄厚腻」「舌红苔厚腻」展开获得。",
+    ),
+    dict(
+        id="L1-T004", name="舌绛", axis="舌象", category="舌色",
+        definition="舌质深红，较红舌更深。",
+        colloquial=["舌头深红"],
+        l2=["舌绛", "舌色绛"],
+        cap=0.0,
+        cap_basis="当前模型无此项。",
+    ),
+    dict(
+        id="L1-T005", name="舌青紫", axis="舌象", category="舌色",
+        definition="舌质青紫或紫暗。",
+        colloquial=["舌头发紫", "舌头青紫"],
+        l2=["舌紫暗", "舌色紫绛", "舌青", "紫舌"],
+        cap=0.0,
+        cap_basis="模型标签「紫舌苔」经确认实指舌质紫，但该项与其余标签批次互斥且仅 280 张，"
+                  "暂按 0 计，待重训后评估。",
+        note="模型原始标签名「紫舌苔」命名有误，实为舌质紫。",
+    ),
+    dict(
+        id="L1-T006", name="舌尖边红", axis="舌象", category="舌色",
+        definition="舌尖或舌边局部偏红。",
+        colloquial=["舌尖发红", "舌头边缘红"],
+        l2=["舌赤", "舌尖红"],
+        l2_reject=["舌赤"],  # 解析为「舌红」(2410)，与 L1-T003 重复；舌尖边红为局部红
+        cap=0.5,
+        cap_basis="在六类公开集来源中为「舌红」的派生标签（共现 100%），与舌红共线；"
+                  "在原子批次中为独立标注。综合按弱可及计。",
+    ),
+
+    # ---------------- 舌象 · 舌形 ----------------
+    dict(
+        id="L1-T007", name="齿痕", axis="舌象", category="舌形",
+        definition="舌体边缘见牙齿压迫的痕迹。",
+        colloquial=["舌头有齿印", "舌头边有牙印"],
+        l2=["齿痕", "齿痕舌", "舌边齿痕"],
+        cap=1.0,
+        cap_basis="模型有独立标签，2,202 张（38.2%）。",
+        note="L2 完全缺失此项，检索扩展需依赖 BM25 文本匹配。",
+    ),
+    dict(
+        id="L1-T008", name="舌裂纹", axis="舌象", category="舌形",
+        definition="舌面见裂纹。",
+        colloquial=["舌头有裂纹", "舌面裂开"],
+        l2=["裂纹舌"],
+        cap=1.0,
+        cap_basis="模型有独立标签，3,174 张（55.1%）。",
+    ),
+    dict(
+        id="L1-T009", name="瘀点", axis="舌象", category="舌形",
+        definition="舌面见点状瘀血斑点。",
+        colloquial=["舌头上小红点紫点"],
+        l2=["舌赤瘀斑"],
+        cap=1.0,
+        cap_basis="模型有独立标签，1,807 张（31.4%）。",
+        note="L2 只有「瘀斑」（片状），无「瘀点」（点状）。二者在中医舌诊中分列，不互为等价。",
+    ),
+    dict(
+        id="L1-T010", name="瘀斑", axis="舌象", category="舌形",
+        definition="舌面见片状瘀血斑块。",
+        colloquial=["舌头上有紫斑"],
+        l2=["边有瘀斑", "舌赤瘀斑"],
+        cap=1.0,
+        cap_basis="模型有独立标签，360 张（6.2%）。",
+    ),
+    dict(
+        id="L1-T011", name="胖大舌", axis="舌象", category="舌形",
+        definition="舌体较正常胖大，甚则满口。",
+        colloquial=["舌头胖大", "舌头胀满口"],
+        l2=["舌肿胀", "舌胖大"],
+        cap=0.0,
+        cap_basis="当前模型仅在文件名括号中出现 2 张，不足以支撑识别。",
+    ),
+    dict(
+        id="L1-T012", name="点刺", axis="舌象", category="舌形",
+        definition="舌面见星点或芒刺。",
+        colloquial=["舌头上有小刺", "舌面有红点突起"],
+        l2=["舌黄中夹现黑点"],
+        cap=0.0,
+        cap_basis="当前模型仅在文件名括号中出现 10 张。",
+    ),
+
+    # ---------------- 舌象 · 苔色 ----------------
+    dict(
+        id="L1-T013", name="苔白", axis="舌象", category="苔色",
+        definition="舌苔呈白色。",
+        colloquial=["舌苔白"],
+        l2=["舌苔白", "白苔"],
+        cap=0.5,
+        cap_basis="模型仅以「舌白苔厚腻」携带苔白信息，且必与厚、腻同时出现；"
+                  "单独的「苔白而薄」不可识别，故按弱可及计。",
+    ),
+    dict(
+        id="L1-T014", name="苔黄", axis="舌象", category="苔色",
+        definition="舌苔呈黄色。",
+        colloquial=["舌苔发黄"],
+        l2=["舌苔黄", "黄苔"],
+        cap=1.0,
+        cap_basis="模型有独立标签「苔黄」614 张，为 15 个标签中唯一可直接命中 L2 的项。",
+    ),
+    dict(
+        id="L1-T015", name="苔灰黑", axis="舌象", category="苔色",
+        definition="舌苔呈灰或黑色。",
+        colloquial=["舌苔发黑", "舌苔发灰"],
+        l2=["舌苔焦黑", "舌苔黧黑", "舌黑"],
+        cap=1.0,
+        cap_basis="模型有独立标签「黑舌苔」336 张；但该批为单标签分类批，跨批次投票不可比。",
+        note="GB/T 40665.1-2021 将灰苔与黑苔分列，当前模型与百度集均合并为一项。",
+    ),
+
+    # ---------------- 舌象 · 苔质 ----------------
+    dict(
+        id="L1-T016", name="苔薄", axis="舌象", category="苔质",
+        definition="舌苔薄，透过苔可隐隐见到舌体。",
+        colloquial=["舌苔薄"],
+        l2=["舌苔薄", "薄苔"],
+        cap=0.0,
+        cap_basis="当前 15 标签模型全套无「薄」类，完全不可识别；"
+                  "百度舌象集提供 765 张，重训后应升至 1.0。",
+    ),
+    dict(
+        id="L1-T017", name="苔厚", axis="舌象", category="苔质",
+        definition="舌苔厚，不能透过苔见到舌体。",
+        colloquial=["舌苔厚"],
+        l2=["舌苔白厚", "厚苔"],
+        cap=1.0,
+        cap_basis="模型有独立标签「苔厚」3,929 张（68.2%），为最高频项。",
+    ),
+    dict(
+        id="L1-T018", name="苔腻", axis="舌象", category="苔质",
+        definition="舌苔致密、颗粒细腻、揩之不去。",
+        colloquial=["舌苔腻", "舌苔黏糊"],
+        l2=["舌苔腻", "舌苔白腻", "舌苔黄腻", "腻苔"],
+        cap=1.0,
+        cap_basis="模型仅以复合标签携带（舌红苔黄厚腻/舌红苔厚腻/舌白苔厚腻），无独立「腻」标签，"
+                  "故只能在与厚苔同时出现时可及，单独「腻而不厚」不可识别。",
+        note="cap 取 1.0 指「可从复合标签展开得到」，但适用条件受限，详见 cap_note。",
+    ),
+    dict(
+        id="L1-T019", name="苔剥落", axis="舌象", category="苔质",
+        definition="舌苔部分或全部剥落，剥处见舌质。",
+        colloquial=["舌苔一块块掉", "有的地方没舌苔"],
+        l2=["舌苔剥落", "剥苔"],
+        cap=0.0,
+        cap_basis="当前 15 标签模型无此项；百度集有 160 张（文件名括注）。",
+    ),
+    dict(
+        id="L1-T020", name="苔滑", axis="舌象", category="苔质",
+        definition="舌面津液过多，望之湿滑。",
+        colloquial=["舌头水滑", "舌面湿漉漉"],
+        l2=["舌苔白滑"],
+        cap=0.0,
+        cap_basis="当前模型无此项；百度集仅 4 张标「苔润」，不足。",
+    ),
+    dict(
+        id="L1-T021", name="苔燥", axis="舌象", category="苔质",
+        definition="舌面津液不足，望之干燥。",
+        colloquial=["舌头干", "舌面发干"],
+        l2=["舌干燥", "舌黄糙腻而燥"],
+        cap=0.0,
+        cap_basis="当前模型无此项；百度集仅 2 张标「苔燥」。",
+    ),
+    dict(
+        id="L1-T022", name="地图舌", axis="舌象", category="苔质",
+        definition="舌苔不规则剥落，边缘突起，状如地图。",
+        colloquial=["舌头像地图"],
+        l2=["地图舌"],
+        cap=1.0,
+        cap_basis="模型有独立标签「地图舌苔」64 张，但为单标签批，跨批次不可比。",
+    ),
+
+    # ---------------- 脉象 ----------------
+    dict(
+        id="L1-P001", name="脉弦", axis="脉象", category="脉形",
+        definition="脉端直以长，如按琴弦。",
+        colloquial=["脉弦"],
+        l2=["脉弦"],
+        cap=1.0, cap_basis="脉判据为单脉，可由脉象仪映射；具体 cap 待脉象模块评估后由 derive_caps 覆写。",
+    ),
+    dict(
+        id="L1-P002", name="脉细", axis="脉象", category="脉形",
+        definition="脉细如线，应指明显。",
+        colloquial=["脉细"],
+        l2=["脉细"],
+        cap=1.0, cap_basis="同上，待脉象模块评估确认。",
+    ),
+    dict(
+        id="L1-P003", name="脉滑", axis="脉象", category="脉形",
+        definition="脉往来流利，应指圆滑。",
+        colloquial=["脉滑"],
+        l2=["脉滑"],
+        cap=1.0, cap_basis="同上，待脉象模块评估确认。",
+    ),
+    dict(
+        id="L1-P004", name="脉弱", axis="脉象", category="脉势",
+        definition="脉来无力，按之柔细而沉。",
+        colloquial=["脉弱"],
+        l2=["脉弱", "脉虚"],
+        cap=1.0, cap_basis="同上，待脉象模块评估确认。",
+    ),
+]
+
+
+def load_l2_index() -> dict[str, dict]:
+    """name/alias -> {id, name, prefix}。同名冲突时以规范名优先。"""
+    raw = json.loads(SYMPTOMS_L2.read_text(encoding="utf-8"))
+    by_name: dict[str, dict] = {}
+    by_alias: dict[str, dict] = {}
+    for cat in raw:
+        for item in cat["value"]:
+            rec = {"id": item["id"], "name": item["name"], "prefix": cat["prefix"]}
+            by_name.setdefault(item["name"], rec)
+            for alias in item["aliases"]:
+                by_alias.setdefault(alias, rec)
+    merged: dict[str, dict] = {}
+    merged.update(by_alias)
+    merged.update(by_name)  # 规范名覆盖别名
+    return merged
+
+
+def build() -> tuple[list[dict], list[str]]:
+    index = load_l2_index()
+    out: list[dict] = []
+    warnings: list[str] = []
+
+    for spec in L1:
+        resolved: list[dict] = []
+        seen: set[int] = set()
+        for term in spec.get("l2", []):
+            rec = index.get(term)
+            if rec is None:
+                warnings.append(f"{spec['id']} {spec['name']}: L2 未收录 '{term}'（仅作检索扩展词）")
+                continue
+            if rec["id"] in seen:
+                continue
+            seen.add(rec["id"])
+            resolved.append({"id": rec["id"], "name": rec["name"], "term": term})
+
+        # 显式拒绝表：术语虽在 L2 中有条目，但解析出的概念与 L1 不等价
+        rejected_terms = set(spec.get("l2_reject", []))
+        keep = [r for r in resolved if r["term"] not in rejected_terms]
+        rejected = [r for r in resolved if r["term"] in rejected_terms]
+        renamed = [
+            {"term": r["term"], "l2_name": r["name"], "l2_id": r["id"]}
+            for r in keep if r["term"] != r["name"]
+        ]
+
+        entry = {
+            "id": spec["id"],
+            "name": spec["name"],
+            "axis": spec["axis"],
+            "category": spec["category"],
+            "definition": spec["definition"],
+            "colloquial": spec["colloquial"],
+            "l2_expansions": spec["l2"],
+            "l2_ids": [r["id"] for r in keep],
+            "l2_matches": keep,
+        }
+        if renamed:
+            entry["l2_renamed"] = renamed
+        if rejected:
+            entry["l2_rejected"] = [
+                {"id": r["id"], "name": r["name"], "term": r["term"]} for r in rejected
+            ]
+        if spec.get("l2_conflict"):
+            entry["l2_conflict"] = spec["l2_conflict"]
+        if spec.get("note"):
+            entry["note"] = spec["note"]
+        if spec.get("sub_labels"):
+            entry["sub_labels"] = spec["sub_labels"]
+        if spec["axis"] == "舌象":
+            entry["recognition_cap"] = spec["cap"]
+            entry["cap_basis"] = spec["cap_basis"]
+        if spec["axis"] == "脉象":
+            entry["recognition_cap"] = spec["cap"]
+            entry["cap_basis"] = spec["cap_basis"]
+
+        out.append(entry)
+
+    return out, warnings
+
+
+def main() -> None:
+    symptoms, warnings = build()
+    payload = {
+        "version": "0.1.0",
+        "generated_by": "etl/build_l1.py",
+        "scope": "功能性消化不良（FD）5 个证型的全部判据项 + 舌象模型全量标签",
+        "sources": [
+            "《国际中医临床实践指南 功能性消化不良》WFCMS，5.2/6/8 章",
+            "GB/T 40665.1-2021《中医四诊操作规范 第1部分：望诊》5.2.13",
+            "data/symptoms.json（L2 古籍表述层，5,007 条，仅作检索扩展）",
+        ],
+        "axis_legend": {
+            "问诊": "患者自述或点选",
+            "舌象": "舌象模型输出，含 recognition_cap",
+            "脉象": "脉象仪输出，含 recognition_cap",
+        },
+        "recognition_cap_legend": {
+            "1.0": "当前模型可稳定识别",
+            "0.5": "弱可及（派生标签或适用条件受限）",
+            "0.0": "当前模型不可识别",
+        },
+        "notes": [
+            "recognition_cap 由 etl/derive_caps.py 依模型评估结果覆写，勿手工长期维护。",
+            "l2_ids 只收录语义等价的 L2 项；错配项记入 l2_rejected 或 l2_conflict。",
+            "l2_expansions 含未在 L2 中出现的词，仅用于 BM25 查询扩展。",
+        ],
+        "counts": {
+            "total": len(symptoms),
+            "问诊": sum(1 for s in symptoms if s["axis"] == "问诊"),
+            "舌象": sum(1 for s in symptoms if s["axis"] == "舌象"),
+            "脉象": sum(1 for s in symptoms if s["axis"] == "脉象"),
+        },
+        "symptoms": symptoms,
+    }
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    print(f"写入 {OUT.relative_to(ROOT)}")
+    print(f"  L1 症状 {len(symptoms)} 条：{payload['counts']}")
+    if warnings:
+        print(f"  警告 {len(warnings)} 条：")
+        for w in warnings:
+            print("   -", w)
+
+
+if __name__ == "__main__":
+    main()
