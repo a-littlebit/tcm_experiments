@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 from .compose import compose
+from .rewrite import make_rewriter
 from .diagnose import detect_composite, diagnose
 from .models import (
     AblationConfig,
@@ -86,12 +87,20 @@ def run(
     kb: Knowledge | None = None,
     corpus: Corpus | None = None,
     ablation: AblationConfig | None = None,
+    use_llm: bool = False,
+    llm_cfg=None,
+    rewrite_targets: tuple[str, ...] = ("patient",),
 ) -> DiagnosisResult:
     kb = kb or _resources()[0]
     corpus = corpus or _resources()[1]
     profile = profile or PatientProfile()
     ablation = ablation or AblationConfig()
     result = DiagnosisResult()
+    rewriter = make_rewriter(kb, llm_cfg) if use_llm else None
+    if use_llm:
+        result.trace.append(
+            f"已启用 LLM 改写（目标：{'、'.join(rewrite_targets)}；循证段落固定）"
+        )
 
     # 1. 红旗症状 —— 优先级高于一切
     alerts, interrupt = check_red_flags(text or "", kb, profile)
@@ -99,7 +108,7 @@ def run(
     if interrupt:
         result.halted = True
         result.trace.append("命中红旗症状，流程中断，不进入辨证与选方")
-        result.advice = compose(result, kb)
+        result.advice = compose(result, kb, rewriter=rewriter, rewrite_targets=rewrite_targets)
         return result
 
     # 2. 归一
@@ -112,7 +121,7 @@ def run(
 
     if not hits:
         result.trace.append("无可用症状，返回空结果")
-        result.advice = compose(result, kb)
+        result.advice = compose(result, kb, rewriter=rewriter, rewrite_targets=rewrite_targets)
         return result
 
     # 3. 辨证
@@ -124,7 +133,7 @@ def run(
     top = result.top
     if top is None:
         result.trace.append("5 个证型均不满足判据，不出方")
-        result.advice = compose(result, kb)
+        result.advice = compose(result, kb, rewriter=rewriter, rewrite_targets=rewrite_targets)
         return result
 
     composites = detect_composite(candidates)
@@ -173,5 +182,7 @@ def run(
             result.trace.append("古籍语料不可用（未构建 .cache/corpus.jsonl）")
 
     # 6. 生成
-    result.advice = compose(result, kb)
+    result.advice = compose(result, kb, rewriter=rewriter, rewrite_targets=rewrite_targets)
+    if result.advice.degraded:
+        result.trace.extend(result.advice.degraded)
     return result

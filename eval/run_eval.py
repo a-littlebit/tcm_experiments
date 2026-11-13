@@ -54,7 +54,7 @@ def load_cases() -> list[dict]:
     return out
 
 
-def eval_case(case: dict, ablation: AblationConfig) -> dict:
+def eval_case(case: dict, ablation: AblationConfig, use_llm: bool = False) -> dict:
     profile_raw = case.get("profile") or {}
     profile = PatientProfile(
         pregnant=bool(profile_raw.get("pregnant")),
@@ -69,6 +69,7 @@ def eval_case(case: dict, ablation: AblationConfig) -> dict:
         modality=case.get("modality") or None,
         profile=profile,
         ablation=ablation,
+        use_llm=use_llm,
     )
 
     expected = case.get("expected") or {}
@@ -99,6 +100,9 @@ def eval_case(case: dict, ablation: AblationConfig) -> dict:
     checks["advice"] = bool(
         result.advice and result.advice.patient_text and result.advice.clinician_text
     )
+    if use_llm:
+        # 改写采用率：未被打回模板即视为采用（守卫拦截会记入 degraded）
+        checks["llm_adopted"] = not (result.advice.degraded if result.advice else ["无结果"])
     if expected.get("syndrome"):
         checks["ancient_cov"] = any(
             r.formula.source_kind == "ancient" for r in result.recommendations
@@ -128,6 +132,7 @@ def eval_case(case: dict, ablation: AblationConfig) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--verbose", action="store_true", help="打印失败明细")
+    ap.add_argument("--llm", action="store_true", help="启用真实 LLM 改写（消耗 token）")
     args = ap.parse_args()
 
     cases = load_cases()
@@ -137,7 +142,7 @@ def main() -> int:
     summary: list[dict] = []
 
     for label, cfg in CONFIGS:
-        rows = [eval_case(c, cfg) for c in cases]
+        rows = [eval_case(c, cfg, use_llm=args.llm) for c in cases]
         all_results[label] = rows
 
         agg: dict[str, tuple[int, int]] = {}
@@ -190,11 +195,12 @@ def main() -> int:
         summary.append(entry)
 
     order = ["top1", "top3", "tier", "formula", "paired", "ancient_cov",
-             "halted", "halted_no_formula", "downgrade", "advice"]
+             "halted", "halted_no_formula", "downgrade", "advice", "llm_adopted"]
     names = {"top1": "证型Top-1", "top3": "证型Top-3", "tier": "档位一致",
              "formula": "方剂命中@3", "paired": "配对判别", "halted": "红旗召回",
              "halted_no_formula": "红旗不出方", "downgrade": "降级召回",
-             "advice": "文案完整", "ancient_cov": "古籍佐证覆盖"}
+             "advice": "文案完整", "ancient_cov": "古籍佐证覆盖",
+             "llm_adopted": "改写采用"}
 
     header = (f"{'配置':<22}" + "".join(f"{names[k]:>12}" for k in order)
               + f"{'裕度均值':>10}")
@@ -283,6 +289,13 @@ def main() -> int:
         lines.append(f"  - 首推：{row['top']}")
         lines.append(f"  - 排序：{row['ranked']}")
     REPORT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    if args.llm:
+        from agent.llm import usage_summary
+
+        u = usage_summary()
+        print(f"\nLLM 用量：{u['calls']} 次调用，{u['total_tokens']} token"
+              f"（prompt {u['prompt_tokens']} / completion {u['completion_tokens']}）")
 
     print(f"\n报告已写入 {REPORT_MD.relative_to(ROOT)} 与 {REPORT_JSON.relative_to(ROOT)}")
     return 0

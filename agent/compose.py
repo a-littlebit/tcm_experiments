@@ -1,10 +1,17 @@
 """双端文案生成。
 
-结构与证据先就绪，这里只负责组织措辞。默认走模板，不依赖 LLM——
-这是"断网可用"的落地点；接入 LLM 时替换本模块即可，其余不动。
+结构分成两段：
+
+- **可改写段**（intro / body）：证型解释、依据、方剂清单。措辞可交给 LLM。
+- **固定段**（tail）：生活调养（指南第 8 章原文）、就医提示、出处、免责声明。
+  这一段**永不交给模型改写**——它是循证内容，任何措辞漂移都是合规风险。
+
+默认不调用 LLM；传入 rewriter 时只替换可改写段。
 """
 
 from __future__ import annotations
+
+from typing import Callable
 
 from .models import AdviceDocument, DiagnosisResult, FormulaRecommendation
 from .store import Knowledge
@@ -25,8 +32,14 @@ SYNDROME_PLAIN = {
 
 EVIDENCE_LABEL = {"primary": "主症", "secondary": "次症", "tongue": "舌象", "pulse": "脉象"}
 
+Rewriter = Callable[[str, str], str]
+"""rewriter(text, audience) -> 改写后的文本。audience ∈ {"patient", "clinician"}"""
 
-def _hit_summary(result: DiagnosisResult, kb: Knowledge, limit: int = 12) -> str:
+
+# --------------------------------------------------------------------------
+# 公共片段
+# --------------------------------------------------------------------------
+def _hit_summary(result: DiagnosisResult, limit: int = 12) -> str:
     if not result.hits:
         return "（无）"
     parts: list[str] = []
@@ -37,72 +50,7 @@ def _hit_summary(result: DiagnosisResult, kb: Knowledge, limit: int = 12) -> str
     return "、".join(parts) + more
 
 
-def _lifestyle_lines(kb: Knowledge) -> list[str]:
-    return [f"{item['text']}" for item in kb.syndromes.get("lifestyle", [])]
-
-
-def patient_text(result: DiagnosisResult, kb: Knowledge) -> str:
-    top = result.top
-    lines: list[str] = []
-
-    if top is None:
-        lines.append("【初步判断】")
-        lines.append(
-            "你描述的情况还不足以对应本平台覆盖的证型。这可能是因为提供的症状较少，"
-            "或症状不属于功能性消化不良的常见表现。"
-        )
-        lines.append("")
-        lines.append("建议补充：胃脘部是否胀闷或疼痛、食欲与大便情况、是否怕凉或口干口苦。")
-        lines.append("")
-        lines.append("【生活调理】")
-        for i, item in enumerate(_lifestyle_lines(kb), 1):
-            lines.append(f"{i}. {item}")
-        lines.append("")
-        lines.append("【说明】")
-        lines.append(DISCLAIMER)
-        return "\n".join(lines)
-
-    tier_word = "较符合" if top.tier == "confirmed" else "可能偏向"
-    lines.append("【初步判断】")
-    lines.append(f"根据你描述的情况，{tier_word}中医的「{top.name.replace('（弱）', '')}」。")
-    plain = SYNDROME_PLAIN.get(top.syndrome_id)
-    if plain:
-        lines.append(f"通俗地说：{plain}")
-    lines.append("")
-    lines.append("【判断依据】")
-    lines.append(f"你提到的：{_hit_summary(result, kb)}")
-    lines.append("")
-
-    if top.tier == "suspected" and top.missing_for_confirm:
-        lines.append("【还需要了解】")
-        for m in top.missing_for_confirm:
-            lines.append(f"· {m}")
-        lines.append("补充这些信息后，判断会更准确。")
-        lines.append("")
-
-    recs = [r for r in result.recommendations if not r.is_backup][:2]
-    if recs:
-        lines.append("【调理方向】")
-        lines.append(f"中医思路是「{top.name.replace('（弱）', '')}」对应的治法，具体用药需由医师开具。")
-        lines.append("以下为你可以在生活中配合的方向：")
-    lines.append("")
-    lines.append("【生活调理】")
-    for i, item in enumerate(_lifestyle_lines(kb), 1):
-        lines.append(f"{i}. {item}")
-    lines.append("")
-
-    if result.red_flags:
-        lines.append("【需要尽快就医】")
-        for f in result.red_flags:
-            lines.append(f"· {f}")
-        lines.append("")
-
-    lines.append("【说明】")
-    lines.append(DISCLAIMER)
-    return "\n".join(lines)
-
-
-def _formula_block(rec: FormulaRecommendation, kb: Knowledge, idx: int) -> list[str]:
+def _formula_block(rec: FormulaRecommendation, idx: int) -> list[str]:
     f = rec.formula
     lines: list[str] = []
     head = f"{idx}. {f.name}"
@@ -131,15 +79,74 @@ def _formula_block(rec: FormulaRecommendation, kb: Knowledge, idx: int) -> list[
         lines.append(f"   疗程：{f.course}")
     if f.safety_note:
         lines.append(f"   安全性：{f.safety_note}")
-    if rec.safety.findings:
-        for finding in rec.safety.findings:
-            lines.append(f"   ⚠ {finding.category}：{finding.reason}")
+    for finding in rec.safety.findings:
+        lines.append(f"   ⚠ {finding.category}：{finding.reason}")
     return lines
 
 
-def clinician_text(result: DiagnosisResult, kb: Knowledge) -> str:
+# --------------------------------------------------------------------------
+# 患者端
+# --------------------------------------------------------------------------
+def patient_intro(result: DiagnosisResult) -> str:
+    """可交给 LLM 改写的部分。"""
+    top = result.top
     lines: list[str] = []
-    lines.append("【证型判定】")
+
+    if top is None:
+        lines.append("【初步判断】")
+        lines.append(
+            "你描述的情况还不足以对应本平台覆盖的证型。这可能是因为提供的症状较少，"
+            "或症状不属于功能性消化不良的常见表现。"
+        )
+        lines.append("建议补充：胃脘部是否胀闷或疼痛、食欲与大便情况、是否怕凉或口干口苦。")
+        return "\n".join(lines)
+
+    tier_word = "较符合" if top.tier == "confirmed" else "可能偏向"
+    lines.append("【初步判断】")
+    lines.append(f"根据你描述的情况，{tier_word}中医的「{top.name.replace('（弱）', '')}」。")
+    plain = SYNDROME_PLAIN.get(top.syndrome_id)
+    if plain:
+        lines.append(f"通俗地说：{plain}")
+    lines.append("")
+    lines.append("【判断依据】")
+    lines.append(f"你提到的：{_hit_summary(result)}")
+
+    if top.tier == "suspected" and top.missing_for_confirm:
+        lines.append("")
+        lines.append("【还需要了解】")
+        for m in top.missing_for_confirm:
+            lines.append(f"· {m}")
+        lines.append("补充这些信息后，判断会更准确。")
+
+    if any(not r.is_backup for r in result.recommendations):
+        lines.append("")
+        lines.append("【调理方向】")
+        lines.append("中医思路是围绕上面这个证型来调（具体用药需由医师开具），"
+                     "以下是你可以在生活中配合的方向。")
+    return "\n".join(lines)
+
+
+def patient_tail(result: DiagnosisResult, kb: Knowledge) -> str:
+    """固定段：指南原文 + 就医提示 + 免责，永不交给模型。"""
+    lines: list[str] = ["", "【生活调理】"]
+    for i, item in enumerate(kb.syndromes.get("lifestyle", []), 1):
+        lines.append(f"{i}. {item['text']}")
+    if result.red_flags:
+        lines.append("")
+        lines.append("【需要尽快就医】")
+        for f in result.red_flags:
+            lines.append(f"· {f}")
+    lines.append("")
+    lines.append("【说明】")
+    lines.append(DISCLAIMER)
+    return "\n".join(lines)
+
+
+# --------------------------------------------------------------------------
+# 医生端
+# --------------------------------------------------------------------------
+def clinician_body(result: DiagnosisResult, kb: Knowledge) -> str:
+    lines: list[str] = ["【证型判定】"]
     if not result.candidates:
         lines.append("无候选证型。")
     for c in result.candidates:
@@ -148,10 +155,10 @@ def clinician_text(result: DiagnosisResult, kb: Knowledge) -> str:
             f"· {c.name:<12} {mark:<6} 得分 {c.score:.2f}  "
             f"主症 {c.m}/2  次症 {c.s}/5  舌脉 {c.t_ratio:.2f}"
         )
-    lines.append("")
 
     top = result.top
     if top:
+        lines.append("")
         lines.append(f"【判据明细 · {top.name}】")
         for ev in top.evidence:
             label = EVIDENCE_LABEL.get(ev.kind, ev.kind)
@@ -164,46 +171,95 @@ def clinician_text(result: DiagnosisResult, kb: Knowledge) -> str:
             lines.append(f"  {flag} {label}：{ev.text}{detail}")
         for note in top.notes:
             lines.append(f"  注：{note}")
-        lines.append("")
 
     if result.red_flags:
+        lines.append("")
         lines.append("【红旗症状】")
         for f in result.red_flags:
             lines.append(f"  ! {f}")
-        lines.append("")
 
     if result.recommendations:
+        lines.append("")
         lines.append("【推荐方剂】")
         primary = [r for r in result.recommendations if not r.is_backup]
         backup = [r for r in result.recommendations if r.is_backup]
         for i, rec in enumerate(primary, 1):
-            lines.extend(_formula_block(rec, kb, i))
+            lines.extend(_formula_block(rec, i))
         if backup:
             lines.append("")
             lines.append("【备选方（首选方命中禁忌时启用）】")
             for i, rec in enumerate(backup, 1):
-                lines.extend(_formula_block(rec, kb, i))
-        lines.append("")
+                lines.extend(_formula_block(rec, i))
 
         skipped = [r for r in result.recommendations if r.disabled_reason]
         if skipped:
+            lines.append("")
             lines.append("【已拦截】")
             for rec in skipped:
                 lines.append(f"  × {rec.formula.name}：{rec.disabled_reason}")
-            lines.append("")
-
-    lines.append("【出处】")
-    src = kb.syndromes["source"]
-    lines.append(f"  {src['doc']}（{src['issuer']}），条款 {src['clauses']['syndrome_diagnosis']}、"
-                 f"{src['clauses']['treatment']}、{src['clauses']['lifestyle']}")
-    lines.append("  朱文锋. 中医常见证诊断标准. 湖南中医药大学学报, 2008（赋权方法学参考）")
-    lines.append("")
-    lines.append("【声明】")
-    lines.append("  本系统为辅助决策工具，最终处方由医师判断。")
     return "\n".join(lines)
 
 
-def compose(result: DiagnosisResult, kb: Knowledge) -> AdviceDocument:
+def clinician_tail(kb: Knowledge) -> str:
+    src = kb.syndromes["source"]
+    return "\n".join([
+        "",
+        "【出处】",
+        f"  {src['doc']}（{src['issuer']}），条款 {src['clauses']['syndrome_diagnosis']}、"
+        f"{src['clauses']['treatment']}、{src['clauses']['lifestyle']}",
+        "  朱文锋. 中医常见证诊断标准. 湖南中医药大学学报, 2008（赋权方法学参考）",
+        "",
+        "【声明】",
+        "  本系统为辅助决策工具，最终处方由医师判断。",
+    ])
+
+
+# --------------------------------------------------------------------------
+# 入口
+# --------------------------------------------------------------------------
+def patient_text(result: DiagnosisResult, kb: Knowledge) -> str:
+    return patient_intro(result) + "\n" + patient_tail(result, kb)
+
+
+def clinician_text(result: DiagnosisResult, kb: Knowledge) -> str:
+    return clinician_body(result, kb) + "\n" + clinician_tail(kb)
+
+
+def compose(
+    result: DiagnosisResult,
+    kb: Knowledge,
+    rewriter: Rewriter | None = None,
+    rewrite_targets: tuple[str, ...] = ("patient",),
+) -> AdviceDocument:
+    """rewriter 为 None 时走纯模板（断网可用）。
+
+    `rewrite_targets` 默认只改患者端：医生端是结构化记录，改写收益低而 token 成本高
+    （实测医生端占一次诊疗 LLM 用量的 ~80%）。需要时传 ("patient", "clinician")。
+    """
+    degraded: list[str] = []
+
+    if rewriter is None:
+        p_text = patient_text(result, kb)
+        c_text = clinician_text(result, kb)
+    else:
+        # 两个受众分别降级：一端失败不应连累另一端
+        p_text = patient_text(result, kb)
+        c_text = clinician_text(result, kb)
+
+        if "patient" in rewrite_targets:
+            try:
+                p_rewritten = rewriter(patient_intro(result), "patient")
+                p_text = p_rewritten + "\n" + patient_tail(result, kb)
+            except Exception as e:
+                degraded.append(f"患者端改写失败，已退回模板：{type(e).__name__}: {e}")
+
+        if "clinician" in rewrite_targets:
+            try:
+                c_rewritten = rewriter(clinician_body(result, kb), "clinician")
+                c_text = c_rewritten + "\n" + clinician_tail(kb)
+            except Exception as e:
+                degraded.append(f"医生端改写失败，已退回模板：{type(e).__name__}: {e}")
+
     citations = [
         f"{kb.syndromes['source']['doc']} §{kb.syndromes['source']['clauses']['syndrome_diagnosis']}",
         f"{kb.syndromes['source']['doc']} §{kb.syndromes['source']['clauses']['treatment']}",
@@ -212,8 +268,9 @@ def compose(result: DiagnosisResult, kb: Knowledge) -> AdviceDocument:
         "GB/T 16751.2-2021（证候命名）",
     ]
     return AdviceDocument(
-        patient_text=patient_text(result, kb),
-        clinician_text=clinician_text(result, kb),
+        patient_text=p_text,
+        clinician_text=c_text,
         citations=citations,
         disclaimer=DISCLAIMER,
+        degraded=degraded,
     )

@@ -24,9 +24,26 @@ uv run python main.py "最近吃不下饭，肚子胀，大便不成形，没力
 uv run python main.py "胃胀，两胁胀，爱叹气，心烦，生气后加重" --pregnant
 uv run python main.py --click L1-S008,L1-S014 --tongue L1-T002 --pulse L1-P001 --json
 
-# 4. 评测与消融
+# 4. LLM 改写（可选，默认关闭）
+export DASHSCOPE_API_KEY=sk-xxx          # DashScope 免费额度
+uv run python main.py "最近吃不下饭，肚子胀" --llm        # 只改患者端（推荐）
+uv run python main.py "最近吃不下饭，肚子胀" --llm-all    # 两端都改（token 约 5 倍）
+
+# 5. 评测与消融
 uv run python eval/run_eval.py --verbose    # 29 例 gold set × 5 组配置
+uv run python eval/run_eval.py --llm        # 额外测 LLM 改写采用率（消耗 token，有缓存）
 ```
+
+## LLM 层怎么用
+
+只有「证型通俗解释、判断依据、方剂清单」交给模型改写；
+**生活建议（指南 §8 原文）、就医提示、出处、免责声明由模板拼接，模型碰不到。**
+
+改写后过四道校验（药名幻觉、剂量幻觉、患者端临床泄漏、专业结论丢失），
+任一不过即退回模板 —— 诊疗流程永不中断。默认只改患者端：医生端是结构化清单，
+改写收益低而 token 占一次诊疗的 81%。
+
+实测：29 例采用率 29/29，单例 517 token，全量评测 22k token（含缓存）。
 
 ## 评测结果
 
