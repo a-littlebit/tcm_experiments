@@ -19,7 +19,15 @@ NEGATIONS = ("不", "无", "未", "没", "非", "否认")
 
 
 def _negated(text: str, start: int) -> bool:
+    """否定词只在同一分句内有效。
+
+    「排便不爽，总想拉拉不出」里前一个分句的「不」不应否定后一分句，
+    否则整个命中会被误丢。因此遇到标点就截断窗口。
+    """
     window = text[max(0, start - 3):start]
+    for sep in ("，", ",", "。", "；", ";", "、"):
+        if sep in window:
+            window = window.rsplit(sep, 1)[1]
     return any(n in window for n in NEGATIONS)
 
 

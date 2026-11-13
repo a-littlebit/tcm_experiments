@@ -144,6 +144,18 @@ class TestNormalize(unittest.TestCase):
         self.assertNotIn("L1-S014", {h.atom_id for h in hits_})
         self.assertIn("L1-S002", {h.atom_id for h in hits_})
 
+    def test_negation_does_not_cross_clause(self):
+        """否定词不应跨分句生效。
+
+        「排便不爽，总想拉拉不出」中「不爽」的「不」属于前一分句，
+        不应把后一分句的「总想拉拉不出」（肛门下坠）判成否定。
+        """
+        from agent.normalize import from_text
+
+        names = {h.atom_id for h in from_text("排便不爽，总想拉拉不出", KB)}
+        self.assertIn("L1-S059", names)
+        self.assertIn("L1-S054", names)
+
     def test_composite_tongue_expands(self):
         """「苔黄厚腻」应展开为 苔黄 + 苔厚 + 苔腻。"""
         from agent.normalize import from_text
@@ -436,12 +448,18 @@ class TestScopeDeclaration(unittest.TestCase):
         self.assertEqual(scope["source_count"], len(scope["sources"]))
 
     def test_scope_states_exclusions(self):
-        """必须显式列出不覆盖的病种，避免被表述成「脾胃专病平台」。"""
+        """必须显式列出未覆盖的病种，避免被表述成「脾胃专病全覆盖」。
+
+        泄泻、便秘已随 IBS 2024 纳入，未覆盖病种随之减少为 5 个。
+        这个列表随扩展变化，但「必须逐一写清」的纪律不变。
+        """
         scope = KB.syndromes["scope"]
         self.assertTrue(scope["excluded"])
         blob = scope["not_a"] + " ".join(scope["excluded"])
-        for disease in ("泄泻", "便秘", "呕吐", "呃逆", "噎膈", "腹痛", "痢疾"):
+        for disease in ("呕吐", "呃逆", "噎膈", "腹痛", "痢疾"):
             self.assertIn(disease, blob, f"范围声明未提及未覆盖病种：{disease}")
+        for covered in ("功能性消化不良", "慢性胃炎", "胃食管反流", "肠易激"):
+            self.assertIn(covered, " ".join(scope["diseases"]) + scope["statement"])
 
     def test_scope_cli_prints(self):
         from main import main

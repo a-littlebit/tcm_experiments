@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.6.0",
   "generated_by": "手写（逐字摘自指南，未改写）",
   "scope_note": "首期严格锁定功能性消化不良。5 个证型、判据、治法、推荐方、加减、剂量、疗程全部出自单一份指南，每条均可回溯到条款号。",
   "methodology_refs": [
@@ -79,6 +79,45 @@
             }
           ],
           "src": "WFCMS-FD"
+        },
+        {
+          "no": 3,
+          "text": "腹痛伴排便，腹泻便秘交作",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S050"
+            },
+            {
+              "atom": "L1-S055"
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "text": "便前腹痛，便后减轻",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S050"
+            },
+            {
+              "atom": "L1-S057"
+            }
+          ]
+        },
+        {
+          "no": 5,
+          "text": "腹胀或肠鸣",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S068"
+            },
+            {
+              "atom": "L1-S024"
+            }
+          ]
         }
       ],
       "secondary": [
@@ -131,6 +170,39 @@
             }
           ],
           "src": "WFCMS-FD"
+        },
+        {
+          "no": 6,
+          "text": "口苦或口臭",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S017"
+            },
+            {
+              "atom": "L1-S027"
+            }
+          ]
+        },
+        {
+          "no": 7,
+          "text": "肛门下坠",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S054"
+            }
+          ]
+        },
+        {
+          "no": 8,
+          "text": "排便不爽",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S059"
+            }
+          ]
         }
       ],
       "tongue": {
@@ -218,12 +290,72 @@
           "safety_note": "指南载：推荐意见的安全性证据尚不充分，工作组专家讨论后认为总体安全性良好，临床使用时需注意观察。",
           "enabled": true,
           "src": "WFCMS-FD"
+        },
+        {
+          "name": "乌梅丸",
+          "type": "汤剂",
+          "src": "IBS-2024",
+          "composition": [
+            "乌梅",
+            "细辛",
+            "干姜",
+            "黄连",
+            "当归",
+            "炮附片",
+            "花椒",
+            "桂枝",
+            "党参",
+            "黄柏"
+          ],
+          "composition_dose": "乌梅6~12g，细辛3g，干姜6~9g，黄连3g，当归9~12g，炮附片6~9g(先煎)，花椒3~6g，桂枝6~9g，党参15~18g，黄柏6~9g",
+          "modifications": [
+            {
+              "when": "口苦",
+              "when_atoms": [
+                "L1-S017"
+              ],
+              "add": [
+                "龙胆",
+                "栀子"
+              ]
+            },
+            {
+              "when": "便溏",
+              "when_atoms": [
+                "L1-S014"
+              ],
+              "add": [
+                "白扁豆",
+                "苍术"
+              ]
+            },
+            {
+              "when": "排便困难、腹胀",
+              "when_atoms": [
+                "L1-S049",
+                "L1-S068"
+              ],
+              "add": [
+                "木香",
+                "枳实"
+              ]
+            }
+          ],
+          "patent_medicines": [
+            "乌梅丸"
+          ],
+          "enabled": true,
+          "data_status": "complete"
         }
       ],
       "diseases": [
         {
           "name": "功能性消化不良（FD）",
           "doc": "WFCMS-FD"
+        },
+        {
+          "name": "肠易激综合征",
+          "doc": "IBS-2024"
         }
       ],
       "sources": [
@@ -231,7 +363,15 @@
           "doc": "WFCMS-FD",
           "syndrome_clause": "5.2.1",
           "treatment_clause": "6.1"
+        },
+        {
+          "doc": "IBS-2024",
+          "syndrome_clause": "3.3",
+          "treatment_clause": "4.2.3"
         }
+      ],
+      "fold_in_notes": [
+        "并入 IBS-2024 §3.3 寒热错杂证（IBS-M，病位在肠）。新增主症 3 项、次症 3 项、方剂 1 首。注意：本证与 FD 的中焦寒热错杂表现不同，判据取并集后主症较多，临床需结合病位（胃脘 vs 肠）判断。"
       ]
     },
     {
@@ -700,6 +840,10 @@
         {
           "name": "慢性胃炎",
           "doc": "CG-2023"
+        },
+        {
+          "name": "消化性溃疡",
+          "doc": "PU-2017"
         }
       ],
       "sources": [
@@ -712,9 +856,17 @@
           "doc": "CG-2023",
           "syndrome_clause": "1.1.1",
           "treatment_clause": "2.1.1"
+        },
+        {
+          "doc": "PU-2017",
+          "syndrome_clause": "3.1",
+          "treatment_clause": "4.3.1"
         }
       ],
-      "fold_in_note": "并入 CG-01 肝胃气滞证。其主症「胃脘胀满或胀痛、胁肋部胀满不适或疼痛」与本节逐字同义，次症「情志诱发加重、嗳气频作」为本节 4 项次症的子集，故判据不新增。"
+      "fold_in_note": "并入 CG-01 肝胃气滞证。其主症「胃脘胀满或胀痛、胁肋部胀满不适或疼痛」与本节逐字同义，次症「情志诱发加重、嗳气频作」为本节 4 项次症的子集，故判据不新增。",
+      "fold_in_notes": [
+        "登记 PU-2017「肝胃不和证」为适用病种之一。该共识判据规则为「主症必备+次症≥2」，与本项目通用的「主症≥2+次症≥2」不同，故未合并其判据项，仅登记出处与方药。"
+      ]
     },
     {
       "id": "S-04",
@@ -1046,6 +1198,10 @@
         {
           "name": "慢性胃炎",
           "doc": "CG-2023"
+        },
+        {
+          "name": "消化性溃疡",
+          "doc": "PU-2017"
         }
       ],
       "sources": [
@@ -1058,9 +1214,17 @@
           "doc": "CG-2023",
           "syndrome_clause": "1.2",
           "treatment_clause": "2.2"
+        },
+        {
+          "doc": "PU-2017",
+          "syndrome_clause": "3.3",
+          "treatment_clause": "4.3.3"
         }
       ],
-      "fold_in_note": "并入 CG-03 脾胃湿热证。主症由 2 项扩为 4 项（新增身体困重、大便黏滞或溏滞），次症由 4 项扩为 6 项（新增口臭、精神困倦）。CG 的「食少纳呆」并入现有「纳呆」，「口苦」已在本证主症②，故不重复计项。舌象保留更严的「苔黄厚腻」（CG 作「苔黄腻」）。"
+      "fold_in_note": "并入 CG-03 脾胃湿热证。主症由 2 项扩为 4 项（新增身体困重、大便黏滞或溏滞），次症由 4 项扩为 6 项（新增口臭、精神困倦）。CG 的「食少纳呆」并入现有「纳呆」，「口苦」已在本证主症②，故不重复计项。舌象保留更严的「苔黄厚腻」（CG 作「苔黄腻」）。",
+      "fold_in_notes": [
+        "登记 PU-2017「脾胃湿热证」为适用病种之一。该共识判据规则为「主症必备+次症≥2」，与本项目通用的「主症≥2+次症≥2」不同，故未合并其判据项，仅登记出处与方药。"
+      ]
     },
     {
       "id": "S-05",
@@ -1283,6 +1447,25 @@
           "enabled": false,
           "data_status": "incomplete",
           "data_note": "共识原文该条在“党参9~1”处被截断，组成中的剂量未取全。按本项目原则，剂量不全不入库，故 enabled=false。可先沿用 FD-05 的附子理中汤/四君子汤。"
+        },
+        {
+          "name": "黄芪建中汤",
+          "type": "汤剂",
+          "src": "PU-2017",
+          "composition": [
+            "黄芪",
+            "白芍",
+            "桂枝",
+            "炙甘草",
+            "生姜",
+            "饴糖",
+            "大枣"
+          ],
+          "composition_dose": "原共识未给单味剂量，需医师裁定",
+          "modifications": [],
+          "enabled": false,
+          "data_status": "incomplete",
+          "data_note": "PU-2017 未给单味剂量，按项目原则不启用；该证型已有其他文档提供的完整方剂。"
         }
       ],
       "diseases": [
@@ -1293,6 +1476,10 @@
         {
           "name": "慢性胃炎",
           "doc": "CG-2023"
+        },
+        {
+          "name": "消化性溃疡",
+          "doc": "PU-2017"
         }
       ],
       "sources": [
@@ -1305,9 +1492,17 @@
           "doc": "CG-2023",
           "syndrome_clause": "1.3.2",
           "treatment_clause": "2.3.2"
+        },
+        {
+          "doc": "PU-2017",
+          "syndrome_clause": "3.2",
+          "treatment_clause": "4.3.2"
         }
       ],
-      "fold_in_note": "并入 CG-05 脾胃虚寒证。次症新增「劳累或受凉后发作或加重」1 项；新增黄芪建中汤合理中汤，但该方剂量在原文被截断，enabled=false。"
+      "fold_in_note": "并入 CG-05 脾胃虚寒证。次症新增「劳累或受凉后发作或加重」1 项；新增黄芪建中汤合理中汤，但该方剂量在原文被截断，enabled=false。",
+      "fold_in_notes": [
+        "登记 PU-2017「脾胃虚弱(寒)证」为适用病种之一。该共识判据规则为「主症必备+次症≥2」，与本项目通用的「主症≥2+次症≥2」不同，故未合并其判据项，仅登记出处与方药。"
+      ]
     },
     {
       "id": "S-06",
@@ -1320,6 +1515,10 @@
         {
           "name": "胃食管反流病",
           "doc": "GERD-2023"
+        },
+        {
+          "name": "消化性溃疡",
+          "doc": "PU-2017"
         }
       ],
       "sources": [
@@ -1332,6 +1531,11 @@
           "doc": "GERD-2023",
           "syndrome_clause": "3.1",
           "treatment_clause": "4.2.1"
+        },
+        {
+          "doc": "PU-2017",
+          "syndrome_clause": "3.4",
+          "treatment_clause": "4.3.4"
         }
       ],
       "treatment_principle": "疏肝泄热和胃",
@@ -1599,6 +1803,27 @@
           ],
           "enabled": true,
           "data_status": "complete"
+        },
+        {
+          "name": "化肝煎合左金丸",
+          "type": "汤剂",
+          "src": "PU-2017",
+          "composition": [
+            "陈皮",
+            "青皮",
+            "牡丹皮",
+            "栀子",
+            "白芍",
+            "浙贝母",
+            "泽泻",
+            "黄连",
+            "吴茱萸"
+          ],
+          "composition_dose": "原共识未给单味剂量，需医师裁定",
+          "modifications": [],
+          "enabled": false,
+          "data_status": "incomplete",
+          "data_note": "PU-2017 未给单味剂量，按项目原则不启用；该证型已有其他文档提供的完整方剂。"
         }
       ],
       "patent_medicines": [
@@ -1608,7 +1833,8 @@
       ],
       "fold_in_notes": [
         "并入 GERD-2023 肝胃郁热证（S-06 肝胃郁热证（同名，本证以烧心、反酸为主症））。新增主症 2 项、次症 6 项、方剂 1 首。",
-        "去重：GERD-2023 的「易怒」已含在原有「心烦易怒」中，「胃脘灼痛」已是本证主症①，二者不再作为独立次症重复计项（11 → 9 项）。"
+        "去重：GERD-2023 的「易怒」已含在原有「心烦易怒」中，「胃脘灼痛」已是本证主症①，二者不再作为独立次症重复计项（11 → 9 项）。",
+        "登记 PU-2017「肝胃郁热证」为适用病种之一。该共识判据规则为「主症必备+次症≥2」，与本项目通用的「主症≥2+次症≥2」不同，故未合并其判据项，仅登记出处与方药。"
       ]
     },
     {
@@ -1811,6 +2037,10 @@
         {
           "name": "胃食管反流病",
           "doc": "GERD-2023"
+        },
+        {
+          "name": "消化性溃疡",
+          "doc": "PU-2017"
         }
       ],
       "sources": [
@@ -1828,6 +2058,11 @@
           "doc": "GERD-2023",
           "syndrome_clause": "3.7",
           "treatment_clause": "4.2.7"
+        },
+        {
+          "doc": "PU-2017",
+          "syndrome_clause": "3.5",
+          "treatment_clause": "4.3.5"
         }
       ],
       "treatment_principle": "养阴生津，益胃和中",
@@ -2021,7 +2256,8 @@
         "阴虚胃痛颗粒(胶囊)"
       ],
       "fold_in_notes": [
-        "并入 GERD-2023 胃阴不足证（S-08 胃阴不足证（同名，本证主症为烧心、饥不欲食））。新增主症 2 项、次症 2 项、方剂 1 首。"
+        "并入 GERD-2023 胃阴不足证（S-08 胃阴不足证（同名，本证主症为烧心、饥不欲食））。新增主症 2 项、次症 2 项、方剂 1 首。",
+        "登记 PU-2017「胃阴不足证」为适用病种之一。该共识判据规则为「主症必备+次症≥2」，与本项目通用的「主症≥2+次症≥2」不同，故未合并其判据项，仅登记出处与方药。"
       ]
     },
     {
@@ -2031,6 +2267,10 @@
         {
           "name": "慢性胃炎",
           "doc": "CG-2023"
+        },
+        {
+          "name": "消化性溃疡",
+          "doc": "PU-2017"
         }
       ],
       "sources": [
@@ -2043,6 +2283,11 @@
           "doc": "CAG-PLGC",
           "syndrome_clause": null,
           "treatment_clause": "8.3(7)"
+        },
+        {
+          "doc": "PU-2017",
+          "syndrome_clause": "3.6",
+          "treatment_clause": "4.3.6"
         }
       ],
       "treatment_principle": "活血通络，理气化瘀",
@@ -2169,7 +2414,10 @@
         "min_secondary": 2,
         "note": "CG-2023 §1.5 该证型仅列 1 项主症（①胃脘痞满或痛有定处），无法满足「主症≥2」的通用判据。按 主症≥1 且 次症≥2 处理。此为对原文结构的适配，不是对判据的放宽，需向原文核实是否有遗漏的主症项。"
       },
-      "needs_review": true
+      "needs_review": true,
+      "fold_in_notes": [
+        "登记 PU-2017「胃络瘀阻证」为适用病种之一。该共识判据规则为「主症必备+次症≥2」，与本项目通用的「主症≥2+次症≥2」不同，故未合并其判据项，仅登记出处与方药。"
+      ]
     },
     {
       "id": "S-10",
@@ -3056,6 +3304,1545 @@
           "treatment_clause": "4.2.6"
         }
       ]
+    },
+    {
+      "id": "S-15",
+      "name": "肝郁脾虚证",
+      "subtype": "IBS-D",
+      "diseases": [
+        {
+          "name": "肠易激综合征",
+          "doc": "IBS-2024"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "IBS-2024",
+          "syndrome_clause": "3.1.1",
+          "treatment_clause": "4.2.1.1"
+        }
+      ],
+      "treatment_principle": "抑肝扶脾",
+      "primary": [
+        {
+          "no": 1,
+          "text": "腹痛即泻，泻后痛减",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S047"
+            },
+            {
+              "atom": "L1-S050"
+            },
+            {
+              "atom": "L1-S057"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "发作与情绪变化有关",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S021"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "胸胁胀闷",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S007"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "嗳气食少",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S010"
+            },
+            {
+              "atom": "L1-S008"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "身倦乏力",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S022"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "舌淡胖或有齿痕，苔薄白",
+        "color": {
+          "text": "舌淡胖或有齿痕",
+          "atoms": [
+            "L1-T002"
+          ],
+          "src": "IBS-2024"
+        },
+        "coating": {
+          "text": "苔薄白",
+          "atoms": [
+            "L1-T016",
+            "L1-T013"
+          ],
+          "match": "all",
+          "src": "IBS-2024"
+        },
+        "shape": {
+          "text": "或有齿痕",
+          "atoms": [
+            "L1-T007"
+          ],
+          "optional": true,
+          "src": "IBS-2024"
+        }
+      },
+      "pulse": {
+        "raw": "",
+        "text": "脉弦",
+        "atoms": [
+          "L1-P001"
+        ],
+        "match": "all",
+        "src": "IBS-2024"
+      },
+      "formulas": [
+        {
+          "name": "痛泻要方",
+          "type": "汤剂",
+          "src": "IBS-2024",
+          "composition": [
+            "麸炒白术",
+            "白芍",
+            "防风",
+            "陈皮"
+          ],
+          "composition_dose": "麸炒白术9~12g，白芍12~15g，防风6~9g，陈皮6~9g",
+          "modifications": [
+            {
+              "when": "肝郁气滞，胸胁脘腹痛甚",
+              "when_atoms": [
+                "L1-S007",
+                "L1-S050"
+              ],
+              "add": [
+                "北柴胡",
+                "延胡索",
+                "香附"
+              ]
+            },
+            {
+              "when": "脾虚明显，神疲食少",
+              "when_atoms": [
+                "L1-S022",
+                "L1-S008"
+              ],
+              "add": [
+                "黄芪",
+                "党参",
+                "茯苓"
+              ]
+            },
+            {
+              "when": "久泻不止",
+              "when_atoms": [
+                "L1-S047"
+              ],
+              "add": [
+                "乌梅",
+                "五倍子",
+                "诃子"
+              ]
+            }
+          ],
+          "patent_medicines": [
+            "痛泻宁颗粒",
+            "气滞胃痛颗粒",
+            "气滞胃痛片"
+          ],
+          "enabled": true,
+          "data_status": "complete"
+        }
+      ],
+      "patent_medicines": [
+        "痛泻宁颗粒",
+        "气滞胃痛颗粒",
+        "气滞胃痛片"
+      ]
+    },
+    {
+      "id": "S-16",
+      "name": "脾虚湿盛证",
+      "subtype": "IBS-D",
+      "diseases": [
+        {
+          "name": "肠易激综合征",
+          "doc": "IBS-2024"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "IBS-2024",
+          "syndrome_clause": "3.1.2",
+          "treatment_clause": "4.2.1.2"
+        }
+      ],
+      "treatment_principle": "健脾化湿",
+      "primary": [
+        {
+          "no": 1,
+          "text": "餐后大便溏泻",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S014"
+            },
+            {
+              "atom": "L1-S029"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "腹痛肠鸣",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S050"
+            },
+            {
+              "atom": "L1-S024"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "劳累或受凉后发作或加重",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S006"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "神疲倦怠",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S022"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "纳差",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S008"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "舌淡边有齿痕，苔白腻",
+        "color": {
+          "text": "舌淡边有齿痕",
+          "atoms": [
+            "L1-T002"
+          ],
+          "src": "IBS-2024"
+        },
+        "coating": {
+          "text": "苔白腻",
+          "atoms": [
+            "L1-T013",
+            "L1-T018"
+          ],
+          "match": "all",
+          "src": "IBS-2024"
+        },
+        "shape": {
+          "text": "边有齿痕",
+          "atoms": [
+            "L1-T007"
+          ],
+          "optional": true,
+          "src": "IBS-2024"
+        }
+      },
+      "pulse": {
+        "raw": "",
+        "text": "脉虚弱",
+        "atoms": [
+          "L1-P004"
+        ],
+        "match": "all",
+        "src": "IBS-2024"
+      },
+      "formulas": [
+        {
+          "name": "参苓白术散",
+          "type": "汤剂",
+          "src": "IBS-2024",
+          "composition": [
+            "党参",
+            "麸炒白术",
+            "茯苓",
+            "莲子肉",
+            "薏苡仁",
+            "砂仁",
+            "桔梗",
+            "白扁豆",
+            "山药",
+            "炙甘草"
+          ],
+          "composition_dose": "党参12~15g，麸炒白术9~12g，茯苓12~15g，莲子肉6~9g，薏苡仁12~15g，砂仁3~6g(后下)，桔梗3~6g，白扁豆12~15g，山药15~30g，炙甘草6~9g",
+          "modifications": [
+            {
+              "when": "腹中冷痛，手足不温",
+              "when_atoms": [
+                "L1-S051",
+                "L1-S023"
+              ],
+              "add": [
+                "吴茱萸",
+                "肉桂"
+              ]
+            },
+            {
+              "when": "湿邪偏重，肠鸣腹满、小便不利",
+              "when_atoms": [
+                "L1-S024",
+                "L1-S068"
+              ],
+              "add": [
+                "泽泻",
+                "猪苓"
+              ]
+            },
+            {
+              "when": "脾气虚衰，少气懒言、神疲乏力",
+              "when_atoms": [
+                "L1-S069",
+                "L1-S022"
+              ],
+              "add": [
+                "黄芪"
+              ]
+            }
+          ],
+          "patent_medicines": [
+            "人参健脾片",
+            "人参健脾丸",
+            "参苓白术颗粒"
+          ],
+          "enabled": true,
+          "data_status": "complete"
+        }
+      ],
+      "patent_medicines": [
+        "人参健脾片",
+        "人参健脾丸",
+        "参苓白术颗粒"
+      ]
+    },
+    {
+      "id": "S-17",
+      "name": "脾肾阳虚证（泄泻型）",
+      "subtype": "IBS-D",
+      "diseases": [
+        {
+          "name": "肠易激综合征",
+          "doc": "IBS-2024"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "IBS-2024",
+          "syndrome_clause": "3.1.3",
+          "treatment_clause": "4.2.1.3"
+        }
+      ],
+      "treatment_principle": "温补脾肾",
+      "primary": [
+        {
+          "no": 1,
+          "text": "黎明前脐腹作痛，肠鸣即泻",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S048"
+            },
+            {
+              "atom": "L1-S050"
+            },
+            {
+              "atom": "L1-S024"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "腹部冷痛，得温痛减",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S051"
+            },
+            {
+              "atom": "L1-S005"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "腰膝酸软",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S052"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "大便或有不消化食物",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S067"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "形寒肢冷",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S044"
+            },
+            {
+              "atom": "L1-S023"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "舌淡胖，苔白滑",
+        "color": {
+          "text": "舌淡胖",
+          "atoms": [
+            "L1-T002"
+          ],
+          "src": "IBS-2024"
+        },
+        "coating": {
+          "text": "苔白滑",
+          "atoms": [
+            "L1-T013",
+            "L1-T020"
+          ],
+          "match": "all",
+          "src": "IBS-2024"
+        },
+        "shape": {
+          "text": "舌淡胖",
+          "atoms": [
+            "L1-T011"
+          ],
+          "optional": true,
+          "src": "IBS-2024"
+        }
+      },
+      "pulse": {
+        "raw": "",
+        "text": "脉沉弱",
+        "atoms": [
+          "L1-P004"
+        ],
+        "match": "all",
+        "src": "IBS-2024"
+      },
+      "formulas": [
+        {
+          "name": "附子理中丸合四神丸",
+          "type": "汤剂",
+          "src": "IBS-2024",
+          "composition": [
+            "炮附片",
+            "党参",
+            "麸炒白术",
+            "干姜",
+            "五味子",
+            "补骨脂",
+            "肉豆蔻",
+            "吴茱萸",
+            "炙甘草"
+          ],
+          "composition_dose": "炮附片6~9g(先煎)，党参12~15g，麸炒白术9~12g，干姜6~9g，五味子3~6g，补骨脂6~9g，肉豆蔻6~9g，吴茱萸3g，炙甘草6~9g",
+          "modifications": [
+            {
+              "when": "肾阳虚衰明显",
+              "when_atoms": [
+                "L1-S052"
+              ],
+              "add": [
+                "淫羊藿",
+                "肉桂"
+              ]
+            },
+            {
+              "when": "内寒腹痛",
+              "when_atoms": [
+                "L1-S051"
+              ],
+              "add": [
+                "花椒",
+                "小茴香"
+              ]
+            },
+            {
+              "when": "中气下陷，久泻不止",
+              "when_atoms": [
+                "L1-S047"
+              ],
+              "add": [
+                "黄芪"
+              ]
+            }
+          ],
+          "patent_medicines": [
+            "四神丸",
+            "固本益肠片"
+          ],
+          "enabled": true,
+          "data_status": "complete"
+        }
+      ],
+      "patent_medicines": [
+        "四神丸",
+        "固本益肠片"
+      ],
+      "note": "与 IBS-08 脾肾阳虚证（便秘型）同为脾肾阳虚，但主方相反（止泻 vs 通便），故拆为两个条目。"
+    },
+    {
+      "id": "S-18",
+      "name": "大肠湿热证",
+      "subtype": "IBS-D",
+      "diseases": [
+        {
+          "name": "肠易激综合征",
+          "doc": "IBS-2024"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "IBS-2024",
+          "syndrome_clause": "3.1.4",
+          "treatment_clause": "4.2.1.4"
+        }
+      ],
+      "treatment_principle": "清热利湿",
+      "primary": [
+        {
+          "no": 1,
+          "text": "腹痛即泻，泻下急迫或泻而不爽",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S050"
+            },
+            {
+              "atom": "L1-S047"
+            },
+            {
+              "atom": "L1-S058"
+            },
+            {
+              "atom": "L1-S059"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "大便气味臭秽，肛门灼热",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S061"
+            },
+            {
+              "atom": "L1-S060"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "脘腹不舒",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S068"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "烦热口渴或渴不欲饮",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S016"
+            },
+            {
+              "atom": "L1-S018"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "口干口黏",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S016"
+            },
+            {
+              "atom": "L1-S062"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "舌红，苔黄腻",
+        "color": {
+          "text": "舌红",
+          "atoms": [
+            "L1-T003"
+          ],
+          "src": "IBS-2024"
+        },
+        "coating": {
+          "text": "苔黄腻",
+          "atoms": [
+            "L1-T014",
+            "L1-T018"
+          ],
+          "match": "all",
+          "src": "IBS-2024"
+        }
+      },
+      "pulse": {
+        "raw": "",
+        "text": "脉濡数或滑数",
+        "atoms": [
+          "L1-P003"
+        ],
+        "match": "all",
+        "src": "IBS-2024"
+      },
+      "formulas": [
+        {
+          "name": "葛根芩连汤",
+          "type": "汤剂",
+          "src": "IBS-2024",
+          "composition": [
+            "葛根",
+            "黄芩",
+            "黄连",
+            "炙甘草"
+          ],
+          "composition_dose": "葛根12~15g，黄芩6~9g，黄连3g，炙甘草6~9g",
+          "modifications": [
+            {
+              "when": "伴口苦",
+              "when_atoms": [
+                "L1-S017"
+              ],
+              "add": [
+                "龙胆",
+                "栀子"
+              ]
+            },
+            {
+              "when": "口干口渴",
+              "when_atoms": [
+                "L1-S016"
+              ],
+              "add": [
+                "天花粉",
+                "麦冬",
+                "乌梅"
+              ]
+            },
+            {
+              "when": "夹食滞，脘腹胀满",
+              "when_atoms": [
+                "L1-S068"
+              ],
+              "add": [
+                "炒山楂",
+                "炒神曲",
+                "炒麦芽"
+              ]
+            }
+          ],
+          "patent_medicines": [
+            "葛根芩连丸",
+            "香连片",
+            "枫蓼肠胃康颗粒"
+          ],
+          "enabled": true,
+          "data_status": "complete"
+        }
+      ],
+      "patent_medicines": [
+        "葛根芩连丸",
+        "香连片",
+        "枫蓼肠胃康颗粒"
+      ]
+    },
+    {
+      "id": "S-19",
+      "name": "肝郁气滞证",
+      "subtype": "IBS-C",
+      "diseases": [
+        {
+          "name": "肠易激综合征",
+          "doc": "IBS-2024"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "IBS-2024",
+          "syndrome_clause": "3.2.1",
+          "treatment_clause": "4.2.2.1"
+        }
+      ],
+      "treatment_principle": "疏肝理气，行气导滞",
+      "primary": [
+        {
+          "no": 1,
+          "text": "大便干结，或不甚干结，欲便而不得出",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S026"
+            },
+            {
+              "atom": "L1-S049"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "胸胁痞满胀痛",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S007"
+            },
+            {
+              "atom": "L1-S037"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "肠鸣矢气",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S024"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "嗳气频作",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S010"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "情绪不畅时症状明显",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S021"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "舌质淡，苔薄白",
+        "color": {
+          "text": "舌质淡",
+          "atoms": [
+            "L1-T002"
+          ],
+          "src": "IBS-2024"
+        },
+        "coating": {
+          "text": "苔薄白",
+          "atoms": [
+            "L1-T016",
+            "L1-T013"
+          ],
+          "match": "all",
+          "src": "IBS-2024"
+        }
+      },
+      "pulse": {
+        "raw": "",
+        "text": "脉弦",
+        "atoms": [
+          "L1-P001"
+        ],
+        "match": "all",
+        "src": "IBS-2024"
+      },
+      "formulas": [
+        {
+          "name": "六磨汤",
+          "type": "汤剂",
+          "src": "IBS-2024",
+          "composition": [
+            "沉香",
+            "木香",
+            "槟榔",
+            "乌药",
+            "枳实",
+            "生大黄"
+          ],
+          "composition_dose": "沉香3g(后下)，木香6g，槟榔9g，乌药6~9g，枳实6~9g，生大黄6~9g(后下)",
+          "modifications": [
+            {
+              "when": "腹痛胀甚",
+              "when_atoms": [
+                "L1-S050",
+                "L1-S068"
+              ],
+              "add": [
+                "北柴胡",
+                "厚朴"
+              ]
+            },
+            {
+              "when": "气郁化火，舌红苔黄",
+              "when_atoms": [
+                "L1-T003"
+              ],
+              "add": [
+                "栀子",
+                "郁金",
+                "牡丹皮"
+              ]
+            },
+            {
+              "when": "精神抑郁、情绪不宁",
+              "when_atoms": [
+                "L1-S021"
+              ],
+              "add": [
+                "合欢皮",
+                "北柴胡",
+                "白芍"
+              ]
+            }
+          ],
+          "patent_medicines": [
+            "四磨汤口服液"
+          ],
+          "enabled": true,
+          "data_status": "complete"
+        }
+      ],
+      "patent_medicines": [
+        "四磨汤口服液"
+      ]
+    },
+    {
+      "id": "S-20",
+      "name": "大肠燥热证",
+      "subtype": "IBS-C",
+      "diseases": [
+        {
+          "name": "肠易激综合征",
+          "doc": "IBS-2024"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "IBS-2024",
+          "syndrome_clause": "3.2.2",
+          "treatment_clause": "4.2.2.2"
+        }
+      ],
+      "treatment_principle": "清肠泄热，润肠通便",
+      "primary": [
+        {
+          "no": 1,
+          "text": "大便干结，数日一行",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S026"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "腹胀腹痛，按之明显",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S068"
+            },
+            {
+              "atom": "L1-S050"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "口干口臭",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S016"
+            },
+            {
+              "atom": "L1-S027"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "面红心烦",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S019"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "小便短赤",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S015"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "舌质红，苔黄少津",
+        "color": {
+          "text": "舌质红",
+          "atoms": [
+            "L1-T003"
+          ],
+          "src": "IBS-2024"
+        },
+        "coating": {
+          "text": "苔黄少津",
+          "atoms": [
+            "L1-T014"
+          ],
+          "match": "all",
+          "src": "IBS-2024"
+        },
+        "note": "「少津」无独立 L1 原子，仅以苔黄计"
+      },
+      "pulse": {
+        "raw": "",
+        "text": "脉滑数",
+        "atoms": [
+          "L1-P003"
+        ],
+        "match": "all",
+        "src": "IBS-2024"
+      },
+      "formulas": [
+        {
+          "name": "麻子仁丸",
+          "type": "汤剂",
+          "src": "IBS-2024",
+          "composition": [
+            "火麻仁",
+            "白芍",
+            "枳实",
+            "生大黄",
+            "厚朴",
+            "苦杏仁",
+            "白蜜"
+          ],
+          "composition_dose": "火麻仁12~15g，白芍12~15g，枳实6~9g，生大黄6~9g(后下)，厚朴6~9g，苦杏仁6~9g，白蜜适量",
+          "modifications": [
+            {
+              "when": "大便干结坚硬",
+              "when_atoms": [
+                "L1-S066"
+              ],
+              "add": [
+                "芒硝"
+              ]
+            },
+            {
+              "when": "津伤明显，口干舌燥",
+              "when_atoms": [
+                "L1-S016"
+              ],
+              "add": [
+                "北沙参",
+                "麦冬",
+                "生地黄"
+              ]
+            },
+            {
+              "when": "郁怒伤肝，心烦失眠",
+              "when_atoms": [
+                "L1-S019",
+                "L1-S045"
+              ],
+              "add": [
+                "牡丹皮",
+                "瓜蒌",
+                "决明子"
+              ]
+            }
+          ],
+          "patent_medicines": [
+            "麻仁润肠丸",
+            "六味能消胶囊",
+            "清肠通便胶囊"
+          ],
+          "enabled": true,
+          "data_status": "complete"
+        }
+      ],
+      "patent_medicines": [
+        "麻仁润肠丸",
+        "六味能消胶囊",
+        "清肠通便胶囊"
+      ]
+    },
+    {
+      "id": "S-21",
+      "name": "阴虚肠燥证",
+      "subtype": "IBS-C",
+      "diseases": [
+        {
+          "name": "肠易激综合征",
+          "doc": "IBS-2024"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "IBS-2024",
+          "syndrome_clause": "3.2.3",
+          "treatment_clause": "4.2.2.3"
+        }
+      ],
+      "treatment_principle": "滋阴泻热，润肠通便",
+      "primary": [
+        {
+          "no": 1,
+          "text": "大便硬结难下，如羊屎状",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S026"
+            },
+            {
+              "atom": "L1-S066"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "少腹疼痛或按之胀痛",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S050"
+            },
+            {
+              "atom": "L1-S068"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "口干",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S016"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "形体消瘦",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S064"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "潮热盗汗",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S063"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "舌红少苔",
+        "color": {
+          "text": "舌红",
+          "atoms": [
+            "L1-T003"
+          ],
+          "src": "IBS-2024"
+        },
+        "coating": {
+          "text": "少苔",
+          "atoms": [
+            "L1-T019"
+          ],
+          "match": "all",
+          "src": "IBS-2024"
+        },
+        "note": "「少苔」借用 L1-T019 苔剥落近似，非严格对应"
+      },
+      "pulse": {
+        "raw": "",
+        "text": "脉细数",
+        "atoms": [
+          "L1-P002"
+        ],
+        "match": "all",
+        "src": "IBS-2024"
+      },
+      "formulas": [
+        {
+          "name": "增液汤",
+          "type": "汤剂",
+          "src": "IBS-2024",
+          "composition": [
+            "麦冬",
+            "生地黄",
+            "玄参"
+          ],
+          "composition_dose": "麦冬9~12g，生地黄12~15g，玄参12~15g",
+          "modifications": [
+            {
+              "when": "口干面红、心烦盗汗",
+              "when_atoms": [
+                "L1-S063"
+              ],
+              "add": [
+                "知母",
+                "天冬"
+              ]
+            },
+            {
+              "when": "胃阴不足，口渴纳减",
+              "when_atoms": [
+                "L1-S016",
+                "L1-S008"
+              ],
+              "add": [
+                "石斛",
+                "玉竹"
+              ]
+            },
+            {
+              "when": "便秘干结如羊屎状",
+              "when_atoms": [
+                "L1-S066"
+              ],
+              "add": [
+                "火麻仁",
+                "瓜蒌仁"
+              ]
+            }
+          ],
+          "patent_medicines": [
+            "滋阴润肠口服液"
+          ],
+          "enabled": true,
+          "data_status": "complete"
+        }
+      ],
+      "patent_medicines": [
+        "滋阴润肠口服液"
+      ],
+      "caution": "次症「形体消瘦」与红旗 RF-02 共用关键词，命中时红旗中断优先。"
+    },
+    {
+      "id": "S-22",
+      "name": "脾肾阳虚证（便秘型）",
+      "subtype": "IBS-C",
+      "diseases": [
+        {
+          "name": "肠易激综合征",
+          "doc": "IBS-2024"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "IBS-2024",
+          "syndrome_clause": "3.2.4",
+          "treatment_clause": "4.2.2.4"
+        }
+      ],
+      "treatment_principle": "温肾润肠通便",
+      "primary": [
+        {
+          "no": 1,
+          "text": "大便干或不干，排出困难",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S049"
+            },
+            {
+              "atom": "L1-S026"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "腹中冷痛，得热则减",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S051"
+            },
+            {
+              "atom": "L1-S005"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "小便清长或不利",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S053"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "四肢不温",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S023"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "面色㿠白",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S065"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "舌淡苔白",
+        "color": {
+          "text": "舌淡",
+          "atoms": [
+            "L1-T002"
+          ],
+          "src": "IBS-2024"
+        },
+        "coating": {
+          "text": "苔白",
+          "atoms": [
+            "L1-T013"
+          ],
+          "match": "all",
+          "src": "IBS-2024"
+        }
+      },
+      "pulse": {
+        "raw": "",
+        "text": "脉沉迟",
+        "atoms": [
+          "L1-P004"
+        ],
+        "match": "all",
+        "src": "IBS-2024"
+      },
+      "formulas": [
+        {
+          "name": "济川煎",
+          "type": "汤剂",
+          "src": "IBS-2024",
+          "composition": [
+            "当归",
+            "牛膝",
+            "肉苁蓉",
+            "泽泻",
+            "升麻",
+            "枳壳"
+          ],
+          "composition_dose": "当归9~12g，牛膝6~9g，肉苁蓉6~9g，泽泻3~6g，升麻3~6g，枳壳6~9g",
+          "modifications": [
+            {
+              "when": "神疲纳差",
+              "when_atoms": [
+                "L1-S022",
+                "L1-S008"
+              ],
+              "add": [
+                "黄芪",
+                "党参"
+              ]
+            },
+            {
+              "when": "腹中冷痛、排出不畅",
+              "when_atoms": [
+                "L1-S051",
+                "L1-S049"
+              ],
+              "add": [
+                "肉桂",
+                "白芍"
+              ]
+            }
+          ],
+          "patent_medicines": [
+            "芪蓉润肠口服液"
+          ],
+          "enabled": true,
+          "data_status": "complete"
+        }
+      ],
+      "patent_medicines": [
+        "芪蓉润肠口服液"
+      ],
+      "note": "与 IBS-03 同为脾肾阳虚，但主方是通便的济川煎，故拆为两个条目。"
+    },
+    {
+      "id": "S-23",
+      "name": "肺脾气虚证",
+      "subtype": "IBS-C",
+      "diseases": [
+        {
+          "name": "肠易激综合征",
+          "doc": "IBS-2024"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "IBS-2024",
+          "syndrome_clause": "3.2.5",
+          "treatment_clause": "4.2.2.5"
+        }
+      ],
+      "treatment_principle": "补气润肠通便",
+      "primary": [
+        {
+          "no": 1,
+          "text": "大便干或不干，虽有便意，但排便困难",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S026"
+            },
+            {
+              "atom": "L1-S049"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "用力努挣则汗出短气",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S056"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "面白神疲",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S065"
+            },
+            {
+              "atom": "L1-S022"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "肢倦懒言",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S069"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "便后乏力",
+          "src": "IBS-2024",
+          "alternatives": [
+            {
+              "atom": "L1-S022"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "舌淡苔白",
+        "color": {
+          "text": "舌淡",
+          "atoms": [
+            "L1-T002"
+          ],
+          "src": "IBS-2024"
+        },
+        "coating": {
+          "text": "苔白",
+          "atoms": [
+            "L1-T013"
+          ],
+          "match": "all",
+          "src": "IBS-2024"
+        }
+      },
+      "pulse": {
+        "raw": "",
+        "text": "脉弱",
+        "atoms": [
+          "L1-P004"
+        ],
+        "match": "all",
+        "src": "IBS-2024"
+      },
+      "formulas": [
+        {
+          "name": "黄芪汤",
+          "type": "汤剂",
+          "src": "IBS-2024",
+          "composition": [
+            "黄芪",
+            "陈皮",
+            "火麻仁",
+            "白蜜"
+          ],
+          "composition_dose": "黄芪15~30g，陈皮6~9g，火麻仁12~15g，白蜜适量",
+          "modifications": [
+            {
+              "when": "气虚明显",
+              "when_atoms": [
+                "L1-S069"
+              ],
+              "add": [
+                "党参",
+                "麸炒白术"
+              ]
+            },
+            {
+              "when": "排便困难、腹部坠胀",
+              "when_atoms": [
+                "L1-S049",
+                "L1-S068"
+              ],
+              "add": [
+                "升麻",
+                "北柴胡",
+                "党参"
+              ]
+            },
+            {
+              "when": "脘闷纳少",
+              "when_atoms": [
+                "L1-S008"
+              ],
+              "add": [
+                "炒麦芽",
+                "炒山楂",
+                "枳壳"
+              ]
+            }
+          ],
+          "patent_medicines": [
+            "补中益气颗粒"
+          ],
+          "enabled": true,
+          "data_status": "complete"
+        }
+      ],
+      "patent_medicines": [
+        "补中益气颗粒"
+      ]
     }
   ],
   "lifestyle": [
@@ -3162,6 +4949,82 @@
       "keywords": [],
       "interrupt": false,
       "src": "本项目补充"
+    },
+    {
+      "id": "RF-07",
+      "text": "便血或粪便隐血试验阳性",
+      "keywords": [
+        "便血",
+        "大便带血",
+        "隐血阳性",
+        "大便潜血"
+      ],
+      "action": "立即中断辨证流程，提示急诊/消化科就医",
+      "interrupt": true,
+      "src": "IBS-2024"
+    },
+    {
+      "id": "RF-08",
+      "text": "夜间排便或夜间痛醒",
+      "keywords": [
+        "夜间排便",
+        "夜里拉肚子",
+        "睡着被疼醒",
+        "夜间腹泻"
+      ],
+      "action": "提示排查器质性疾病",
+      "interrupt": true,
+      "src": "IBS-2024"
+    },
+    {
+      "id": "RF-09",
+      "text": "腹部包块或腹水",
+      "keywords": [
+        "腹部包块",
+        "肚子里有肿块",
+        "腹水",
+        "肚子胀大发硬"
+      ],
+      "action": "立即中断辨证流程，提示急诊就医",
+      "interrupt": true,
+      "src": "IBS-2024"
+    },
+    {
+      "id": "RF-10",
+      "text": "发热伴消化道症状",
+      "keywords": [
+        "发热",
+        "发烧",
+        "体温升高"
+      ],
+      "action": "提示排查感染或炎症性肠病",
+      "interrupt": true,
+      "src": "IBS-2024"
+    },
+    {
+      "id": "RF-11",
+      "text": "非刻意体重减轻（近半年明显下降）",
+      "keywords": [
+        "非刻意体重减轻",
+        "没减肥却瘦了",
+        "半年瘦了"
+      ],
+      "action": "提示排查器质性疾病",
+      "interrupt": true,
+      "src": "IBS-2024"
+    },
+    {
+      "id": "RF-12",
+      "text": "结直肠癌或炎症性肠病家族史",
+      "keywords": [
+        "肠癌家族史",
+        "结肠癌家族史",
+        "克罗恩病",
+        "溃疡性结肠炎"
+      ],
+      "action": "建议结肠镜检查后再行辨证",
+      "interrupt": false,
+      "src": "IBS-2024"
     }
   ],
   "validation": {
@@ -3173,17 +5036,19 @@
     ]
   },
   "scope": {
-    "statement": "脾胃系常见病（FD、慢性胃炎、胃食管反流病）的证型判定与选方辅助工具",
-    "not_a": "不是「脾胃专病全覆盖系统」。泄泻、便秘、呕吐、呃逆、噎膈、腹痛、痢疾七个病种仍未覆盖；不做疾病诊断（不区分 FD、慢性胃炎与 GERD，需胃镜等检查）。",
+    "statement": "脾胃系常见病（FD、慢性胃炎、胃食管反流病、肠易激综合征、消化性溃疡）的证型判定与选方辅助工具",
+    "not_a": "不是「脾胃专病全覆盖系统」。呕吐、呃逆、噎膈、腹痛（独立病种）、痢疾仍无分级判据文档，未纳入；不做疾病诊断（病种鉴别需胃镜、肠镜、食管 pH 监测等）。",
     "diseases": [
       "功能性消化不良（FD）",
       "慢性胃炎",
-      "胃食管反流病"
+      "胃食管反流病",
+      "肠易激综合征",
+      "消化性溃疡"
     ],
     "disease_aliases": [
       "FD"
     ],
-    "syndrome_count": 14,
+    "syndrome_count": 23,
     "syndrome_ids": [
       "S-01",
       "S-02",
@@ -3198,7 +5063,16 @@
       "S-11",
       "S-12",
       "S-13",
-      "S-14"
+      "S-14",
+      "S-15",
+      "S-16",
+      "S-17",
+      "S-18",
+      "S-19",
+      "S-20",
+      "S-21",
+      "S-22",
+      "S-23"
     ],
     "syndrome_names": [
       "寒热错杂证",
@@ -3214,35 +5088,47 @@
       "气郁痰阻证",
       "胸阳不振证",
       "中虚气逆证",
-      "脾虚湿热证"
+      "脾虚湿热证",
+      "肝郁脾虚证",
+      "脾虚湿盛证",
+      "脾肾阳虚证（泄泻型）",
+      "大肠湿热证",
+      "肝郁气滞证",
+      "大肠燥热证",
+      "阴虚肠燥证",
+      "脾肾阳虚证（便秘型）",
+      "肺脾气虚证"
     ],
     "sources": [
       "国际中医临床实践指南 功能性消化不良",
       "慢性胃炎中医诊疗专家共识(2023)",
       "萎缩性胃炎胃癌前病变中西医结合诊疗专家共识",
-      "胃食管反流病中医诊疗专家共识(2023)"
+      "胃食管反流病中医诊疗专家共识(2023)",
+      "肠易激综合征中医诊疗专家共识(2024)",
+      "消化性溃疡中医诊疗专家共识意见(2017)"
     ],
-    "source_count": 4,
+    "source_count": 6,
     "covered": [
-      "14 个证型的判定与推荐方（4 份文档，同名证型已合并）",
-      "病种：功能性消化不良、慢性胃炎、胃食管反流病",
+      "23 个证型的判定与推荐方（6 份文档，同名证型已合并）",
+      "病种：功能性消化不良、慢性胃炎、胃食管反流病、肠易激综合征（含泄泻型与便秘型）、消化性溃疡",
       "十八反/十九畏/妊娠/症状级禁忌的安全校验",
       "古籍同类方佐证（来自本地方剂库，非判据来源）"
     ],
     "excluded": [
-      "疾病诊断：不区分 FD、慢性胃炎、GERD（需胃镜/食管 pH 监测）",
-      "未覆盖病种：泄泻、便秘、呕吐、呃逆、噎膈、腹痛、痢疾",
-      "其他证型：脾虚湿盛、肝郁脾虚、脾肾阳虚、肠道津亏、饮食伤胃、痰湿中阻等",
+      "疾病诊断：不区分各病种（需胃镜/肠镜/食管 pH 监测）",
+      "未覆盖病种：呕吐、呃逆、噎膈、腹痛（独立病种）、痢疾",
       "中成药推荐（数据中已备，输出层关闭）",
       "针刺、耳穴、穴位埋线等其他疗法",
       "长期随访与疗效追踪"
     ],
-    "expansion_policy": "每次新增证型或病种，必须同步更新本字段、syndrome_count 与实际条目保持一致，并更新 docs/DEMO.md 与可行性文档；否则 main.py --scope 会与实际能力不符。",
+    "expansion_policy": "每次新增证型或病种，必须同步更新本字段、syndrome_count 与实际条目保持一致；若新文档的诊断规则与通用规则不同，只能在 documents 中登记其规则，不得合并判据项。",
     "document_ids": [
       "WFCMS-FD",
       "CG-2023",
       "CAG-PLGC",
-      "GERD-2023"
+      "GERD-2023",
+      "IBS-2024",
+      "PU-2017"
     ]
   },
   "schema_note": "v0.2：documents 为文档注册表；证型带 diseases（适用病种）与 sources（出处）；每条判据、每首方、每条生活指导带 src 指向文档 id。为将来把多份指南的判据合并进同一证型预留。 v0.3：证型不绑病种（方案 B），判据按文档并集合并。",
@@ -3286,7 +5172,43 @@
         "syndrome_diagnosis": "3.1-3.7",
         "treatment": "4.2.1-4.2.7"
       }
+    },
+    "IBS-2024": {
+      "title": "肠易激综合征中医诊疗专家共识(2024)",
+      "issuer": "中华中医药学会脾胃病分会",
+      "source": "中医杂志, 2024, 65(18): 1948-1956, DOI 10.13288/j.11-2166/r.2024.18.017",
+      "clauses": {
+        "syndrome_diagnosis": "3.1-3.3",
+        "treatment": "4.2.1-4.2.3"
+      }
+    },
+    "PU-2017": {
+      "title": "消化性溃疡中医诊疗专家共识意见(2017)",
+      "issuer": "中华中医药学会脾胃病分会",
+      "source": "中华中医药杂志, 2017, 32(9)",
+      "clauses": {
+        "syndrome_diagnosis": "三、辨证分型 1-6",
+        "treatment": "四、3 辨证论治 3.1-3.6"
+      },
+      "diagnostic_rule": "主症必备，加次症 2 项以上即可诊断（与其他文档规则不同）"
     }
   },
-  "gate_default_note": "未声明 gate 的证型一律按 主症≥2 且 次症≥2（三份文档通用的证候诊断规则）。"
+  "gate_default_note": "未声明 gate 的证型一律按 主症≥2 且 次症≥2（三份文档通用的证候诊断规则）。",
+  "patent_medicines_catalog": {
+    "PU-2017": [
+      "气滞胃痛颗粒",
+      "三九胃泰颗粒",
+      "胃热清胶囊",
+      "复方田七胃痛胶囊",
+      "金胃泰胶囊",
+      "甘海胃康胶囊",
+      "胃康胶囊",
+      "东方胃药胶囊",
+      "胃乃安胶囊",
+      "香砂六君丸",
+      "元胡止痛片",
+      "健胃愈疡片",
+      "安胃疡胶囊"
+    ]
+  }
 }

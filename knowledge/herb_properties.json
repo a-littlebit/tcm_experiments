@@ -20,14 +20,49 @@
     "toxic": 104
   },
   "formula_coverage": {
-    "needed": 79,
-    "resolved": 78,
-    "unresolved": [],
+    "needed": 130,
+    "resolved": 120,
+    "unresolved": [
+      "五灵脂",
+      "全瓜蒌",
+      "北柴胡",
+      "旋覆花(包煎)",
+      "沙参",
+      "煅瓦楞子(先煎)",
+      "白芥子",
+      "白蔻仁(后下)",
+      "赭石(先煎)"
+    ],
     "detail": [
+      {
+        "formula_name": "丁香",
+        "resolved": "丁香",
+        "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "三七粉",
+        "resolved": "三七",
+        "method": "synonym"
+      },
+      {
+        "formula_name": "丹参",
+        "resolved": "丹参",
+        "method": "exact_or_alias"
+      },
       {
         "formula_name": "乌贼骨",
         "resolved": "海螵蛸",
         "method": "synonym"
+      },
+      {
+        "formula_name": "九香虫",
+        "resolved": "九香虫",
+        "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "五灵脂",
+        "resolved": null,
+        "method": "unresolved"
       },
       {
         "formula_name": "人参",
@@ -45,6 +80,11 @@
         "method": "exact_or_alias"
       },
       {
+        "formula_name": "佩兰",
+        "resolved": "佩兰",
+        "method": "exact_or_alias"
+      },
+      {
         "formula_name": "元胡",
         "resolved": "延胡索",
         "method": "synonym"
@@ -55,9 +95,24 @@
         "method": "exact_or_alias"
       },
       {
+        "formula_name": "全瓜蒌",
+        "resolved": null,
+        "method": "unresolved"
+      },
+      {
         "formula_name": "六神曲",
         "resolved": "神曲",
         "method": "synonym"
+      },
+      {
+        "formula_name": "北柴胡",
+        "resolved": null,
+        "method": "unresolved"
+      },
+      {
+        "formula_name": "北沙参",
+        "resolved": "北沙参",
+        "method": "exact_or_alias"
       },
       {
         "formula_name": "半夏",
@@ -80,6 +135,16 @@
         "method": "exact_or_alias"
       },
       {
+        "formula_name": "地黄",
+        "resolved": "地黄",
+        "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "夏枯草",
+        "resolved": "夏枯草",
+        "method": "exact_or_alias"
+      },
+      {
         "formula_name": "大枣",
         "resolved": "大枣",
         "method": "exact_or_alias"
@@ -92,6 +157,11 @@
       {
         "formula_name": "姜半夏",
         "resolved": "半夏",
+        "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "射干",
+        "resolved": "射干",
         "method": "exact_or_alias"
       },
       {
@@ -125,9 +195,19 @@
         "method": "exact_or_alias"
       },
       {
+        "formula_name": "当归",
+        "resolved": "当归",
+        "method": "exact_or_alias"
+      },
+      {
         "formula_name": "旋覆花",
         "resolved": "旋覆花",
         "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "旋覆花(包煎)",
+        "resolved": null,
+        "method": "unresolved"
       },
       {
         "formula_name": "木香",
@@ -156,13 +236,28 @@
         "note": "提取物，非药材"
       },
       {
+        "formula_name": "枸杞子",
+        "resolved": "枸杞子",
+        "method": "exact_or_alias"
+      },
+      {
         "formula_name": "柴胡",
         "resolved": "柴胡",
         "method": "exact_or_alias"
       },
       {
+        "formula_name": "柿蒂",
+        "resolved": "柿蒂",
+        "method": "exact_or_alias"
+      },
+      {
         "formula_name": "栀子",
         "resolved": "栀子",
+        "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "桂枝",
+        "resolved": "桂枝",
         "method": "exact_or_alias"
       },
       {
@@ -176,6 +271,21 @@
         "method": "exact_or_alias"
       },
       {
+        "formula_name": "沙参",
+        "resolved": null,
+        "method": "unresolved"
+      },
+      {
+        "formula_name": "法半夏",
+        "resolved": "法半夏",
+        "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "泽泻",
+        "resolved": "泽泻",
+        "method": "exact_or_alias"
+      },
+      {
         "formula_name": "浙贝母",
         "resolved": "浙贝母",
         "method": "exact_or_alias"
@@ -183,6 +293,11 @@
       {
         "formula_name": "海螵蛸",
         "resolved": "海螵蛸",
+        "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "淡豆豉",
+        "resolved": "淡豆豉",
         "method": "exact_or_alias"
       },
       {
@@ -196,9 +311,19 @@
         "method": "exact_or_alias"
       },
       {
+        "formula_name": "炒山栀",
+        "resolved": "栀子",
+        "method": "synonym"
+      },
+      {
         "formula_name": "炒扁豆",
         "resolved": "白扁豆",
         "method": "synonym"
+      },
+      {
+        "formula_name": "炒枳壳",
+        "resolved": "枳壳",
+        "method": "strip_process"
       },
       {
         "formula_name": "炒白扁豆",
@@ -221,9 +346,19 @@
         "method": "exact_or_alias"
       },
       {
+        "formula_name": "炙黄芪",
+        "resolved": "炙黄芪",
+        "method": "exact_or_alias"
+      },
+      {
         "formula_name": "焦山楂",
         "resolved": "山楂",
         "method": "strip_process"
+      },
+      {
+        "formula_name": "焦栀子",
+        "resolved": "栀子",
+        "method": "exact_or_alias"
       },
       {
         "formula_name": "焦槟榔",
@@ -246,6 +381,31 @@
         "method": "synonym"
       },
       {
+        "formula_name": "煅瓦楞子",
+        "resolved": "瓦楞子",
+        "method": "strip_process"
+      },
+      {
+        "formula_name": "煅瓦楞子(先煎)",
+        "resolved": null,
+        "method": "unresolved"
+      },
+      {
+        "formula_name": "牡丹皮",
+        "resolved": "牡丹皮",
+        "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "玉竹",
+        "resolved": "玉竹",
+        "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "瓜蒌",
+        "resolved": "瓜蒌",
+        "method": "exact_or_alias"
+      },
+      {
         "formula_name": "瓦楞子",
         "resolved": "瓦楞子",
         "method": "exact_or_alias"
@@ -253,6 +413,16 @@
       {
         "formula_name": "甘草",
         "resolved": "甘草",
+        "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "生地黄",
+        "resolved": "地黄",
+        "method": "strip_process"
+      },
+      {
+        "formula_name": "生姜",
+        "resolved": "生姜",
         "method": "exact_or_alias"
       },
       {
@@ -266,9 +436,24 @@
         "method": "exact_or_alias"
       },
       {
+        "formula_name": "白芥子",
+        "resolved": null,
+        "method": "unresolved"
+      },
+      {
         "formula_name": "白蔻仁",
         "resolved": "豆蔻",
         "method": "synonym"
+      },
+      {
+        "formula_name": "白蔻仁(后下)",
+        "resolved": null,
+        "method": "unresolved"
+      },
+      {
+        "formula_name": "石斛",
+        "resolved": "石斛",
+        "method": "exact_or_alias"
       },
       {
         "formula_name": "石菖蒲",
@@ -278,6 +463,11 @@
       {
         "formula_name": "砂仁",
         "resolved": "砂仁",
+        "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "神曲",
+        "resolved": "神曲",
         "method": "exact_or_alias"
       },
       {
@@ -291,6 +481,21 @@
         "method": "exact_or_alias"
       },
       {
+        "formula_name": "紫苏叶",
+        "resolved": "紫苏叶",
+        "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "紫苏子",
+        "resolved": "紫苏子",
+        "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "紫菀",
+        "resolved": "紫菀",
+        "method": "exact_or_alias"
+      },
+      {
         "formula_name": "芍药",
         "resolved": "白芍",
         "method": "synonym"
@@ -298,6 +503,11 @@
       {
         "formula_name": "芦根",
         "resolved": "芦根",
+        "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "苍术",
+        "resolved": "苍术",
         "method": "exact_or_alias"
       },
       {
@@ -321,6 +531,16 @@
         "method": "synonym"
       },
       {
+        "formula_name": "莪术",
+        "resolved": "莪术",
+        "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "莱菔子",
+        "resolved": "莱菔子",
+        "method": "exact_or_alias"
+      },
+      {
         "formula_name": "莲子",
         "resolved": "莲子",
         "method": "exact_or_alias"
@@ -331,8 +551,18 @@
         "method": "exact_or_alias"
       },
       {
+        "formula_name": "蒲黄",
+        "resolved": "蒲黄",
+        "method": "exact_or_alias"
+      },
+      {
         "formula_name": "薏苡仁",
         "resolved": "薏苡仁",
+        "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "薤白",
+        "resolved": "薤白",
         "method": "exact_or_alias"
       },
       {
@@ -344,6 +574,16 @@
         "formula_name": "豆豉",
         "resolved": "淡豆豉",
         "method": "synonym"
+      },
+      {
+        "formula_name": "赭石",
+        "resolved": "赭石",
+        "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "赭石(先煎)",
+        "resolved": null,
+        "method": "unresolved"
       },
       {
         "formula_name": "通草",
@@ -381,8 +621,18 @@
         "method": "exact_or_alias"
       },
       {
+        "formula_name": "降香",
+        "resolved": "降香",
+        "method": "exact_or_alias"
+      },
+      {
         "formula_name": "青皮",
         "resolved": "青皮",
+        "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "饴糖",
+        "resolved": "饴糖",
         "method": "exact_or_alias"
       },
       {
@@ -406,6 +656,11 @@
         "method": "synonym"
       },
       {
+        "formula_name": "麦冬",
+        "resolved": "麦冬",
+        "method": "exact_or_alias"
+      },
+      {
         "formula_name": "麦芽",
         "resolved": "麦芽",
         "method": "exact_or_alias"
@@ -416,19 +671,33 @@
         "method": "exact_or_alias"
       },
       {
+        "formula_name": "黄芪",
+        "resolved": "黄芪",
+        "method": "exact_or_alias"
+      },
+      {
         "formula_name": "黄连",
         "resolved": "黄连",
+        "method": "exact_or_alias"
+      },
+      {
+        "formula_name": "龙胆",
+        "resolved": "龙胆",
         "method": "exact_or_alias"
       }
     ]
   },
   "name_resolution": {
+    "丁香": "丁香",
     "三七粉": "三七",
+    "丹参": "丹参",
     "丹皮": "牡丹皮",
     "乌贼骨": "海螵蛸",
+    "九香虫": "九香虫",
     "人参": "人参",
     "代赭石": "赭石",
     "佛手": "佛手",
+    "佩兰": "佩兰",
     "元胡": "延胡索",
     "党参": "党参",
     "公丁香": "丁香",
@@ -1139,6 +1408,7 @@
     "制龙葵": "龙葵",
     "制龟甲": "龟甲",
     "制龟甲胶": "龟甲胶",
+    "北沙参": "北沙参",
     "半夏": "半夏",
     "厚朴": "厚朴",
     "合欢花": "合欢花",
@@ -1849,6 +2119,8 @@
     "土炒龙葵": "龙葵",
     "土炒龟甲": "龟甲",
     "土炒龟甲胶": "龟甲胶",
+    "地黄": "地黄",
+    "夏枯草": "夏枯草",
     "大枣": "大枣",
     "大黄": "大黄",
     "姜一枝黄花": "一枝黄花",
@@ -3260,6 +3532,7 @@
     "姜龟甲": "龟甲",
     "姜龟甲胶": "龟甲胶",
     "官桂": "肉桂",
+    "射干": "射干",
     "山栀": "栀子",
     "山楂": "山楂",
     "山药": "山药",
@@ -3267,20 +3540,27 @@
     "川芎": "川芎",
     "干姜": "干姜",
     "延胡索": "延胡索",
+    "当归": "当归",
     "旋覆花": "旋覆花",
     "木香": "木香",
     "朴硝": "芒硝",
     "杏仁": "苦杏仁",
     "枳壳": "枳壳",
     "枳实": "枳实",
+    "枸杞子": "枸杞子",
     "柴胡": "柴胡",
+    "柿蒂": "柿蒂",
     "栀子": "栀子",
+    "桂枝": "桂枝",
     "桂皮": "肉桂",
     "桔梗": "桔梗",
     "槟榔": "槟榔",
     "沙参": "南沙参",
+    "法半夏": "法半夏",
+    "泽泻": "泽泻",
     "浙贝母": "浙贝母",
     "海螵蛸": "海螵蛸",
+    "淡豆豉": "淡豆豉",
     "清半夏": "半夏",
     "清炒一枝黄花": "一枝黄花",
     "清炒丁公藤": "丁公藤",
@@ -6091,7 +6371,7 @@
     "炙黄柏": "黄柏",
     "炙黄精": "黄精",
     "炙黄芩": "黄芩",
-    "炙黄芪": "黄芪",
+    "炙黄芪": "炙黄芪",
     "炙黄药子": "黄药子",
     "炙黄藤": "黄藤",
     "炙黄蜀葵花": "黄蜀葵花",
@@ -6107,6 +6387,7 @@
     "炙龙葵": "龙葵",
     "炙龟甲": "龟甲",
     "炙龟甲胶": "龟甲胶",
+    "炮附片": "附子",
     "焦一枝黄花": "一枝黄花",
     "焦丁公藤": "丁公藤",
     "焦丁香": "丁香",
@@ -7521,6 +7802,9 @@
     "煅龟甲": "龟甲",
     "煅龟甲胶": "龟甲胶",
     "牙硝": "芒硝",
+    "牡丹皮": "牡丹皮",
+    "玉竹": "玉竹",
+    "瓜蒌": "瓜蒌",
     "瓦楞子": "瓦楞子",
     "甘草": "甘草",
     "生一枝黄花": "一枝黄花",
@@ -7669,6 +7953,7 @@
     "生太子参": "太子参",
     "生女贞子": "女贞子",
     "生委陵菜": "委陵菜",
+    "生姜": "生姜",
     "生姜半夏": "姜半夏",
     "生姜黄": "姜黄",
     "生威灵仙": "威灵仙",
@@ -8234,21 +8519,33 @@
     "白牵牛": "牵牛子",
     "白芍": "白芍",
     "白蔻仁": "豆蔻",
+    "白蜜": "蜂蜜",
+    "石斛": "石斛",
     "石脂": "赤石脂",
     "石菖蒲": "石菖蒲",
     "砂仁": "砂仁",
     "硫磺": "硫黄",
+    "神曲": "神曲",
     "竹叶": "淡竹叶",
     "竹茹": "竹茹",
+    "紫苏叶": "紫苏叶",
+    "紫苏子": "紫苏子",
+    "紫菀": "紫菀",
     "芍药": "白芍",
     "芦根": "芦根",
+    "苍术": "苍术",
     "茯苓": "茯苓",
     "草果": "草果",
     "荜澄茄": "荜澄茄",
     "荷叶梗": "荷梗",
+    "莪术": "莪术",
+    "莱菔子": "莱菔子",
     "莲子": "莲子",
+    "莲子肉": "莲子",
     "蒲公英": "蒲公英",
+    "蒲黄": "蒲黄",
     "薏苡仁": "薏苡仁",
+    "薤白": "薤白",
     "蜜一枝黄花": "一枝黄花",
     "蜜丁公藤": "丁公藤",
     "蜜丁香": "丁香",
@@ -9660,6 +9957,7 @@
     "谷麦芽": "麦芽",
     "豆豉": "淡豆豉",
     "贝母": "川贝母",
+    "赭石": "赭石",
     "通草": "通草",
     "郁金": "郁金",
     "酒一枝黄花": "一枝黄花",
@@ -12480,7 +12778,9 @@
     "醋龟甲胶": "龟甲胶",
     "附子": "附子",
     "陈皮": "陈皮",
+    "降香": "降香",
     "青皮": "青皮",
+    "饴糖": "饴糖",
     "香橼": "香橼",
     "香附": "香附",
     "鲜一枝黄花": "一枝黄花",
@@ -13191,6 +13491,7 @@
     "鲜龟甲胶": "龟甲胶",
     "鸡内金": "鸡内金",
     "鸡矢藤": "鸡屎藤",
+    "麦冬": "麦冬",
     "麦芽": "麦芽",
     "麸炒一枝黄花": "一枝黄花",
     "麸炒丁公藤": "丁公藤",
@@ -13899,8 +14200,10 @@
     "麸炒龟甲": "龟甲",
     "麸炒龟甲胶": "龟甲胶",
     "黄芩": "黄芩",
+    "黄芪": "黄芪",
     "黄连": "黄连",
-    "黑牵牛": "牵牛子"
+    "黑牵牛": "牵牛子",
+    "龙胆": "龙胆"
   },
   "herbs": [
     {
