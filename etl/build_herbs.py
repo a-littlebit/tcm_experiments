@@ -125,9 +125,22 @@ def strip_process(name: str) -> str:
     return name
 
 
+def ensure_source() -> None:
+    """SymMap 源文件不在版本库内，缺失时自动下载。"""
+    if SRC.exists():
+        return
+    import urllib.request
+
+    SRC.parent.mkdir(parents=True, exist_ok=True)
+    url = "http://www.symmap.org/static/download/V2.0/SymMap%20v2.0%2C%20SMHB%20file.xlsx"
+    print(f"下载 SymMap SMHB -> {SRC.relative_to(ROOT)}")
+    urllib.request.urlretrieve(url, SRC)
+
+
 def main() -> None:
     from openpyxl import load_workbook
 
+    ensure_source()
     wb = load_workbook(SRC, read_only=True)
     ws = wb.active
     rows = list(ws.iter_rows(values_only=True))
