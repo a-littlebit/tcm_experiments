@@ -106,6 +106,14 @@ def diagnose(hits: list[SymptomHit], kb: Knowledge,
     by_atom = _hits_by_atom(hits)
     out: list[SyndromeCandidate] = []
 
+    # 归一分母取全数据集的上限，而不是每个证型自己的项数：
+    # 用自身项数会让次症少的证型（如 3 项）天然占优，跨证型不可比；
+    # 用固定 5 又会让 3 项主症的证型永远拿不到满分。
+    # 取全局上限两头都兼顾：当前数据下与固定 2/5 完全等价，扩展后自动适配。
+    all_syn = kb.syndromes["syndromes"]
+    n_primary_max = max((len(x["primary"]) for x in all_syn), default=2) or 2
+    n_secondary_max = max((len(x["secondary"]) for x in all_syn), default=5) or 5
+
     for syn in kb.syndromes["syndromes"]:
         evidence: list[EvidenceItem] = []
 
@@ -142,7 +150,9 @@ def diagnose(hits: list[SymptomHit], kb: Knowledge,
         else:
             tier = "excluded"
 
-        score = W_PRIMARY * (m / 2) + W_SECONDARY * (s / 5) + W_TONGUE_PULSE * t_ratio
+        score = (W_PRIMARY * (m / n_primary_max)
+                 + W_SECONDARY * (s / n_secondary_max)
+                 + W_TONGUE_PULSE * t_ratio)
 
         notes: list[str] = []
         # 多模态加成：舌色与脉象同时来自多模态

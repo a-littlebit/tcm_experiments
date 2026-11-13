@@ -322,5 +322,37 @@ class TestPipeline(unittest.TestCase):
         self.assertTrue(r.advice.patient_text)
 
 
+class TestScopeDeclaration(unittest.TestCase):
+    """范围声明必须与实际证型一致。
+
+    这条测试是范围纪律的执行机制：扩展证型却忘记改 scope，
+    会导致 main.py --scope 打印的能力说明与实际不符——
+    对一个辅助诊疗系统来说，这比文档写错更严重。
+    """
+
+    def test_scope_matches_syndromes(self):
+        scope = KB.syndromes.get("scope")
+        self.assertIsNotNone(scope, "缺少 scope 范围声明")
+        self.assertEqual(scope["syndrome_count"], len(KB.syndromes["syndromes"]))
+        self.assertEqual(
+            set(scope["syndrome_ids"]),
+            {s["id"] for s in KB.syndromes["syndromes"]},
+        )
+        self.assertEqual(scope["source_count"], len(scope["sources"]))
+
+    def test_scope_states_exclusions(self):
+        """必须显式列出不覆盖的病种，避免被表述成「脾胃专病平台」。"""
+        scope = KB.syndromes["scope"]
+        self.assertTrue(scope["excluded"])
+        blob = scope["not_a"] + " ".join(scope["excluded"])
+        for disease in ("泄泻", "便秘", "呕吐", "呃逆", "噎膈", "腹痛", "痢疾"):
+            self.assertIn(disease, blob, f"范围声明未提及未覆盖病种：{disease}")
+
+    def test_scope_cli_prints(self):
+        from main import main
+
+        self.assertEqual(main(["--scope"]), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

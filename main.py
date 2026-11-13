@@ -38,7 +38,27 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--llm-all", action="store_true", help="患者端与医生端都用 LLM 改写")
     ap.add_argument("--json", action="store_true", help="输出 JSON")
     ap.add_argument("--trace", action="store_true", help="显示推理轨迹")
+    ap.add_argument("--scope", action="store_true", help="打印本系统的能力范围声明")
     args = ap.parse_args(argv)
+
+    if args.scope:
+        from agent.store import load_knowledge
+
+        sc = load_knowledge().syndromes.get("scope") or {}
+        print(f"【范围】{sc.get('statement','')}")
+        print(f"【注意】{sc.get('not_a','')}")
+        print()
+        print(f"病种：{'、'.join(sc.get('diseases') or [])}（{sc.get('source_count')} 份文档）")
+        print(f"证型：{sc.get('syndrome_count')} 个 —— {'、'.join(sc.get('syndrome_names') or [])}")
+        print(f"判据来源：{'；'.join(sc.get('sources') or [])}")
+        print()
+        print("覆盖：")
+        for x in sc.get("covered") or []:
+            print(f"  ✓ {x}")
+        print("不覆盖：")
+        for x in sc.get("excluded") or []:
+            print(f"  × {x}")
+        return 0
 
     modality = [
         *({"atom_id": a, "source": "tongue", "confidence": 0.85} for a in _split(args.tongue)),

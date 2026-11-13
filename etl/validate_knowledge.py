@@ -85,10 +85,11 @@ def main() -> None:
             err(f"{where}: 引用既无 atom 也无 group")
 
     for s in syn["syndromes"]:
-        if len(s["primary"]) != 2:
-            err(f"{s['id']} {s['name']}: 主症项数为 {len(s['primary'])}，指南规定应为 2")
-        if not 2 <= len(s["secondary"]) <= 5:
-            err(f"{s['id']} {s['name']}: 次症项数为 {len(s['secondary'])}，超出指南范围 2-5")
+        # 不同指南的主症项数不同（FD 均为 2；慢性胃炎有 3 项者），故只做区间校验
+        if not 2 <= len(s["primary"]) <= 3:
+            err(f"{s['id']} {s['name']}: 主症项数为 {len(s['primary'])}，应为 2-3")
+        if not 2 <= len(s["secondary"]) <= 6:
+            err(f"{s['id']} {s['name']}: 次症项数为 {len(s['secondary'])}，应为 2-6")
 
         for kind in ("primary", "secondary"):
             for item in s[kind]:
@@ -123,11 +124,19 @@ def main() -> None:
                 err(f"{s['id']} {f['name']}: 已启用但无组成")
 
     # ---- 2. 证型完整性 ----
-    if len(syn["syndromes"]) != 5:
-        err(f"证型数为 {len(syn['syndromes'])}，指南为 5")
-    expected = {"FD-01", "FD-02", "FD-03", "FD-04", "FD-05"}
-    if syndrome_ids != expected:
-        err(f"证型 id 集合不符：{sorted(syndrome_ids)}")
+    # 证型数量与 id 集合以 scope 声明为准：扩展时改数据不会漏改断言，
+    # 但 scope 与实际条目必须一致，否则 CLI 的范围说明就是错的。
+    scope = syn.get("scope") or {}
+    if not scope:
+        err("缺少 scope 范围声明，main.py --scope 将无内容可打印")
+    else:
+        declared = scope.get("syndrome_count")
+        if declared != len(syn["syndromes"]):
+            err(f"scope.syndrome_count={declared} 与实际证型数 {len(syn['syndromes'])} 不符")
+        if set(scope.get("syndrome_ids") or []) != syndrome_ids:
+            err(f"scope.syndrome_ids 与实际证型 id 不一致：{sorted(syndrome_ids)}")
+        if scope.get("source_count") != len(scope.get("sources") or []):
+            err("scope.source_count 与 sources 长度不符")
 
     # ---- 3. safety_rules 引用检查 ----
     for rule in safety["symptom_taboo"]["rules"]:
