@@ -1,0 +1,62 @@
+# 多模态中医脾胃专病辅助诊疗平台 · 诊疗 Agent
+
+首期锁定**功能性消化不良（FD）**，判据全部出自单一权威指南：
+
+> 《国际中医临床实践指南 功能性消化不良》，世界中医药学会联合会（WFCMS）
+
+任何一条证型判定与方剂推荐，都能回溯到指南的具体条款号。
+
+## 快速开始
+
+```bash
+# 1. 构建知识层（首次运行需要，会下载 SymMap 药材表）
+uv run python etl/build_l1.py
+uv run --with openpyxl python etl/build_herbs.py
+uv run python etl/build_corpus.py
+
+# 2. 校验 + 测试
+uv run python etl/validate_knowledge.py     # 交叉校验，应 ERR 0
+uv run python etl/smoke_test.py             # 复现设计文档的演算示例
+uv run python -m unittest discover -s tests -t .
+
+# 3. 跑一次诊疗
+uv run python main.py "最近吃不下饭，肚子胀，大便不成形，没力气" --trace
+uv run python main.py "胃胀，两胁胀，爱叹气，心烦，生气后加重" --pregnant
+uv run python main.py --click L1-S008,L1-S014 --tongue L1-T002 --pulse L1-P001 --json
+```
+
+## 目录
+
+| 目录 | 职责 |
+|---|---|
+| `data/` | 原始数据（只读，不入库） |
+| `knowledge/` | 人工知识层：证型、症状、药性、安全规则 |
+| `etl/` | 离线加工：建索引、建语料、校验（`build/` 被 gitignore 占用，故用此名） |
+| `agent/` | 在线链路，每模块纯函数 |
+| `tests/` | 单元与集成测试 |
+| `docs/superpowers/specs/` | 设计文档与舌象标签对齐报告 |
+
+## 五段链路
+
+```
+症状归一 → 证型推断 → 方剂召回与重排 → 安全校验 → 双端输出
+normalize   diagnose     retrieve/rerank    safety     compose
+```
+
+- **证型推断**严格实现指南判据（主症≥2 且 次症≥2），再做档内排序；舌脉按项级 `cap` 归一化，`cap` 由模型能力决定，仅在证据来自多模态时生效。
+- **安全校验**按优先级执行：红旗症状 → 妊娠/哺乳 → 十八反十九畏 → 毒性 → 症状与证型禁忌。命中即降级或拦截，不做静默替换。
+- **患者端永不输出剂量**，由测试锁定。
+
+## 关键约定
+
+- `agent/` 内各 stage 是纯函数，只接受并返回 `agent/models.py` 的 dataclass，不做 I/O；数据在 `pipeline.py` 注入。
+- `knowledge/` 中的证型证据**逐字摘自指南，不得改写**。
+- 舌象标签体系遵循 `GB/T 40665.1-2021 §5.2.13` 四轴（舌色/舌形/苔色/苔质）。
+
+## 已知局限
+
+详见 `docs/superpowers/specs/` 设计文档第 11 节。最主要的一条：**古籍同类方检索精度不足**，BM25 在 21k 古方上对"治法方向相同"的判别力有限，需在 W3 补「证型—功效」映射。
+
+## 免责
+
+本系统为辅助决策工具，输出仅供健康参考，不构成医学诊断或处方。用药须由执业中医师辨证后开具。
