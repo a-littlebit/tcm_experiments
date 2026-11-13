@@ -94,8 +94,9 @@ def main() -> None:
             err(f"{s['id']} {s['name']}: gate.min_primary={min_p} 低于通用阈值，必须在 note 中说明理由")
         if len(s["primary"]) < min_p or len(s["primary"]) > 6:
             err(f"{s['id']} {s['name']}: 主症项数为 {len(s['primary'])}，应 ≥{min_p} 且 ≤6")
-        if len(s["secondary"]) < min_s or len(s["secondary"]) > 8:
-            err(f"{s['id']} {s['name']}: 次症项数为 {len(s['secondary'])}，应 ≥{min_s} 且 ≤8")
+        # 多文档并集后次症可达 10 项以上，上限放宽到 12
+        if len(s["secondary"]) < min_s or len(s["secondary"]) > 12:
+            err(f"{s['id']} {s['name']}: 次症项数为 {len(s['secondary'])}，应 ≥{min_s} 且 ≤12")
 
         for kind in ("primary", "secondary"):
             for item in s[kind]:

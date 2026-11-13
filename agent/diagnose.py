@@ -163,8 +163,25 @@ def diagnose(hits: list[SymptomHit], kb: Knowledge,
         )
         evidence.extend(tp_entries)
 
-        m = sum(1 for e in primary_items if e.satisfied)
-        s = sum(1 for e in secondary_items if e.satisfied)
+        # 按原子去重后计数：判据并集会产生措辞不同但指向同一原子的条目
+        # （如 CG 的「大便干结」与 GERD 的「大便干燥」都映射 L1-S026），
+        # 不去重会把同一临床事实算成两项，虚增命中数、抬高档位。
+        used_atoms: set[str] = set()
+
+        def count_hits(items: list) -> int:
+            n = 0
+            for e in items:
+                if not e.satisfied:
+                    continue
+                fresh = set(e.satisfied_by) - used_atoms
+                if not fresh:
+                    continue
+                used_atoms.update(fresh)
+                n += 1
+            return n
+
+        m = count_hits(primary_items)
+        s = count_hits(secondary_items)
 
         # 判据门槛默认「主症≥2 且 次症≥2」（三份文档通用规则）。
         # 极少数证型原文只列 1 项主症（如 CG-2023 的胃络瘀阻），

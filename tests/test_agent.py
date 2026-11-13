@@ -362,8 +362,10 @@ class TestProvenanceSchema(unittest.TestCase):
 class TestMergedSchema(unittest.TestCase):
     """方案 B 合并后的结构约束。"""
 
-    def test_nine_syndromes(self):
-        self.assertEqual(len(KB.syndromes["syndromes"]), 9)
+    def test_syndrome_count_matches_scope(self):
+        """证型数由 scope 声明，扩展时不会漏改断言。"""
+        self.assertEqual(len(KB.syndromes["syndromes"]),
+                         KB.syndromes["scope"]["syndrome_count"])
 
     def test_multi_document_syndromes(self):
         """同名合并的证型应指向两份以上文档。"""
@@ -398,6 +400,15 @@ class TestMergedSchema(unittest.TestCase):
         yin = by_id(diagnose(evidence, KB), "S-08")
         # 舌红(1.0) + 脉细(1.0) 全中；苔剥落与裂纹均未命中且不计入分母的一部分
         self.assertGreaterEqual(yin.t_ratio, 0.6, "可选舌形缺失不应显著拉低舌脉得分")
+
+    def test_synonym_items_counted_once(self):
+        """措辞不同但指向同一原子的判据项只计 1 项。
+
+        CG 的「大便干结」与 GERD 的「大便干燥」都映射 L1-S026，
+        判据并集后如果各计 1 项，同一临床事实会被算成 2 项、虚增档位。
+        """
+        yuan = by_id(diagnose(hits("L1-S003", "L1-S009", "L1-S026"), KB), "S-08")
+        self.assertEqual(yuan.s, 1, "大便干结与大便干燥应只计 1 项次症")
 
     def test_gate_override_allows_single_primary(self):
         """胃络瘀阻仅 1 项主症，命中 1 项即应视为满足主症门槛。"""

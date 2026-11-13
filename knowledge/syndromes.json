@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "generated_by": "手写（逐字摘自指南，未改写）",
   "scope_note": "首期严格锁定功能性消化不良。5 个证型、判据、治法、推荐方、加减、剂量、疗程全部出自单一份指南，每条均可回溯到条款号。",
   "methodology_refs": [
@@ -1316,6 +1316,10 @@
         {
           "name": "慢性胃炎",
           "doc": "CG-2023"
+        },
+        {
+          "name": "胃食管反流病",
+          "doc": "GERD-2023"
         }
       ],
       "sources": [
@@ -1323,6 +1327,11 @@
           "doc": "CG-2023",
           "syndrome_clause": "1.1.2",
           "treatment_clause": "2.1.2"
+        },
+        {
+          "doc": "GERD-2023",
+          "syndrome_clause": "3.1",
+          "treatment_clause": "4.2.1"
         }
       ],
       "treatment_principle": "疏肝泄热和胃",
@@ -1351,6 +1360,26 @@
           "alternatives": [
             {
               "atom": "L1-S007"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "烧心",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S032"
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "text": "反酸",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S025"
             }
           ]
         }
@@ -1403,6 +1432,46 @@
           "alternatives": [
             {
               "atom": "L1-S026"
+            }
+          ]
+        },
+        {
+          "no": 6,
+          "text": "胸骨后灼痛",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S033"
+            }
+          ]
+        },
+        {
+          "no": 7,
+          "text": "脘腹胀满",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "group": "G_胃脘痞胀"
+            }
+          ]
+        },
+        {
+          "no": 8,
+          "text": "嗳气或反食",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S010"
+            }
+          ]
+        },
+        {
+          "no": 9,
+          "text": "易饥",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S042"
             }
           ]
         }
@@ -1487,12 +1556,59 @@
           ],
           "enabled": true,
           "data_status": "complete"
+        },
+        {
+          "name": "柴胡疏肝散合左金丸",
+          "type": "汤剂",
+          "src": "GERD-2023",
+          "composition": [
+            "北柴胡",
+            "陈皮",
+            "川芎",
+            "香附",
+            "枳壳",
+            "白芍",
+            "黄连",
+            "吴茱萸",
+            "甘草"
+          ],
+          "composition_dose": "北柴胡6~9g，陈皮9~12g，川芎9~12g，香附9~12g，枳壳9~12g，白芍9~15g，黄连3~6g，吴茱萸1.5~3g，甘草3~6g",
+          "modifications": [
+            {
+              "when": "反酸或烧心明显",
+              "when_atoms": [
+                "L1-S025",
+                "L1-S032"
+              ],
+              "add": [
+                "煅瓦楞子",
+                "海螵蛸",
+                "浙贝母"
+              ]
+            },
+            {
+              "when": "腹满便实",
+              "when_atoms": [
+                "L1-S002"
+              ],
+              "add": [
+                "枳实",
+                "厚朴"
+              ]
+            }
+          ],
+          "enabled": true,
+          "data_status": "complete"
         }
       ],
       "patent_medicines": [
         "达立通颗粒",
         "加味左金丸",
         "金胃泰胶囊"
+      ],
+      "fold_in_notes": [
+        "并入 GERD-2023 肝胃郁热证（S-06 肝胃郁热证（同名，本证以烧心、反酸为主症））。新增主症 2 项、次症 6 项、方剂 1 首。",
+        "去重：GERD-2023 的「易怒」已含在原有「心烦易怒」中，「胃脘灼痛」已是本证主症①，二者不再作为独立次症重复计项（11 → 9 项）。"
       ]
     },
     {
@@ -1691,6 +1807,10 @@
         {
           "name": "慢性胃炎",
           "doc": "CG-2023"
+        },
+        {
+          "name": "胃食管反流病",
+          "doc": "GERD-2023"
         }
       ],
       "sources": [
@@ -1703,6 +1823,11 @@
           "doc": "CAG-PLGC",
           "syndrome_clause": null,
           "treatment_clause": "8.3(6)"
+        },
+        {
+          "doc": "GERD-2023",
+          "syndrome_clause": "3.7",
+          "treatment_clause": "4.2.7"
         }
       ],
       "treatment_principle": "养阴生津，益胃和中",
@@ -1734,6 +1859,26 @@
               "atom": "L1-S009"
             }
           ]
+        },
+        {
+          "no": 3,
+          "text": "烧心",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S032"
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "text": "饥而不欲食",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S030"
+            }
+          ]
         }
       ],
       "secondary": [
@@ -1761,6 +1906,26 @@
           "no": 3,
           "text": "大便干结",
           "src": "CG-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S026"
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "text": "食后饱胀",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "group": "G_胃脘痞胀"
+            }
+          ]
+        },
+        {
+          "no": 5,
+          "text": "大便干燥",
+          "src": "GERD-2023",
           "alternatives": [
             {
               "atom": "L1-S026"
@@ -1821,11 +1986,42 @@
           "enabled": true,
           "data_status": "complete",
           "data_note": "CG-2023 原文未给出该证型的汤剂主方（仅列中成药）。此处采用 CAG-PLGC 的推荐方药，两份共识对该证型指向一致。"
+        },
+        {
+          "name": "益胃汤",
+          "type": "汤剂",
+          "src": "GERD-2023",
+          "composition": [
+            "生地黄",
+            "麦冬",
+            "沙参",
+            "玉竹",
+            "砂仁"
+          ],
+          "composition_dose": "生地黄12~15g，麦冬9~15g，沙参12~15g，玉竹9~15g，砂仁3~6g(后下)",
+          "modifications": [
+            {
+              "when": "烧心、食少明显",
+              "when_atoms": [
+                "L1-S032",
+                "L1-S008"
+              ],
+              "add": [
+                "煅瓦楞子",
+                "神曲"
+              ]
+            }
+          ],
+          "enabled": true,
+          "data_status": "complete"
         }
       ],
       "patent_medicines": [
         "养胃舒胶囊(颗粒、片)",
         "阴虚胃痛颗粒(胶囊)"
+      ],
+      "fold_in_notes": [
+        "并入 GERD-2023 胃阴不足证（S-08 胃阴不足证（同名，本证主症为烧心、饥不欲食））。新增主症 2 项、次症 2 项、方剂 1 首。"
       ]
     },
     {
@@ -1974,6 +2170,892 @@
         "note": "CG-2023 §1.5 该证型仅列 1 项主症（①胃脘痞满或痛有定处），无法满足「主症≥2」的通用判据。按 主症≥1 且 次症≥2 处理。此为对原文结构的适配，不是对判据的放宽，需向原文核实是否有遗漏的主症项。"
       },
       "needs_review": true
+    },
+    {
+      "id": "S-10",
+      "name": "胆火上逆证",
+      "treatment_principle": "清化胆热，降气和胃",
+      "overlaps_with": "无同名证型（纯新增）",
+      "primary": [
+        {
+          "no": 1,
+          "text": "口苦咽干",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S017"
+            },
+            {
+              "atom": "L1-S016"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "烧心",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S032"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "胁肋胀痛",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S007"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "胸背痛",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S046"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "反酸",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S025"
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "text": "嗳气或反食",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S010"
+            }
+          ]
+        },
+        {
+          "no": 5,
+          "text": "心烦失眠",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S019"
+            },
+            {
+              "atom": "L1-S045"
+            }
+          ]
+        },
+        {
+          "no": 6,
+          "text": "易饥",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S042"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "①舌红，苔黄腻",
+        "color": {
+          "text": "舌红",
+          "atoms": [
+            "L1-T003"
+          ],
+          "src": "GERD-2023"
+        },
+        "coating": {
+          "text": "苔黄腻",
+          "atoms": [
+            "L1-T014",
+            "L1-T018"
+          ],
+          "match": "all",
+          "src": "GERD-2023"
+        }
+      },
+      "pulse": {
+        "raw": "②脉弦滑",
+        "text": "脉弦滑",
+        "atoms": [
+          "L1-P001",
+          "L1-P003"
+        ],
+        "match": "all",
+        "src": "GERD-2023"
+      },
+      "formulas": [
+        {
+          "name": "小柴胡汤合温胆汤",
+          "type": "汤剂",
+          "src": "GERD-2023",
+          "composition": [
+            "北柴胡",
+            "党参",
+            "黄芩",
+            "法半夏",
+            "竹茹",
+            "枳实",
+            "陈皮",
+            "茯苓",
+            "生姜",
+            "大枣",
+            "甘草"
+          ],
+          "composition_dose": "北柴胡6~9g，党参9~15g，黄芩9~12g，法半夏6~9g，竹茹6~9g，枳实9~12g，陈皮9~12g，茯苓15~30g，生姜6~9g，大枣6~9g，甘草3~6g",
+          "modifications": [
+            {
+              "when": "口苦、饥嘈明显",
+              "when_atoms": [
+                "L1-S017",
+                "L1-S009"
+              ],
+              "add": [
+                "龙胆",
+                "夏枯草",
+                "焦栀子"
+              ]
+            },
+            {
+              "when": "津伤口干甚",
+              "when_atoms": [
+                "L1-S016"
+              ],
+              "add": [
+                "沙参",
+                "麦冬",
+                "石斛"
+              ]
+            }
+          ],
+          "enabled": true,
+          "data_status": "complete"
+        }
+      ],
+      "patent_medicines": [
+        "胆胃康胶囊"
+      ],
+      "diseases": [
+        {
+          "name": "胃食管反流病",
+          "doc": "GERD-2023"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "GERD-2023",
+          "syndrome_clause": "3.2",
+          "treatment_clause": "4.2.2"
+        }
+      ]
+    },
+    {
+      "id": "S-11",
+      "name": "气郁痰阻证",
+      "treatment_principle": "行气开郁，降逆化痰",
+      "overlaps_with": "无同名证型（纯新增）",
+      "primary": [
+        {
+          "no": 1,
+          "text": "咽喉不适如有痰梗",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S036"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "胸膺不适",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S037"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "嗳气或反流",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S010"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "吞咽困难",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S038"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "声音嘶哑",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S039"
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "text": "半夜呛咳",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S040"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "①舌苔白腻",
+        "color": {
+          "text": "—",
+          "atoms": [],
+          "src": "GERD-2023"
+        },
+        "coating": {
+          "text": "苔白腻",
+          "atoms": [
+            "L1-T013",
+            "L1-T018"
+          ],
+          "match": "all",
+          "src": "GERD-2023"
+        }
+      },
+      "pulse": {
+        "raw": "②脉弦滑",
+        "text": "脉弦滑",
+        "atoms": [
+          "L1-P001",
+          "L1-P003"
+        ],
+        "match": "all",
+        "src": "GERD-2023"
+      },
+      "formulas": [
+        {
+          "name": "半夏厚朴汤",
+          "type": "汤剂",
+          "src": "GERD-2023",
+          "composition": [
+            "法半夏",
+            "厚朴",
+            "茯苓",
+            "紫苏叶",
+            "生姜"
+          ],
+          "composition_dose": "法半夏6~9g，厚朴9~12g，茯苓15~30g，紫苏叶6~9g，生姜6~9g",
+          "modifications": [
+            {
+              "when": "咽痛、清嗓",
+              "when_atoms": [
+                "L1-S036"
+              ],
+              "add": [
+                "射干",
+                "桔梗",
+                "甘草"
+              ]
+            },
+            {
+              "when": "咳嗽咯痰",
+              "when_atoms": [
+                "L1-S040"
+              ],
+              "add": [
+                "桔梗",
+                "紫菀",
+                "浙贝母"
+              ]
+            },
+            {
+              "when": "痰气交阻明显",
+              "when_atoms": [
+                "L1-S036"
+              ],
+              "add": [
+                "紫苏子",
+                "白芥子",
+                "莱菔子"
+              ]
+            }
+          ],
+          "enabled": true,
+          "data_status": "complete"
+        }
+      ],
+      "patent_medicines": [
+        "越鞠丸"
+      ],
+      "diseases": [
+        {
+          "name": "胃食管反流病",
+          "doc": "GERD-2023"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "GERD-2023",
+          "syndrome_clause": "3.3",
+          "treatment_clause": "4.2.3"
+        }
+      ]
+    },
+    {
+      "id": "S-12",
+      "name": "胸阳不振证",
+      "treatment_principle": "通阳宣痹，降气化痰",
+      "overlaps_with": "无同名证型（纯新增）",
+      "primary": [
+        {
+          "no": 1,
+          "text": "胸骨后疼痛不适",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S034"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "胸骨后梗阻感",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S035"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "反酸",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S025"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "胃脘隐痛",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S004"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "大便干结或不畅",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S026"
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "text": "腹部胀满不适",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "group": "G_胃脘痞胀"
+            }
+          ]
+        },
+        {
+          "no": 5,
+          "text": "气向上冲逆",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S043"
+            }
+          ]
+        },
+        {
+          "no": 6,
+          "text": "怕冷",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S044"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "①舌淡，苔白",
+        "color": {
+          "text": "舌淡",
+          "atoms": [
+            "L1-T002"
+          ],
+          "src": "GERD-2023"
+        },
+        "coating": {
+          "text": "苔白",
+          "atoms": [
+            "L1-T013"
+          ],
+          "src": "GERD-2023"
+        }
+      },
+      "pulse": {
+        "raw": "②脉弦滑",
+        "text": "脉弦滑",
+        "atoms": [
+          "L1-P001",
+          "L1-P003"
+        ],
+        "match": "all",
+        "src": "GERD-2023"
+      },
+      "formulas": [
+        {
+          "name": "枳实薤白桂枝汤合小陷胸汤",
+          "type": "汤剂",
+          "src": "GERD-2023",
+          "composition": [
+            "瓜蒌",
+            "薤白",
+            "枳实",
+            "厚朴",
+            "桂枝",
+            "法半夏",
+            "黄连"
+          ],
+          "composition_dose": "瓜蒌15~30g，薤白6~9g，枳实9~12g，厚朴6~12g，桂枝3~9g，法半夏6~9g，黄连3~6g",
+          "modifications": [
+            {
+              "when": "胸痛甚且有血瘀",
+              "when_atoms": [
+                "L1-S031"
+              ],
+              "add": [
+                "丹参",
+                "降香",
+                "砂仁"
+              ]
+            },
+            {
+              "when": "胃脘疼痛明显",
+              "when_atoms": [
+                "L1-S003"
+              ],
+              "add": [
+                "延胡索",
+                "川楝子"
+              ]
+            }
+          ],
+          "enabled": true,
+          "data_status": "complete"
+        }
+      ],
+      "patent_medicines": [],
+      "diseases": [
+        {
+          "name": "胃食管反流病",
+          "doc": "GERD-2023"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "GERD-2023",
+          "syndrome_clause": "3.4",
+          "treatment_clause": "4.2.4"
+        }
+      ]
+    },
+    {
+      "id": "S-13",
+      "name": "中虚气逆证",
+      "treatment_principle": "益气健脾，和胃降逆",
+      "overlaps_with": "无同名证型（纯新增）",
+      "primary": [
+        {
+          "no": 1,
+          "text": "反酸或泛吐清水",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S025"
+            },
+            {
+              "atom": "L1-S013"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "嗳气或反流",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S010"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "胃脘隐痛",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S004"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "胃痞胀满",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "group": "G_胃脘痞胀"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "食欲不振",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S008"
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "text": "神疲乏力",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S022"
+            }
+          ]
+        },
+        {
+          "no": 5,
+          "text": "大便溏薄",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S014"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "①舌淡，苔薄",
+        "color": {
+          "text": "舌淡",
+          "atoms": [
+            "L1-T002"
+          ],
+          "src": "GERD-2023"
+        },
+        "coating": {
+          "text": "苔薄",
+          "atoms": [
+            "L1-T016"
+          ],
+          "src": "GERD-2023"
+        }
+      },
+      "pulse": {
+        "raw": "②脉细弱",
+        "text": "脉细弱",
+        "atoms": [
+          "L1-P002",
+          "L1-P004"
+        ],
+        "match": "all",
+        "src": "GERD-2023"
+      },
+      "formulas": [
+        {
+          "name": "旋覆代赭汤合六君子汤",
+          "type": "汤剂",
+          "src": "GERD-2023",
+          "composition": [
+            "旋覆花",
+            "赭石",
+            "党参",
+            "法半夏",
+            "生姜",
+            "大枣",
+            "甘草",
+            "陈皮",
+            "白术",
+            "茯苓"
+          ],
+          "composition_dose": "旋覆花9~12g(包煎)，赭石15~30g(先煎)，党参12~15g，法半夏6~9g，生姜6~12g，大枣6~9g，甘草3~6g，陈皮6~12g，白术9~15g，茯苓12~18g",
+          "modifications": [
+            {
+              "when": "嗳气明显",
+              "when_atoms": [
+                "L1-S010"
+              ],
+              "add": [
+                "丁香",
+                "柿蒂"
+              ]
+            },
+            {
+              "when": "大便溏薄甚",
+              "when_atoms": [
+                "L1-S014"
+              ],
+              "add": [
+                "炒白扁豆",
+                "炒薏苡仁"
+              ]
+            }
+          ],
+          "enabled": true,
+          "data_status": "complete"
+        }
+      ],
+      "patent_medicines": [
+        "六君子丸",
+        "甘海胃康胶囊"
+      ],
+      "diseases": [
+        {
+          "name": "胃食管反流病",
+          "doc": "GERD-2023"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "GERD-2023",
+          "syndrome_clause": "3.5",
+          "treatment_clause": "4.2.5"
+        }
+      ]
+    },
+    {
+      "id": "S-14",
+      "name": "脾虚湿热证",
+      "treatment_principle": "清化湿热，健脾和胃",
+      "overlaps_with": "无同名证型（纯新增；与 S-04 脾胃湿热 不同，本证以餐后反酸、饱胀为主症）",
+      "primary": [
+        {
+          "no": 1,
+          "text": "餐后反酸",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S025"
+            }
+          ],
+          "modifiers": [
+            {
+              "atom": "L1-S029",
+              "label": "餐后加重"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "饱胀",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "group": "G_胃脘痞胀"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "no": 1,
+          "text": "胃脘灼痛",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S003"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "胸闷不舒",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S037"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "不欲饮食",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S008"
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "text": "身倦乏力",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S022"
+            }
+          ]
+        },
+        {
+          "no": 5,
+          "text": "大便溏滞",
+          "src": "GERD-2023",
+          "alternatives": [
+            {
+              "atom": "L1-S014"
+            }
+          ]
+        }
+      ],
+      "tongue": {
+        "raw": "①舌淡或红，苔薄黄腻",
+        "color": {
+          "text": "舌淡或红",
+          "atoms": [
+            "L1-T002",
+            "L1-T003"
+          ],
+          "match": "any",
+          "src": "GERD-2023"
+        },
+        "coating": {
+          "text": "苔薄黄腻",
+          "atoms": [
+            "L1-T016",
+            "L1-T014",
+            "L1-T018"
+          ],
+          "match": "all",
+          "src": "GERD-2023"
+        }
+      },
+      "pulse": {
+        "raw": "②脉细滑数",
+        "text": "脉细滑数",
+        "atoms": [
+          "L1-P002",
+          "L1-P003"
+        ],
+        "match": "all",
+        "src": "GERD-2023"
+      },
+      "formulas": [
+        {
+          "name": "黄连汤",
+          "type": "汤剂",
+          "src": "GERD-2023",
+          "composition": [
+            "黄连",
+            "干姜",
+            "桂枝",
+            "党参",
+            "法半夏",
+            "甘草",
+            "大枣"
+          ],
+          "composition_dose": "黄连3~6g，干姜3~6g，桂枝6~9g，党参9~12g，法半夏6~9g，甘草6~9g，大枣9~12g",
+          "modifications": [
+            {
+              "when": "大便溏滞严重",
+              "when_atoms": [
+                "L1-S014"
+              ],
+              "add": [
+                "炒枳壳",
+                "黄芩",
+                "茯苓"
+              ]
+            },
+            {
+              "when": "胃脘灼痛甚",
+              "when_atoms": [
+                "L1-S003"
+              ],
+              "add": [
+                "吴茱萸",
+                "煅瓦楞子",
+                "海螵蛸"
+              ]
+            },
+            {
+              "when": "胸中烦热",
+              "when_atoms": [
+                "L1-S019"
+              ],
+              "add": [
+                "焦栀子",
+                "淡豆豉"
+              ]
+            }
+          ],
+          "enabled": true,
+          "data_status": "complete"
+        }
+      ],
+      "patent_medicines": [
+        "三九胃泰胶囊",
+        "香砂平胃颗粒"
+      ],
+      "diseases": [
+        {
+          "name": "胃食管反流病",
+          "doc": "GERD-2023"
+        }
+      ],
+      "sources": [
+        {
+          "doc": "GERD-2023",
+          "syndrome_clause": "3.6",
+          "treatment_clause": "4.2.6"
+        }
+      ]
     }
   ],
   "lifestyle": [
@@ -2091,16 +3173,17 @@
     ]
   },
   "scope": {
-    "statement": "功能性消化不良（FD）与慢性胃炎的证型判定与选方辅助工具",
-    "not_a": "不是「脾胃专病辅助诊疗系统」。泄泻、便秘、呕吐、呃逆、噎膈、腹痛、痢疾七个脾胃病种均未覆盖；不做疾病诊断（不区分 FD 与慢性胃炎，需胃镜）。",
+    "statement": "脾胃系常见病（FD、慢性胃炎、胃食管反流病）的证型判定与选方辅助工具",
+    "not_a": "不是「脾胃专病全覆盖系统」。泄泻、便秘、呕吐、呃逆、噎膈、腹痛、痢疾七个病种仍未覆盖；不做疾病诊断（不区分 FD、慢性胃炎与 GERD，需胃镜等检查）。",
     "diseases": [
       "功能性消化不良（FD）",
-      "慢性胃炎"
+      "慢性胃炎",
+      "胃食管反流病"
     ],
     "disease_aliases": [
       "FD"
     ],
-    "syndrome_count": 9,
+    "syndrome_count": 14,
     "syndrome_ids": [
       "S-01",
       "S-02",
@@ -2110,7 +3193,12 @@
       "S-06",
       "S-07",
       "S-08",
-      "S-09"
+      "S-09",
+      "S-10",
+      "S-11",
+      "S-12",
+      "S-13",
+      "S-14"
     ],
     "syndrome_names": [
       "寒热错杂证",
@@ -2121,22 +3209,29 @@
       "肝胃郁热证",
       "脾胃气虚证",
       "胃阴不足证",
-      "胃络瘀阻证"
+      "胃络瘀阻证",
+      "胆火上逆证",
+      "气郁痰阻证",
+      "胸阳不振证",
+      "中虚气逆证",
+      "脾虚湿热证"
     ],
     "sources": [
       "国际中医临床实践指南 功能性消化不良",
       "慢性胃炎中医诊疗专家共识(2023)",
-      "萎缩性胃炎胃癌前病变中西医结合诊疗专家共识"
+      "萎缩性胃炎胃癌前病变中西医结合诊疗专家共识",
+      "胃食管反流病中医诊疗专家共识(2023)"
     ],
-    "source_count": 3,
+    "source_count": 4,
     "covered": [
-      "9 个证型的判定与推荐方（FD 5 个 + 慢性胃炎 7 个，其中 3 个为同名合并）",
+      "14 个证型的判定与推荐方（4 份文档，同名证型已合并）",
+      "病种：功能性消化不良、慢性胃炎、胃食管反流病",
       "十八反/十九畏/妊娠/症状级禁忌的安全校验",
       "古籍同类方佐证（来自本地方剂库，非判据来源）"
     ],
     "excluded": [
-      "疾病诊断：不区分 FD 与慢性胃炎、消化性溃疡等（需胃镜）",
-      "其他脾胃病种：泄泻、便秘、呕吐、呃逆、噎膈、腹痛、痢疾",
+      "疾病诊断：不区分 FD、慢性胃炎、GERD（需胃镜/食管 pH 监测）",
+      "未覆盖病种：泄泻、便秘、呕吐、呃逆、噎膈、腹痛、痢疾",
       "其他证型：脾虚湿盛、肝郁脾虚、脾肾阳虚、肠道津亏、饮食伤胃、痰湿中阻等",
       "中成药推荐（数据中已备，输出层关闭）",
       "针刺、耳穴、穴位埋线等其他疗法",
@@ -2146,7 +3241,8 @@
     "document_ids": [
       "WFCMS-FD",
       "CG-2023",
-      "CAG-PLGC"
+      "CAG-PLGC",
+      "GERD-2023"
     ]
   },
   "schema_note": "v0.2：documents 为文档注册表；证型带 diseases（适用病种）与 sources（出处）；每条判据、每首方、每条生活指导带 src 指向文档 id。为将来把多份指南的判据合并进同一证型预留。 v0.3：证型不绑病种（方案 B），判据按文档并集合并。",
@@ -2181,6 +3277,15 @@
         "treatment": "8.3 辨证论治 (6)(7)"
       },
       "note": "仅用于补充 胃阴不足、胃络瘀阻 的推荐方药与剂量。证型判据仍出自 CG-2023。两份文档对这两个证型的方药指向一致（一贯煎 / 失笑散合丹参饮）。"
+    },
+    "GERD-2023": {
+      "title": "胃食管反流病中医诊疗专家共识(2023)",
+      "issuer": "中华中医药学会脾胃病分会",
+      "source": "中医杂志, 2023, 64(18): 1935-1944",
+      "clauses": {
+        "syndrome_diagnosis": "3.1-3.7",
+        "treatment": "4.2.1-4.2.7"
+      }
     }
   },
   "gate_default_note": "未声明 gate 的证型一律按 主症≥2 且 次症≥2（三份文档通用的证候诊断规则）。"
