@@ -1,0 +1,115 @@
+"""命令行入口。
+
+示例
+----
+    uv run python main.py "最近吃不下饭，肚子胀，大便不成形，没力气"
+    uv run python main.py "胃胀，两胁胀，爱叹气" --pregnant
+    uv run python main.py --click L1-S008,L1-S014,L1-S001 --tongue L1-T002 --pulse L1-P001
+    uv run python main.py "..." --json
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from agent.models import PatientProfile
+from agent.pipeline import run
+
+
+def _split(value: str | None) -> list[str]:
+    if not value:
+        return []
+    return [v.strip() for v in value.replace("，", ",").split(",") if v.strip()]
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="中医脾胃专病辅助诊疗 Agent")
+    ap.add_argument("text", nargs="?", default="", help="患者症状的口语描述")
+    ap.add_argument("--click", help="点选的 L1 症状 id，逗号分隔")
+    ap.add_argument("--tongue", help="舌象模型输出的 L1 id，逗号分隔")
+    ap.add_argument("--pulse", help="脉象仪输出的 L1 id，逗号分隔")
+    ap.add_argument("--pregnant", action="store_true", help="妊娠状态")
+    ap.add_argument("--lactating", action="store_true", help="哺乳期")
+    ap.add_argument("--age", type=int, help="年龄")
+    ap.add_argument("--condition", action="append", default=[], help="既往史，可重复")
+    ap.add_argument("--json", action="store_true", help="输出 JSON")
+    ap.add_argument("--trace", action="store_true", help="显示推理轨迹")
+    args = ap.parse_args(argv)
+
+    modality = [
+        *({"atom_id": a, "source": "tongue", "confidence": 0.85} for a in _split(args.tongue)),
+        *({"atom_id": a, "source": "pulse", "confidence": 0.85} for a in _split(args.pulse)),
+    ]
+
+    profile = PatientProfile(
+        pregnant=args.pregnant,
+        lactating=args.lactating,
+        age=args.age,
+        conditions=list(args.condition),
+    )
+
+    result = run(
+        text=args.text,
+        clicked=_split(args.click),
+        modality=modality or None,
+        profile=profile,
+    )
+
+    if args.json:
+        payload = {
+            "halted": result.halted,
+            "red_flags": result.red_flags,
+            "hits": [
+                {"id": h.atom_id, "name": h.name, "source": h.source,
+                 "confidence": h.confidence, "raw": h.raw}
+                for h in result.hits
+            ],
+            "candidates": [
+                {"id": c.syndrome_id, "name": c.name, "tier": c.tier,
+                 "score": c.score, "m": c.m, "s": c.s, "t_ratio": c.t_ratio,
+                 "missing": c.missing_for_confirm, "notes": c.notes}
+                for c in result.candidates
+            ],
+            "recommendations": [
+                {"name": r.formula.name, "kind": r.formula.source_kind,
+                 "evidence": r.formula.evidence_level, "strength": r.formula.strength,
+                 "composition": r.formula.composition, "dosage": r.formula.dosage,
+                 "course": r.formula.course, "source": r.formula.local_source,
+                 "action": r.safety.action, "is_backup": r.is_backup,
+                 "disabled_reason": r.disabled_reason,
+                 "findings": [
+                     {"rule": f.rule_id, "level": f.level, "category": f.category,
+                      "herb": f.herb, "reason": f.reason}
+                     for f in r.safety.findings
+                 ]}
+                for r in result.recommendations
+            ],
+            "advice": {
+                "patient": result.advice.patient_text if result.advice else "",
+                "clinician": result.advice.clinician_text if result.advice else "",
+                "citations": result.advice.citations if result.advice else [],
+            },
+            "trace": result.trace,
+        }
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.trace:
+        print("— 推理轨迹 —")
+        for t in result.trace:
+            print(f"  · {t}")
+        print()
+
+    if result.advice:
+        print(result.advice.patient_text)
+        print()
+        print("=" * 68)
+        print()
+        print(result.advice.clinician_text)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

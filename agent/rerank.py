@@ -1,0 +1,186 @@
+"""重排与双证据链装配。
+
+指南推荐方来自 syndromes.json（权威），古籍同类方来自语料检索（佐证）。
+两者不混排：指南方按证据等级排序在前，古籍方按检索得分排序在后。
+"""
+
+from __future__ import annotations
+
+import re
+
+from .models import FormulaCandidate, SymptomHit, SyndromeCandidate
+from .retrieve import Corpus
+from .store import Knowledge
+
+W_CHANNEL = 0.45
+W_SYNDROME_FIT = 0.35
+W_AUTHORITY = 0.20
+
+DOSAGE_TAIL = re.compile(
+    r"[\s\d\.．,，]*[0-9０-９一二三四五六七八九十百半]+[\s\.．]*"
+    r"(g|G|克|千克|两|钱|分|厘|斤|升|合|枚|片|个|只|具|条|寸|ml|毫升|撮|握|斗|升许)+.*$"
+)
+PAREN = re.compile(r"[（(][^）)]*[）)]")
+SPLIT = re.compile(r"[、，,；;。\s]+")
+
+EVIDENCE_ORDER = {"Ⅰ级": 0, "Ⅱ级": 1, "Ⅲ级": 2, "专家共识": 3, "": 4}
+STRENGTH_ORDER = {"强推荐": 0, "弱推荐": 1, "": 2}
+
+# 现代剂型与食疗方不适合作为「古籍同类方」推荐
+MODERN_FORM = re.compile(r"(合剂|片|胶囊|颗粒|口服液|注射液|软胶囊|滴丸|喷雾剂|散剂|冲剂)$")
+FOOD_FORM = re.compile(r"(粥|羹|糊|露|茶|糕|饼|面|饭|馒头|饮子?)$")
+MIN_HERBS = 3
+
+
+def parse_composition(raw: str) -> list[str]:
+    """把古籍组成文本切成一味味药名。启发式，仅用于展示与安全校验。"""
+    text = PAREN.sub("", raw or "")
+    out: list[str] = []
+    for chunk in SPLIT.split(text):
+        name = DOSAGE_TAIL.sub("", chunk).strip(" 　.。")
+        if not name or not (2 <= len(name) <= 8):
+            continue
+        if name in out:
+            continue
+        out.append(name)
+    return out
+
+
+def build_query(
+    syndrome: SyndromeCandidate,
+    hits: list[SymptomHit],
+    kb: Knowledge,
+    max_terms: int = 24,
+) -> list[str]:
+    """查询串 = 治法词 + 证型名 + 已命中症状术语 + 少量 L2 扩展。"""
+    syn = next(s for s in kb.syndromes["syndromes"] if s["id"] == syndrome.syndrome_id)
+    terms: list[str] = []
+
+    for phrase in re.split(r"[，、；]", syn["treatment_principle"]):
+        phrase = phrase.strip()
+        if len(phrase) >= 2:
+            terms.append(phrase)
+
+    terms.append(syndrome.name.replace("证", "").replace("（弱）", ""))
+
+    for ev in syndrome.evidence:
+        if ev.satisfied:
+            terms.append(ev.text.split("或")[0].strip())
+
+    hit_atoms = {h.atom_id for h in hits}
+    for atom_id in hit_atoms:
+        s = kb.atom(atom_id)
+        terms.append(s["name"])
+        terms.extend((s.get("l2_expansions") or [])[:2])
+
+    seen: set[str] = set()
+    deduped: list[str] = []
+    for t in terms:
+        t = t.strip()
+        if len(t) < 2 or t in seen:
+            continue
+        seen.add(t)
+        deduped.append(t)
+    return deduped[:max_terms]
+
+
+def guideline_formulas(syndrome_id: str, kb: Knowledge) -> list[FormulaCandidate]:
+    syn = next(s for s in kb.syndromes["syndromes"] if s["id"] == syndrome_id)
+    out: list[FormulaCandidate] = []
+    for f in syn["formulas"]:
+        if f.get("type") != "汤剂":
+            continue
+        out.append(FormulaCandidate(
+            name=f["name"],
+            source_kind="guideline",
+            evidence_level=f.get("evidence", ""),
+            strength=f.get("strength", ""),
+            composition=list(f.get("composition") or []),
+            modifications=list(f.get("modifications") or []),
+            dosage=f.get("dosage", ""),
+            course=f.get("course", ""),
+            safety_note=f.get("safety_note", ""),
+            applicability=f.get("applicability", ""),
+            syndrome_id=syn["id"],
+            syndrome_name=syn["name"],
+        ))
+    out.sort(key=lambda c: (
+        EVIDENCE_ORDER.get(c.evidence_level, 4),
+        STRENGTH_ORDER.get(c.strength, 2),
+    ))
+    return out
+
+
+def treatment_terms(syndrome_id: str, kb: Knowledge) -> list[str]:
+    """治法是检索的硬约束词：方剂的功效方向必须对得上。"""
+    syn = next(s for s in kb.syndromes["syndromes"] if s["id"] == syndrome_id)
+    return [p.strip() for p in re.split(r"[，、；]", syn["treatment_principle"]) if len(p.strip()) >= 2]
+
+
+def rank_ancient(
+    query_terms: list[str],
+    syndrome: SyndromeCandidate,
+    kb: Knowledge,
+    corpus: Corpus,
+    exclude: set[str],
+    top_k: int = 2,
+    pool: int = 60,
+) -> list[FormulaCandidate]:
+    """古籍同类方：检索得分 + 证型契合度 + 来源权威度。
+
+    三道过滤保证质量：必须命中至少一个治法词、必须有足够药味、排除现代剂型与食疗方。
+    """
+    must = treatment_terms(syndrome.syndrome_id, kb)
+    # 治法词的判别力远高于症状词：重复计入以提高权重。
+    # 「胃脘」这类词几乎每首脾胃方都有，无法区分方向；「温中散寒」才是。
+    boosted = query_terms + must * 3
+    raw = corpus.search(boosted, top_k=pool)
+    if not raw:
+        return []
+    max_channel = max(s for _, s, _ in raw) or 1.0
+    candidates: list[FormulaCandidate] = []
+
+    for idx, score, matched in raw:
+        doc = corpus.doc(idx)
+        name = doc["name"]
+        if name in exclude:
+            continue
+        # 治法必须出现在功效主治段（而非仅出现在方名或组成里），否则不是同类方
+        if not any(t in doc["function"] for t in must):
+            continue
+        if MODERN_FORM.search(name) or FOOD_FORM.search(name):
+            continue
+        comp = parse_composition(doc["composition_raw"])
+        if len(comp) < MIN_HERBS:
+            continue
+        # 含大毒药材的古方直接不进入候选（如虎挣散之马钱子），
+        # 避免把明显不可用的方推到用户面前再由安全层拦掉
+        if any(
+            (rec := kb.resolve_herb(h)) and int(rec.get("toxicity_level", 0)) >= 3
+            for h in comp
+        ):
+            continue
+
+        channel = score / max_channel
+        authority = float(doc.get("authority") or 0.6)
+        fit = min(1.0, len(matched) / max(1, len(query_terms)) * 1.5)
+        final = W_CHANNEL * channel + W_SYNDROME_FIT * fit + W_AUTHORITY * authority
+        candidates.append(FormulaCandidate(
+            name=name,
+            source_kind="ancient",
+            composition=comp,
+            local_source=doc.get("source", ""),
+            local_usage=doc.get("usage", ""),
+            dosage=doc.get("usage", ""),
+            score=round(final, 4),
+            rank_reason=[
+                f"检索得分 {channel:.2f}",
+                f"术语覆盖 {fit:.2f}",
+                f"来源权威度 {authority:.2f}",
+            ],
+            syndrome_id=syndrome.syndrome_id,
+            syndrome_name=syndrome.name,
+        ))
+
+    candidates.sort(key=lambda c: -c.score)
+    return candidates[:top_k]

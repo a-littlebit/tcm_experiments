@@ -1,0 +1,168 @@
+"""Agent 层的唯一数据契约。
+
+设计约束
+--------
+- 本文件只定义数据结构，不含任何业务逻辑、I/O、网络请求。
+- `agent/` 下每个 stage 的输入输出都必须是这里定义的类型，便于单测与替换。
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Literal
+
+SourceKind = Literal["text", "click", "tongue", "pulse"]
+Tier = Literal["confirmed", "suspected", "excluded"]
+FormulaKind = Literal["guideline", "ancient"]
+SafetyLevel = Literal["block", "downgrade", "warn"]
+SafetyAction = Literal["ok", "downgrade", "block"]
+
+
+@dataclass(frozen=True)
+class SymptomHit:
+    """归一后的单个症状命中。"""
+
+    atom_id: str
+    name: str
+    source: SourceKind
+    confidence: float = 1.0
+    raw: str = ""
+    span: tuple[int, int] | None = None
+
+    @property
+    def is_objective(self) -> bool:
+        """舌象/脉象属客观证据，可信度高于自述。"""
+        return self.source in ("tongue", "pulse")
+
+
+@dataclass
+class EvidenceItem:
+    """证型判据中的一项，对应指南的一个编号项。"""
+
+    kind: Literal["primary", "secondary", "tongue", "pulse"]
+    no: int
+    text: str
+    satisfied: bool
+    matched_atoms: list[str] = field(default_factory=list)
+    satisfied_by: list[str] = field(default_factory=list)
+    missing: list[str] = field(default_factory=list)
+
+
+@dataclass
+class SyndromeCandidate:
+    syndrome_id: str
+    name: str
+    tier: Tier
+    score: float
+    m: int
+    s: int
+    t_ratio: float
+    evidence: list[EvidenceItem] = field(default_factory=list)
+    missing_for_confirm: list[str] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
+
+
+@dataclass
+class FormulaCandidate:
+    name: str
+    source_kind: FormulaKind
+    evidence_level: str = ""
+    strength: str = ""
+    composition: list[str] = field(default_factory=list)
+    modifications: list[dict] = field(default_factory=list)
+    dosage: str = ""
+    course: str = ""
+    safety_note: str = ""
+    local_source: str = ""
+    local_usage: str = ""
+    score: float = 0.0
+    rank_reason: list[str] = field(default_factory=list)
+    applicability: str = ""
+    syndrome_id: str = ""
+    syndrome_name: str = ""
+
+
+@dataclass
+class SafetyFinding:
+    rule_id: str
+    level: SafetyLevel
+    category: str
+    herb: str = ""
+    reason: str = ""
+    source: str = ""
+
+
+@dataclass
+class SafetyReport:
+    action: SafetyAction
+    findings: list[SafetyFinding] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
+
+    @property
+    def passed(self) -> bool:
+        return self.action == "ok"
+
+    @property
+    def blocks(self) -> list[SafetyFinding]:
+        return [f for f in self.findings if f.level == "block"]
+
+    @property
+    def downgrades(self) -> list[SafetyFinding]:
+        return [f for f in self.findings if f.level == "downgrade"]
+
+
+@dataclass
+class FormulaRecommendation:
+    """一首方 + 其安全结论，是输出层直接消费的单元。"""
+
+    formula: FormulaCandidate
+    safety: SafetyReport
+    is_backup: bool = False
+    disabled_reason: str = ""
+
+
+@dataclass
+class PatientProfile:
+    """人口学与既往史。安全校验的人口学类规则依赖它。"""
+
+    pregnant: bool = False
+    lactating: bool = False
+    menstruating: bool = False
+    age: int | None = None
+    sex: Literal["male", "female", "unknown"] = "unknown"
+    conditions: list[str] = field(default_factory=list)
+
+
+@dataclass
+class AdviceDocument:
+    patient_text: str = ""
+    clinician_text: str = ""
+    citations: list[str] = field(default_factory=list)
+    disclaimer: str = ""
+    degraded: list[str] = field(default_factory=list)
+
+
+@dataclass
+class DiagnosisResult:
+    """一次完整推理的产出。"""
+
+    hits: list[SymptomHit] = field(default_factory=list)
+    candidates: list[SyndromeCandidate] = field(default_factory=list)
+    recommendations: list[FormulaRecommendation] = field(default_factory=list)
+    advice: AdviceDocument | None = None
+    red_flags: list[str] = field(default_factory=list)
+    halted: bool = False
+    trace: list[str] = field(default_factory=list)
+
+    @property
+    def confirmed(self) -> list[SyndromeCandidate]:
+        return [c for c in self.candidates if c.tier == "confirmed"]
+
+    @property
+    def suspected(self) -> list[SyndromeCandidate]:
+        return [c for c in self.candidates if c.tier == "suspected"]
+
+    @property
+    def top(self) -> SyndromeCandidate | None:
+        ranked = [c for c in self.candidates if c.tier != "excluded"]
+        return ranked[0] if ranked else None

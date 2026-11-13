@@ -2,9 +2,15 @@
   "version": "0.1.0",
   "generated_by": "手写（逐字摘自指南，未改写）",
   "disease": "功能性消化不良",
-  "disease_aliases": ["FD", "胃痞", "胃痛", "痞满", "嘈杂", "胃脘痛"],
+  "disease_aliases": [
+    "FD",
+    "胃痞",
+    "胃痛",
+    "痞满",
+    "嘈杂",
+    "胃脘痛"
+  ],
   "scope_note": "首期严格锁定功能性消化不良。5 个证型、判据、治法、推荐方、加减、剂量、疗程全部出自单一份指南，每条均可回溯到条款号。",
-
   "source": {
     "doc": "国际中医临床实践指南 功能性消化不良",
     "issuer": "世界中医药学会联合会（WFCMS）",
@@ -18,7 +24,6 @@
     },
     "access": "https://www.wfcms.org 公开 PDF"
   },
-
   "methodology_refs": [
     {
       "ref": "朱文锋. 中医常见证诊断标准[J]. 湖南中医药大学学报, 2008",
@@ -33,7 +38,6 @@
       "use": "舌象四轴（舌色/舌形/苔色/苔质）分类依据"
     }
   ],
-
   "diagnostic_rule": {
     "text": "主症 2 项，加次症 2 项，参考舌脉，即可诊断。",
     "source": "5.2.1-5.2.5 各证型「证候诊断」条",
@@ -44,62 +48,186 @@
     },
     "counting_rule": "以指南编号项为单位，每项计 1。项内含「或」者，任一分支命中即计该 1 项。"
   },
-
   "groups": {
     "G_胃脘痞胀": {
-      "atoms": ["L1-S001", "L1-S002"],
+      "atoms": [
+        "L1-S001",
+        "L1-S002"
+      ],
       "note": "痞满与胀满在指南中分列（寒热错杂/脾胃虚寒用痞满，肝胃不和用胀满），但患者自述常混用。计项时二者视为同一项，避免因用词差异误判。"
     },
     "G_恶心呕吐": {
-      "atoms": ["L1-S011", "L1-S012"],
+      "atoms": [
+        "L1-S011",
+        "L1-S012"
+      ],
       "note": "指南「恶心或呕吐」为一项。"
     }
   },
-
   "syndromes": [
     {
       "id": "FD-01",
       "name": "寒热错杂证",
       "treatment_principle": "辛开苦降，和胃开痞",
-      "clauses": { "syndrome": "5.2.1", "treatment": "6.1" },
+      "clauses": {
+        "syndrome": "5.2.1",
+        "treatment": "6.1"
+      },
       "primary": [
         {
           "no": 1,
           "text": "胃脘痞满或疼痛，遇冷加重",
-          "alternatives": [{ "group": "G_胃脘痞胀" }, { "atom": "L1-S003" }],
-          "modifiers": [{ "atom": "L1-S006", "label": "遇冷加重" }]
+          "alternatives": [
+            {
+              "group": "G_胃脘痞胀"
+            },
+            {
+              "atom": "L1-S003"
+            }
+          ],
+          "modifiers": [
+            {
+              "atom": "L1-S006",
+              "label": "遇冷加重"
+            }
+          ]
         },
         {
           "no": 2,
           "text": "口干或口苦",
-          "alternatives": [{ "atom": "L1-S016" }, { "atom": "L1-S017" }]
+          "alternatives": [
+            {
+              "atom": "L1-S016"
+            },
+            {
+              "atom": "L1-S017"
+            }
+          ]
         }
       ],
       "secondary": [
-        { "no": 1, "text": "纳呆", "alternatives": [{ "atom": "L1-S008" }] },
-        { "no": 2, "text": "嘈杂", "alternatives": [{ "atom": "L1-S009" }] },
-        { "no": 3, "text": "恶心或呕吐", "alternatives": [{ "group": "G_恶心呕吐" }] },
-        { "no": 4, "text": "肠鸣", "alternatives": [{ "atom": "L1-S024" }] },
-        { "no": 5, "text": "便溏", "alternatives": [{ "atom": "L1-S014" }] }
+        {
+          "no": 1,
+          "text": "纳呆",
+          "alternatives": [
+            {
+              "atom": "L1-S008"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "嘈杂",
+          "alternatives": [
+            {
+              "atom": "L1-S009"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "恶心或呕吐",
+          "alternatives": [
+            {
+              "group": "G_恶心呕吐"
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "text": "肠鸣",
+          "alternatives": [
+            {
+              "atom": "L1-S024"
+            }
+          ]
+        },
+        {
+          "no": 5,
+          "text": "便溏",
+          "alternatives": [
+            {
+              "atom": "L1-S014"
+            }
+          ]
+        }
       ],
       "tongue": {
         "raw": "①舌淡，苔黄",
-        "color": { "text": "舌淡", "atoms": ["L1-T002"] },
-        "coating": { "text": "苔黄", "atoms": ["L1-T014"] }
+        "color": {
+          "text": "舌淡",
+          "atoms": [
+            "L1-T002"
+          ]
+        },
+        "coating": {
+          "text": "苔黄",
+          "atoms": [
+            "L1-T014"
+          ]
+        }
       },
-      "pulse": { "raw": "②脉弦细滑", "text": "脉弦细滑", "atoms": ["L1-P001", "L1-P002", "L1-P003"], "match": "all" },
+      "pulse": {
+        "raw": "②脉弦细滑",
+        "text": "脉弦细滑",
+        "atoms": [
+          "L1-P001",
+          "L1-P002",
+          "L1-P003"
+        ],
+        "match": "all"
+      },
       "formulas": [
         {
           "name": "半夏泻心汤",
           "type": "汤剂",
           "evidence": "Ⅲ级",
           "strength": "强推荐",
-          "composition": ["半夏", "干姜", "黄芩", "黄连", "党参", "炙甘草", "大枣"],
+          "composition": [
+            "半夏",
+            "干姜",
+            "黄芩",
+            "黄连",
+            "党参",
+            "炙甘草",
+            "大枣"
+          ],
           "modifications": [
-            { "when": "嗳气", "when_atoms": ["L1-S010"], "add": ["代赭石", "旋覆花"] },
-            { "when": "情绪抑郁", "when_atoms": [], "add": ["郁金", "合欢花"] },
-            { "when": "便秘", "when_atoms": [], "add": ["大黄", "枳实", "厚朴"] },
-            { "when": "腹痛", "when_atoms": [], "add": ["白芍", "元胡"] }
+            {
+              "when": "嗳气",
+              "when_atoms": [
+                "L1-S010"
+              ],
+              "add": [
+                "代赭石",
+                "旋覆花"
+              ]
+            },
+            {
+              "when": "情绪抑郁",
+              "when_atoms": [],
+              "add": [
+                "郁金",
+                "合欢花"
+              ]
+            },
+            {
+              "when": "便秘",
+              "when_atoms": [],
+              "add": [
+                "大黄",
+                "枳实",
+                "厚朴"
+              ]
+            },
+            {
+              "when": "腹痛",
+              "when_atoms": [],
+              "add": [
+                "白芍",
+                "元胡"
+              ]
+            }
           ],
           "dosage": "每日1剂，水煎2次，取汁300-400ml，分早晚2次饭前服，每次150-200ml，或遵医嘱。",
           "course": "4周",
@@ -108,43 +236,139 @@
         }
       ]
     },
-
     {
       "id": "FD-02",
       "name": "脾虚气滞证",
       "treatment_principle": "健脾和胃，理气消胀",
-      "clauses": { "syndrome": "5.2.2", "treatment": "6.2" },
+      "clauses": {
+        "syndrome": "5.2.2",
+        "treatment": "6.2"
+      },
       "primary": [
         {
           "no": 1,
           "text": "胃脘痞闷或胀痛",
-          "alternatives": [{ "atom": "L1-S001" }, { "atom": "L1-S003" }],
-          "note": "「胀痛」为胀与痛的复合表述，归入胃脘疼痛项。"
+          "alternatives": [
+            {
+              "group": "G_胃脘痞胀"
+            },
+            {
+              "atom": "L1-S003"
+            }
+          ],
+          "note": "「胃脘痞闷」与「胃脘胀满」在患者自述中常混用，按 G_胃脘痞胀 组计项；「胀痛」归入胃脘疼痛项。"
         },
-        { "no": 2, "text": "纳呆", "alternatives": [{ "atom": "L1-S008" }] }
+        {
+          "no": 2,
+          "text": "纳呆",
+          "alternatives": [
+            {
+              "atom": "L1-S008"
+            }
+          ]
+        }
       ],
       "secondary": [
-        { "no": 1, "text": "嗳气", "alternatives": [{ "atom": "L1-S010" }] },
-        { "no": 2, "text": "疲乏", "alternatives": [{ "atom": "L1-S022" }] },
-        { "no": 3, "text": "便溏", "alternatives": [{ "atom": "L1-S014" }] }
+        {
+          "no": 1,
+          "text": "嗳气",
+          "alternatives": [
+            {
+              "atom": "L1-S010"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "疲乏",
+          "alternatives": [
+            {
+              "atom": "L1-S022"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "便溏",
+          "alternatives": [
+            {
+              "atom": "L1-S014"
+            }
+          ]
+        }
       ],
       "tongue": {
         "raw": "①舌淡，苔薄白",
-        "color": { "text": "舌淡", "atoms": ["L1-T002"] },
-        "coating": { "text": "苔薄白", "atoms": ["L1-T016", "L1-T013"], "match": "all" }
+        "color": {
+          "text": "舌淡",
+          "atoms": [
+            "L1-T002"
+          ]
+        },
+        "coating": {
+          "text": "苔薄白",
+          "atoms": [
+            "L1-T016",
+            "L1-T013"
+          ],
+          "match": "all"
+        }
       },
-      "pulse": { "raw": "②脉细弦", "text": "脉细弦", "atoms": ["L1-P002", "L1-P001"], "match": "all" },
+      "pulse": {
+        "raw": "②脉细弦",
+        "text": "脉细弦",
+        "atoms": [
+          "L1-P002",
+          "L1-P001"
+        ],
+        "match": "all"
+      },
       "formulas": [
         {
           "name": "香砂六君子汤",
           "type": "汤剂",
           "evidence": "Ⅲ级",
           "strength": "强推荐",
-          "composition": ["党参", "白术", "茯苓", "甘草", "陈皮", "半夏", "砂仁", "木香"],
+          "composition": [
+            "党参",
+            "白术",
+            "茯苓",
+            "甘草",
+            "陈皮",
+            "半夏",
+            "砂仁",
+            "木香"
+          ],
           "modifications": [
-            { "when": "胸胁胀满疼痛", "when_atoms": ["L1-S007"], "add": ["木香", "郁金", "川楝子"] },
-            { "when": "泛酸", "when_atoms": [], "add": ["乌贼骨", "浙贝母"] },
-            { "when": "便溏", "when_atoms": ["L1-S014"], "add": ["炒薏苡仁", "炒扁豆"] }
+            {
+              "when": "胸胁胀满疼痛",
+              "when_atoms": [
+                "L1-S007"
+              ],
+              "add": [
+                "木香",
+                "郁金",
+                "川楝子"
+              ]
+            },
+            {
+              "when": "泛酸",
+              "when_atoms": [],
+              "add": [
+                "乌贼骨",
+                "浙贝母"
+              ]
+            },
+            {
+              "when": "便溏",
+              "when_atoms": [
+                "L1-S014"
+              ],
+              "add": [
+                "炒薏苡仁",
+                "炒扁豆"
+              ]
+            }
           ],
           "dosage": "每日1剂，水煎2次，取汁300-400ml，分早晚2次饭前服，每次150-200ml，或遵医嘱。",
           "course": "4周",
@@ -156,11 +380,49 @@
           "type": "汤剂",
           "evidence": "Ⅲ级",
           "strength": "强推荐",
-          "composition": ["黄连", "干姜", "炙甘草", "厚朴", "白术", "茯苓", "半夏", "麦芽", "党参", "枳实"],
+          "composition": [
+            "黄连",
+            "干姜",
+            "炙甘草",
+            "厚朴",
+            "白术",
+            "茯苓",
+            "半夏",
+            "麦芽",
+            "党参",
+            "枳实"
+          ],
           "modifications": [
-            { "when": "恶心呕吐", "when_atoms": ["L1-S011", "L1-S012"], "add": ["陈皮", "竹茹"] },
-            { "when": "反酸", "when_atoms": [], "add": ["海螵蛸", "煅瓦楞"] },
-            { "when": "腹痛腹胀", "when_atoms": ["L1-S003", "L1-S002"], "add": ["木香", "延胡索"] }
+            {
+              "when": "恶心呕吐",
+              "when_atoms": [
+                "L1-S011",
+                "L1-S012"
+              ],
+              "add": [
+                "陈皮",
+                "竹茹"
+              ]
+            },
+            {
+              "when": "反酸",
+              "when_atoms": [],
+              "add": [
+                "海螵蛸",
+                "煅瓦楞"
+              ]
+            },
+            {
+              "when": "腹痛腹胀",
+              "when_atoms": [
+                "L1-S003",
+                "L1-S002"
+              ],
+              "add": [
+                "木香",
+                "延胡索"
+              ]
+            }
           ],
           "dosage": "每日1剂，水煎2次，取汁300-400ml，分早晚2次饭前服，每次150-200ml，或遵医嘱。",
           "course": "4周",
@@ -173,7 +435,16 @@
           "type": "中成药",
           "evidence": "专家共识",
           "strength": "强推荐",
-          "composition": ["木香", "砂仁", "党参", "炒白术", "茯苓", "炙甘草", "陈皮", "姜半夏"],
+          "composition": [
+            "木香",
+            "砂仁",
+            "党参",
+            "炒白术",
+            "茯苓",
+            "炙甘草",
+            "陈皮",
+            "姜半夏"
+          ],
           "dosage": "口服，一次 6-9 克，一日 2-3 次。或遵医嘱。",
           "course": "2周",
           "enabled": false,
@@ -184,7 +455,12 @@
           "type": "中成药",
           "evidence": "Ⅱ级",
           "strength": "强推荐",
-          "composition": ["炒白术", "枳实", "柴胡", "山楂"],
+          "composition": [
+            "炒白术",
+            "枳实",
+            "柴胡",
+            "山楂"
+          ],
           "dosage": "口服，一次 3 粒，每日 3 次，或遵医嘱。",
           "course": "2周",
           "enabled": false,
@@ -192,43 +468,115 @@
         }
       ]
     },
-
     {
       "id": "FD-03",
       "name": "肝胃不和证",
       "treatment_principle": "理气解郁，和胃降逆",
-      "clauses": { "syndrome": "5.2.3", "treatment": "6.3" },
+      "clauses": {
+        "syndrome": "5.2.3",
+        "treatment": "6.3"
+      },
       "primary": [
         {
           "no": 1,
           "text": "胃脘胀满或疼痛",
-          "alternatives": [{ "group": "G_胃脘痞胀" }, { "atom": "L1-S003" }]
+          "alternatives": [
+            {
+              "group": "G_胃脘痞胀"
+            },
+            {
+              "atom": "L1-S003"
+            }
+          ]
         },
-        { "no": 2, "text": "两胁胀满", "alternatives": [{ "atom": "L1-S007" }] }
+        {
+          "no": 2,
+          "text": "两胁胀满",
+          "alternatives": [
+            {
+              "atom": "L1-S007"
+            }
+          ]
+        }
       ],
       "secondary": [
         {
           "no": 1,
           "text": "每因情志不畅而发作或加重",
-          "alternatives": [{ "atom": "L1-S021" }]
+          "alternatives": [
+            {
+              "atom": "L1-S021"
+            }
+          ]
         },
-        { "no": 2, "text": "心烦", "alternatives": [{ "atom": "L1-S019" }] },
-        { "no": 3, "text": "嗳气频作", "alternatives": [{ "atom": "L1-S010" }] },
-        { "no": 4, "text": "善叹息", "alternatives": [{ "atom": "L1-S020" }] }
+        {
+          "no": 2,
+          "text": "心烦",
+          "alternatives": [
+            {
+              "atom": "L1-S019"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "嗳气频作",
+          "alternatives": [
+            {
+              "atom": "L1-S010"
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "text": "善叹息",
+          "alternatives": [
+            {
+              "atom": "L1-S020"
+            }
+          ]
+        }
       ],
       "tongue": {
         "raw": "①舌淡红，苔薄白",
-        "color": { "text": "舌淡红", "atoms": ["L1-T001"] },
-        "coating": { "text": "苔薄白", "atoms": ["L1-T016", "L1-T013"], "match": "all" }
+        "color": {
+          "text": "舌淡红",
+          "atoms": [
+            "L1-T001"
+          ]
+        },
+        "coating": {
+          "text": "苔薄白",
+          "atoms": [
+            "L1-T016",
+            "L1-T013"
+          ],
+          "match": "all"
+        }
       },
-      "pulse": { "raw": "②脉弦", "text": "脉弦", "atoms": ["L1-P001"], "match": "all" },
+      "pulse": {
+        "raw": "②脉弦",
+        "text": "脉弦",
+        "atoms": [
+          "L1-P001"
+        ],
+        "match": "all"
+      },
       "formulas": [
         {
           "name": "柴胡疏肝散",
           "type": "汤剂",
           "evidence": "Ⅲ级",
           "strength": "强推荐",
-          "composition": ["陈皮", "柴胡", "川芎", "香附", "枳壳", "芍药", "甘草"],
+          "composition": [
+            "陈皮",
+            "柴胡",
+            "川芎",
+            "香附",
+            "枳壳",
+            "芍药",
+            "甘草"
+          ],
           "modifications": [],
           "dosage": "每日1剂，水煎2次，取汁300-400ml，分早晚2次饭前服，每次150-200ml，或遵医嘱。",
           "course": "4周",
@@ -241,7 +589,14 @@
           "type": "中成药",
           "evidence": "Ⅰ级",
           "strength": "强推荐",
-          "composition": ["柴胡", "醋延胡索", "枳壳", "醋香附", "白芍", "炙甘草"],
+          "composition": [
+            "柴胡",
+            "醋延胡索",
+            "枳壳",
+            "醋香附",
+            "白芍",
+            "炙甘草"
+          ],
           "dosage": "开水冲服，一次 2.5g，每日 3 次。或遵医嘱。",
           "course": "4周",
           "enabled": false,
@@ -252,7 +607,19 @@
           "type": "中成药",
           "evidence": "Ⅰ级",
           "strength": "强推荐",
-          "composition": ["荜澄茄", "川楝子", "延胡索", "酒大黄", "黄连", "吴茱萸", "香附", "香橼", "佛手", "海螵蛸", "瓦楞子"],
+          "composition": [
+            "荜澄茄",
+            "川楝子",
+            "延胡索",
+            "酒大黄",
+            "黄连",
+            "吴茱萸",
+            "香附",
+            "香橼",
+            "佛手",
+            "海螵蛸",
+            "瓦楞子"
+          ],
           "dosage": "口服，一次 5g，每日 3 次。或遵医嘱。",
           "course": "6周",
           "enabled": false,
@@ -263,7 +630,20 @@
           "type": "中成药",
           "evidence": "Ⅲ级",
           "strength": "弱推荐",
-          "composition": ["柴胡", "枳实", "木香", "陈皮", "清半夏", "蒲公英", "山楂", "焦槟榔", "鸡矢藤", "党参", "延胡索", "六神曲"],
+          "composition": [
+            "柴胡",
+            "枳实",
+            "木香",
+            "陈皮",
+            "清半夏",
+            "蒲公英",
+            "山楂",
+            "焦槟榔",
+            "鸡矢藤",
+            "党参",
+            "延胡索",
+            "六神曲"
+          ],
           "dosage": "温开水冲服，一次 1 袋，一日 3 次，于饭前服用。或遵医嘱。",
           "course": "2-4周",
           "enabled": false,
@@ -274,7 +654,9 @@
           "type": "中成药",
           "evidence": "Ⅰ级",
           "strength": "强推荐",
-          "composition": ["枳实总黄酮提取物"],
+          "composition": [
+            "枳实总黄酮提取物"
+          ],
           "dosage": "餐前 30 分钟温水服用，每天 3 次，每次 3 片。或遵医嘱。",
           "course": "4周",
           "enabled": false,
@@ -282,48 +664,158 @@
         }
       ]
     },
-
     {
       "id": "FD-04",
       "name": "脾胃湿热证",
       "treatment_principle": "清热化湿，理气和中",
-      "clauses": { "syndrome": "5.2.4", "treatment": "6.4" },
+      "clauses": {
+        "syndrome": "5.2.4",
+        "treatment": "6.4"
+      },
       "primary": [
         {
           "no": 1,
           "text": "脘腹痞满或疼痛",
-          "alternatives": [{ "group": "G_胃脘痞胀" }, { "atom": "L1-S003" }]
+          "alternatives": [
+            {
+              "group": "G_胃脘痞胀"
+            },
+            {
+              "atom": "L1-S003"
+            }
+          ]
         },
         {
           "no": 2,
           "text": "口干或口苦",
-          "alternatives": [{ "atom": "L1-S016" }, { "atom": "L1-S017" }]
+          "alternatives": [
+            {
+              "atom": "L1-S016"
+            },
+            {
+              "atom": "L1-S017"
+            }
+          ]
         }
       ],
       "secondary": [
-        { "no": 1, "text": "口干不欲饮", "alternatives": [{ "atom": "L1-S018" }] },
-        { "no": 2, "text": "纳呆", "alternatives": [{ "atom": "L1-S008" }] },
-        { "no": 3, "text": "恶心或呕吐", "alternatives": [{ "group": "G_恶心呕吐" }] },
-        { "no": 4, "text": "小便短黄", "alternatives": [{ "atom": "L1-S015" }] }
+        {
+          "no": 1,
+          "text": "口干不欲饮",
+          "alternatives": [
+            {
+              "atom": "L1-S018"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "text": "纳呆",
+          "alternatives": [
+            {
+              "atom": "L1-S008"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "text": "恶心或呕吐",
+          "alternatives": [
+            {
+              "group": "G_恶心呕吐"
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "text": "小便短黄",
+          "alternatives": [
+            {
+              "atom": "L1-S015"
+            }
+          ]
+        }
       ],
       "tongue": {
         "raw": "①舌红，苔黄厚腻",
-        "color": { "text": "舌红", "atoms": ["L1-T003"] },
-        "coating": { "text": "苔黄厚腻", "atoms": ["L1-T014", "L1-T017", "L1-T018"], "match": "all" }
+        "color": {
+          "text": "舌红",
+          "atoms": [
+            "L1-T003"
+          ]
+        },
+        "coating": {
+          "text": "苔黄厚腻",
+          "atoms": [
+            "L1-T014",
+            "L1-T017",
+            "L1-T018"
+          ],
+          "match": "all"
+        }
       },
-      "pulse": { "raw": "②脉滑", "text": "脉滑", "atoms": ["L1-P003"], "match": "all" },
+      "pulse": {
+        "raw": "②脉滑",
+        "text": "脉滑",
+        "atoms": [
+          "L1-P003"
+        ],
+        "match": "all"
+      },
       "formulas": [
         {
           "name": "连朴饮",
           "type": "汤剂",
           "evidence": "Ⅲ级",
           "strength": "弱推荐",
-          "composition": ["厚朴", "黄连", "石菖蒲", "半夏", "豆豉", "栀子", "芦根"],
+          "composition": [
+            "厚朴",
+            "黄连",
+            "石菖蒲",
+            "半夏",
+            "豆豉",
+            "栀子",
+            "芦根"
+          ],
           "modifications": [
-            { "when": "伴疼痛", "when_atoms": ["L1-S003"], "add": ["延胡索"] },
-            { "when": "两胁胀满", "when_atoms": ["L1-S007"], "add": ["枳壳", "柴胡"] },
-            { "when": "纳食减少", "when_atoms": ["L1-S008"], "add": ["鸡内金", "谷麦芽"] },
-            { "when": "食积", "when_atoms": [], "add": ["焦麦芽", "焦山楂", "焦神曲"] }
+            {
+              "when": "伴疼痛",
+              "when_atoms": [
+                "L1-S003"
+              ],
+              "add": [
+                "延胡索"
+              ]
+            },
+            {
+              "when": "两胁胀满",
+              "when_atoms": [
+                "L1-S007"
+              ],
+              "add": [
+                "枳壳",
+                "柴胡"
+              ]
+            },
+            {
+              "when": "纳食减少",
+              "when_atoms": [
+                "L1-S008"
+              ],
+              "add": [
+                "鸡内金",
+                "谷麦芽"
+              ]
+            },
+            {
+              "when": "食积",
+              "when_atoms": [],
+              "add": [
+                "焦麦芽",
+                "焦山楂",
+                "焦神曲"
+              ]
+            }
           ],
           "dosage": "每日1剂，水煎2次，取汁300-400ml，分早晚2次饭前服，每次150-200ml。或遵医嘱。",
           "course": "2周",
@@ -337,7 +829,18 @@
           "type": "汤剂",
           "evidence": "Ⅱ级",
           "strength": "弱推荐",
-          "composition": ["柴胡", "枳壳", "厚朴", "青皮", "甘草", "黄芩", "桔梗", "草果", "槟榔", "荷叶梗"],
+          "composition": [
+            "柴胡",
+            "枳壳",
+            "厚朴",
+            "青皮",
+            "甘草",
+            "黄芩",
+            "桔梗",
+            "草果",
+            "槟榔",
+            "荷叶梗"
+          ],
           "modifications": [],
           "dosage": "每日1剂，水煎2次，取汁300-400ml，分早晚2次饭前服，每次150-200ml。或遵医嘱。",
           "course": "4周",
@@ -351,7 +854,16 @@
           "type": "汤剂",
           "evidence": "Ⅲ级",
           "strength": "弱推荐",
-          "composition": ["杏仁", "滑石", "通草", "白蔻仁", "竹叶", "厚朴", "薏苡仁", "半夏"],
+          "composition": [
+            "杏仁",
+            "滑石",
+            "通草",
+            "白蔻仁",
+            "竹叶",
+            "厚朴",
+            "薏苡仁",
+            "半夏"
+          ],
           "modifications": [],
           "dosage": "每日1剂，水煎2次，取汁300-400ml，分早晚2次饭前服，每次150-200ml。或遵医嘱。",
           "course": "2周",
@@ -362,44 +874,121 @@
         }
       ]
     },
-
     {
       "id": "FD-05",
       "name": "脾胃虚寒（弱）证",
       "treatment_principle": "健脾和胃，温中散寒",
-      "clauses": { "syndrome": "5.2.5", "treatment": "6.5" },
+      "clauses": {
+        "syndrome": "5.2.5",
+        "treatment": "6.5"
+      },
       "primary": [
         {
           "no": 1,
           "text": "胃脘隐痛或痞满",
-          "alternatives": [{ "atom": "L1-S004" }, { "group": "G_胃脘痞胀" }]
+          "alternatives": [
+            {
+              "atom": "L1-S004"
+            },
+            {
+              "group": "G_胃脘痞胀"
+            }
+          ]
         },
-        { "no": 2, "text": "喜温喜按", "alternatives": [{ "atom": "L1-S005" }] }
+        {
+          "no": 2,
+          "text": "喜温喜按",
+          "alternatives": [
+            {
+              "atom": "L1-S005"
+            }
+          ]
+        }
       ],
       "secondary": [
-        { "no": 1, "text": "泛吐清水", "alternatives": [{ "atom": "L1-S013" }] },
+        {
+          "no": 1,
+          "text": "泛吐清水",
+          "alternatives": [
+            {
+              "atom": "L1-S013"
+            }
+          ]
+        },
         {
           "no": 2,
           "text": "食少或纳呆",
-          "alternatives": [{ "atom": "L1-S008" }]
+          "alternatives": [
+            {
+              "atom": "L1-S008"
+            }
+          ]
         },
-        { "no": 3, "text": "疲乏", "alternatives": [{ "atom": "L1-S022" }] },
-        { "no": 4, "text": "手足不温", "alternatives": [{ "atom": "L1-S023" }] },
-        { "no": 5, "text": "便溏", "alternatives": [{ "atom": "L1-S014" }] }
+        {
+          "no": 3,
+          "text": "疲乏",
+          "alternatives": [
+            {
+              "atom": "L1-S022"
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "text": "手足不温",
+          "alternatives": [
+            {
+              "atom": "L1-S023"
+            }
+          ]
+        },
+        {
+          "no": 5,
+          "text": "便溏",
+          "alternatives": [
+            {
+              "atom": "L1-S014"
+            }
+          ]
+        }
       ],
       "tongue": {
         "raw": "①舌淡，苔白",
-        "color": { "text": "舌淡", "atoms": ["L1-T002"] },
-        "coating": { "text": "苔白", "atoms": ["L1-T013"] }
+        "color": {
+          "text": "舌淡",
+          "atoms": [
+            "L1-T002"
+          ]
+        },
+        "coating": {
+          "text": "苔白",
+          "atoms": [
+            "L1-T013"
+          ]
+        }
       },
-      "pulse": { "raw": "②脉细弱", "text": "脉细弱", "atoms": ["L1-P002", "L1-P004"], "match": "all" },
+      "pulse": {
+        "raw": "②脉细弱",
+        "text": "脉细弱",
+        "atoms": [
+          "L1-P002",
+          "L1-P004"
+        ],
+        "match": "all"
+      },
       "formulas": [
         {
           "name": "附子理中汤",
           "type": "汤剂",
           "evidence": "Ⅲ级",
           "strength": "强推荐",
-          "composition": ["附子", "党参", "白术", "干姜", "炙甘草"],
+          "composition": [
+            "附子",
+            "党参",
+            "白术",
+            "干姜",
+            "炙甘草"
+          ],
           "modifications": [],
           "dosage": "每日1剂，水煎2次，取汁300-400ml，分早晚2次饭前服，每次150-200ml。或遵医嘱。",
           "course": "4周",
@@ -412,7 +1001,12 @@
           "type": "汤剂",
           "evidence": "Ⅲ级",
           "strength": "强推荐",
-          "composition": ["党参", "白术", "茯苓", "甘草"],
+          "composition": [
+            "党参",
+            "白术",
+            "茯苓",
+            "甘草"
+          ],
           "modifications": [],
           "dosage": "每日1剂，水煎2次，取汁300-400ml，分早晚2次饭前服，每次150-200ml。",
           "course": "4周",
@@ -426,7 +1020,13 @@
           "type": "中成药",
           "evidence": "专家共识",
           "strength": "弱推荐",
-          "composition": ["附子", "党参", "白术", "干姜", "甘草"],
+          "composition": [
+            "附子",
+            "党参",
+            "白术",
+            "干姜",
+            "甘草"
+          ],
           "dosage": "口服，一次 8-12 丸，一日 3 次。或遵医嘱。",
           "course": "2周",
           "enabled": false,
@@ -437,7 +1037,18 @@
           "type": "中成药",
           "evidence": "Ⅱ级",
           "strength": "弱推荐",
-          "composition": ["人参", "茯苓", "炒白术", "山药", "炒白扁豆", "莲子", "炒薏苡仁", "砂仁", "桔梗", "甘草"],
+          "composition": [
+            "人参",
+            "茯苓",
+            "炒白术",
+            "山药",
+            "炒白扁豆",
+            "莲子",
+            "炒薏苡仁",
+            "砂仁",
+            "桔梗",
+            "甘草"
+          ],
           "dosage": "口服，一次 3 g，每日 3 次。或遵医嘱。",
           "course": "2周",
           "enabled": false,
@@ -446,7 +1057,6 @@
       ]
     }
   ],
-
   "lifestyle": [
     {
       "no": "8.1",
@@ -469,40 +1079,80 @@
       "evidence": "专家共识，强推荐"
     }
   ],
-
   "red_flags": [
     {
       "id": "RF-01",
       "text": "呕血、黑便或柏油样便",
-      "action": "立即中断辨证流程，提示急诊就医"
+      "action": "立即中断辨证流程，提示急诊就医",
+      "keywords": [
+        "呕血",
+        "吐血",
+        "黑便",
+        "柏油样便",
+        "便血",
+        "大便发黑"
+      ],
+      "interrupt": true
     },
     {
       "id": "RF-02",
       "text": "不明原因消瘦（半年内体重下降超过 5%）",
-      "action": "中断辨证，提示尽快就医排查器质性疾病"
+      "action": "中断辨证，提示尽快就医排查器质性疾病",
+      "keywords": [
+        "消瘦",
+        "体重下降",
+        "体重减轻",
+        "瘦了很多",
+        "掉秤"
+      ],
+      "interrupt": true
     },
     {
       "id": "RF-03",
       "text": "吞咽困难或进行性吞咽梗阻",
-      "action": "中断辨证，提示尽快就医"
+      "action": "中断辨证，提示尽快就医",
+      "keywords": [
+        "吞咽困难",
+        "吞咽梗阻",
+        "咽不下去",
+        "进食梗阻",
+        "噎膈"
+      ],
+      "interrupt": true
     },
     {
       "id": "RF-04",
       "text": "持续剧烈腹痛，或疼痛向背部放射",
-      "action": "中断辨证，提示急诊就医"
+      "action": "中断辨证，提示急诊就医",
+      "keywords": [
+        "剧烈腹痛",
+        "腹痛难忍",
+        "疼痛剧烈",
+        "腹痛不止",
+        "肚子剧痛"
+      ],
+      "interrupt": true
     },
     {
       "id": "RF-05",
       "text": "贫血表现（面色苍白伴乏力、心悸）",
-      "action": "中断辨证，提示就医查血"
+      "action": "中断辨证，提示就医查血",
+      "keywords": [
+        "贫血",
+        "面色苍白",
+        "心悸",
+        "头晕乏力"
+      ],
+      "interrupt": true
     },
     {
       "id": "RF-06",
       "text": "年龄超过 40 岁且新发消化不良症状",
-      "action": "不中断，但在结果中提示应先行胃镜等检查排除器质性疾病"
+      "action": "不中断，但在结果中提示应先行胃镜等检查排除器质性疾病",
+      "keywords": [],
+      "interrupt": false
     }
   ],
-
   "validation": {
     "checked_by": "etl/validate_knowledge.py",
     "requirements": [
