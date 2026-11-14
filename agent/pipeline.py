@@ -90,9 +90,21 @@ def run(
     use_llm: bool = False,
     llm_cfg=None,
     rewrite_targets: tuple[str, ...] = ("patient",),
+    backend: str = "json",
 ) -> DiagnosisResult:
-    kb = kb or _resources()[0]
-    corpus = corpus or _resources()[1]
+    """backend="graph" 时改用图谱知识源，算法链路完全不变。
+
+    默认 "json"；图谱不可达 / 缺凭据时由 GraphKnowledge 构造过程明确抛错，
+    不静默回退到 JSON 后端。
+    """
+    if backend not in ("json", "graph"):
+        raise ValueError(f"未知 backend: {backend}，可选 json / graph")
+    if backend == "graph":
+        from .graph_kb import GraphKnowledge, GraphCorpus
+        kb, corpus = GraphKnowledge(), GraphCorpus()
+    else:
+        kb = kb or _resources()[0]
+        corpus = corpus or _resources()[1]
     profile = profile or PatientProfile()
     ablation = ablation or AblationConfig()
     result = DiagnosisResult()
