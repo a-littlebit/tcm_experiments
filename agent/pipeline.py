@@ -163,7 +163,8 @@ def run(
             exclude = {r.formula.name for r in result.recommendations}
             query = build_query(top, hits, kb)
             ancient = rank_ancient(
-                query, top, kb, corpus, exclude, top_k=top_k_ancient
+                query, top, kb, corpus, exclude, top_k=top_k_ancient,
+                trace=result.trace,
             )
             for a in ancient:
                 report = check_formula(

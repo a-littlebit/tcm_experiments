@@ -273,3 +273,64 @@ score = 0.35·s_sem + 0.25·s_lex + 0.25·s_comp + 0.15·authority
 - **人工标注有主观性**，`贴切/勉强/无关` 的判定标准须在标注开始前用 3～5 个正反例对齐，并写进 `eval/ancient_relevance.jsonl` 的说明
 - **索引与知识层会漂移**，靠版本戳拦截；新增证型后必须重跑离线脚本
 - **语料本身混有非脾胃方与噪音**（小儿惊风、喉咽肿痛、痔疮、鹅掌风），准入粗筛只能挡掉一部分，剩余靠三路融合与人工标注兜底
+
+## 11. 实施结果（2026-11-14）
+
+规格已实施并通过全量回归。实现清单：
+
+| 组件 | 文件 |
+|---|---|
+| 证型—功效映射表（23 行、188 症候词、67 锚点、4 组权威依据） | `knowledge/syndrome_function_map.json` |
+| 映射表生成/校验工具 | `etl/build_syndrome_map.py` |
+| 离线索引构建（conda py310 + GPU） | `etl/build_ancient_index.py` |
+| 在线索引加载与版本戳校验 | `agent/ancient_index.py` |
+| 在线检索改造（优先索引 / 回退 BM25） | `agent/rerank.py`、`agent/pipeline.py` |
+| 命中理由输出（医生端 + JSON） | `agent/compose.py`、`main.py` |
+| 校验器扩展 | `etl/validate_knowledge.py` |
+| 标注集 / 标注脚本 / 调参记录 | `eval/ancient_relevance.jsonl`、`eval/label_relevance.py`、`eval/RELEVANCE_CHANGELOG.md` |
+| 测试 | `tests/test_ancient_index.py`（15 项） |
+
+### 与设计稿的差异（实施中实测后修正，均已记录）
+
+1. **准入池 2,328 → 1,830**：新增现代中成药与非脾胃科属过滤，并让人工标注的
+   anchors 无条件入池（否则阴虚肠燥等证型会漏掉库中真正对证的方）。
+2. **`s_comp` 锚点**：规格要求「与 anchors 指南方组成比对」，实现时一度只用
+   `syndromes.json` 指南方组成、漏掉 anchors，补轮修复；anchors 组成需与指南方
+   Jaccard ≥0.30 才纳入，自动排除同名异方。
+3. **`s_sem` 归一**：池内 min-max 会把「最不坏」的无关方拉到 1.0；改用实测
+   原始余弦分布得到的绝对区间 0.60–0.82（min≈0.48 / p50≈0.69 / p90≈0.76）。
+4. **查询词扩展**：L1 的 `l2_expansions` 不能全量加入（会膨胀到 60 词、淹没治法），
+   收紧为精确关联且每原子最多 2 个，治法词在 BM25 中重复计入 3 次。
+5. **版本戳**：除三个数据文件外，另纳入 L1 / 药材表 / 构建脚本自身的哈希，
+   改权重或准入规则后不重建索引会被判过期。
+6. **命中理由**：原 `main.py` 的 JSON 序列化未输出 `rank_reason`，医生端也未展示；
+   现已两端补齐。
+
+### 验收结果
+
+| 指标 | 现有 BM25 | 静态索引 |
+|---|---|---|
+| top5 无关率 | 44.3% | **12.2%** |
+| top5 贴切数 | 25 | **56** |
+| top5 有贴切方的证型 | 17/23 | **23/23** |
+| top2 无关率（实际输出） | 37.0% | **8.7%** |
+| 仍触发 §7.2 闸门的证型 | 11 | **0** |
+
+按 §7.3 判定「覆盖率与无关率都明显改善」→ 收尾，不补第三轮。
+调参触发条件与每轮依据见 `eval/RELEVANCE_CHANGELOG.md`。
+
+回归：**80 项测试 OK**、评测 Top-1 **51/51**、裕度 **0.207** 未变、
+冒烟 PASS、校验器 ERR 0、在线端到端仍为 2ms 量级（纯查表）。
+
+### 运行方式
+
+```bash
+# 离线构建（只需跑一次；数据或权重变更后重跑）
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+  D:/workspace/env/miniconda3/envs/py310/python.exe etl/build_ancient_index.py
+
+# 在线（零依赖，自动读索引；索引缺失/过期自动回退 BM25）
+uv run python main.py "胃脘隐痛，喜温喜按，手脚凉，大便稀" --trace
+```
+
+未跑离线构建也能正常出结果，trace 会写明回退原因。

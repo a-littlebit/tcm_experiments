@@ -70,6 +70,8 @@ def _formula_block(rec: FormulaRecommendation, idx: int) -> list[str]:
     if f.source_kind == "ancient":
         head += f"｜古籍同类方，出处：{f.local_source or '未标注'}"
     lines.append(head)
+    if f.rank_reason:
+        lines.append("   佐证依据：" + "；".join(f.rank_reason))
     if f.composition:
         lines.append(f"   组成：{'、'.join(f.composition)}")
     if f.modifications:

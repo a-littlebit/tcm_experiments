@@ -259,6 +259,46 @@ def main() -> None:
     print(f"\n药材 {herbs['counts']['total']} 味，有毒 {herbs['counts']['toxic']} 味")
     print(f"L1 症状 {l1['counts']['total']} 项，被证型引用 {len(used_atoms)} 项")
 
+    # ---- 6. 证型—功效映射表（古籍检索索引的输入） ----
+    print("\n证型—功效映射表：")
+    try:
+        fmap = load("syndrome_function_map.json")
+    except FileNotFoundError:
+        err("缺少 syndrome_function_map.json，古籍检索将回退 BM25")
+    else:
+        entries = fmap.get("syndromes") or []
+        map_ids = {e["syndrome_id"] for e in entries}
+        if map_ids != syndrome_ids:
+            err(f"映射表证型集合与 syndromes.json 不一致：缺 {sorted(syndrome_ids - map_ids)}，"
+                f"多 {sorted(map_ids - syndrome_ids)}")
+        corpus_names: set[str] = set()
+        corpus_path = ROOT / ".cache" / "corpus.jsonl"
+        if corpus_path.exists():
+            with corpus_path.open(encoding="utf-8") as fh:
+                for line in fh:
+                    if line.strip():
+                        corpus_names.add(json.loads(line)["name"])
+        for e in entries:
+            sid = e["syndrome_id"]
+            if not e.get("treatment"):
+                err(f"{sid}: 映射表缺 treatment")
+            if not e.get("manifestations"):
+                err(f"{sid}: 映射表缺 manifestations")
+            for w in (e.get("treatment") or []) + (e.get("manifestations") or []):
+                if len(w) < 2:
+                    err(f"{sid}: 映射表含单字词「{w}」")
+            if not isinstance(e.get("exclude"), list):
+                err(f"{sid}: exclude 必须是数组（本期为空）")
+            for a in e.get("anchors") or []:
+                if corpus_names and a not in corpus_names:
+                    err(f"{sid}: anchors「{a}」在语料中不存在")
+        if not fmap.get("authority_notes"):
+            warn("映射表缺 authority_notes，中医专业判断的来源将无法追溯")
+        print(f"  {len(entries)} 个证型，"
+              f"症候 {sum(len(e.get('manifestations') or []) for e in entries)} 词，"
+              f"锚点 {sum(len(e.get('anchors') or []) for e in entries)} 个，"
+              f"权威依据 {len(fmap.get('authority_notes') or [])} 组")
+
     print(f"\nERR {len(ERRORS)} 项")
     for e in ERRORS:
         print("  ✗", e)

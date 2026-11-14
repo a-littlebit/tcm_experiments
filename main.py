@@ -101,6 +101,7 @@ def main(argv: list[str] | None = None) -> int:
                  "evidence": r.formula.evidence_level, "strength": r.formula.strength,
                  "composition": r.formula.composition, "dosage": r.formula.dosage,
                  "course": r.formula.course, "source": r.formula.local_source,
+                 "rank_reason": r.formula.rank_reason,
                  "action": r.safety.action, "is_backup": r.is_backup,
                  "disabled_reason": r.disabled_reason,
                  "findings": [

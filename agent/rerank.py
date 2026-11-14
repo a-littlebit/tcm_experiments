@@ -159,6 +159,52 @@ def treatment_terms(syndrome_id: str, kb: Knowledge) -> list[str]:
     return out
 
 
+def _ancient_from_index(
+    index: dict,
+    syndrome: SyndromeCandidate,
+    kb: Knowledge,
+    exclude: set[str],
+    top_k: int,
+) -> list[FormulaCandidate]:
+    """从离线静态索引取候选（在线零依赖路径）。
+
+    索引已做过剂型/药味粗筛；大毒药材过滤仍在这里执行，与规格 §5.1 一致。
+    """
+    entry = index["syndromes"].get(syndrome.syndrome_id)
+    if not entry:
+        return []
+    out: list[FormulaCandidate] = []
+    for item in entry["candidates"]:
+        name = item["name"]
+        if name in exclude:
+            continue
+        if MODERN_FORM.search(name) or FOOD_FORM.search(name):
+            continue
+        comp = list(item["composition"])
+        if len(comp) < MIN_HERBS:
+            continue
+        if any(
+            (rec := kb.resolve_herb(h)) and int(rec.get("toxicity_level", 0)) >= 3
+            for h in comp
+        ):
+            continue
+        out.append(FormulaCandidate(
+            name=name,
+            source_kind="ancient",
+            composition=comp,
+            local_source=item.get("source", ""),
+            local_usage=item.get("usage", ""),
+            dosage=item.get("usage", ""),
+            score=float(item["total"]),
+            rank_reason=list(item["reasons"]),
+            syndrome_id=syndrome.syndrome_id,
+            syndrome_name=syndrome.name,
+        ))
+        if len(out) >= top_k:
+            break
+    return out
+
+
 def rank_ancient(
     query_terms: list[str],
     syndrome: SyndromeCandidate,
@@ -167,8 +213,42 @@ def rank_ancient(
     exclude: set[str],
     top_k: int = 2,
     pool: int = 60,
+    trace: list[str] | None = None,
 ) -> list[FormulaCandidate]:
-    """古籍同类方：检索得分 + 证型契合度 + 来源权威度。
+    """古籍同类方：优先查离线静态索引，缺失/过期则回退 BM25。
+
+    静态索引由 etl/build_ancient_index.py 在离线侧构建，融合语义/BM25/组成三路分数。
+    索引不可用时回退到原有的「治法词硬过滤 + BM25」路径，保证队友 clone 后
+    没跑离线构建也能正常出结果。
+    """
+    from .ancient_index import load_index
+
+    index, status = load_index()
+    if index is not None:
+        if trace is not None:
+            trace.append("古籍方：使用离线静态索引（语义+词面+组成三路融合）")
+        found = _ancient_from_index(index, syndrome, kb, exclude, top_k)
+        if found:
+            return found
+        # 该证型无可用候选时不硬凑，也不回退（回退会给出更差的旧结果）
+        if trace is not None:
+            trace.append("古籍方：索引中该证型无可用候选，不凑数")
+        return []
+    if trace is not None:
+        trace.append(f"古籍方：{status}")
+    return _rank_ancient_bm25(query_terms, syndrome, kb, corpus, exclude, top_k, pool)
+
+
+def _rank_ancient_bm25(
+    query_terms: list[str],
+    syndrome: SyndromeCandidate,
+    kb: Knowledge,
+    corpus: Corpus,
+    exclude: set[str],
+    top_k: int,
+    pool: int,
+) -> list[FormulaCandidate]:
+    """原有 BM25 路径，仅在静态索引不可用时作为回退。
 
     三道过滤保证质量：必须命中至少一个治法词、必须有足够药味、排除现代剂型与食疗方。
     """

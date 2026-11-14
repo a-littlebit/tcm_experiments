@@ -47,6 +47,27 @@ uv run python eval/run_eval.py --verbose    # 55 例 gold set × 5 组配置
 uv run python eval/run_eval.py --llm        # 额外测 LLM 改写采用率（消耗 token，有缓存）
 ```
 
+## 古籍同类方索引（可选，默认自动生效）
+
+古籍佐证方默认走离线构建的静态索引（语义 + 词面 + 组成三路融合）。
+**不跑下面这条命令也能正常出结果**，会自动回退到 BM25 并在 `--trace` 里说明。
+
+```bash
+# 离线构建：需 conda py310 + GPU，模型用本地缓存的 BAAI/bge-small-zh-v1.5
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+  D:/workspace/env/miniconda3/envs/py310/python.exe etl/build_ancient_index.py
+
+# 重建人工标注集（改映射表或权重后）
+uv run python eval/build_relevance_set.py && uv run python eval/label_relevance.py
+```
+
+在线侧仍是**零第三方依赖、纯 Python 查表**，模型不进在线链路。
+索引含 6 个源文件/脚本的内容哈希，数据或权重变更后不重建会被判过期并回退。
+
+实测（230 条人工标注，见 `eval/RELEVANCE_CHANGELOG.md`）：
+top5 无关率 **44.3% → 12.2%**、有贴切方的证型 **17/23 → 23/23**；
+实际输出的 top2 无关率 **37.0% → 8.7%**。
+
 ## LLM 层怎么用
 
 只有「证型通俗解释、判断依据、方剂清单」交给模型改写；
