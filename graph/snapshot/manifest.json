@@ -1,0 +1,30 @@
+{
+  "counts": {
+    "alias_count": 13516,
+    "antagonizes": 35,
+    "atom": 95,
+    "contains": 145013,
+    "criterion": 184,
+    "formula": 20989,
+    "guide_formula": 34,
+    "herb": 707,
+    "incompatible": 118,
+    "matches": 2300,
+    "meta": 5,
+    "recommends": 34,
+    "source": 6089,
+    "sourced_from": 20989,
+    "syndrome": 23
+  },
+  "generator": "graph/export_snapshot.py",
+  "schema_version": 1,
+  "source_hashes": {
+    ".cache/ancient_index.json": "c5091c631664c664",
+    ".cache/corpus.jsonl": "2025cf87c47fd852",
+    "knowledge/herb_properties.json": "210de127e80c8be1",
+    "knowledge/l1_symptoms.json": "fb4ecb84fdbd26c2",
+    "knowledge/safety_rules.json": "16a78b501fac7978",
+    "knowledge/syndrome_function_map.json": "b9e75acb0357e940",
+    "knowledge/syndromes.json": "a8e43c4bab9bb980"
+  }
+}

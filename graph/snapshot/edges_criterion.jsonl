@@ -1,0 +1,184 @@
+{"alternatives": [{"group": "G_胃脘痞胀"}, {"atom": "L1-S003"}], "atom_id": "L1-S003", "modifiers": [{"atom": "L1-S006", "label": "遇冷加重"}], "no": 1, "src": "WFCMS-FD", "syndrome_id": "S-01", "tier": "primary"}
+{"alternatives": [{"group": "G_胃脘痞胀"}, {"atom": "L1-S003"}], "atom_id": "L1-S006", "modifiers": [{"atom": "L1-S006", "label": "遇冷加重"}], "no": 1, "src": "WFCMS-FD", "syndrome_id": "S-01", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S016"}, {"atom": "L1-S017"}], "atom_id": "L1-S016", "modifiers": [], "no": 2, "src": "WFCMS-FD", "syndrome_id": "S-01", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S016"}, {"atom": "L1-S017"}], "atom_id": "L1-S017", "modifiers": [], "no": 2, "src": "WFCMS-FD", "syndrome_id": "S-01", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S050"}, {"atom": "L1-S055"}], "atom_id": "L1-S050", "modifiers": [], "no": 3, "src": "IBS-2024", "syndrome_id": "S-01", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S050"}, {"atom": "L1-S055"}], "atom_id": "L1-S055", "modifiers": [], "no": 3, "src": "IBS-2024", "syndrome_id": "S-01", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S050"}, {"atom": "L1-S057"}], "atom_id": "L1-S050", "modifiers": [], "no": 4, "src": "IBS-2024", "syndrome_id": "S-01", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S050"}, {"atom": "L1-S057"}], "atom_id": "L1-S057", "modifiers": [], "no": 4, "src": "IBS-2024", "syndrome_id": "S-01", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S068"}, {"atom": "L1-S024"}], "atom_id": "L1-S024", "modifiers": [], "no": 5, "src": "IBS-2024", "syndrome_id": "S-01", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S068"}, {"atom": "L1-S024"}], "atom_id": "L1-S068", "modifiers": [], "no": 5, "src": "IBS-2024", "syndrome_id": "S-01", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S008"}], "atom_id": "L1-S008", "modifiers": [], "no": 1, "src": "WFCMS-FD", "syndrome_id": "S-01", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S009"}], "atom_id": "L1-S009", "modifiers": [], "no": 2, "src": "WFCMS-FD", "syndrome_id": "S-01", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S024"}], "atom_id": "L1-S024", "modifiers": [], "no": 4, "src": "WFCMS-FD", "syndrome_id": "S-01", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S014"}], "atom_id": "L1-S014", "modifiers": [], "no": 5, "src": "WFCMS-FD", "syndrome_id": "S-01", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S017"}, {"atom": "L1-S027"}], "atom_id": "L1-S017", "modifiers": [], "no": 6, "src": "IBS-2024", "syndrome_id": "S-01", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S017"}, {"atom": "L1-S027"}], "atom_id": "L1-S027", "modifiers": [], "no": 6, "src": "IBS-2024", "syndrome_id": "S-01", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S054"}], "atom_id": "L1-S054", "modifiers": [], "no": 7, "src": "IBS-2024", "syndrome_id": "S-01", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S059"}], "atom_id": "L1-S059", "modifiers": [], "no": 8, "src": "IBS-2024", "syndrome_id": "S-01", "tier": "secondary"}
+{"alternatives": [{"group": "G_胃脘痞胀"}, {"atom": "L1-S003"}], "atom_id": "L1-S003", "modifiers": [], "no": 1, "src": "WFCMS-FD", "syndrome_id": "S-02", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S008"}], "atom_id": "L1-S008", "modifiers": [], "no": 2, "src": "WFCMS-FD", "syndrome_id": "S-02", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S010"}], "atom_id": "L1-S010", "modifiers": [], "no": 1, "src": "WFCMS-FD", "syndrome_id": "S-02", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S022"}], "atom_id": "L1-S022", "modifiers": [], "no": 2, "src": "WFCMS-FD", "syndrome_id": "S-02", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S014"}], "atom_id": "L1-S014", "modifiers": [], "no": 3, "src": "WFCMS-FD", "syndrome_id": "S-02", "tier": "secondary"}
+{"alternatives": [{"group": "G_胃脘痞胀"}, {"atom": "L1-S003"}], "atom_id": "L1-S003", "modifiers": [], "no": 1, "src": "WFCMS-FD", "syndrome_id": "S-03", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S007"}], "atom_id": "L1-S007", "modifiers": [], "no": 2, "src": "WFCMS-FD", "syndrome_id": "S-03", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S021"}], "atom_id": "L1-S021", "modifiers": [], "no": 1, "src": "WFCMS-FD", "syndrome_id": "S-03", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S019"}], "atom_id": "L1-S019", "modifiers": [], "no": 2, "src": "WFCMS-FD", "syndrome_id": "S-03", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S010"}], "atom_id": "L1-S010", "modifiers": [], "no": 3, "src": "WFCMS-FD", "syndrome_id": "S-03", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S020"}], "atom_id": "L1-S020", "modifiers": [], "no": 4, "src": "WFCMS-FD", "syndrome_id": "S-03", "tier": "secondary"}
+{"alternatives": [{"group": "G_胃脘痞胀"}, {"atom": "L1-S003"}], "atom_id": "L1-S003", "modifiers": [], "no": 1, "src": "WFCMS-FD", "syndrome_id": "S-04", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S016"}, {"atom": "L1-S017"}], "atom_id": "L1-S016", "modifiers": [], "no": 2, "src": "WFCMS-FD", "syndrome_id": "S-04", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S016"}, {"atom": "L1-S017"}], "atom_id": "L1-S017", "modifiers": [], "no": 2, "src": "WFCMS-FD", "syndrome_id": "S-04", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S028"}], "atom_id": "L1-S028", "modifiers": [], "no": 3, "src": "CG-2023", "syndrome_id": "S-04", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S014"}], "atom_id": "L1-S014", "modifiers": [], "no": 4, "src": "CG-2023", "syndrome_id": "S-04", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S018"}], "atom_id": "L1-S018", "modifiers": [], "no": 1, "src": "WFCMS-FD", "syndrome_id": "S-04", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S008"}], "atom_id": "L1-S008", "modifiers": [], "no": 2, "src": "WFCMS-FD", "syndrome_id": "S-04", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S015"}], "atom_id": "L1-S015", "modifiers": [], "no": 4, "src": "WFCMS-FD", "syndrome_id": "S-04", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S027"}], "atom_id": "L1-S027", "modifiers": [], "no": 5, "src": "CG-2023", "syndrome_id": "S-04", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S022"}], "atom_id": "L1-S022", "modifiers": [], "no": 6, "src": "CG-2023", "syndrome_id": "S-04", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S004"}, {"group": "G_胃脘痞胀"}], "atom_id": "L1-S004", "modifiers": [], "no": 1, "src": "WFCMS-FD", "syndrome_id": "S-05", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S005"}], "atom_id": "L1-S005", "modifiers": [], "no": 2, "src": "WFCMS-FD", "syndrome_id": "S-05", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S013"}], "atom_id": "L1-S013", "modifiers": [], "no": 1, "src": "WFCMS-FD", "syndrome_id": "S-05", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S008"}], "atom_id": "L1-S008", "modifiers": [], "no": 2, "src": "WFCMS-FD", "syndrome_id": "S-05", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S022"}], "atom_id": "L1-S022", "modifiers": [], "no": 3, "src": "WFCMS-FD", "syndrome_id": "S-05", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S023"}], "atom_id": "L1-S023", "modifiers": [], "no": 4, "src": "WFCMS-FD", "syndrome_id": "S-05", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S014"}], "atom_id": "L1-S014", "modifiers": [], "no": 5, "src": "WFCMS-FD", "syndrome_id": "S-05", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S006"}], "atom_id": "L1-S006", "modifiers": [], "no": 6, "src": "CG-2023", "syndrome_id": "S-05", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S003"}], "atom_id": "L1-S003", "modifiers": [{"atom": "L1-S009", "label": "灼痛/嘈杂"}], "no": 1, "src": "CG-2023", "syndrome_id": "S-06", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S003"}], "atom_id": "L1-S009", "modifiers": [{"atom": "L1-S009", "label": "灼痛/嘈杂"}], "no": 1, "src": "CG-2023", "syndrome_id": "S-06", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S007"}], "atom_id": "L1-S007", "modifiers": [], "no": 2, "src": "CG-2023", "syndrome_id": "S-06", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S032"}], "atom_id": "L1-S032", "modifiers": [], "no": 3, "src": "GERD-2023", "syndrome_id": "S-06", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S025"}], "atom_id": "L1-S025", "modifiers": [], "no": 4, "src": "GERD-2023", "syndrome_id": "S-06", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S019"}], "atom_id": "L1-S019", "modifiers": [], "no": 1, "src": "CG-2023", "syndrome_id": "S-06", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S025"}], "atom_id": "L1-S025", "modifiers": [], "no": 2, "src": "CG-2023", "syndrome_id": "S-06", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S016"}], "atom_id": "L1-S016", "modifiers": [], "no": 3, "src": "CG-2023", "syndrome_id": "S-06", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S017"}], "atom_id": "L1-S017", "modifiers": [], "no": 4, "src": "CG-2023", "syndrome_id": "S-06", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S026"}], "atom_id": "L1-S026", "modifiers": [], "no": 5, "src": "CG-2023", "syndrome_id": "S-06", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S033"}], "atom_id": "L1-S033", "modifiers": [], "no": 6, "src": "GERD-2023", "syndrome_id": "S-06", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S010"}], "atom_id": "L1-S010", "modifiers": [], "no": 8, "src": "GERD-2023", "syndrome_id": "S-06", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S042"}], "atom_id": "L1-S042", "modifiers": [], "no": 9, "src": "GERD-2023", "syndrome_id": "S-06", "tier": "secondary"}
+{"alternatives": [{"group": "G_胃脘痞胀"}, {"atom": "L1-S004"}], "atom_id": "L1-S004", "modifiers": [], "no": 1, "src": "CG-2023", "syndrome_id": "S-07", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S029"}], "atom_id": "L1-S029", "modifiers": [], "no": 2, "src": "CG-2023", "syndrome_id": "S-07", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S022"}], "atom_id": "L1-S022", "modifiers": [], "no": 3, "src": "CG-2023", "syndrome_id": "S-07", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S008"}], "atom_id": "L1-S008", "modifiers": [], "no": 1, "src": "CG-2023", "syndrome_id": "S-07", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S022"}], "atom_id": "L1-S022", "modifiers": [], "no": 2, "src": "CG-2023", "syndrome_id": "S-07", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S014"}], "atom_id": "L1-S014", "modifiers": [], "no": 3, "src": "CG-2023", "syndrome_id": "S-07", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S003"}], "atom_id": "L1-S003", "modifiers": [{"atom": "L1-S009", "label": "灼热/嘈杂"}], "no": 1, "src": "CG-2023", "syndrome_id": "S-08", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S003"}], "atom_id": "L1-S009", "modifiers": [{"atom": "L1-S009", "label": "灼热/嘈杂"}], "no": 1, "src": "CG-2023", "syndrome_id": "S-08", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S009"}], "atom_id": "L1-S009", "modifiers": [], "no": 2, "src": "CG-2023", "syndrome_id": "S-08", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S032"}], "atom_id": "L1-S032", "modifiers": [], "no": 3, "src": "GERD-2023", "syndrome_id": "S-08", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S030"}], "atom_id": "L1-S030", "modifiers": [], "no": 4, "src": "GERD-2023", "syndrome_id": "S-08", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S030"}], "atom_id": "L1-S030", "modifiers": [], "no": 1, "src": "CG-2023", "syndrome_id": "S-08", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S016"}], "atom_id": "L1-S016", "modifiers": [], "no": 2, "src": "CG-2023", "syndrome_id": "S-08", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S026"}], "atom_id": "L1-S026", "modifiers": [], "no": 3, "src": "CG-2023", "syndrome_id": "S-08", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S026"}], "atom_id": "L1-S026", "modifiers": [], "no": 5, "src": "GERD-2023", "syndrome_id": "S-08", "tier": "secondary"}
+{"alternatives": [{"group": "G_胃脘痞胀"}, {"atom": "L1-S003"}], "atom_id": "L1-S003", "modifiers": [], "no": 1, "src": "CG-2023", "syndrome_id": "S-09", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S031"}], "atom_id": "L1-S031", "modifiers": [], "no": 2, "src": "CG-2023", "syndrome_id": "S-09", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S017"}, {"atom": "L1-S016"}], "atom_id": "L1-S016", "modifiers": [], "no": 1, "src": "GERD-2023", "syndrome_id": "S-10", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S017"}, {"atom": "L1-S016"}], "atom_id": "L1-S017", "modifiers": [], "no": 1, "src": "GERD-2023", "syndrome_id": "S-10", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S032"}], "atom_id": "L1-S032", "modifiers": [], "no": 2, "src": "GERD-2023", "syndrome_id": "S-10", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S007"}], "atom_id": "L1-S007", "modifiers": [], "no": 1, "src": "GERD-2023", "syndrome_id": "S-10", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S046"}], "atom_id": "L1-S046", "modifiers": [], "no": 2, "src": "GERD-2023", "syndrome_id": "S-10", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S025"}], "atom_id": "L1-S025", "modifiers": [], "no": 3, "src": "GERD-2023", "syndrome_id": "S-10", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S010"}], "atom_id": "L1-S010", "modifiers": [], "no": 4, "src": "GERD-2023", "syndrome_id": "S-10", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S019"}, {"atom": "L1-S045"}], "atom_id": "L1-S019", "modifiers": [], "no": 5, "src": "GERD-2023", "syndrome_id": "S-10", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S019"}, {"atom": "L1-S045"}], "atom_id": "L1-S045", "modifiers": [], "no": 5, "src": "GERD-2023", "syndrome_id": "S-10", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S042"}], "atom_id": "L1-S042", "modifiers": [], "no": 6, "src": "GERD-2023", "syndrome_id": "S-10", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S036"}], "atom_id": "L1-S036", "modifiers": [], "no": 1, "src": "GERD-2023", "syndrome_id": "S-11", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S037"}], "atom_id": "L1-S037", "modifiers": [], "no": 2, "src": "GERD-2023", "syndrome_id": "S-11", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S010"}], "atom_id": "L1-S010", "modifiers": [], "no": 1, "src": "GERD-2023", "syndrome_id": "S-11", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S038"}], "atom_id": "L1-S038", "modifiers": [], "no": 2, "src": "GERD-2023", "syndrome_id": "S-11", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S039"}], "atom_id": "L1-S039", "modifiers": [], "no": 3, "src": "GERD-2023", "syndrome_id": "S-11", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S040"}], "atom_id": "L1-S040", "modifiers": [], "no": 4, "src": "GERD-2023", "syndrome_id": "S-11", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S034"}], "atom_id": "L1-S034", "modifiers": [], "no": 1, "src": "GERD-2023", "syndrome_id": "S-12", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S035"}], "atom_id": "L1-S035", "modifiers": [], "no": 2, "src": "GERD-2023", "syndrome_id": "S-12", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S025"}], "atom_id": "L1-S025", "modifiers": [], "no": 1, "src": "GERD-2023", "syndrome_id": "S-12", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S004"}], "atom_id": "L1-S004", "modifiers": [], "no": 2, "src": "GERD-2023", "syndrome_id": "S-12", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S026"}], "atom_id": "L1-S026", "modifiers": [], "no": 3, "src": "GERD-2023", "syndrome_id": "S-12", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S043"}], "atom_id": "L1-S043", "modifiers": [], "no": 5, "src": "GERD-2023", "syndrome_id": "S-12", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S044"}], "atom_id": "L1-S044", "modifiers": [], "no": 6, "src": "GERD-2023", "syndrome_id": "S-12", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S025"}, {"atom": "L1-S013"}], "atom_id": "L1-S013", "modifiers": [], "no": 1, "src": "GERD-2023", "syndrome_id": "S-13", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S025"}, {"atom": "L1-S013"}], "atom_id": "L1-S025", "modifiers": [], "no": 1, "src": "GERD-2023", "syndrome_id": "S-13", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S010"}], "atom_id": "L1-S010", "modifiers": [], "no": 2, "src": "GERD-2023", "syndrome_id": "S-13", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S004"}], "atom_id": "L1-S004", "modifiers": [], "no": 1, "src": "GERD-2023", "syndrome_id": "S-13", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S008"}], "atom_id": "L1-S008", "modifiers": [], "no": 3, "src": "GERD-2023", "syndrome_id": "S-13", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S022"}], "atom_id": "L1-S022", "modifiers": [], "no": 4, "src": "GERD-2023", "syndrome_id": "S-13", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S014"}], "atom_id": "L1-S014", "modifiers": [], "no": 5, "src": "GERD-2023", "syndrome_id": "S-13", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S025"}], "atom_id": "L1-S025", "modifiers": [{"atom": "L1-S029", "label": "餐后加重"}], "no": 1, "src": "GERD-2023", "syndrome_id": "S-14", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S025"}], "atom_id": "L1-S029", "modifiers": [{"atom": "L1-S029", "label": "餐后加重"}], "no": 1, "src": "GERD-2023", "syndrome_id": "S-14", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S003"}], "atom_id": "L1-S003", "modifiers": [], "no": 1, "src": "GERD-2023", "syndrome_id": "S-14", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S037"}], "atom_id": "L1-S037", "modifiers": [], "no": 2, "src": "GERD-2023", "syndrome_id": "S-14", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S008"}], "atom_id": "L1-S008", "modifiers": [], "no": 3, "src": "GERD-2023", "syndrome_id": "S-14", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S022"}], "atom_id": "L1-S022", "modifiers": [], "no": 4, "src": "GERD-2023", "syndrome_id": "S-14", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S014"}], "atom_id": "L1-S014", "modifiers": [], "no": 5, "src": "GERD-2023", "syndrome_id": "S-14", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S047"}, {"atom": "L1-S050"}, {"atom": "L1-S057"}], "atom_id": "L1-S047", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-15", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S047"}, {"atom": "L1-S050"}, {"atom": "L1-S057"}], "atom_id": "L1-S050", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-15", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S047"}, {"atom": "L1-S050"}, {"atom": "L1-S057"}], "atom_id": "L1-S057", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-15", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S021"}], "atom_id": "L1-S021", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-15", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S007"}], "atom_id": "L1-S007", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-15", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S010"}, {"atom": "L1-S008"}], "atom_id": "L1-S008", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-15", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S010"}, {"atom": "L1-S008"}], "atom_id": "L1-S010", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-15", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S022"}], "atom_id": "L1-S022", "modifiers": [], "no": 3, "src": "IBS-2024", "syndrome_id": "S-15", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S014"}, {"atom": "L1-S029"}], "atom_id": "L1-S014", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-16", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S014"}, {"atom": "L1-S029"}], "atom_id": "L1-S029", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-16", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S050"}, {"atom": "L1-S024"}], "atom_id": "L1-S024", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-16", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S050"}, {"atom": "L1-S024"}], "atom_id": "L1-S050", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-16", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S006"}], "atom_id": "L1-S006", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-16", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S022"}], "atom_id": "L1-S022", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-16", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S008"}], "atom_id": "L1-S008", "modifiers": [], "no": 3, "src": "IBS-2024", "syndrome_id": "S-16", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S048"}, {"atom": "L1-S050"}, {"atom": "L1-S024"}], "atom_id": "L1-S024", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-17", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S048"}, {"atom": "L1-S050"}, {"atom": "L1-S024"}], "atom_id": "L1-S048", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-17", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S048"}, {"atom": "L1-S050"}, {"atom": "L1-S024"}], "atom_id": "L1-S050", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-17", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S051"}, {"atom": "L1-S005"}], "atom_id": "L1-S005", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-17", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S051"}, {"atom": "L1-S005"}], "atom_id": "L1-S051", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-17", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S052"}], "atom_id": "L1-S052", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-17", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S067"}], "atom_id": "L1-S067", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-17", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S044"}, {"atom": "L1-S023"}], "atom_id": "L1-S023", "modifiers": [], "no": 3, "src": "IBS-2024", "syndrome_id": "S-17", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S044"}, {"atom": "L1-S023"}], "atom_id": "L1-S044", "modifiers": [], "no": 3, "src": "IBS-2024", "syndrome_id": "S-17", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S050"}, {"atom": "L1-S047"}, {"atom": "L1-S058"}, {"atom": "L1-S059"}], "atom_id": "L1-S047", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-18", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S050"}, {"atom": "L1-S047"}, {"atom": "L1-S058"}, {"atom": "L1-S059"}], "atom_id": "L1-S050", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-18", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S050"}, {"atom": "L1-S047"}, {"atom": "L1-S058"}, {"atom": "L1-S059"}], "atom_id": "L1-S058", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-18", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S050"}, {"atom": "L1-S047"}, {"atom": "L1-S058"}, {"atom": "L1-S059"}], "atom_id": "L1-S059", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-18", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S061"}, {"atom": "L1-S060"}], "atom_id": "L1-S060", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-18", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S061"}, {"atom": "L1-S060"}], "atom_id": "L1-S061", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-18", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S068"}], "atom_id": "L1-S068", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-18", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S016"}, {"atom": "L1-S018"}], "atom_id": "L1-S016", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-18", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S016"}, {"atom": "L1-S018"}], "atom_id": "L1-S018", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-18", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S016"}, {"atom": "L1-S062"}], "atom_id": "L1-S016", "modifiers": [], "no": 3, "src": "IBS-2024", "syndrome_id": "S-18", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S016"}, {"atom": "L1-S062"}], "atom_id": "L1-S062", "modifiers": [], "no": 3, "src": "IBS-2024", "syndrome_id": "S-18", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S026"}, {"atom": "L1-S049"}], "atom_id": "L1-S026", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-19", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S026"}, {"atom": "L1-S049"}], "atom_id": "L1-S049", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-19", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S007"}, {"atom": "L1-S037"}], "atom_id": "L1-S007", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-19", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S007"}, {"atom": "L1-S037"}], "atom_id": "L1-S037", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-19", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S024"}], "atom_id": "L1-S024", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-19", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S010"}], "atom_id": "L1-S010", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-19", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S021"}], "atom_id": "L1-S021", "modifiers": [], "no": 3, "src": "IBS-2024", "syndrome_id": "S-19", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S026"}], "atom_id": "L1-S026", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-20", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S068"}, {"atom": "L1-S050"}], "atom_id": "L1-S050", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-20", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S068"}, {"atom": "L1-S050"}], "atom_id": "L1-S068", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-20", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S016"}, {"atom": "L1-S027"}], "atom_id": "L1-S016", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-20", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S016"}, {"atom": "L1-S027"}], "atom_id": "L1-S027", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-20", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S019"}], "atom_id": "L1-S019", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-20", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S015"}], "atom_id": "L1-S015", "modifiers": [], "no": 3, "src": "IBS-2024", "syndrome_id": "S-20", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S026"}, {"atom": "L1-S066"}], "atom_id": "L1-S026", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-21", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S026"}, {"atom": "L1-S066"}], "atom_id": "L1-S066", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-21", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S050"}, {"atom": "L1-S068"}], "atom_id": "L1-S050", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-21", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S050"}, {"atom": "L1-S068"}], "atom_id": "L1-S068", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-21", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S016"}], "atom_id": "L1-S016", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-21", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S064"}], "atom_id": "L1-S064", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-21", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S063"}], "atom_id": "L1-S063", "modifiers": [], "no": 3, "src": "IBS-2024", "syndrome_id": "S-21", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S049"}, {"atom": "L1-S026"}], "atom_id": "L1-S026", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-22", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S049"}, {"atom": "L1-S026"}], "atom_id": "L1-S049", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-22", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S051"}, {"atom": "L1-S005"}], "atom_id": "L1-S005", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-22", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S051"}, {"atom": "L1-S005"}], "atom_id": "L1-S051", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-22", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S053"}], "atom_id": "L1-S053", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-22", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S023"}], "atom_id": "L1-S023", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-22", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S065"}], "atom_id": "L1-S065", "modifiers": [], "no": 3, "src": "IBS-2024", "syndrome_id": "S-22", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S026"}, {"atom": "L1-S049"}], "atom_id": "L1-S026", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-23", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S026"}, {"atom": "L1-S049"}], "atom_id": "L1-S049", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-23", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S056"}], "atom_id": "L1-S056", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-23", "tier": "primary"}
+{"alternatives": [{"atom": "L1-S065"}, {"atom": "L1-S022"}], "atom_id": "L1-S022", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-23", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S065"}, {"atom": "L1-S022"}], "atom_id": "L1-S065", "modifiers": [], "no": 1, "src": "IBS-2024", "syndrome_id": "S-23", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S069"}], "atom_id": "L1-S069", "modifiers": [], "no": 2, "src": "IBS-2024", "syndrome_id": "S-23", "tier": "secondary"}
+{"alternatives": [{"atom": "L1-S022"}], "atom_id": "L1-S022", "modifiers": [], "no": 3, "src": "IBS-2024", "syndrome_id": "S-23", "tier": "secondary"}
