@@ -75,6 +75,21 @@ uv run python main.py "胃脘隐痛，喜温喜按，手脚凉，大便稀" --an
 top5 无关率 **44.3% → 12.2%**、有贴切方的证型 **17/23 → 23/23**；
 实际输出的 top2 无关率 **37.0% → 8.7%**。
 
+### 同名异方纠正
+
+`data/prescriptions.json` 里同名方名下收录了多个版本，绝大多数是同方加减，
+少数是**另一个方**（如 `四君子汤` 名下混着「益气补肺。治肺损」的另一个方）。
+`etl/build_corpus.py` 原先只按长度/剂量/药理作用择优，短而干净的异方常胜出，
+导致这些方在语料里功效段属于别的方、组成却是对证方的组成。
+
+`knowledge/corpus_variant_corrections.json` 收录人工判读的纠正项（16 条），
+构建时优先按功效段特征词匹配、其次按条目序号兜底，两者都无则走原逻辑。
+
+```bash
+uv run python etl/build_corpus.py    # 重建语料（改纠正表后需重跑）
+uv run python eval/corpus_variant_audit.py   # 粗筛疑似同名异方（需人工复核）
+```
+
 > `eval/ancient_relevance.jsonl` 是已冻结的人工判读产物。
 > `build_relevance_set.py` 会清空 `label` 重新生成候选，仅在需要新一轮标注时运行，
 > 且 bm25 对照侧可能变化、需重新判读；`label_relevance.py` 应用的是既有标注表。

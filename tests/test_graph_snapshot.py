@@ -20,7 +20,11 @@ class TestSnapshot(unittest.TestCase):
         m = json.loads((SNAP / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(m["schema_version"], 1)
         self.assertEqual(m["counts"]["formula"], 20989)
-        self.assertEqual(m["counts"]["source"], 6089)
+        corpus = [json.loads(l) for l in
+                  (ROOT / ".cache" / "corpus.jsonl").read_text(
+                      encoding="utf-8").splitlines() if l.strip()]
+        self.assertEqual(m["counts"]["source"],
+                         len({d["source"] for d in corpus}))
         self.assertEqual(m["counts"]["herb"], 707)
         self.assertEqual(m["counts"]["atom"], 95)
         self.assertEqual(m["counts"]["syndrome"], 23)
