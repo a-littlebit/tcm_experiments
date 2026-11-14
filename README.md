@@ -103,6 +103,15 @@ uv run python eval/corpus_variant_audit.py   # 粗筛疑似同名异方（需人
 > `build_relevance_set.py` 会清空 `label` 重新生成候选，仅在需要新一轮标注时运行，
 > 且 bm25 对照侧可能变化、需重新判读；`label_relevance.py` 应用的是既有标注表。
 
+## 构建与召回总报告
+
+`docs/PIPELINE_REPORT.md` —— 从原始语料到可推理图谱的完整构建路径、召回优化的
+逐轮迭代与理由、图谱 Schema、6 条推理路径，以及效果测试接口：
+
+```bash
+uv run python eval/eval_all.py     # 效果测试主入口，退出码 0 = 8 项阶段验收全过
+```
+
 ## 知识图谱后端（原型验证）
 
 把 JSON 知识数据完整镜像进本地 Neo4j，并提供一条与默认 JSON 路线
