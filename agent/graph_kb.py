@@ -74,17 +74,33 @@ class GraphKnowledge(Knowledge):
         )
         self._cypher = cypher
         self._graph_backend = True
+        self._alias_map: dict[str, str] | None = None
+
+    def _ensure_alias_map(self) -> dict[str, str]:
+        """一次 Cypher 批量取回别名 -> 规范名，惰性缓存。
+
+        早期实现逐个药名发 Cypher，单次 run() 达 158 次往返（N+1）。
+        这里改为一条查询构建映射，之后全部本地查；映射约 300 KB 量级，
+        仍远小于 JSON 路线的 8.9 MB 语料 + 875 KB 原始别名表。
+        ORDER BY 保证与原先「按规范名排序取首个」的优先级一致。
+        """
+        if self._alias_map is None:
+            rows = cypher(
+                "MATCH (h:TCM_Herb) RETURN h.name AS name, h.aliases AS aliases "
+                "ORDER BY h.name")
+            m: dict[str, str] = {}
+            for r in rows:
+                for a in (r["aliases"] or []):
+                    m.setdefault(a, r["name"])
+            self._alias_map = m
+        return self._alias_map
 
     def resolve_herb(self, name: str):
         hit = self.herb_index.get(name)
         if hit:
             return hit
-        rows = self._cypher(
-            "MATCH (h:TCM_Herb) WHERE $name IN h.aliases "
-            "RETURN h.name AS canon ORDER BY h.name LIMIT 1", name=name)
-        if not rows:
-            return None
-        return self.herb_index.get(rows[0]["canon"])
+        canon = self._ensure_alias_map().get(name)
+        return self.herb_index.get(canon) if canon else None
 
     def canonical_herb(self, name: str):
         rec = self.resolve_herb(name)

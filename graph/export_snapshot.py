@@ -65,6 +65,16 @@ def _json(row: dict) -> str:
     return json.dumps(row, ensure_ascii=False, sort_keys=True)
 
 
+def _json_preserve(row: dict) -> str:
+    """Meta 专用：保持原始 JSON 的键顺序。
+
+    compose.py 会按 documents 的插入顺序生成「判据来源」与 citations；
+    若这里 sort_keys，图谱路线的医生端文本顺序会变（内容相同但逐字段 diff 失败）。
+    源文件内容固定，插入顺序确定，因此不排序仍满足字节确定性。
+    """
+    return json.dumps(row, ensure_ascii=False)
+
+
 def _write(path: Path, rows: list[dict], key) -> int:
     """按主键排序后逐行写 JSON，保证字节确定。"""
     rows = sorted(rows, key=key)
@@ -243,11 +253,11 @@ def export(out_dir) -> dict:
     # ---- Meta：原始完整 JSON，保证父类算法逐字复用 ----
     herbs_meta = {k: v for k, v in herbs_doc.items() if k != "name_resolution"}
     meta_rows = [
-        {"key": "l1", "payload": _json(l1)},
-        {"key": "syndromes", "payload": _json(syn)},
-        {"key": "safety", "payload": _json(safety)},
-        {"key": "herbs", "payload": _json(herbs_meta)},
-        {"key": "function_map", "payload": _json(fmap)},
+        {"key": "l1", "payload": _json_preserve(l1)},
+        {"key": "syndromes", "payload": _json_preserve(syn)},
+        {"key": "safety", "payload": _json_preserve(safety)},
+        {"key": "herbs", "payload": _json_preserve(herbs_meta)},
+        {"key": "function_map", "payload": _json_preserve(fmap)},
     ]
 
     counts = {
