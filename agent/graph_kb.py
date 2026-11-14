@@ -89,3 +89,44 @@ class GraphKnowledge(Knowledge):
     def canonical_herb(self, name: str):
         rec = self.resolve_herb(name)
         return rec["name"] if rec else None
+
+
+class GraphCorpus:
+    """与 Corpus 同名接口的占位实现。
+
+    图谱后端不走 BM25 全量倒排：古籍佐证直接查 MATCHES 关系，
+    因此 docs / doc_texts / avg_len / search / idf 都不可用，且必须明确报错，
+    不能静默降级成旧结果。
+    """
+
+    def __init__(self):
+        self.available = True
+
+    @property
+    def docs(self):
+        raise RuntimeError("图谱后端不加载全量语料，请走 MATCHES 关系检索")
+
+    doc_texts = docs
+    avg_len = docs
+
+    def doc(self, idx):
+        raise RuntimeError("图谱后端不按 doc_idx 索引，请走 MATCHES 关系检索")
+
+    def search(self, terms, top_k=20):
+        raise NotImplementedError(
+            "BM25 回退仅在 JSON 后端支持（Neo4j 4.2 无内置 BM25）；"
+            "图谱后端请走 MATCHES 关系"
+        )
+
+    def idf(self, term):
+        raise NotImplementedError("BM25 仅在 JSON 后端支持")
+
+
+def graph_ancient_candidates(syndrome_id: str, limit: int = 100) -> list[dict]:
+    """按 MATCHES 关系的 rank 取候选，字段与静态索引候选一一对应。"""
+    return cypher(
+        "MATCH (s:TCM_Syndrome {syndrome_id:$sid})-[m:TCM_MATCHES]->(f:TCM_Formula) "
+        "RETURN m.name AS name, m.composition AS composition, m.source AS source, "
+        "m.usage AS usage, m.authority AS authority, m.function AS function, "
+        "m.total AS total, m.reasons AS reasons "
+        "ORDER BY m.rank ASC LIMIT $k", sid=syndrome_id, k=limit)

@@ -223,6 +223,45 @@ def rank_ancient(
     索引不可用时回退到原有的「治法词硬过滤 + BM25」路径，保证队友 clone 后
     没跑离线构建也能正常出结果。
     """
+    # 图谱后端：直接按 MATCHES 关系 Cypher 检索，不读静态索引、不走 BM25。
+    # 过滤与字段填充与 _ancient_from_index 完全一致，保证下游安全校验与等价 diff 不变。
+    if getattr(kb, "_graph_backend", False):
+        from .graph_kb import graph_ancient_candidates
+        if trace is not None:
+            trace.append("古籍方：使用图谱后端（MATCHES 关系 Cypher 检索）")
+        out: list[FormulaCandidate] = []
+        for item in graph_ancient_candidates(syndrome.syndrome_id):
+            name = item["name"]
+            if name in exclude:
+                continue
+            if MODERN_FORM.search(name) or FOOD_FORM.search(name):
+                continue
+            comp = list(item["composition"] or [])
+            if len(comp) < MIN_HERBS:
+                continue
+            if any(
+                (rec := kb.resolve_herb(h)) and int(rec.get("toxicity_level", 0)) >= 3
+                for h in comp
+            ):
+                continue
+            out.append(FormulaCandidate(
+                name=name,
+                source_kind="ancient",
+                composition=comp,
+                local_source=item.get("source", ""),
+                local_usage=item.get("usage", ""),
+                dosage=item.get("usage", ""),
+                score=float(item["total"]),
+                rank_reason=list(item["reasons"]),
+                syndrome_id=syndrome.syndrome_id,
+                syndrome_name=syndrome.name,
+            ))
+            if len(out) >= top_k:
+                break
+        if not out and trace is not None:
+            trace.append("古籍方：图谱中该证型无可用候选，不凑数")
+        return out
+
     from .ancient_index import load_index
 
     index, status = load_index()
