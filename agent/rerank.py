@@ -176,6 +176,8 @@ def _ancient_from_index(
     if not entry:
         return []
     out: list[FormulaCandidate] = []
+    # 按索引原始顺序（total 降序）取，与图谱后端的 rank 升序保持一致；
+    # 边上是否 strong 只影响图谱侧的「只查强映射」用法，不改变默认输出。
     for item in entry["candidates"]:
         name = item["name"]
         if name in exclude:

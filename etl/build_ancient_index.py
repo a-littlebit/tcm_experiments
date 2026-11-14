@@ -29,6 +29,7 @@ SYNDROMES = ROOT / "knowledge" / "syndromes.json"
 L1 = ROOT / "knowledge" / "l1_symptoms.json"
 HERBS = ROOT / "knowledge" / "herb_properties.json"
 MAP = ROOT / "knowledge" / "syndrome_function_map.json"
+LEXEMES = ROOT / "knowledge" / "treatment_lexemes.json"
 CORPUS = ROOT / ".cache" / "corpus.jsonl"
 OUT = ROOT / ".cache" / "ancient_index.json"
 
@@ -37,7 +38,11 @@ W_SEM, W_LEX, W_COMP, W_AUTH = 0.35, 0.25, 0.25, 0.15
 # MATCHES 边只建在证据分之上，弱关系不再混进图谱（见设计规格 §3.2、§3.4）。
 EVIDENCE_MIN = 0.05
 # 词面通道改命中计数后的归一上限（命中 6 个词满分，治法词按 3 计权）
-LEX_CAP = 4.0
+LEX_CAP = 18.0
+# 两跳原型融合权重：sem = α·原始余弦 + (1-α)·原型相似度。
+# α=1 退化为单跳；α=0 完全由原型决定。取 0.6 让原始余弦主导、
+# 原型只在措辞差异大时起补充作用（见下方 raw_sem 处的说明）。
+SEM_PROTO_ALPHA = 0.6
 # 两跳原型：anchor 功效段与证型标签串的相似度下限，低于此值的 anchor 不作原型
 # （库里部分 anchor 是同名异方，其功效段属于另一个方，会污染原型）
 PROTO_MIN = 0.60
@@ -61,6 +66,10 @@ MIN_HERBS = 2
 # 候选门槛（与打分同源的三选一，见 build_candidates）：组成重叠下限与语义余弦下限。
 COMP_MIN = 0.25
 SEM_GATE = 0.70
+# 强映射门槛：evidence（词面 + 组成）达到此值才算「真映射」，低于此值只是候选。
+# 图谱侧据此建两类关系：TCM_MATCHES（强映射）与 TCM_CANDIDATE_FOR（候选），
+# 使「匹配关系」与「候选池成员」语义分离（见设计规格 §3.4）。
+STRONG_MIN = 0.10
 MODEL_NAME = "BAAI/bge-small-zh-v1.5"
 
 # 【已停用】旧准入词表：20 个现代症候词做子串匹配。
@@ -182,8 +191,9 @@ def build_clean_pool(docs: list[dict], anchors: set[str] | None = None) -> list[
     return out
 
 
-def lex_hit_scores(matched: list[list[str]], treat_set: set[str], cap: float) -> list[float]:
-    """词面通道改**命中计数**：命中映射表词的个数，治法词权重更高，固定上限归一。
+def lex_hit_scores(matched: list[list[str]], weights: dict[str, float],
+                   cap: float) -> list[float]:
+    """词面通道改**加权命中计数**：治法语素权重高、症候词权重低，固定上限归一。
 
     为什么不用 BM25 池内归一：池内归一的分值随池的大小变化（池从 1830 扩到
     14837 后 lex_max 改变，同一方的分值不可比），且实测它在 top20 的门槛普遍是
@@ -193,14 +203,13 @@ def lex_hit_scores(matched: list[list[str]], treat_set: set[str], cap: float) ->
     """
     out = []
     for hits in matched:
-        s = 0.0
-        for t in set(hits):      # 查询里治法词重复计权，这里必须去重
-            s += 3.0 if t in treat_set else 1.0
+        s = sum(weights.get(t, 1.0) for t in set(hits))
         out.append(min(1.0, s / cap) if cap else 0.0)
     return out
 
 
-def build_candidates(hits, comps, guide, sim_row, comp_min, sem_gate):
+def build_candidates(hits, comps, guide, sim_row, comp_min, sem_gate,
+                    all_lexemes=None):
     """按证型出候选集：与三路打分**同源**的三选一门槛，没有第四套词表。
 
     任一成立即入该证型候选：
@@ -211,8 +220,13 @@ def build_candidates(hits, comps, guide, sim_row, comp_min, sem_gate):
     返回 [(位置, 组成Jaccard)]，位置是 clean_pool 内的下标。
     """
     out = []
+    lexemes = all_lexemes or set()
     for k in range(len(hits)):
-        if hits[k]:
+        # 候选资格必须由**同源信号**给出：命中治法语素（方向证据）、
+        # 组成重叠、或语义相近。纯症候词命中不再构成资格——
+        # 语素化后查询词变短变常见，否则候选集会从 1.2k~2.3k 膨胀到 1.2k~3.6k，
+        # 竞争加剧反而拉低召回。
+        if hits[k] and any(t in lexemes for t in hits[k]):
             out.append((k, 0.0))
             continue
         c = comps[k]
@@ -227,18 +241,39 @@ def build_candidates(hits, comps, guide, sim_row, comp_min, sem_gate):
     return out
 
 
-def query_terms(entry: dict, l1_atoms: list[dict]) -> tuple[list[str], list[str]]:
-    """返回 (全部查询词, 治法词)。
+def query_terms(entry: dict, l1_atoms: list[dict], lexemes: dict
+                ) -> tuple[list[str], list[str], dict[str, float]]:
+    """返回 (全部查询词, 治法语素, 词权重表)。
 
-    第二轮标注发现：早期版本把命中的 L1 原子的全部 l2_expansions 都加进来，
-    查询词膨胀到 42~61 个，治法词只占 1~2 个，所有证型的标签串趋同，
-    虚寒证与湿热证召回同一批方。现在收紧为：
+    - 治法词改为**语素**（knowledge/treatment_lexemes.json）：古籍功效段常写
+      「健脾和胃」也写「健脾」「和胃」分开，整串复合词匹配不到，方向信号会丢。
+    - 治法语素是方向证据，权重高；症候词与 L1 扩展是辅证，权重低。
     - l2 扩展只取与该证型症候词**精确关联**的原子，且每个原子最多 2 个
-    - 治法词单独返回，在 BM25 中重复计入以提高方向判别力（不是负向过滤）
+      （否则查询词膨胀到 40+ 词，证型之间标签串趋同）。
     """
-    treat = [t.strip() for t in entry["treatment"] if len(t.strip()) >= 2]
+    w_dir = float(lexemes["weights"]["direction_evidence"])
+    w_sym = float(lexemes["weights"]["symptom_evidence"])
+    treat = list(lexemes["syndrome_lexemes"].get(entry["syndrome_id"]) or [])
+    if not treat:      # 无语素表时退回复合治法词
+        treat = [t.strip() for t in entry["treatment"] if len(t.strip()) >= 2]
     man = [m.strip() for m in entry["manifestations"] if len(m.strip()) >= 2]
-    terms = list(treat) + list(man)
+
+    terms: list[str] = []
+    weights: dict[str, float] = {}
+
+    def add(term: str, w: float) -> None:
+        term = term.strip()
+        if len(term) < 2:
+            return
+        if term not in weights or w > weights[term]:
+            weights[term] = w
+        if term not in terms:
+            terms.append(term)
+
+    for t in treat:
+        add(t, w_dir)
+    for m in man:
+        add(m, w_sym)
     probe_set = set(man)
     for atom in l1_atoms:
         probes = ([atom["name"]] + list(atom.get("colloquial") or [])
@@ -246,14 +281,9 @@ def query_terms(entry: dict, l1_atoms: list[dict]) -> tuple[list[str], list[str]
         if not any(p and p in probe_set for p in probes):
             continue
         # 只取前 2 个古籍同义词，避免泛词淹没治法方向
-        terms.extend((atom.get("l2_expansions") or [])[:2])
-    seen: set[str] = set()
-    out: list[str] = []
-    for t in terms:
-        if len(t) >= 2 and t not in seen:
-            seen.add(t)
-            out.append(t)
-    return out, treat
+        for a in (atom.get("l2_expansions") or [])[:2]:
+            add(a, w_sym)
+    return terms, treat, weights
 
 
 def bm25_scores(terms: list[str], texts: list[str]) -> tuple[list[float], list[list[str]]]:
@@ -311,6 +341,10 @@ def main() -> None:
     l1_doc = load_json(L1)
     herb_doc = load_json(HERBS)
     map_doc = load_json(MAP)
+    lexemes = load_json(LEXEMES)
+    conflict_pairs = {frozenset(p) for p in lexemes["conflict_pairs"]}
+    all_lexemes = set(lexemes["all_lexemes"])
+    conflict_penalty = float(lexemes["conflict_penalty"])
     canon_map: dict[str, str] = herb_doc["name_resolution"]
     docs = [json.loads(l) for l in CORPUS.read_text(encoding="utf-8").splitlines() if l.strip()]
 
@@ -409,11 +443,11 @@ def main() -> None:
 
     for qi, sid in enumerate(q_ids):
         entry = next(e for e in map_doc["syndromes"] if e["syndrome_id"] == sid)
-        terms, treat = query_terms(entry, l1_doc["symptoms"])
-        # 治法词重复计入：让方向（清热化湿 / 温中散寒）有判别力，
-        # 否则所有证型都靠「脾胃、便溏、纳呆」这类共有症候打分，互相撞车。
-        lex_raw, hits = bm25_scores(terms + treat * 3, texts)
-        lex_norm = lex_hit_scores(hits, set(treat), args.lex_cap)
+        terms, treat, lex_w = query_terms(entry, l1_doc["symptoms"], lexemes)
+        # 治法词改用语素并按方向证据加权（knowledge/treatment_lexemes.json）：
+        # 治法语素命中是方向证据（权重高），症候词与 L1 扩展只是辅证（权重低）。
+        _, hits = bm25_scores(terms, texts)
+        lex_norm = lex_hit_scores(hits, lex_w, args.lex_cap)
 
         sem = sim[qi]
         # 不做池内 min-max 拉伸：那会把「最不坏」的无关方强制拉到 1.0。
@@ -431,12 +465,17 @@ def main() -> None:
 
         gcomps = guide.get(sid, [])
         # 候选门槛（与三路打分同源的三选一）：命中映射词 / 组成重叠 / 语义相近
-        cand = build_candidates(hits, comps, gcomps, sem, args.comp_min, args.sem_gate)
-        scored: list[tuple[float, int, dict]] = []
+        cand = build_candidates(hits, comps, gcomps, sem, args.comp_min,
+                                args.sem_gate, all_lexemes)
+        scored: list[tuple[float, int, dict, str | None]] = []
         for k, jac in cand:
             raw_sem = float(sem[k])
             if proto_max is not None:
-                raw_sem = max(raw_sem, float(proto_max[k]))
+                # 两跳原型是**融合**而非替代：用 max 会把原型的泛化一起带进来——
+                # S-15 肝郁脾虚的 top1 曾是「补五脏，驻颜色」的金钗石斛丸，
+                # 因其与原型（疏肝健脾一族）的余弦 0.817 高于其自身的 0.732。
+                raw_sem = (SEM_PROTO_ALPHA * raw_sem
+                           + (1 - SEM_PROTO_ALPHA) * float(proto_max[k]))
             s_sem = min(1.0, max(0.0, (raw_sem - sem_lo) / (sem_hi - sem_lo)))
             s_lex = lex_norm[k]
             auth = float(docs[clean_pool[k]].get("authority") or 0.6)
@@ -446,12 +485,26 @@ def main() -> None:
             if evidence < args.evidence_min:
                 continue
             total = evidence + args.ctx_weight * context
-            scored.append((total, k, {"sem": s_sem, "lex": s_lex, "comp": jac,
-                                      "auth": auth, "evidence": round(evidence, 4)}))
+            # 方向冲突：候选命中的治法语素与本证型语素方向相反，且候选未同时
+            # 命中本证型语素（宽泛方同时命中两者不算冲突）。
+            cand_lex = {t for t in hits[k] if t in all_lexemes}
+            conflict = None
+            for a in cand_lex:
+                for b in treat:
+                    if frozenset((a, b)) in conflict_pairs and b not in cand_lex:
+                        conflict = f"{a}×{b}"
+                        break
+                if conflict:
+                    break
+            if conflict:
+                total -= conflict_penalty
+            parts = {"sem": s_sem, "lex": s_lex, "comp": jac, "auth": auth,
+                     "evidence": round(evidence, 4)}
+            scored.append((total, k, parts, conflict))
 
         scored.sort(key=lambda x: -x[0])
         items = []
-        for total, k, parts in scored[:args.top_n]:
+        for total, k, parts, conflict in scored[:args.top_n]:
             d = docs[clean_pool[k]]
             comp = parse_composition(d["composition_raw"])
             reasons = []
@@ -466,6 +519,9 @@ def main() -> None:
                     reasons.append(f"与指南方组成重叠 {len(canon(comp) & best_g)}/{len(best_g)}")
             if parts["sem"] >= 0.55:
                 reasons.append(f"功效段语义相近（{(d['function'] or '')[:24]}）")
+            dir_hits = [t for t in hits[k] if t in all_lexemes]
+            if dir_hits:
+                reasons.append("治法方向：" + "、".join(dir_hits[:4]))
             if hits[k]:
                 reasons.append("命中标签：" + "、".join(hits[k][:5]))
             if not reasons:
@@ -479,6 +535,8 @@ def main() -> None:
                 "function": func_texts[k],
                 "scores": {sk: round(sv, 4) for sk, sv in parts.items()},
                 "total": round(total, 4),
+                "conflict": conflict,
+                "strong": parts["evidence"] >= STRONG_MIN,
                 "reasons": reasons,
             })
         # anchors 诊断：逐个看它被哪一关挡住（词面 / 组成 / 语义 / 候选门槛）

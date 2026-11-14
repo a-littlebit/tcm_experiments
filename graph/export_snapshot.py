@@ -223,7 +223,8 @@ def export(out_dir) -> dict:
             recommend_rows.append({"syndrome_id": s["id"], "gf_id": gfid})
 
     # ---- 证型 -> 古籍候选（MATCHES，分数原样搬运）----
-    matches_rows = []
+    matches_rows = []      # 强映射（evidence >= STRONG_MIN）→ TCM_MATCHES
+    cand_rows = []        # 候选池成员 → TCM_CANDIDATE_FOR
     missing: list[str] = []
     for sid_, entry in index["syndromes"].items():
         for rank, c in enumerate(entry["candidates"], 1):
@@ -232,7 +233,7 @@ def export(out_dir) -> dict:
                 missing.append(c["name"])
                 continue
             sc = c["scores"]
-            matches_rows.append({
+            row = {
                 "syndrome_id": sid_, "formula_id": fid, "rank": rank,
                 "sem": sc["sem"], "lex": sc["lex"], "comp": sc["comp"],
                 "auth": sc["auth"], "total": c["total"],
@@ -240,7 +241,9 @@ def export(out_dir) -> dict:
                 "function": c.get("function", ""), "composition": c.get("composition", []),
                 "source": c.get("source", ""), "usage": c.get("usage", ""),
                 "authority": c.get("authority"),
-            })
+                "strong": bool(c.get("strong")),
+            }
+            (matches_rows if row["strong"] else cand_rows).append(row)
 
     if missing:
         raise RuntimeError(f"索引候选中 {len(missing)} 首不在语料，例：{missing[:3]}")
@@ -281,6 +284,8 @@ def export(out_dir) -> dict:
                                lambda r: r["formula_id"]),
         "matches": _write(out / "edges_matches.jsonl", matches_rows,
                           lambda r: (r["syndrome_id"], r["rank"])),
+        "candidates": _write(out / "edges_candidates.jsonl", cand_rows,
+                             lambda r: (r["syndrome_id"], r["rank"])),
         "criterion": _write(out / "edges_criterion.jsonl", criterion_rows,
                             lambda r: (r["syndrome_id"], r["tier"], r["no"], r["atom_id"])),
         "recommends": _write(out / "edges_recommends.jsonl", recommend_rows,

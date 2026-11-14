@@ -17,7 +17,8 @@ def _graph_ready() -> bool:
         from pathlib import Path
         idx = json.loads((Path(__file__).resolve().parent.parent
                           / ".cache" / "ancient_index.json").read_text(encoding="utf-8"))
-        expect = sum(len(v["candidates"]) for v in idx["syndromes"].values())
+        expect = sum(1 for v in idx["syndromes"].values()
+                     for c in v["candidates"] if c.get("strong"))
         return cypher("MATCH ()-[r:TCM_MATCHES]->() RETURN count(r) AS c")[0]["c"] == expect
     except Exception:
         return False

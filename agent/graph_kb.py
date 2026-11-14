@@ -139,9 +139,16 @@ class GraphCorpus:
 
 
 def graph_ancient_candidates(syndrome_id: str, limit: int = 100) -> list[dict]:
-    """按 MATCHES 关系的 rank 取候选，字段与静态索引候选一一对应。"""
+    """取该证型的候选方，按 rank（= total 降序）升序，与静态索引完全一致。
+
+    边上分两类关系：TCM_MATCHES 是 evidence 达标的**强映射**（证型↔方剂的
+    「匹配关系」），TCM_CANDIDATE_FOR 是候选池成员。默认取两者全集，保证
+    两个后端输出逐条一致；只查强映射时把关系类型限定为 TCM_MATCHES 即可——
+    「跨证型共推方」这类图谱查询应只走 MATCHES，才不会被泛方污染。
+    """
     return cypher(
-        "MATCH (s:TCM_Syndrome {syndrome_id:$sid})-[m:TCM_MATCHES]->(f:TCM_Formula) "
+        "MATCH (s:TCM_Syndrome {syndrome_id:$sid})"
+        "-[m:TCM_MATCHES|TCM_CANDIDATE_FOR]->(f:TCM_Formula) "
         "RETURN m.name AS name, m.composition AS composition, m.source AS source, "
         "m.usage AS usage, m.authority AS authority, m.function AS function, "
         "m.total AS total, m.reasons AS reasons "

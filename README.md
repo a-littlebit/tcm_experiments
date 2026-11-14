@@ -90,6 +90,15 @@ uv run python etl/build_corpus.py    # 重建语料（改纠正表后需重跑�
 uv run python eval/corpus_variant_audit.py   # 粗筛疑似同名异方（需人工复核）
 ```
 
+### 治法语素与方向互斥
+
+`knowledge/treatment_lexemes.json` 把 35 个复合治法词拆成可在古籍功效段命中的
+语素（古籍写「健脾和胃」也写「健脾」「和胃」分开，整串复合词匹配不到），
+并标注 108 组**强方向冲突**语素对（温中↔滋阴、温补↔清热、润肠↔止泻、
+降气↔升提、疏肝↔滋阴…）。评分时治法语素权重 6.0、症候词 1.0；候选命中
+与本证型方向冲突的治法时扣分。表刻意保守——「疏肝与健脾并用」
+「消导与补气健脾并用」这类常见配伍不算冲突。
+
 > `eval/ancient_relevance.jsonl` 是已冻结的人工判读产物。
 > `build_relevance_set.py` 会清空 `label` 重新生成候选，仅在需要新一轮标注时运行，
 > 且 bm25 对照侧可能变化、需重新判读；`label_relevance.py` 应用的是既有标注表。

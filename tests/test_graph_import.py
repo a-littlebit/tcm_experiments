@@ -77,9 +77,13 @@ class TestImportIntegration(unittest.TestCase):
         from pathlib import Path
         idx = json.loads((Path(__file__).resolve().parent.parent
                           / ".cache" / "ancient_index.json").read_text(encoding="utf-8"))
-        expect = sum(len(v["candidates"]) for v in idx["syndromes"].values())
+        expect = sum(1 for v in idx["syndromes"].values()
+                     for c in v["candidates"] if c.get("strong"))
         self.assertEqual(
             cypher("MATCH ()-[r:TCM_MATCHES]->() RETURN count(r) AS c")[0]["c"], expect)
+        self.assertEqual(
+            cypher("MATCH ()-[r:TCM_CANDIDATE_FOR]->() RETURN count(r) AS c")[0]["c"],
+            sum(len(v["candidates"]) for v in idx["syndromes"].values()) - expect)
 
     def test_import_idempotent(self):
         from graph.import_to_neo4j import import_all

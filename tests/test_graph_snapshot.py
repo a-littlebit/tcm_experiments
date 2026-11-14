@@ -30,8 +30,11 @@ class TestSnapshot(unittest.TestCase):
         self.assertEqual(m["counts"]["syndrome"], 23)
         idx = json.loads((ROOT / ".cache" / "ancient_index.json").read_text(
             encoding="utf-8"))
-        expect = sum(len(v["candidates"]) for v in idx["syndromes"].values())
+        expect = sum(1 for v in idx["syndromes"].values()
+                     for c in v["candidates"] if c.get("strong"))
         self.assertEqual(m["counts"]["matches"], expect)
+        self.assertEqual(m["counts"]["candidates"],
+                         sum(len(v["candidates"]) for v in idx["syndromes"].values()) - expect)
         self.assertEqual(m["counts"]["alias_count"], 13516)
         for rel, digest in m["source_hashes"].items():
             p = ROOT / rel
@@ -71,7 +74,8 @@ class TestSnapshot(unittest.TestCase):
         lines = (SNAP / "edges_matches.jsonl").read_text(encoding="utf-8").splitlines()
         idx = json.loads((ROOT / ".cache" / "ancient_index.json").read_text(
             encoding="utf-8"))
-        expect = sum(len(v["candidates"]) for v in idx["syndromes"].values())
+        expect = sum(1 for v in idx["syndromes"].values()
+                     for c in v["candidates"] if c.get("strong"))
         self.assertEqual(len(lines), expect)
         row = json.loads(lines[0])
         for k in ("syndrome_id", "formula_id", "rank", "sem", "lex", "comp",

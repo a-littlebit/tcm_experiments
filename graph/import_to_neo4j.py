@@ -53,6 +53,16 @@ EDGE_QUERIES = {
             m.composition=row.composition, m.source=row.source,
             m.usage=row.usage, m.authority=row.authority
     """,
+    "candidates": """
+        UNWIND $rows AS row
+        MATCH (s:TCM_Syndrome {syndrome_id: row.syndrome_id})
+        MATCH (f:TCM_Formula {formula_id: row.formula_id})
+        MERGE (s)-[c:TCM_CANDIDATE_FOR]->(f)
+        SET c.rank=row.rank, c.total=row.total, c.name=row.name,
+            c.function=row.function, c.composition=row.composition,
+            c.source=row.source, c.usage=row.usage,
+            c.authority=row.authority, c.reasons=row.reasons
+    """,
     "criterion": """
         UNWIND $rows AS row
         MATCH (s:TCM_Syndrome {syndrome_id: row.syndrome_id})
