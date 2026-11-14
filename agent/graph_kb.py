@@ -9,6 +9,8 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from agent.store import Knowledge
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_URI = "bolt://localhost:7687"
 
@@ -39,3 +41,51 @@ def cypher(query: str, **params) -> list[dict]:
     """执行单条 Cypher，返回 dict 列表。连接失败时原样抛出，不静默降级。"""
     with _driver().session() as s:
         return [r.data() for r in s.run(query, **params)]
+
+
+def _load_meta() -> dict:
+    """一次性取回四个原始 dict；它们是父类算法逐字复用所必需的完整结构。
+
+    真正的大头（13,516 条 name_resolution 与 8.9 MB 语料）不在这里：
+    前者走 resolve_herb 的按需 Cypher，后者走 MATCHES 关系。
+    """
+    rows = cypher("MATCH (m:TCM_Meta) RETURN m.key AS key, m.payload AS payload")
+    import json
+    return {r["key"]: json.loads(r["payload"]) for r in rows}
+
+
+class GraphKnowledge(Knowledge):
+    """与 Knowledge 同接口的图谱后端。
+
+    继承父类以复用 normalize / diagnose / safety / rewrite / term_index /
+    herb_index / groups 的全部算法；仅把 13,516 条药名归一表换成按需 Cypher。
+    """
+
+    def __init__(self):
+        meta = _load_meta()
+        missing = {"l1", "syndromes", "safety", "herbs"} - set(meta)
+        if missing:
+            raise RuntimeError(f"图谱 Meta 缺少 {sorted(missing)}，请先导入快照")
+        super().__init__(
+            l1=meta["l1"],
+            syndromes=meta["syndromes"],
+            herbs=meta["herbs"],
+            safety=meta["safety"],
+        )
+        self._cypher = cypher
+        self._graph_backend = True
+
+    def resolve_herb(self, name: str):
+        hit = self.herb_index.get(name)
+        if hit:
+            return hit
+        rows = self._cypher(
+            "MATCH (h:TCM_Herb) WHERE $name IN h.aliases "
+            "RETURN h.name AS canon ORDER BY h.name LIMIT 1", name=name)
+        if not rows:
+            return None
+        return self.herb_index.get(rows[0]["canon"])
+
+    def canonical_herb(self, name: str):
+        rec = self.resolve_herb(name)
+        return rec["name"] if rec else None
