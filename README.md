@@ -79,6 +79,43 @@ top5 无关率 **44.3% → 12.2%**、有贴切方的证型 **17/23 → 23/23**�
 > `build_relevance_set.py` 会清空 `label` 重新生成候选，仅在需要新一轮标注时运行，
 > 且 bm25 对照侧可能变化、需重新判读；`label_relevance.py` 应用的是既有标注表。
 
+## 知识图谱后端（原型验证）
+
+把 JSON 知识数据完整镜像进本地 Neo4j，并提供一条与默认 JSON 路线
+**逐字段等价**的推理路线。设计见 `docs/superpowers/specs/2026-11-14-neo4j-migration-design.md`，
+实施计划见 `docs/plans/2026-11-14-neo4j-migration.md`，完整说明见 `graph/README.md`。
+
+```bash
+# 凭据只走环境变量，不写入任何文件
+export NEO4J_PASSWORD='<密码>'        # 必需
+export NEO4J_URI='bolt://localhost:7687'  # 可选
+
+# 快照已入库，重放导入不需要源数据 / GPU / 模型缓存
+uv run python -c "from graph.import_to_neo4j import import_all; from pathlib import Path; import_all(Path('graph/snapshot'))"
+
+# 双后端逐字段等价校验（55 例）+ 内存/延迟报告
+uv run python graph/verify_equivalence.py
+
+# 在线：默认仍是 json，图谱路线显式启用
+uv run python main.py "胃脘隐痛，喜温喜按，手脚凉，大便稀" --trace
+uv run python main.py "胃脘隐痛，喜温喜按，手脚凉，大便稀" --backend graph --trace
+```
+
+**验收结果**：55/55 例逐字段完全一致；单次 `run()` 堆峰值
+13,573 KiB（JSON）→ 3,868 KiB（图谱，下降约 72%）；
+延迟 25 ms → 49 ms（图谱有网络往返，如实记录，不美化）。
+详见 `graph/EQUIVALENCE_REPORT.md`。
+
+**边界**：默认 `backend="json"` 不变，图谱未设为在线主路径；
+图不可达 / 缺凭据时 `--backend graph` 明确报错、不静默回退；
+BM25 回退仅 JSON 后端支持。集成测试用
+`TCM_GRAPH_INTEGRATION=1 uv run python -m unittest tests.test_graph_import -v` 开启，
+默认全量回归不会重导 2.8 万节点。
+
+> **这是验证可行性的原型系统**：`--ancient-k`、`TOP_N=100`、三路权重、
+> 准入词表、Neo4j 版本与上述性能数字都只是原型取值，
+> **不代表实际作品中的参数**，实际作品须按真实数据规模与部署条件重新确定。
+
 ## LLM 层怎么用
 
 只有「证型通俗解释、判断依据、方剂清单」交给模型改写；

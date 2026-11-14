@@ -356,3 +356,41 @@ Top-1 51/51）。两个后端各跑一遍，逐例比对：
 | 612 候选 / 2,300 MATCHES 边 / 2.4 MB 索引 | `TOP_N=100` 的 `.cache/ancient_index.json` |
 | 83 项测试 / 51/51 / 裕度 0.207 / ERR 0 | 上一轮实施后的回归基线 |
 | 19 首同名方中 11 首组成不一致 | 古籍索引规格 §11 实测 |
+
+---
+
+## 附录 C · 实施勘误（2026-11-14，实施后回填）
+
+规格的数字是设计稿的**估算**；以下为实施实测值，以代码与
+`graph/snapshot/manifest.json` 为准。设计结论与边界不变。
+
+| 项 | 规格估算 | 实施实测 | 原因 |
+|---|---|---|---|
+| `GuideFormula` | 31 | **34** | 规格按"启用汤剂"计；实现保留全部汤剂并带 `enabled` 字段 |
+| `CONTAINS` 边 | 145,013 | **92,425** | 52,576 条未归一写法多为 `composition_raw` 里混入的说明文字被切分出的噪声，不建占位节点；12 对重复(方,药)由 `MERGE` 去重。丢弃数记入 `manifest.counts` |
+| `Herb` 节点 | 707 | **706** | 源数据「谷芽」有两条重复记录，`MERGE` 去重 |
+| 判据边 | 约 230 | **184** | 只展开 `alternatives` 中 `atom` 直引；`group` 引用保留在 `Meta.syndromes` 原始 dict 中，算法不受影响 |
+| 快照体积 | 15–20 MB | **24 MB** | 每张表逐行 JSON 且 `MATCHES` 边保留功能/组成以便一次查询返回 |
+| Neo4j 驱动 | 未指定 | **6.4.1** | 与 4.2.1 服务器存在 bookmark 格式不兼容：同 session 连续自动提交事务会报 `InvalidBookmark`，改为每条语句独立 session 规避 |
+
+**其他实施细化（不改变设计结论）**：
+
+- Neo4j 4.2 不支持关系属性索引（`FOR ()-[r]-() ON (r.prop)` 为 4.3+ 语法），
+  已删除 `schema.cypher` 中该条；`MATCHES` 仅 2,300 条、每证型最多 100 条，无需该索引。
+- §7 写"症状归一走 Atom 的 Cypher 术语匹配"，实施改为**从 `TCM_Meta` 取回完整
+  `l1` 原始 dict，由父类构造 `term_index`**。原因：`normalize.py` 直接遍历
+  `kb.term_index` 全量做最长匹配，且 `term_index` 读的是 `l2_matches` 而非
+  `l2_expansions`；必须保留完整结构才能逐字复用算法。真正下推的是
+  13,516 条药名归一表与 8.9 MB 语料。
+- `Meta.payload` 必须**保持原始 JSON 键顺序**，不能 `sort_keys`：
+  `compose.py` 按 `documents` 插入顺序生成医生端「判据来源」与 `citations`，
+  排序会导致 4 例（C21/C22/C23/C60）逐字段 diff 失败。修正后 55/55 通过。
+- `GraphKnowledge.resolve_herb` 初版逐个药名发 Cypher，单次 `run()` 达
+  158 次往返 / 约 1400 ms；改为一条 Cypher 批量取回别名映射并惰性缓存后
+  约 50 ms，等价性不变。
+- 集成测试（真实导入 2.8 万节点）默认 skip，需
+  `TCM_GRAPH_INTEGRATION=1` 开启，避免拖慢日常全量回归。
+
+**最终验收**：120 项测试 OK（3 skip）、评测 51/51 与裕度 0.207、冒烟 PASS、
+校验器 ERR 0、`55/55` 逐字段等价、默认 `backend="json"` 行为零变化、
+230 条冻结标注未变。报告见 `graph/EQUIVALENCE_REPORT.md`。
