@@ -10,7 +10,7 @@
     "guide_formula": 34,
     "herb": 707,
     "incompatible": 118,
-    "matches": 2300,
+    "matches": 2270,
     "meta": 5,
     "recommends": 34,
     "source": 6089,
@@ -20,7 +20,6 @@
   "generator": "graph/export_snapshot.py",
   "schema_version": 1,
   "source_hashes": {
-    ".cache/ancient_index.json": "c5091c631664c664",
     ".cache/corpus.jsonl": "2025cf87c47fd852",
     "knowledge/herb_properties.json": "210de127e80c8be1",
     "knowledge/l1_symptoms.json": "fb4ecb84fdbd26c2",

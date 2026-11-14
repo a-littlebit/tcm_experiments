@@ -16,7 +16,14 @@ src = (ROOT / "etl" / "build_ancient_index.py").read_text(encoding="utf-8")
 ns = {"__file__": str(ROOT / "etl" / "build_ancient_index.py"), "__name__": "bai"}
 exec(compile(src.split("def main(")[0], "bai", "exec"), ns)
 
-build_pool = ns["build_pool"]
+sys.path.insert(0, str(ROOT / "eval"))
+from legacy_admission import (build_legacy_pool, legacy_parse_composition,
+                              LEGACY_ADMISSION_TERMS, LEGACY_FOOD_FORM,
+                              LEGACY_MODERN_FORM, LEGACY_MODERN_NAME,
+                              LEGACY_MODERN_FUNC, LEGACY_MODERN_USAGE,
+                              LEGACY_CLASSIC_LEAD, LEGACY_OTHER_DEPT)
+
+build_pool = ns.get("build_clean_pool")   # 新口径（2026-11-14 起）
 parse_composition = ns["parse_composition"]
 query_terms = ns["query_terms"]
 bm25_scores = ns["bm25_scores"]
@@ -34,7 +41,9 @@ index = json.loads((ROOT / ".cache" / "ancient_index.json").read_text(encoding="
 
 canon_map = herb_doc["name_resolution"]
 all_anchors = {a for e in map_doc["syndromes"] for a in (e.get("anchors") or [])}
-pool = set(build_pool(docs, all_anchors))
+legacy_pool = set(build_legacy_pool(docs, all_anchors))
+pool = set(build_pool(docs, all_anchors)) if build_pool else legacy_pool
+print(f"历史口径准入池 {len(legacy_pool)} 首；当前口径 {len(pool)} 首")
 indexed = {c["name"] for v in index["syndromes"].values() for c in v["candidates"]}
 by_name = {d["name"]: d for d in docs}
 

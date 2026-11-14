@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_VERSION = 1
 
+# 读取输入：快照要从中派生节点表与边表
 SOURCES = {
     "knowledge/syndromes.json": ROOT / "knowledge" / "syndromes.json",
     "knowledge/l1_symptoms.json": ROOT / "knowledge" / "l1_symptoms.json",
@@ -28,6 +29,10 @@ SOURCES = {
     ".cache/corpus.jsonl": ROOT / ".cache" / "corpus.jsonl",
     ".cache/ancient_index.json": ROOT / ".cache" / "ancient_index.json",
 }
+# 参与 source_hashes 的**源数据**。不含 .cache/ancient_index.json——它是本流程的
+# 派生索引而非源，每次重建索引都会变，若计入哈希会让快照立刻"过期"而无法导入。
+# 图谱与静态索引的一致性由 tests/test_graph_retrieve.py 的等价测试兜住。
+HASHED_SOURCES = {k: v for k, v in SOURCES.items() if k != ".cache/ancient_index.json"}
 
 # 与 etl/build_ancient_index.py::parse_composition 完全一致的切分规则。
 DOSAGE_TAIL = re.compile(
@@ -291,7 +296,7 @@ def export(out_dir) -> dict:
     manifest = {
         "schema_version": SCHEMA_VERSION,
         "generator": "graph/export_snapshot.py",
-        "source_hashes": {rel: digest(p) for rel, p in sorted(SOURCES.items())},
+        "source_hashes": {rel: digest(p) for rel, p in sorted(HASHED_SOURCES.items())},
         "counts": counts,
     }
     (out / "manifest.json").write_text(

@@ -69,10 +69,17 @@ class TestImportIntegration(unittest.TestCase):
         self.assertEqual(
             cypher("MATCH (n:TCM_Herb) RETURN count(n) AS c")[0]["c"], 706)
         self.assertEqual(
-            cypher("MATCH ()-[r:TCM_MATCHES]->() RETURN count(r) AS c")[0]["c"], 2300)
+            cypher("MATCH ()-[r:TCM_MATCHES]->() RETURN count(r) AS c")[0]["c"], expect)
         # 92437 行去掉 12 个重复(方,药)对
         self.assertEqual(
             cypher("MATCH ()-[r:TCM_CONTAINS]->() RETURN count(r) AS c")[0]["c"], 92425)
+        import json
+        from pathlib import Path
+        idx = json.loads((Path(__file__).resolve().parent.parent
+                          / ".cache" / "ancient_index.json").read_text(encoding="utf-8"))
+        expect = sum(len(v["candidates"]) for v in idx["syndromes"].values())
+        self.assertEqual(
+            cypher("MATCH ()-[r:TCM_MATCHES]->() RETURN count(r) AS c")[0]["c"], expect)
 
     def test_import_idempotent(self):
         from graph.import_to_neo4j import import_all

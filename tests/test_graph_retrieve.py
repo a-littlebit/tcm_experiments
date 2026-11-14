@@ -13,12 +13,17 @@ def _graph_ready() -> bool:
         return False
     try:
         from agent.graph_kb import cypher
-        return cypher("MATCH ()-[r:TCM_MATCHES]->() RETURN count(r) AS c")[0]["c"] == 2300
+        import json
+        from pathlib import Path
+        idx = json.loads((Path(__file__).resolve().parent.parent
+                          / ".cache" / "ancient_index.json").read_text(encoding="utf-8"))
+        expect = sum(len(v["candidates"]) for v in idx["syndromes"].values())
+        return cypher("MATCH ()-[r:TCM_MATCHES]->() RETURN count(r) AS c")[0]["c"] == expect
     except Exception:
         return False
 
 
-@unittest.skipUnless(_graph_ready(), "需 NEO4J_PASSWORD 且已导入 2300 条 MATCHES")
+@unittest.skipUnless(_graph_ready(), "需 NEO4J_PASSWORD 且已导入与静态索引一致的 MATCHES")
 class TestGraphRetrieve(unittest.TestCase):
     def setUp(self):
         self.idx, st = load_index()

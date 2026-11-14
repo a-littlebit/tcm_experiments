@@ -13,6 +13,7 @@
 噪声代理：OTHER_DEPT 关键词命中的他科方占比。
 """
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,9 +21,20 @@ src = (ROOT / "etl" / "build_ancient_index.py").read_text(encoding="utf-8")
 ns = {"__file__": str(ROOT / "etl" / "build_ancient_index.py"), "__name__": "bai"}
 exec(compile(src.split("def main(")[0], "bai", "exec"), ns)
 
-ADM, MF, FF, MN = ns["ADMISSION_TERMS"], ns["MODERN_FORM"], ns["FOOD_FORM"], ns["MODERN_NAME"]
-MFU, MU, CL, OD = ns["MODERN_FUNC"], ns["MODERN_USAGE"], ns["CLASSIC_LEAD"], ns["OTHER_DEPT"]
-parse = ns["parse_composition"]
+sys.path.insert(0, str(ROOT / "eval"))
+from legacy_admission import (legacy_parse_composition,
+                              LEGACY_ADMISSION_TERMS, LEGACY_FOOD_FORM,
+                              LEGACY_MODERN_FORM, LEGACY_MODERN_NAME,
+                              LEGACY_MODERN_FUNC, LEGACY_MODERN_USAGE,
+                              LEGACY_CLASSIC_LEAD, LEGACY_OTHER_DEPT)
+
+# 四配置对照一律使用**历史口径**常量（2026-11-14 改造前），使本脚本始终
+# 能复现当初的对比结论；当前口径的评估改用 eval/recall_eval.py。
+ADM, MF, FF, MN = (LEGACY_ADMISSION_TERMS, LEGACY_MODERN_FORM,
+                    LEGACY_FOOD_FORM, LEGACY_MODERN_NAME)
+MFU, MU, CL, OD = (LEGACY_MODERN_FUNC, LEGACY_MODERN_USAGE,
+                    LEGACY_CLASSIC_LEAD, LEGACY_OTHER_DEPT)
+parse = legacy_parse_composition   # 历史口径的切分规则
 
 docs = [json.loads(l) for l in (ROOT / ".cache" / "corpus.jsonl").read_text(
     encoding="utf-8").splitlines() if l.strip()]

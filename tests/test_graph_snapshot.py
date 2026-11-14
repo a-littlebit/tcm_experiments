@@ -24,7 +24,10 @@ class TestSnapshot(unittest.TestCase):
         self.assertEqual(m["counts"]["herb"], 707)
         self.assertEqual(m["counts"]["atom"], 95)
         self.assertEqual(m["counts"]["syndrome"], 23)
-        self.assertEqual(m["counts"]["matches"], 2300)
+        idx = json.loads((ROOT / ".cache" / "ancient_index.json").read_text(
+            encoding="utf-8"))
+        expect = sum(len(v["candidates"]) for v in idx["syndromes"].values())
+        self.assertEqual(m["counts"]["matches"], expect)
         self.assertEqual(m["counts"]["alias_count"], 13516)
         for rel, digest in m["source_hashes"].items():
             p = ROOT / rel
@@ -62,7 +65,10 @@ class TestSnapshot(unittest.TestCase):
 
     def test_matches_edges_carry_scores(self):
         lines = (SNAP / "edges_matches.jsonl").read_text(encoding="utf-8").splitlines()
-        self.assertEqual(len(lines), 2300)
+        idx = json.loads((ROOT / ".cache" / "ancient_index.json").read_text(
+            encoding="utf-8"))
+        expect = sum(len(v["candidates"]) for v in idx["syndromes"].values())
+        self.assertEqual(len(lines), expect)
         row = json.loads(lines[0])
         for k in ("syndrome_id", "formula_id", "rank", "sem", "lex", "comp",
                   "auth", "total", "reasons", "function", "composition"):
