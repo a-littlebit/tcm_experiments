@@ -1,0 +1,5785 @@
+{
+ "corpus": 20989,
+ "index": 14835,
+ "scale": {
+  "mapped_edges_total": 2297,
+  "strong_edges": 910,
+  "weak_edges": 1387,
+  "distinct_formulas_mapped": 1180,
+  "distinct_formulas_strong": 576,
+  "distinct_formulas_weak_only": 604,
+  "pool_size": 14835,
+  "coverage_of_pool_pct": 8.0,
+  "coverage_of_corpus_pct": 5.62,
+  "shared_by_n_synromes": {
+   "1": 729,
+   "2": 189,
+   "3": 105,
+   "4": 67,
+   "5": 29,
+   "6": 24,
+   "7": 7,
+   "8": 14,
+   "9": 8,
+   "10": 5,
+   "11": 2,
+   "13": 1
+  },
+  "exclusive_to_one_syndrome": 729,
+  "shared_by_3plus": 262
+ },
+ "A_compound": {
+  "min_shared": 4,
+  "per_syndrome": {
+   "S-01": 362,
+   "S-02": 1038,
+   "S-03": 840,
+   "S-04": 350,
+   "S-05": 172,
+   "S-06": 335,
+   "S-07": 1066,
+   "S-08": 9,
+   "S-09": 566,
+   "S-10": 488,
+   "S-11": 11,
+   "S-12": 5,
+   "S-13": 858,
+   "S-14": 1015,
+   "S-15": 600,
+   "S-16": 990,
+   "S-17": 112,
+   "S-18": 21,
+   "S-19": 54,
+   "S-20": 29,
+   "S-22": 12,
+   "S-23": 372
+  },
+  "total": 2786
+ },
+ "B_treatment_lexeme": {
+  "per_syndrome": {
+   "S-01": 122,
+   "S-02": 588,
+   "S-03": 394,
+   "S-04": 1089,
+   "S-05": 666,
+   "S-06": 239,
+   "S-07": 1163,
+   "S-08": 309,
+   "S-09": 744,
+   "S-10": 184,
+   "S-11": 593,
+   "S-12": 446,
+   "S-13": 776,
+   "S-14": 809,
+   "S-15": 12,
+   "S-16": 408,
+   "S-17": 131,
+   "S-18": 896,
+   "S-19": 401,
+   "S-20": 112,
+   "S-21": 275,
+   "S-22": 111,
+   "S-23": 253
+  },
+  "total": 3564
+ },
+ "C_missed": [
+  {
+   "syndrome_id": "S-01",
+   "name": "半夏人参酒",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《伤寒论》",
+   "function": "和胃降逆，开结散痞。主治胃气不和，寒热互结，心下痞硬，呕恶，呕恶上逆，肠呜下利，不思饮食，倦怠乏力。"
+  },
+  {
+   "syndrome_id": "S-01",
+   "name": "大竹叶汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《外台》卷十六引《古今录验》",
+   "function": "虚劳客热，百病之后，虚劳烦扰，不得眠卧，骨间劳热，面目青黄，口干烦躁，短气乏力，食不得味，纵食不生肌肤，胸中痰热，烦满愦闷。"
+  },
+  {
+   "syndrome_id": "S-01",
+   "name": "大草乌头丸",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《千金翼》卷十五",
+   "function": "破积聚。主寒冷虚损，50年心腹积聚，百病邪气往来，厥逆抢心，痹顽羸瘦骨立，不能食。"
+  },
+  {
+   "syndrome_id": "S-01",
+   "name": "大补延龄膏",
+   "shared": 8,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "调和五脏，配合阴阳。主气血两衰证。"
+  },
+  {
+   "syndrome_id": "S-01",
+   "name": "宽中愈胀汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《女科指南》",
+   "function": "中满单胀。"
+  },
+  {
+   "syndrome_id": "S-01",
+   "name": "断痢汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《千金》卷十五",
+   "function": "冷痢，胸心下伏水。"
+  },
+  {
+   "syndrome_id": "S-01",
+   "name": "柴胡瓜蒌干姜汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医学摘粹》",
+   "function": "寒疟。"
+  },
+  {
+   "syndrome_id": "S-01",
+   "name": "离济膏",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "扶阳益火，温肾固真。主元阳衰耗，火不生土，胃冷成膈；或脾寒便溏，泄泻浮肿作胀；或肾气虚寒，腰脊重痛，腹脐腿足常冷；或肾气衰败，茎痿精寒；或精滑，随触随泄；或夜多漩溺，甚则脬冷，遗尿"
+  },
+  {
+   "syndrome_id": "S-01",
+   "name": "进退黄连汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《法律》卷五",
+   "function": "握运中枢透达。主关格。"
+  },
+  {
+   "syndrome_id": "S-01",
+   "name": "黄耆竹叶汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《千金》卷二十二",
+   "function": "痈疽发背。痈疽气血虚，胃火盛，而作渴干呕。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "丁沉透膈汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《卜世医得效方》卷五",
+   "function": "主胸膈痞闷，或时膨胀，腹中刺痛，饮食不入。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "丁香透膈汤",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《医学入门》卷八",
+   "function": "脾胃不和，痰逆恶心呕吐，饮食不进，十膈五噎，痞塞不通。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "九味理中汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《诚书》卷九",
+   "function": "吐泻。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "二十四味断疟饮",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医统》卷三十七引《辩疑》",
+   "function": "久疟、母疟，邪气散漫，表里俱乱。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "二陈丸",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "燥湿化痰，理气和胃。用于痰湿停滞导致的咳嗽痰多，胸脘胀闷，恶心呕吐。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "五饮汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医垒元戎》卷二十",
+   "function": "治饮停肺胃，喘咳胸闷，恶心呕吐。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "人参健脾丸",
+   "shared": 5,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "健脾益气，和胃止泻。用于脾胃虚弱引起的饮食不化，倒饱嘈杂，恶心呕吐，腹痛便溏，不思饮食，体弱倦怠。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "佛手柑粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《长寿药粥谱》引《宦游日札》",
+   "function": "健脾养胃，理气止痛。主年老胃弱，胸闷气滞，消化不良，食欲不振，嗳气呕吐等症。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "保合太和丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《蒿崖尊生》卷七",
+   "function": "弱人积聚。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "保安大成汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《外科正宗》卷一",
+   "function": "大补不足。主溃疡。元气素虚，精神怯弱，或脓水出多，神无所主，以致睡卧昏倦，六脉虚细，足冷身凉，便溏或秘，胸膈或宽或不宽，舌虽润而少津，口虽食而少味，疮弦紧，肉色微红。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "健脾化痰汤",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《何氏济生论》卷三",
+   "function": "健脾化痰。主疟疾。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "健脾祛风汤",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《朱仁康临床经验集》",
+   "function": "健脾理气，祛风散寒。治肠胃型荨麻疹。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "八宝坤顺丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《中国药典》",
+   "function": "养血调经。用于气血两虚，月经不调，经期腹痛，腰腿酸痛，足跗浮肿。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "六味安消散",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "和胃健脾，导滞消积，行血止痛。用于胃痛胀满，消化不良，便秘，痛经。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "六攻散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《嵩崖尊生》卷九",
+   "function": "饮食少。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "养脾肥儿丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《幼科发挥》卷下",
+   "function": "治脾胃久虚，饮食少思。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "分消导气汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医统》卷四十一引《发明》",
+   "function": "气痰壅盛，二便不利。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "加减分消丸",
+   "shared": 8,
+   "lexeme_hits": 0,
+   "source": "《方症会要》卷二",
+   "function": "中满气胀、鼓胀、水胀。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "加减参苓白术散",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《中医妇科治疗学》",
+   "function": "健脾和胃。主妇女脾虚，经行无定期，色淡红，量少质薄，时夹粘液，腰腹无胀痛，舌淡苔白润，脉濡。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "加减天麻汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《回春》卷四",
+   "function": "头目四肢麻木，饮食少用，不时眼黑。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "加减陈氏木香散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《金鉴》卷五十八",
+   "function": "痘中厥逆，因气血虚寒而发，爪甲色白，小便清利，痘色灰陷，泄泻不食等。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "加味六君汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《辨证录》卷七",
+   "function": "小儿因风热湿三者合之成痉，头摇手劲，眼目上视，身体发颤，或吐而不泻，或泻而不吐。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "加味益气汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《辨证录》卷九",
+   "function": "贪眠乐卧，终日徜徉枕席之上，脾气内伤，遂至风邪袭之，身痛背疼，发热恶风。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "加味胃苓汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《外科正宗》卷四",
+   "function": "脾胃受伤，胸膈不宽，两胁膨胀，小水不利，面目四肢浮肿者。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "加味调中健脾汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《济阳纲目》卷十二",
+   "function": "调养脾胃。主"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "化滞和中汤",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《济阳纲目》卷三十六",
+   "function": "脾胃弱，为饮食所伤，胸膈噎塞，食不运化。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "化痞散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《全国中药成药处方集》(抚顺方)",
+   "function": "健胃整肠驱虫。主胃肠不调，消化不良，痞满胀痛，腹大青筋，肌瘦发热，腹大颈细，虫积食积，腹痛恶心，寐而惊啼或成疳疾。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "十二味正气散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "明·方贤着《奇效良方》",
+   "function": "治风中气中。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "半豆饮子",
+   "shared": 5,
+   "lexeme_hits": 2,
+   "source": "《陈素庵妇科补解》卷五",
+   "function": "温中祛寒，健脾和胃。主治产后脏腑虚损，触冒风冷，阴阳不和，饮食失调，或冷或热，致成上吐下泻，肚腹疼痛者。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "参术半夏汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "方出《医学正传》卷八，名见《东医宝鉴·杂病篇》卷十一",
+   "function": "小儿慢惊风。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "参苏温肺饮",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医略六书》卷二十二",
+   "function": "补肺散寒。主肺虚寒滞喘促，脉紧细。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "参苓膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷十三",
+   "function": "大人、小儿脾胃虚冷，呕吐泄泻，及痘疹泄泻。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "君子汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《女科旨要》卷一",
+   "function": "妇人经后潮热，误食生冷，聚成痰饮，腹心胀满，气升上隔，饮食不思，腹结块成瘼。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "和阴益阳汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《会约》卷三",
+   "function": "伤寒吐下后，元气不足，以致饮食不思，腹满而呕，口吐冷涎，大便溏泄，小便不禁，六脉虚弱，四肢无力。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "四兽饮",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《三因极一病证方论》卷六",
+   "function": "和胃化痰，治疟。治五脏气虚，喜怒不节，劳逸兼并，致阴阳相胜，结聚涎饮，与卫气相得，发为疟疾。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "回正散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《石室秘录》卷三",
+   "function": "中邪，尸厥，卒倒，中毒，中恶。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "回生养胃丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷五",
+   "function": "真元虚损，心胃不交，精神耗散，脾脏受湿，饮食不纳，五味不成，津液反成痰饮聚于中脘，不能传道，以至大肠燥涩，小便反多而赤，或时呕吐酸水，久成翻胃结肠之症。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "回阳救急汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《伤寒六书》卷三",
+   "function": "寒邪直中阴经真寒证。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "回阳返本汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷七",
+   "function": "治急阴证，手足冷，指甲青，小腹疼痛，外肾挛缩。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "复方蓍草散",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《新中医》1977；1：38",
+   "function": "暖胃健脾，化腐解毒，止痛消胀，制酸止血，促溃疡愈合。主溃疡病。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "大沉香降气汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《朱氏集验方》卷四",
+   "function": "男子、妇人气不升降，气聚衰弱，脾胃不和，饮食不进，呕逆恶心，自痢腹痛，虚喘气促，虚阳上攻；男子、妇人气血不调，流注脚气。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "大补延龄膏",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "调和五脏，配合阴阳。主气血两衰证。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "大补脾丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《陈素庵妇科补解》卷三",
+   "function": "大补脾胃，开郁。主妊娠忧郁不解，以致阴血衰耗，胎燥而萎。\n各家论述\n是方四君以补气，归、芍、熟地以养血，芩、术清热凉血，佐以木香、香附、砂仁行气开郁，而总以补脾土为主，故曰大补脾丸"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "夺命还真丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医方类聚》卷二十四引《施圆端效方》",
+   "function": "一切瘫痪，中风癞病，将死不救，洗头风，惊痫吐涎，暗风血风，妇人产前产后血气不调，及诸筋骨节疼痛。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "妇女救苦金丹",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《全国中药成药处方集》（沈阳方）",
+   "function": "调经养血，平肝理气。主妇女气虚血弱，经水不调，赤白带下，不思饮食，行经腹痛。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "完带汤",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《傅青主女科》卷上",
+   "function": "健脾燥湿，疏肝理气。治脾虚肝郁，湿浊下注，带下色白或淡黄，清稀无臭，倦怠便溏，面色咣白，舌淡苔白，脉缓或濡弱者。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "宽中愈胀汤",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《女科指南》",
+   "function": "中满单胀。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "扶桑延年至宝丹",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《集验良方》卷二",
+   "function": "养心血，健脾胃，理气和中，宽胸益志，添精补髓，明目乌须，壮阳固齿，通五脏，杀九虫，益元神，却百病，延年益寿，种子。主"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "护肝片",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "疏肝理气，健脾消食。具有降低转氨酶作用。用于慢性肝炎及早期肝硬化等。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "救坤丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《北京市中药成方选集》",
+   "function": "益气和营，调经养血。主妇女月经不调，忽多忽少，行经腹痛，崩漏带下。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "救苦金丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《全国中药成药处方集》（北京方）",
+   "function": "益气调经。主经期不准，腹部胀痛，症瘕痞块，精神疲倦。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "敛汗益脾汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《简明医彀》卷四",
+   "function": "气虚脾弱，盗汗。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "枇杷叶前胡散",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《传家秘宝》",
+   "function": "益五脏，大补肺脏，去风疼，补肾虚，正元气。通心肺，健脾胃，止逆进食。主劳气及上逆痰涎。三焦风壅，五脏虚弱，遍身风气劳闷，手脚风毒气，寒热烦躁。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "枳实参朴汤",
+   "shared": 7,
+   "lexeme_hits": 1,
+   "source": "王校方",
+   "function": "补脾益气，理气消导。主脾虚气陷。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "柴术六君汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《叶氏女科》卷一",
+   "function": "肥人气虚生痰，多下白带。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "柴胡六君子汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《扶寿精方》",
+   "function": "伤寒热解，平复后，或劳碌过食，复作大热。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "柴胡舒肝丸",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "舒肝理气，消胀止痛。用于肝气不舒，胸胁痞闷，食滞不清，呕吐酸水。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "沉香琥珀丸",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《普济方》卷一九一引《德生堂经验方》",
+   "function": "利水消肿，理气健脾。主水肿，小便不通。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "法制槟榔片",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《慈禧光绪医方选议》",
+   "function": "开胃健脾，化痰开窍，理气解郁。主痰涎壅盛，气闷不舒。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "洁白丸",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "健脾和胃，止痛止吐，分清泌浊。用于胸腹胀满，胃脘疼痛，消化不良，呕逆泄泻，小便不利。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "清心温胆汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷七",
+   "function": "治痫病，突然晕倒，身软咬牙，吐涎沫，不省人事，醒后外观如常人。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "清肝解郁汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《外科正宗》卷二",
+   "function": "治肝经郁火，发为鬓疽，头眩，痛彻两颞，胸膈痞闷，呕吐酸水。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "温中补脾汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医宗金鉴》卷五十一",
+   "function": "治小儿慢脾风，闭目摇头，面唇青黯，额汗昏睡，四肢厥冷，舌短声哑，频呕清水者。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "猴头健胃灵胶囊",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "舒肝和胃，理气止痛。用于肝胃不和，胃脘胁肋胀痛，呕吐吞酸；慢性胃炎、胃及十二指肠溃疡属上述证候者。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "理气膏",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "气郁，气逆，气胀，气痛。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "理血膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "衄、吐、溺、便血，一切气郁、血积诸症。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "白术猪肚粥",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《圣济总录》卷一九○",
+   "function": "补中益气，健脾和胃。主妇人腹胁血癖气痛，冲头面熻熻，呕吐酸水，四肢烦热腹胀;脾胃气弱，消化不良，不思饮食，倦怠少气，腹部虚胀，大便泄泻不爽。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "百补增力丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《全国中药成药处方集》（北京方）",
+   "function": "健胃消导，益气养血。主身体虚弱，过劳咯血，精神疲倦，食欲不振。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "离济膏",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "扶阳益火，温肾固真。主元阳衰耗，火不生土，胃冷成膈；或脾寒便溏，泄泻浮肿作胀；或肾气虚寒，腰脊重痛，腹脐腿足常冷；或肾气衰败，茎痿精寒；或精滑，随触随泄；或夜多漩溺，甚则脬冷，遗尿"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "肝炎Ⅲ号冲剂",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "常玉英方",
+   "function": "健脾化湿，理气降浊。主脾虚湿阻。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "芳香化湿汤",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《朱仁康临床经验集》",
+   "function": "芳香化浊，健脾理湿。主亚急性湿疹，钱币形湿疹，慢性湿疹之胃纳不馨、消化不良、大便溏薄者。\n各家论述\n藿香、佩兰芳香化浊，理气和中；苍术、陈皮健脾燥湿；茯苓、泽泻利水渗湿；白鲜皮、地"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "苍附六君汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《竹林女科》卷一",
+   "function": "形盛多痰，气虚，至数月而经始行。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "茴香粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《寿世青编》卷下",
+   "function": "和胃。行气止痛，健脾开胃。主小肠疝气，脘腹胀气，睾丸肿胀偏坠，胃寒呕吐，食欲减退以及鞘膜积液，阴囊象皮肿。乳汁缺乏。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "补脾益真汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《小儿病源》卷三",
+   "function": "小儿胎禀怯弱，外实里虚，因呕吐乳奶，粪便青色而成慢惊风。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "调元养荣丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《北京市中药成方选集》",
+   "function": "调元补气，和血养荣。主妇女气虚血亏，行经腹痛，经期不准，腰膝无力。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "金仙膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "开胸膈，进饮食，化痰消痞；升降阴阳，流通气血。主风寒暑湿，气血痰食，六郁五积诸病，中州脾胃之病，四时外感内伤，表里不分，寒热相杂，非一偏所能治者；夏时暑湿、湿温之症偏于阴湿者；一切"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "金玉散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《墨宝斋集验方》卷上",
+   "function": "诸般咳嗽喘急。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "金衣八宝坤顺丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《全国中药成药处方集》（青岛方）",
+   "function": "经血不调，腰酸腹痛，赤白带下，产后血瘀。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "香砂六君丸",
+   "shared": 5,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "益气健脾，和胃。用于脾虚气滞，消化不良，嗳气食少，脘腹胀满，大便溏泄。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "香砂养胃丸",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《中国药典》",
+   "function": "温中和胃。用于不思饮食，呕吐酸水，胃脘满闷，四肢倦怠。"
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "黑丑散",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《医略六书》卷二十八",
+   "function": "健脾和胃，行气化饮。主水饮停胃。（妊娠胃痛）"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "二陈丸",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "燥湿化痰，理气和胃。用于痰湿停滞导致的咳嗽痰多，胸脘胀闷，恶心呕吐。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "健脾化痰汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《何氏济生论》卷三",
+   "function": "健脾化痰。主疟疾。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "决经汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《叶氏女科》卷一",
+   "function": "妇人23-24岁，因经后潮热，误食生冷，聚成痰饮，心腹胀满，气升上膈，饮食不思，腹中结块成膜。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "加味五积饮",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《女科指掌》卷一",
+   "function": "经病疼痛。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "加味逍遥丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《中国药典》",
+   "function": "舒肝清热，健脾养血。用于肝郁血虚，肝脾不和，两胁胀痛，头晕目眩，倦怠食少，月经不调，脐腹胀痛。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "加味香归饮",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《女科万金方》",
+   "function": "经事不通，寒热，小腹有块，胸饱。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "化铁金丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《回春》卷三",
+   "function": "积块。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "半夏人参酒",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《伤寒论》",
+   "function": "和胃降逆，开结散痞。主治胃气不和，寒热互结，心下痞硬，呕恶，呕恶上逆，肠呜下利，不思饮食，倦怠乏力。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "发阳通阴汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《辨证录》卷三",
+   "function": "阳虚气闭耳鸣。耳痛虽愈，耳鸣如故，用祛风散火药，耳鸣更甚，以手按耳，则耳鸣稍息者。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "和气八物汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《女科旨要》卷一",
+   "function": "妇女十七八岁，脾胃虚弱，气血不行，经脉不通，或阻半月，或阻百日半年，颜色青黄，饮食不思，寒热头痛，目晕，肚中结块，烦闷，呕吐，膨胀。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "妇女养血丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《中药制剂手册》",
+   "function": "益气养血，调经止痛。主妇女血亏，月经愆期，时来时止，血枯色淡，腹痛腰酸，精神倦怠，日晡潮热，咳嗽自汗。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "安胎膏",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "保胎。主妇人胎前诸症。凡感受风寒暑湿，或妊娠之初，头目昏晕，肢体沉重，憎闻食气，好食酸咸，恶心呕吐，或心烦躁闷，或咳嗽，或痢，或泻，或寒热往来；或胎中有水，面目身体脚膝肿胀，足指出"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "扶劳四物汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《鲁府禁方》卷三",
+   "function": "妇人血虚成劳，遍身骨节酸痛，五心烦热，盗汗，不进饮食。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "护岩膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "乳岩已破者。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "救肝开郁汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《石室秘录》卷六",
+   "function": "气郁不能言。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "朝元散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷十一",
+   "function": "赤白带下，腹脐冷痛，子宫虚寒。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "柴术参苓汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《校注妇人良方》卷二十四",
+   "function": "妇人肝火血热，遍身瘙痒，或起赤晕，或筋挛结核。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "柴胡疏肝糖浆",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《传统方》",
+   "function": "疏肝解郁，理气宽中，健胃消食。用于慢性肝炎、肝郁气滞之胁痛低热者有效。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "柴胡舒肝丸",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《中国药典》",
+   "function": "舒肝理气，消胀止痛。用于肝气不舒，胸胁痞闷，食滞不清，呕吐酸水。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "柴芍参苓散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《明医杂着》卷八",
+   "function": "脾胃不和，饮食少进，或呕吐泄泻。小儿肝火血热，遍身搔痒，或起赤晕，或筋挛结核；肝胆经分患天泡等疮，或热毒瘰疬。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "沉香四宝丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《北京市中药成方选集》",
+   "function": "健胃宽胸，舒郁化滞。主气郁不舒，痞满腹胀，吞酸倒饱，呃逆嘈杂。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "法制槟榔片",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《慈禧光绪医方选议》",
+   "function": "开胃健脾，化痰开窍，理气解郁。主痰涎壅盛，气闷不舒。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "淮安狗皮膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《疡科选粹》卷八",
+   "function": "诸般肿痛，跌打损伤，痈疽发背。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "清肝解郁汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《外科正宗》卷二",
+   "function": "治肝经郁火，发为鬓疽，头眩，痛彻两颞，胸膈痞闷，呕吐酸水。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "猴头健胃灵胶囊",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "舒肝和胃，理气止痛。用于肝胃不和，胃脘胁肋胀痛，呕吐吞酸；慢性胃炎、胃及十二指肠溃疡属上述证候者。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "理气平肝散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《赤水玄珠》卷十四",
+   "function": "七情所伤发痉。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "理气膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "气郁，气逆，气胀，气痛。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "甘蔗生姜汁",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《民间方》",
+   "function": "清热和胃，润燥生津，降逆止呕。适用于妊娠胃虚呕吐者。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "纯阳救苦丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《春脚集》卷三",
+   "function": "妇女临产不下，便血，胎漏，不孕，红白崩症，行经腹痛，症瘕，干血痨；小儿风续天花，痘疹，小儿急慢惊风，食积胃热，脾虚等症；疯癫因痰，邪魔，疯疾，瘟疫，咳嗽，伤寒内热，心口闷，头痛，腰"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "舒肝和胃丸",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "舒肝解郁，和胃止痛。用于两胁胀满，食欲不振，打嗝呕吐，胃脘疼痛，大便失调。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "芩连半夏竹茹汤",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《中医妇科治疗学》",
+   "function": "清肝和胃，化痰降逆。治妊娠肝火犯胃，致患恶阻，口干而苦，烦热愦闷，夜寐不安，便秘溲黄，苔黄腻，脉滑数者。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "观音救苦甘露饮",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《霍乱吐泻方论》",
+   "function": "避邪逐恶，祛风清热，疏滞和中。主感冒时邪，瘟疫疟疾，伏暑停食，霍乱吐泻，头痛腹胀，口渴心烦，脾胃不调，吞酸嗳腐，一切不服水土。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "调元养荣丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《北京市中药成方选集》",
+   "function": "调元补气，和血养荣。主妇女气虚血亏，行经腹痛，经期不准，腰膝无力。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "金不换神仙膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷十六",
+   "function": "生肌定痛，调血祛风湿。主劳伤筋骨疼痛，痰喘咳嗽，左瘫右痪，手足麻木，赤白痢疾，疝气，疟疾，偏正头风，心气疼痛，寒湿脚气，男子遗精白浊，女子赤白带下，一切无名肿毒，跌打损伤。"
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "金仙膏",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "开胸膈，进饮食，化痰消痞；升降阴阳，流通气血。主风寒暑湿，气血痰食，六郁五积诸病，中州脾胃之病，四时外感内伤，表里不分，寒热相杂，非一偏所能治者；夏时暑湿、湿温之症偏于阴湿者；一切"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "东风散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《痢疟纂要》卷十一",
+   "function": "痢疾初起。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "二十四味断疟饮",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《医统》卷三十七引《辩疑》",
+   "function": "久疟、母疟，邪气散漫，表里俱乱。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "关夫子快脾散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《仙拈集》卷四",
+   "function": "膨胀。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "决经汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《叶氏女科》卷一",
+   "function": "妇人23-24岁，因经后潮热，误食生冷，聚成痰饮，心腹胀满，气升上膈，饮食不思，腹中结块成膜。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "利生丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《惠直堂方》卷一",
+   "function": "调气止痛，利湿祛痰。主心腹胀痛，风痰喘嗽，膈食呕酸，赤白痢疾，疟疾，身面黄胖，湿痰流注，无名肿毒，疝气，妇人血崩，恶露不净，小儿痞积。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "加减清脾饮",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《方症会要》卷二",
+   "function": "疟疾先寒后热者。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "加味清脾饮",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《医门八法》卷二",
+   "function": "疟疾初发，作寒作热，舌有苔，中满不欲饮食，甚且发呕。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "加味芦荟丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《北京市中药成方选集》",
+   "function": "消疳磨积，化痞杀虫。主小儿疳积体瘦，痞块坚硬，肚大青筋，面黄肌瘦。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "化铁金丹",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《回春》卷三",
+   "function": "积块。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "千金化气汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《万病回春》卷三",
+   "function": "治男子腹中气块疼痛。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "和疟饮",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《慈航集》卷下",
+   "function": "疟，寒热分清，或一日一发，或间日一发者。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "固经膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "举经固经，补阴清火。主妇人血虚有热，月经先期，或经行过多，先后不定，或经行不止，或崩中，或漏下，或湿热带下，或五旬后经行者。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "复方大柴胡汤",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《中西医结合治疗急腹症》",
+   "function": "疏肝理气，清热解毒，通里攻下。治溃疡病急性穿孔第二期，从气血郁闭证转化为里实热证者。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "复方犀角地黄汤",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "方出《张伯臾医案》，名见《千家妙方》",
+   "function": "清热凉血，解毒化湿。主红细胞增多症，热毒蕴结血分，挟湿交阻，头晕口热，倦怠乏力，苔白中裂，脉弦细。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "复方红藤煎",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "李树人方",
+   "function": "清热解毒，通里攻下，疏肝理气，活血化瘀。主热毒炽盛，蕴结肠腑，气滞血瘀。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "大内伤丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《准绳·类方》卷三",
+   "function": "血瘀。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "扶桑延年至宝丹",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《集验良方》卷二",
+   "function": "养心血，健脾胃，理气和中，宽胸益志，添精补髓，明目乌须，壮阳固齿，通五脏，杀九虫，益元神，却百病，延年益寿，种子。主"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "柴常汤",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《医碥》卷六",
+   "function": "寻常之疟，3-4发后。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "柴梗半夏汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医学入门》卷三",
+   "function": "主邪热挟痰攻注，发热咳嗽，胸满两胁锉痛者。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "柴胡三棱饮",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医便》卷五",
+   "function": "小儿食积。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "柴胡舒肝丸",
+   "shared": 8,
+   "lexeme_hits": 1,
+   "source": "《中国药典》",
+   "function": "舒肝理气，消胀止痛。用于肝气不舒，胸胁痞闷，食滞不清，呕吐酸水。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "栝楼牛蒡汤",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《医宗金鉴》卷六十六",
+   "function": "理气疏肝，清热解毒，消肿排脓。治肝气郁结，热毒壅滞，致成乳疽、乳痈，初起憎寒壮热者。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "淮安狗皮膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《疡科选粹》卷八",
+   "function": "诸般肿痛，跌打损伤，痈疽发背。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "理气膏",
+   "shared": 8,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "气郁，气逆，气胀，气痛。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "疔痈方",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《临证录》",
+   "function": "清热解毒，理气、活血化瘀，拔毒祛腐，以通络而消肿。主脑疽，乳痈，多发性疔肿。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "石膏竹茹汤",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《圣济总录》卷六十三",
+   "function": "清热降逆，益气和中。治上焦热壅，见食呕吐，头痛目赤。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "纯阳救苦丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《春脚集》卷三",
+   "function": "妇女临产不下，便血，胎漏，不孕，红白崩症，行经腹痛，症瘕，干血痨；小儿风续天花，痘疹，小儿急慢惊风，食积胃热，脾虚等症；疯癫因痰，邪魔，疯疾，瘟疫，咳嗽，伤寒内热，心口闷，头痛，腰"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "肝炎Ⅲ号冲剂",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "常玉英方",
+   "function": "健脾化湿，理气降浊。主脾虚湿阻。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "芳香化湿汤",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《朱仁康临床经验集》",
+   "function": "芳香化浊，健脾理湿。主亚急性湿疹，钱币形湿疹，慢性湿疹之胃纳不馨、消化不良、大便溏薄者。\n各家论述\n藿香、佩兰芳香化浊，理气和中；苍术、陈皮健脾燥湿；茯苓、泽泻利水渗湿；白鲜皮、地"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "苏叶黄连汤",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《湿热病篇》",
+   "function": "清热化湿，和胃止呕。治湿热症，呕恶不止；亦治妊娠恶阻。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "藿香正气口服液",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "解表祛暑，化湿和中。用于外感风寒，内伤湿滞，夏伤暑湿，头痛昏重，脘腹胀痛，呕吐泄泻；胃肠型感冒。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "藿香正气水",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "解表祛暑，化湿和中。用于外感风寒，内伤湿滞，夏伤暑湿，头痛昏重，脘腹胀痛，呕吐泄泻；胃肠型感冒。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "观音救苦甘露饮",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《霍乱吐泻方论》",
+   "function": "避邪逐恶，祛风清热，疏滞和中。主感冒时邪，瘟疫疟疾，伏暑停食，霍乱吐泻，头痛腹胀，口渴心烦，脾胃不调，吞酸嗳腐，一切不服水土。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "调中二陈汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《外科正宗》卷四",
+   "function": "跌扑损伤，或从高坠下，以致瘀血流入脏腑，昏沉不醒，大小便秘；及木杖后瘀血内攻肚腹，膨胀结胸，不食恶心，干呕，大便燥结，已服行药之后。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "败毒流气散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《疮疡经验全书》卷二",
+   "function": "肝经寒热不调，风湿伏于肠胃，结成痈毒，发出皮肤，而生上下肋痈；及肾经虚寒，湿毒结聚成风，发为臀疽。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "金不换神仙膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷十六",
+   "function": "生肌定痛，调血祛风湿。主劳伤筋骨疼痛，痰喘咳嗽，左瘫右痪，手足麻木，赤白痢疾，疝气，疟疾，偏正头风，心气疼痛，寒湿脚气，男子遗精白浊，女子赤白带下，一切无名肿毒，跌打损伤。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "金不换神化膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《全国中药成药处方集》（青岛方）",
+   "function": "散风活血，止痛。主手足麻木，腰腿疼痛及跌打损伤。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "金仙膏",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "开胸膈，进饮食，化痰消痞；升降阴阳，流通气血。主风寒暑湿，气血痰食，六郁五积诸病，中州脾胃之病，四时外感内伤，表里不分，寒热相杂，非一偏所能治者；夏时暑湿、湿温之症偏于阴湿者；一切"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "金蝉丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《北京市中药成方选集》",
+   "function": "消疳化积，退烧杀虫。主小儿疳积痞块，食积腹胀，面黄肌瘦，口舌糜烂。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "阑尾1号",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《新急腹症学》",
+   "function": "清热解毒，理气止痛。主瘀滞型阑尾炎。"
+  },
+  {
+   "syndrome_id": "S-04",
+   "name": "香连化滞丸",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《妇科玉尺》卷二",
+   "function": "清热化湿，消积导滞。治妊娠下痢赤白。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "临汝药酒",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《河南省药品标准》",
+   "function": "温中散寒，活血祛风。主风湿麻木，腰背冷痛，半身不遂，口眼歪斜，产后中风。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "人参健脾丸",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "健脾益气，和胃止泻。用于脾胃虚弱引起的饮食不化，倒饱嘈杂，恶心呕吐，腹痛便溏，不思饮食，体弱倦怠。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "仲景胃灵丸",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "温中散寒，健胃止痛。用于脾胃虚弱，食欲不振，寒凝胃痛，脘腹胀满，呕吐酸水或清水。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "健脾祛风汤",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《朱仁康临床经验集》",
+   "function": "健脾理气，祛风散寒。治肠胃型荨麻疹。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "六味安消散",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "和胃健脾，导滞消积，行血止痛。用于胃痛胀满，消化不良，便秘，痛经。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "加减参苓白术散",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《中医妇科治疗学》",
+   "function": "健脾和胃。主妇女脾虚，经行无定期，色淡红，量少质薄，时夹粘液，腰腹无胀痛，舌淡苔白润，脉濡。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "半豆饮子",
+   "shared": 4,
+   "lexeme_hits": 3,
+   "source": "《陈素庵妇科补解》卷五",
+   "function": "温中祛寒，健脾和胃。主治产后脏腑虚损，触冒风冷，阴阳不和，饮食失调，或冷或热，致成上吐下泻，肚腹疼痛者。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "大岩蜜丸",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《陈素庵妇科补解》卷五",
+   "function": "温经散寒。主产后心痛，因虚寒血凝上冲于心之包络。\n各家论述\n产后虚寒血凝，故用四物加益母、蒲黄、甘草以养血，干姜、吴茱萸、乌药、陈皮以温中，防风、细辛、白芷以逐寒，温经散寒则血不滞"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "姜糖神曲茶",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《民间方》",
+   "function": "健脾温中，止涎。适用于小儿流涎。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "宽胸丸",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《新医药学杂志》1973（3）：9",
+   "function": "温中散寒，芳香开窍，理气止痛。治冠心病、心绞痛。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "归活温经汤",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《陈素庵妇科补解》卷一",
+   "function": "补血温经，兼祛外邪。主妇人经行，遍体作痛，下血多，筋失其养，痛如行痹。\n各家论述\n是方羌活、独活、防风、川芎散风寒，青皮、乌药、香附行气止痛，加以当归、丹参温补营血，厚朴和胃温中，"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "桂浆粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《粥谱》",
+   "function": "温中补阳，散寒止痛。适用于虚寒性痛经以及脾阳不振脘腹冷痛、饮食减少、消化不良、大便稀薄等。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "桂附理中丸",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "补肾助阳，温中健脾。用于肾阳衰弱，脾胃虚寒，脘腹冷痛，呕吐泄泻，四肢厥冷。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "桂附理中汤",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《产科发蒙》卷二",
+   "function": "健脾益气，温中祛寒。主脾胃寒湿。妊娠腹泻 。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "椒面粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《养老奉亲》",
+   "function": "暖胃散寒，温中止痛。主脾胃虚寒，腹痛，泄泻，呕吐。泄痢无常，不下食。久患冷气，心腹结痛。老人噎食，胸胁逆满。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "洁白丸",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "健脾和胃，止痛止吐，分清泌浊。用于胸腹胀满，胃脘疼痛，消化不良，呕逆泄泻，小便不利。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "温中汤",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《傅青主女科》卷下",
+   "function": "温中健脾。治产后霍乱，吐泻不止，腹痛无块者。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "生姜蜜",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《新医学》",
+   "function": "温中，散寒，止痛。适用于小儿蛔虫性肠梗阻。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "白术猪肚粥",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《圣济总录》卷一九○",
+   "function": "补中益气，健脾和胃。主妇人腹胁血癖气痛，冲头面熻熻，呕吐酸水，四肢烦热腹胀;脾胃气弱，消化不良，不思饮食，倦怠少气，腹部虚胀，大便泄泻不爽。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "芥子酒",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《本草纲目》",
+   "function": "温中散寒，利气豁痰。主治痰饮咳喘，胸胁胀满疼痛，反胃呕吐，中风不语，肢体痹痛麻木等症。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "茴香粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《寿世青编》卷下",
+   "function": "和胃。行气止痛，健脾开胃。主小肠疝气，脘腹胀气，睾丸肿胀偏坠，胃寒呕吐，食欲减退以及鞘膜积液，阴囊象皮肿。乳汁缺乏。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "荜茇粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《养老奉亲》卷一",
+   "function": "温中、散寒、止痛。主老人冷气心痛，发动时遇冷气即痛;胃寒呕吐，食欲不振，脘腹疼痛，肠鸣泄泻。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "葱白粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《济生秘览》",
+   "function": "解表散寒，和胃补中。适用于风寒感冒。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "蜀椒汤",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《备急千金要方》卷三",
+   "function": "益气养血，温中散寒；治产后气血两虚，感寒心痛。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "豆蔻粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《圣济总录》卷一八八",
+   "function": "温中和胃。主伤寒后，脾胃虚冷，呕逆不下食。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "豆蔻饼",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《圣济总录》",
+   "function": "温中，健脾，消食，止泻。适用于小儿脾虚腹泻或受凉后所致的水泻。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "附子粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《太平圣惠方》",
+   "function": "温中散寒止痛。用于寒湿痢疾、里急后重、腹中绞痛、喜按喜暖者。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "香砂六君丸",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "益气健脾，和胃。用于脾虚气滞，消化不良，嗳气食少，脘腹胀满，大便溏泄。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "香砂养胃丸",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "温中和胃。用于不思饮食，呕吐酸水，胃脘满闷，四肢倦怠。"
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "黑丑散",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《医略六书》卷二十八",
+   "function": "健脾和胃，行气化饮。主水饮停胃。（妊娠胃痛）"
+  },
+  {
+   "syndrome_id": "S-06",
+   "name": "健脾解毒汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《痧疹辑要》卷二",
+   "function": "痧后肺经余毒流注大肠，或饮食失调所致之痢疾下红白。"
+  },
+  {
+   "syndrome_id": "S-06",
+   "name": "大补延龄膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "调和五脏，配合阴阳。主气血两衰证。"
+  },
+  {
+   "syndrome_id": "S-06",
+   "name": "广荗溃坚汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《兰室秘藏》卷上",
+   "function": "中满腹胀，内有积聚，坚硬如石，其形如盘，令人不能坐卧，大小便涩滞，上喘气促，面色萎黄，通身虚肿。"
+  },
+  {
+   "syndrome_id": "S-06",
+   "name": "归脾养荣汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《疮疡经验全书》卷一",
+   "function": "茧唇久不愈者。"
+  },
+  {
+   "syndrome_id": "S-06",
+   "name": "淮安狗皮膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《疡科选粹》卷八",
+   "function": "诸般肿痛，跌打损伤，痈疽发背。"
+  },
+  {
+   "syndrome_id": "S-06",
+   "name": "理气膏",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "气郁，气逆，气胀，气痛。"
+  },
+  {
+   "syndrome_id": "S-06",
+   "name": "莪术溃坚汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《济阳纲目》卷三十九",
+   "function": "中满腹胀，内有积聚，坚硬如石，其形如盘，令人不能坐卧，大小便涩滞，上喘气促，面色萎黄，通身虚肿。"
+  },
+  {
+   "syndrome_id": "S-06",
+   "name": "金不换神仙膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷十六",
+   "function": "生肌定痛，调血祛风湿。主劳伤筋骨疼痛，痰喘咳嗽，左瘫右痪，手足麻木，赤白痢疾，疝气，疟疾，偏正头风，心气疼痛，寒湿脚气，男子遗精白浊，女子赤白带下，一切无名肿毒，跌打损伤。"
+  },
+  {
+   "syndrome_id": "S-06",
+   "name": "金仙膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "开胸膈，进饮食，化痰消痞；升降阴阳，流通气血。主风寒暑湿，气血痰食，六郁五积诸病，中州脾胃之病，四时外感内伤，表里不分，寒热相杂，非一偏所能治者；夏时暑湿、湿温之症偏于阴湿者；一切"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "丁沉透膈汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《卜世医得效方》卷五",
+   "function": "主胸膈痞闷，或时膨胀，腹中刺痛，饮食不入。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "丁香透膈汤",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《医学入门》卷八",
+   "function": "脾胃不和，痰逆恶心呕吐，饮食不进，十膈五噎，痞塞不通。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "九味理中汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《诚书》卷九",
+   "function": "吐泻。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "二十四味断疟饮",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医统》卷三十七引《辩疑》",
+   "function": "久疟、母疟，邪气散漫，表里俱乱。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "五饮汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医垒元戎》卷二十",
+   "function": "治饮停肺胃，喘咳胸闷，恶心呕吐。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "人参健脾丸",
+   "shared": 5,
+   "lexeme_hits": 3,
+   "source": "《中国药典》",
+   "function": "健脾益气，和胃止泻。用于脾胃虚弱引起的饮食不化，倒饱嘈杂，恶心呕吐，腹痛便溏，不思饮食，体弱倦怠。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "佛手柑粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《长寿药粥谱》引《宦游日札》",
+   "function": "健脾养胃，理气止痛。主年老胃弱，胸闷气滞，消化不良，食欲不振，嗳气呕吐等症。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "保安大成汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《外科正宗》卷一",
+   "function": "大补不足。主溃疡。元气素虚，精神怯弱，或脓水出多，神无所主，以致睡卧昏倦，六脉虚细，足冷身凉，便溏或秘，胸膈或宽或不宽，舌虽润而少津，口虽食而少味，疮弦紧，肉色微红。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "保胎资生丸",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《先醒斋医学广笔记》卷二",
+   "function": "益气健脾固胎。主妊娠三月，阳明脉衰，胎无所养，而胎堕者。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "健脾化痰汤",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《何氏济生论》卷三",
+   "function": "健脾化痰。主疟疾。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "儿康宁糖浆",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "益气健脾，和中开胃。用于儿童身体瘦弱，消化不良，食欲不佳。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "八宝坤顺丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《中国药典》",
+   "function": "养血调经。用于气血两虚，月经不调，经期腹痛，腰腿酸痛，足跗浮肿。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "六味安消散",
+   "shared": 0,
+   "lexeme_hits": 3,
+   "source": "《中国药典》",
+   "function": "和胃健脾，导滞消积，行血止痛。用于胃痛胀满，消化不良，便秘，痛经。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "六攻散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《嵩崖尊生》卷九",
+   "function": "饮食少。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "养脾肥儿丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《幼科发挥》卷下",
+   "function": "治脾胃久虚，饮食少思。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "加减参苓白术散",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《中医妇科治疗学》",
+   "function": "健脾和胃。主妇女脾虚，经行无定期，色淡红，量少质薄，时夹粘液，腰腹无胀痛，舌淡苔白润，脉濡。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "加减天麻汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《回春》卷四",
+   "function": "头目四肢麻木，饮食少用，不时眼黑。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "加减陈氏木香散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《金鉴》卷五十八",
+   "function": "痘中厥逆，因气血虚寒而发，爪甲色白，小便清利，痘色灰陷，泄泻不食等。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "加减黄耆汤",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《张皆春眼科证治》",
+   "function": "补中益气，健脾除湿。主胞虚如球。初起不痛不痒，不热不红，胞睑浮肿如悬球状，举脸无力，稍有下垂，按之绵软，没有硬结之处，有的可兼发痒，日久渐渐发红，或觉胞睑稍有胀痛，白睛淡赤，结眵稀"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "加味六君汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《辨证录》卷七",
+   "function": "小儿因风热湿三者合之成痉，头摇手劲，眼目上视，身体发颤，或吐而不泻，或泻而不吐。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "加味益气汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《辨证录》卷九",
+   "function": "贪眠乐卧，终日徜徉枕席之上，脾气内伤，遂至风邪袭之，身痛背疼，发热恶风。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "加味胃苓汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《外科正宗》卷四",
+   "function": "脾胃受伤，胸膈不宽，两胁膨胀，小水不利，面目四肢浮肿者。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "加味葛花解酲汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《不知医必要》卷二",
+   "function": "饮酒过多而吐血。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "加味补养心肾方",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "方出《刘惠民医案》，名见《千家妙方》卷上",
+   "function": "补养心肾，清热豁痰，健脾益气。主心肾不足，痰热内阻所致的夜游症。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "加味调中健脾汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《济阳纲目》卷十二",
+   "function": "调养脾胃。主"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "十二味正气散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "明·方贤着《奇效良方》",
+   "function": "治风中气中。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "半豆饮子",
+   "shared": 5,
+   "lexeme_hits": 2,
+   "source": "《陈素庵妇科补解》卷五",
+   "function": "温中祛寒，健脾和胃。主治产后脏腑虚损，触冒风冷，阴阳不和，饮食失调，或冷或热，致成上吐下泻，肚腹疼痛者。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "参术半夏汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "方出《医学正传》卷八，名见《东医宝鉴·杂病篇》卷十一",
+   "function": "小儿慢惊风。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "参术调中汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《卫生宝鉴》卷五",
+   "function": "内伤自利，脐腹痛，肢体倦，不喜食，食即呕，嗜卧懒言，足胻冷，头目昏。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "参苏温肺饮",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医略六书》卷二十二",
+   "function": "补肺散寒。主肺虚寒滞喘促，脉紧细。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "参苓粥",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《圣济总录》卷一八八",
+   "function": "益气补虚，健脾养胃。主伤寒胃气不和，全不思食，日渐虚羸。气虚体弱，脾胃不足，倦怠无力，面色(白光)白，饮食减少，食欲不振，反胃呕吐，大便稀薄。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "参苓膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷十三",
+   "function": "大人、小儿脾胃虚冷，呕吐泄泻，及痘疹泄泻。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "和阴益阳汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《会约》卷三",
+   "function": "伤寒吐下后，元气不足，以致饮食不思，腹满而呕，口吐冷涎，大便溏泄，小便不禁，六脉虚弱，四肢无力。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "四兽饮",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《三因极一病证方论》卷六",
+   "function": "和胃化痰，治疟。治五脏气虚，喜怒不节，劳逸兼并，致阴阳相胜，结聚涎饮，与卫气相得，发为疟疾。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "四君子丸",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "益气健脾。用于脾胃气虚，胃纳不佳，食少便溏。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "四君子汤加味",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "曾广盛方",
+   "function": "益气健脾，祛瘀通络。主脾虚湿阻，瘀血阻滞胞宫。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "回正散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《石室秘录》卷三",
+   "function": "中邪，尸厥，卒倒，中毒，中恶。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "回生养胃丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷五",
+   "function": "真元虚损，心胃不交，精神耗散，脾脏受湿，饮食不纳，五味不成，津液反成痰饮聚于中脘，不能传道，以至大肠燥涩，小便反多而赤，或时呕吐酸水，久成翻胃结肠之症。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "回阳救急汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《伤寒六书》卷三",
+   "function": "寒邪直中阴经真寒证。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "回阳返本汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷七",
+   "function": "治急阴证，手足冷，指甲青，小腹疼痛，外肾挛缩。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "坐骨丸",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "章次公方",
+   "function": "益气活血，舒筋止痛。主气血两虚，寒湿痹阻。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "复方扶芳藤合剂",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "益气补血，健脾养心。用于气血不足,心脾两虚，症见气短胸闷,少气懒言，神疲乏力，自汗，心悸健忘，失眠多梦，面色不华，纳谷不馨，脘腹胀满，大便溏软，舌淡胖或有齿痕，脉细弱；神经衰弱、白"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "复方蓍草散",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《新中医》1977；1：38",
+   "function": "暖胃健脾，化腐解毒，止痛消胀，制酸止血，促溃疡愈合。主溃疡病。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "大枣陈皮竹叶汤",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《民间方》",
+   "function": "健脾益气，止涎。适用于小儿流涎。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "大沉香降气汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《朱氏集验方》卷四",
+   "function": "男子、妇人气不升降，气聚衰弱，脾胃不和，饮食不进，呕逆恶心，自痢腹痛，虚喘气促，虚阳上攻；男子、妇人气血不调，流注脚气。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "大补脾丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《陈素庵妇科补解》卷三",
+   "function": "大补脾胃，开郁。主妊娠忧郁不解，以致阴血衰耗，胎燥而萎。\n各家论述\n是方四君以补气，归、芍、熟地以养血，芩、术清热凉血，佐以木香、香附、砂仁行气开郁，而总以补脾土为主，故曰大补脾丸"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "夺命还真丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医方类聚》卷二十四引《施圆端效方》",
+   "function": "一切瘫痪，中风癞病，将死不救，洗头风，惊痫吐涎，暗风血风，妇人产前产后血气不调，及诸筋骨节疼痛。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "妇女养血丸",
+   "shared": 5,
+   "lexeme_hits": 2,
+   "source": "《中药制剂手册》",
+   "function": "益气养血，调经止痛。主妇女血亏，月经愆期，时来时止，血枯色淡，腹痛腰酸，精神倦怠，日晡潮热，咳嗽自汗。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "妇女救苦金丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《全国中药成药处方集》（沈阳方）",
+   "function": "调经养血，平肝理气。主妇女气虚血弱，经水不调，赤白带下，不思饮食，行经腹痛。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "宫方七香丸",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《直指》卷六",
+   "function": "消食快膈，和胃止痛。主胃痛。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "宽中愈胀汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《女科指南》",
+   "function": "中满单胀。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "归养心脾汤",
+   "shared": 5,
+   "lexeme_hits": 2,
+   "source": "《理虚元鉴》卷下",
+   "function": "益气健脾，补肾固精。治脾肾两虚，梦遗滑精。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "归活温经汤",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《陈素庵妇科补解》卷一",
+   "function": "补血温经，兼祛外邪。主妇人经行，遍体作痛，下血多，筋失其养，痛如行痹。\n各家论述\n是方羌活、独活、防风、川芎散风寒，青皮、乌药、香附行气止痛，加以当归、丹参温补营血，厚朴和胃温中，"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "归脾汤",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《正体类要》卷下",
+   "function": "健脾养心，益气补血。治心脾两虚，气血不足，心悸健忘，失眠多梦，发热，体倦食少，面色萎黄，舌质淡，苔薄白，脉细弱；以及脾不统血所致便血，妇女月经超前，量多色淡，或淋漓不止者。现用于心"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "救坤丹",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《北京市中药成方选集》",
+   "function": "益气和营，调经养血。主妇女月经不调，忽多忽少，行经腹痛，崩漏带下。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "救苦金丹",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《全国中药成药处方集》（北京方）",
+   "function": "益气调经。主经期不准，腹部胀痛，症瘕痞块，精神疲倦。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "敛汗益脾汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《简明医彀》卷四",
+   "function": "气虚脾弱，盗汗。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "术归桂草汤",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《辨证录》卷十二",
+   "function": "益气补血，温里止痛。治妇人产后血虚，中寒腹痛。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "枇杷叶前胡散",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《传家秘宝》",
+   "function": "益五脏，大补肺脏，去风疼，补肾虚，正元气。通心肺，健脾胃，止逆进食。主劳气及上逆痰涎。三焦风壅，五脏虚弱，遍身风气劳闷，手脚风毒气，寒热烦躁。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "柴术六君汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《叶氏女科》卷一",
+   "function": "肥人气虚生痰，多下白带。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "柴胡六君子汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《扶寿精方》",
+   "function": "伤寒热解，平复后，或劳碌过食，复作大热。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "桂附理中汤",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《产科发蒙》卷二",
+   "function": "健脾益气，温中祛寒。主脾胃寒湿。妊娠腹泻 。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "洁白丸",
+   "shared": 0,
+   "lexeme_hits": 3,
+   "source": "《中国药典》",
+   "function": "健脾和胃，止痛止吐，分清泌浊。用于胸腹胀满，胃脘疼痛，消化不良，呕逆泄泻，小便不利。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "清心温胆汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷七",
+   "function": "治痫病，突然晕倒，身软咬牙，吐涎沫，不省人事，醒后外观如常人。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "清肝解郁汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《外科正宗》卷二",
+   "function": "治肝经郁火，发为鬓疽，头眩，痛彻两颞，胸膈痞闷，呕吐酸水。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "温中补脾汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医宗金鉴》卷五十一",
+   "function": "治小儿慢脾风，闭目摇头，面唇青黯，额汗昏睡，四肢厥冷，舌短声哑，频呕清水者。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "猴头健胃灵胶囊",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "舒肝和胃，理气止痛。用于肝胃不和，胃脘胁肋胀痛，呕吐吞酸；慢性胃炎、胃及十二指肠溃疡属上述证候者。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "白术猪肚粥",
+   "shared": 1,
+   "lexeme_hits": 3,
+   "source": "《圣济总录》卷一九○",
+   "function": "补中益气，健脾和胃。主妇人腹胁血癖气痛，冲头面熻熻，呕吐酸水，四肢烦热腹胀;脾胃气弱，消化不良，不思饮食，倦怠少气，腹部虚胀，大便泄泻不爽。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "红薯粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《药粥疗法》引《粥谱》",
+   "function": "健脾养胃，益气通乳。主维生素A缺乏症，夜盲症，大便带血，便秘，湿热黄疸。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "舒肝和胃丸",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "舒肝解郁，和胃止痛。用于两胁胀满，食欲不振，打嗝呕吐，胃脘疼痛，大便失调。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "苍附六君汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《竹林女科》卷一",
+   "function": "形盛多痰，气虚，至数月而经始行。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "茴香粥",
+   "shared": 0,
+   "lexeme_hits": 3,
+   "source": "《寿世青编》卷下",
+   "function": "和胃。行气止痛，健脾开胃。主小肠疝气，脘腹胀气，睾丸肿胀偏坠，胃寒呕吐，食欲减退以及鞘膜积液，阴囊象皮肿。乳汁缺乏。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "补筋丸",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《医宗金鉴》卷七十三",
+   "function": "补肾壮筋，益气养血，活络止痛。主跌仆伤筋，血脉壅滞，青紫肿痛者。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "补脾益真汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《小儿病源》卷三",
+   "function": "小儿胎禀怯弱，外实里虚，因呕吐乳奶，粪便青色而成慢惊风。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "调元养荣丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《北京市中药成方选集》",
+   "function": "调元补气，和血养荣。主妇女气虚血亏，行经腹痛，经期不准，腰膝无力。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "趁痛散",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《经效产宝》",
+   "function": "益气补血，温经止痛。主产后遍身疼痛者。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "金玉散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《墨宝斋集验方》卷上",
+   "function": "诸般咳嗽喘急。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "金衣八宝坤顺丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《全国中药成药处方集》（青岛方）",
+   "function": "经血不调，腰酸腹痛，赤白带下，产后血瘀。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "防己茯苓汤",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《金匮要略》卷中",
+   "function": "益气健脾，温阳利水。主治皮水。四肢肿，水气在皮肤中，四肢肌肉晌动。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "饴糖饮",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《经验方》",
+   "function": "补中益气，健脾胃，止疼痛。此饮状如胶蜜，有保护粘膜作用，故能缓解胃痛。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "香砂六君丸",
+   "shared": 7,
+   "lexeme_hits": 3,
+   "source": "《中国药典》",
+   "function": "益气健脾，和胃。用于脾虚气滞，消化不良，嗳气食少，脘腹胀满，大便溏泄。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "香砂养胃丸",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《中国药典》",
+   "function": "温中和胃。用于不思饮食，呕吐酸水，胃脘满闷，四肢倦怠。"
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "黑丑散",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《医略六书》卷二十八",
+   "function": "健脾和胃，行气化饮。主水饮停胃。（妊娠胃痛）"
+  },
+  {
+   "syndrome_id": "S-08",
+   "name": "健民咽喉片",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "清利咽喉，养阴生津，解毒泻火。用于咽喉肿痛，失音及上呼吸道炎症。"
+  },
+  {
+   "syndrome_id": "S-08",
+   "name": "养阴清热汤",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "庞赞襄方",
+   "function": "养阴清热，散风生津。主阴虚内热，外受风邪。（疱疹性结膜炎）"
+  },
+  {
+   "syndrome_id": "S-08",
+   "name": "参橘散",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《简明医彀》卷七",
+   "function": "益胃和中。主妊娠胃虚，恶阻呕吐，饮食少进。"
+  },
+  {
+   "syndrome_id": "S-08",
+   "name": "清化饮",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《景岳全书》卷五十一",
+   "function": "清热凉血，养阴生津。治妇人产后阴虚火旺之发热，及血热妄行者。"
+  },
+  {
+   "syndrome_id": "S-08",
+   "name": "玉竹猪心",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《经验方》",
+   "function": "安神宁心，养阴生津。适用于冠心病、心律不齐以及热病伤阴的干咳烦渴。"
+  },
+  {
+   "syndrome_id": "S-08",
+   "name": "甘蔗粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《养老奉亲》",
+   "function": "极润心肺，清热生津，养阴润燥。主老人咳嗽虚热，口舌干燥，涕唾浓粘；热病恢复期，津液不足所致的心烦口渴，肺燥咳嗽，大便燥结。"
+  },
+  {
+   "syndrome_id": "S-08",
+   "name": "生津止渴益水饮",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《傅青主女科·产后编》卷上",
+   "function": "益气养阴，生津止渴。治产后失血汗多，烦躁，咽干而渴，兼小便不利。"
+  },
+  {
+   "syndrome_id": "S-08",
+   "name": "生脉饮",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "益气复脉，养阴生津。用于气阴两亏，心悸气短，脉微自汗。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "三两半药酒",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "益气活血，祛风通络。用于气血不和，四肢疼痛，感受风湿，筋脉拘挛。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "三花汤",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《四川中医》",
+   "function": "辛凉宣肺，祛风清热，化瘀通络。主风邪热毒，侵袭肺卫，郁滞成瘀，风火相煽，挟瘀上犯于目。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "中风回春片",
+   "shared": 4,
+   "lexeme_hits": 3,
+   "source": "《中国药典》",
+   "function": "活血化瘀，舒筋通络。用于痰瘀阻络，中风偏瘫，半身不遂，肢体麻木。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "丹参杜仲酒",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《普济方》",
+   "function": "补肾益肝，活血通络。主治肝肾虚，精血不足，腰腿酸痛，久痛络脉痹阻。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "丹参泽兰饮",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《中医妇科治疗学》",
+   "function": "理气行滞，活血祛瘀。主血瘀兼气滞。产后数日，恶露忽然增多，并有血块，面色黯滞，胸腹胀满加剧，少腹疼痛，压之似有硬块，大便秘结，小便微难，舌质淡苔润，脉象沉弦。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "乐脉颗粒",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "行气活血，化瘀通脉。用于气滞血瘀所致的头痛、眩晕、胸痛、心悸；冠心病心绞痛、多发性脑梗塞见上述证候者。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "乳块消片",
+   "shared": 1,
+   "lexeme_hits": 3,
+   "source": "《中国药典》",
+   "function": "疏肝理气，活血化瘀，消散乳块。用于肝气郁结，气滞血瘀，乳腺增生，乳房胀痛。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "五蛇酒",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《湖南医药杂志》（6）1977年",
+   "function": "有祛风湿，活血通络，润肤止痒之功效，主治银屑病一类皮肤病。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "人参轻骨散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《宋·太平惠民和剂局方》",
+   "function": "解利四时伤寒，头痛壮热，项背拘急，骨节烦疼，憎寒恶风，肢体困倦，大便不调，小便赤涩，呕逆烦渴；或伤风感寒，头痛体热，鼻塞声重，咳嗽痰涎；及山岚瘴气，时行疫疠，潮热往来，及疗五劳七伤"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "会厌逐瘀汤",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《医林改错》卷下",
+   "function": "治呃逆，慢喉喑，喉痹等属气滞血瘀者。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "催生顺气饮",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《陈素庵妇科补解》卷四",
+   "function": "理气活血，催生滑胎。主妇人气郁，临产之时胎上逼心，昏晕不省人事；或胞浆先下，子道干涩，儿难转身。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "催生饮",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《万病回春》卷六",
+   "function": "理气活血，催生下胎，主难产属于气滞血瘀，产时腰腹胀痛剧烈，按之痛甚，宫缩虽强但间隙不匀，久产不下，阴道下血量少，色黯红，面色青紫，精神紧张，烦躁不安，胸闷脘胀，时欲呕恶，舌质黯红，"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "元胡止痛片",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "理气，活血，止痛。用于气滞血瘀的胃痛，胁痛，头痛及痛经等。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "全体神膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《辨证录》卷十三",
+   "function": "治骨折，跌打损伤。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "关节炎汤1号",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《临证医案医方》",
+   "function": "祛风湿，活血通络。主风湿性关节炎风湿型。\n各家论述\n方中独活、秦艽祛风湿，通痹止痛；桂枝、细辛、防风通经脉散风寒；当归、赤芍、白芍、姜黄促进血液循环，活血止痛；白芍、熟地养血；桑枝"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "再造丸",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "祛风化痰，活血通络。用于中风，口眼歪斜，半身不遂，手足麻木，疼痛拘挛，语言蹇涩。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "冠心丹参片",
+   "shared": 1,
+   "lexeme_hits": 3,
+   "source": "《中国药典》",
+   "function": "活血化瘀，理气止痛。用于气滞血瘀所致的胸闷，胸痹，心悸气短；冠心病见上述证候者。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "决经汤",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《叶氏女科》卷一",
+   "function": "妇人23-24岁，因经后潮热，误食生冷，聚成痰饮，心腹胀满，气升上膈，饮食不思，腹中结块成膜。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "前列腺增生丸",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "李曰庆方",
+   "function": "湿补脾肾，活血化瘀，利尿通闭。主脾肾两虚，气滞血瘀。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "加减润燥汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《回春》卷二",
+   "function": "中风，左半身不遂，手足瘫痪，语言费力，呵欠喷嚏，面目口眼?斜宽驰，头目眩晕，痰火炽盛，筋骨时痛，头或痛，心悸。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "加味乌药顺气散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《普济方》卷一一六",
+   "function": "男子、妇人36种风，72般气，左瘫右痪，半身不遂，口眼歪斜，腰脚疼痛，及治妇人胎前产后血虚血晕，血气不调，四肢麻痹，忽然手脚不能动之瘫痪，一切血气风，又治男子寒疝，风湿脚气下痈等疾"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "加味玉烛散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《会约》卷四",
+   "function": "伤寒蓄血。血分有滞，小腹胀痛，热蓄下焦。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "化坚油",
+   "shared": 0,
+   "lexeme_hits": 3,
+   "source": "《赵炳南临床经验集》",
+   "function": "活血化瘀，通络软坚。主烫烧伤后大面积增生性瘢痕，红斑落屑角化性皮肤病。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "升葛二虫汤",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "赵祚忠方",
+   "function": "清热解毒，活血化瘀。主跌打损伤，气滞血瘀，感染毒邪，瘀毒搏结，深扰骨髓，腐败化脓而成。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "变通血府通瘀汤",
+   "shared": 7,
+   "lexeme_hits": 2,
+   "source": "《岳美中老中医治疗老年病的经验》",
+   "function": "活血化瘀。主老年人冠心病心绞痛。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "壮骨关节丸",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "补益肝肾，养血活血，舒筋活络，理气止痛。用于肝肾不足，气滞血瘀，经络痹阻；各种退行性骨关节痛，腰肌劳损等。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "复方丹参滴丸",
+   "shared": 2,
+   "lexeme_hits": 3,
+   "source": "《中国药典》",
+   "function": "活血化瘀，理气止痛。用于胸中憋闷，心绞痛。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "复方丹参片",
+   "shared": 1,
+   "lexeme_hits": 3,
+   "source": "《中国药典》",
+   "function": "活血化瘀，理气止痛。用于胸中憋闷，心绞痛。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "复方少腹化瘀汤",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《急腹症方药新解》",
+   "function": "活血化瘀，温经止痛。治阑尾包块、索条，腹部手术后切口炎性浸润，腹腔内炎性包块。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "复方消肿通络汤",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "方出《赵炳南临床经验集》，名见《千家妙方》",
+   "function": "清热消肿，活血通络。主急性创伤性关节炎，疼痛肿胀，运动障碍，苔薄白，脉弦滑数。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "复方红藤煎",
+   "shared": 1,
+   "lexeme_hits": 3,
+   "source": "李树人方",
+   "function": "清热解毒，通里攻下，疏肝理气，活血化瘀。主热毒炽盛，蕴结肠腑，气滞血瘀。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "复方通窍活血汤",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《急腹症方药新解》",
+   "function": "活血化瘀，消肿散结。治急性阑尾炎恢复期，或阑尾区条索硬结。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "外敷活化散",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《刘寿山正骨经验·附方》",
+   "function": "活血化瘀，止痛接骨。治骨折。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "大香甲散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《博济》卷四",
+   "function": "补血海，调气。主妇人血脏风虚冷气，肌肉黄瘦，饮食进退，经候不匀，心腹多胀，渐变如劳。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "大黄(庶虫)虫丸",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《金匮》卷上",
+   "function": "活血化瘀，通经消症。缓中补虚。攻热下血。活血破瘀，通经消痞。主瘀血内停，腹部肿块，肌肤甲错，形体羸瘦，目眶黯黑，潮热，食欲不振；妇人瘀血经闭不行。五劳虚极，羸瘦腹满，不能饮食；食伤"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "夺命神效膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《外科集腋》卷一",
+   "function": "内外一切恶症。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "夺命还真丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医方类聚》卷二十四引《施圆端效方》",
+   "function": "一切瘫痪，中风癞病，将死不救，洗头风，惊痫吐涎，暗风血风，妇人产前产后血气不调，及诸筋骨节疼痛。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "妇科回生丹",
+   "shared": 5,
+   "lexeme_hits": 2,
+   "source": "《全国中药成药处方集》（天津方）",
+   "function": "通经活血，化瘀止痛。主经闭不通，肚腹疼痛，及产后恶露不净，腹胀头痛。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "妙济丸",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "强筋壮骨，祛湿通络，活血止痛。用于四肢麻木拘挛，骨节疼痛，腰腿酸软。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "定痛净脓生肌膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《洞天奥旨》卷十五",
+   "function": "疮疽痈毒。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "家传西圣膏",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《外科大成》卷一",
+   "function": "男妇小儿，远年近日，五劳七伤，左瘫右痪，手足麻木，遍身筋骨疼痛，咳嗽痰喘，疟疾痢疾，痞疾走气，遗精白浊，偏坠疝气，寒湿脚气；及妇人经脉不调，赤白带下，血崩经漏；并跌打损伤，一切肿毒"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "崩漏丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《摄生秘剖》卷三",
+   "function": "崩漏。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "当归川芎汤",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《景岳全书》卷六十一",
+   "function": "活血化瘀，行气止痛。主小产后瘀血内阻，心腹疼痛，或发热恶寒者。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "当归红花酒",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《本草纲目》",
+   "function": "理气活血，调经养血。主治月经不调、痛经等症。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "心梗救逆汤",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "张伯臾方",
+   "function": "回阳救逆，理气活血。主心阳不振，血行失畅，厥脱。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "抗心梗合剂",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《中华内科杂志》（1976（4）：212）",
+   "function": "益气养阴，活血通络。治急性心肌梗死。气阴两虚，心脉瘀阻，胸闷气短，心前区作痛，舌质紫黯，脉细涩者。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "抗骨增生饮",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "曾冲方",
+   "function": "补益肝肾，强筋健骨，活血通络，消肿散结。主风寒湿邪乘虚外袭，侵犯筋骨，气滞血瘀，经脉闭阻，邪结瘀凝腰椎。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "救产丸",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《全国中药成药处方集》（沈阳方）",
+   "function": "活血化瘀，止痛镇痉。主产后血晕，失血过多，精神恍惚，恶露不净，腰腿疼痛，小腹块痛。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "救死活命丹",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《救伤秘旨》",
+   "function": "活血化瘀，镇静宁神。主跌打损伤。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "散血葛根汤",
+   "shared": 2,
+   "lexeme_hits": 3,
+   "source": "《外科正宗》卷三",
+   "function": "疏风理气，活血化瘀。治跌打损伤，瘀血凝滞，结成流注，身发寒热者。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "暖宫定痛汤",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《刘奉五妇科经验》",
+   "function": "暖宫散寒，行气活血，化瘀定痛。治慢性盆腔炎或不孕，属于下焦寒温汽血凝结者。症见腰痛，少腹发凉，隐隐作痛，白带清稀；畏寒喜暖。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "桂枝芍药知母汤",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《金匮》卷上",
+   "function": "通阳行痹，祛风逐湿，和营止痛。清热，散寒，通络，活血，补虚。主诸肢节疼痛，身体尪羸，脚肿如脱，头眩短气，温温欲吐。风毒肿痛，憎寒壮热，渴而脉数；痘疮将欲成脓而不能十分贯脓，或过期不"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "桂枝茯苓丸",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "活血，化瘀，消症。用于妇人宿有症块，或血瘀经闭，行经腹痛，产后恶露不尽。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "桃仁芍药汤",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《备急千金要方》卷三",
+   "function": "活血化瘀。治产后血瘀腹痛。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "活瘀理气汤",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《儿科证治简要》",
+   "function": "活血祛瘀，行滞理气。主小儿由于啼哭暴怒或跌打损伤而致气滞血瘀，阻碍气机而喘，面色灰暗，口唇发绀，胸部郁闷不畅，呼吸困难，气短胸痛，甚则指甲发青或淡黑色。若患病日久不愈，则见形体消瘦"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "活络效灵丹",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《衷中参西》上册",
+   "function": "活血祛瘀，通络止痛。主气血凝滞，痃癖症瘕，心腹疼痛，腿疼臂疼，内外疮疡，脏腑积聚，经络湮瘀。现常用于冠心病，宫外孕，脑血栓形成、急性阑尾炎、坐骨神经痛、脑震荡后遗症等有血瘀气滞者。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "活络油膏",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《中医伤科学讲义》",
+   "function": "活血通络。治损伤筋脉，软组织硬化或粘连，局部疼痛，活动不利。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "活血膏",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《北京市中药成方选集》",
+   "function": "活血化瘀，消肿止痛。主跌打损伤，痈疽疮疖，已破未破，红肿高大，日久溃烂，久不收口。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "活血通经止痛散",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《跌损妙方》",
+   "function": "活血化瘀，通经止痛。主跌打损伤，瘀血冲心，气紧急者。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "活血降糖方",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "李毅方",
+   "function": "益气养阴，活血通络。主气阴两伤，血瘀于络。（糖尿病）"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "活血顺气何首乌散",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《疡科选粹》卷八",
+   "function": "活血化瘀，顺气止痛。主跌打损伤，瘀血攻心，不能言语。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "消散片",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《上海市药品标准》",
+   "function": "温散寒凝，活血通络，解毒消肿。治痈疽初起，发背流注及风湿疼痛。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "消栓通络片",
+   "shared": 2,
+   "lexeme_hits": 3,
+   "source": "《中国药典》",
+   "function": "活血化瘀，温经通络。用于血脂增高，脑血栓引起的精神呆滞、舌质发硬、言语迟涩、发音不清、手足发凉、活动疼痛。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "淮安狗皮膏",
+   "shared": 8,
+   "lexeme_hits": 0,
+   "source": "《疡科选粹》卷八",
+   "function": "诸般肿痛，跌打损伤，痈疽发背。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "滋肾蓉精丸",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "吴仕九方",
+   "function": "滋肾固本，补益肝肾，活血通络。主肾虚。（糖尿病）"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "玉露饮",
+   "shared": 5,
+   "lexeme_hits": 2,
+   "source": "《慈幼新书》卷一",
+   "function": "补气活血，通络下乳。主气血虚弱。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "理气膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "气郁，气逆，气胀，气痛。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "理肺泻心汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《眼科临症笔记》",
+   "function": "阴阳翳症。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "理血膏",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "衄、吐、溺、便血，一切气郁、血积诸症。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "生化汤",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《傅青主女科·产后编》卷上",
+   "function": "活血化瘀，温里定痛。治产后血瘀留瘀，恶露不行，血块内结，小腹冷痛。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "疏肝解郁汤",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《中医妇科治疗学》",
+   "function": "疏肝理气，活血调经。治肝郁气滞，经行不畅，色淡红，量少，间有血块，胸胁胀满，有时嗳气，舌苔黄，脉弦者。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "疏风滋血汤",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《证治准绳·类方》卷四",
+   "function": "治颈项强痛。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "疔痈方",
+   "shared": 0,
+   "lexeme_hits": 4,
+   "source": "《临证录》",
+   "function": "清热解毒，理气、活血化瘀，拔毒祛腐，以通络而消肿。主脑疽，乳痈，多发性疔肿。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "痛经宝颗粒",
+   "shared": 5,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "温经化瘀，理气止痛。用于寒凝气滞血瘀，妇女痛经，少腹冷痛，月经不调，经色暗淡。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "秦艽地黄汤",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《灵验良方汇编》卷一",
+   "function": "疏风祛湿，活血通络。治风热血燥，筋骨作痛。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "精制冠心片",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "活血化瘀。用于心血瘀阻之冠心病，心绞痛。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "精制冠心颗粒",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "行气活血，化瘀通脉。用于气滞血瘀，胸痹，心痛，舌赤瘀斑，脉弦；冠心病，心绞痛，心肌梗塞属上述证候者"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "红花当归丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《宋氏女科》",
+   "function": "妇人血脏虚竭，经候不调，或断不来，积瘀成块，腰腹刺痛，肢体羸瘦。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "纯阳救苦丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《春脚集》卷三",
+   "function": "妇女临产不下，便血，胎漏，不孕，红白崩症，行经腹痛，症瘕，干血痨；小儿风续天花，痘疹，小儿急慢惊风，食积胃热，脾虚等症；疯癫因痰，邪魔，疯疾，瘟疫，咳嗽，伤寒内热，心口闷，头痛，腰"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "结乳膏",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《全国中药成药处方集》（天津方）",
+   "function": "活血化瘀，消肿止痛。主妇女乳岩，乳肿乳痛，吹乳乳疼，乳房坚硬有核，初起红肿，疼痛难忍，瘰疬结核。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "羚羊散血饮",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《张皆春眼科证治》",
+   "function": "清肝解郁，凉血活血。主云雾移睛，证属气郁化火，迫血妄行，发病急骤，见影色红，头痛目胀，口苦耳鸣，胸胁胀痛，舌红脉数者。\n各家论述\n方中羚羊角、酒黄芩、青黛除肝中郁火；赤芍、牡丹皮凉"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "脑得生丸",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "活血化瘀，疏通经络，醒脑开窍。用于脑动脉硬化，缺血性脑中风及脑出血后遗症等。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "腾药",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《刘寿山正骨经验》",
+   "function": "温经通络，活血散瘀，消肿止痛，舒筋接骨。治骨折，脱位，与一切伤筋疾患，以及陈旧性损伤而兼痹者。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "膈下逐瘀肠",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《医林改错》卷上",
+   "function": "活血祛瘀，行气止痛。主血瘀气滞。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "舒心口服液",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "补益心气，活血化瘀。用于气虚血瘀所致的胸闷胸痛、气短乏力；冠心病、心绞痛见有上述症状者。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "舒筋养血汤",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "余锡明方",
+   "function": "活血养血，舒筋通络。主久伤入络，筋肉失养。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "蓟菜汤",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "刘祥泉方",
+   "function": "清热解毒，活血化瘀，祛痰止咳。主风温犯肺，瘀热内蕴，肺失宣降。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "补骨脂酊",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《赵炳南临床经验集》",
+   "function": "调和气血，活血通络，润肤止痒，生发祛白斑。主白癜风，扁平疣，斑秃，神经性皮炎，瘙痒症。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "解毒内消汤",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《刘奉五妇科经验》",
+   "function": "清热解毒，活血化瘀，消肿止痛。治盆腔脓肿属于热毒壅聚者。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "解毒清肝汤",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《张皆春眼科证治》",
+   "function": "清热解毒，泻火除风。主凝脂翳初起，风热偏盛，胞睑微浮，白睛赤脉纵横，羞明流泪，结眵粘稠，风轮出现肥厚星点，或凝脂成片。\n各家论述\n方中银花清热解毒；柴胡、酒黄芩清泻肝胆火邪，秦皮清"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "解毒通脉汤",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《刘奉五妇科经验》",
+   "function": "活血化瘀，清热解毒，通脉止痛。主寒湿阻络，恶露不下，毒邪逆串经脉，气血壅滞，堵塞血脉，郁久化热所致的产后急性血栓性静脉炎。发热肢肿，疼痛难忍。\n各家论述\n方中水蛭、虻虫入血分，化瘀"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "调中二陈汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《外科正宗》卷四",
+   "function": "跌扑损伤，或从高坠下，以致瘀血流入脏腑，昏沉不醒，大小便秘；及木杖后瘀血内攻肚腹，膨胀结胸，不食恶心，干呕，大便燥结，已服行药之后。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "调元养荣丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《北京市中药成方选集》",
+   "function": "调元补气，和血养荣。主妇女气虚血亏，行经腹痛，经期不准，腰膝无力。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "调气四物汤",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《张皆春眼科证治》",
+   "function": "行气活血，收敛瞳神。主瞳神受损而散大者。\n各家论述\n方中四物汤活血养血；陈皮、香附理气以助血行；五味子收敛瞳神。诸药合用，共起养血活血，行气缩瞳之功。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "身痛逐瘀汤",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《医林改错》卷下",
+   "function": "活血祛瘀，祛风除湿，通痹止痛。治瘀血挟风湿，经络痹阻，肩痛、臂痛、腰腿痛，或周身疼痛，经久不愈者。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "通经导滞汤",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《外科正宗》卷三",
+   "function": "活血通络。治妇人产后，败血流注经络，结成肿块疼痛者。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "通经甘露丸",
+   "shared": 4,
+   "lexeme_hits": 3,
+   "source": "《慈禧光绪医方选议》",
+   "function": "活血化瘀，理气消症。治妇人月经不通，或有症瘕癖块，少腹胀痛，骨蒸劳热。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "金不换神仙膏",
+   "shared": 8,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷十六",
+   "function": "生肌定痛，调血祛风湿。主劳伤筋骨疼痛，痰喘咳嗽，左瘫右痪，手足麻木，赤白痢疾，疝气，疟疾，偏正头风，心气疼痛，寒湿脚气，男子遗精白浊，女子赤白带下，一切无名肿毒，跌打损伤。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "金不换神化膏",
+   "shared": 7,
+   "lexeme_hits": 1,
+   "source": "《全国中药成药处方集》（青岛方）",
+   "function": "散风活血，止痛。主手足麻木，腰腿疼痛及跌打损伤。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "金仙膏",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "开胸膈，进饮食，化痰消痞；升降阴阳，流通气血。主风寒暑湿，气血痰食，六郁五积诸病，中州脾胃之病，四时外感内伤，表里不分，寒热相杂，非一偏所能治者；夏时暑湿、湿温之症偏于阴湿者；一切"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "防风发表汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《活幼心法》卷二",
+   "function": "疏风清热。主痧疹初起发热，2-3日或4-5日内未见外证时，或奶疹、风疹。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "防风归芎汤",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《中医伤科学讲义》",
+   "function": "活血化瘀。祛风止痛。主跌打损伤，青紫肿痛。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "除风益损汤",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《原机启微》卷下",
+   "function": "养血祛风，活血通络。主目为物伤，及血虚头痛。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "马应龙麝香痔疮膏",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "清热解毒，活血化瘀，去腐生肌。用于各类痔疮，肛裂，肛周湿疹等病症。"
+  },
+  {
+   "syndrome_id": "S-09",
+   "name": "骨科外洗一方",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《外伤科学》",
+   "function": "活血通络，舒筋止痛。主损伤后关节强直拘挛，酸痛麻木，或外伤风湿者。骨折及软组织损伤中后期，或骨科手术后已能解除外固定，作功能锻炼者。"
+  },
+  {
+   "syndrome_id": "S-10",
+   "name": "加减分消丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《方症会要》卷二",
+   "function": "中满气胀、鼓胀、水胀。"
+  },
+  {
+   "syndrome_id": "S-10",
+   "name": "大投杯汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《千金翼》卷十七",
+   "function": "脚弱，举体肿满气急，日夜不得眠。"
+  },
+  {
+   "syndrome_id": "S-10",
+   "name": "大柴胡加萎蕤知母汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《千金》卷九",
+   "function": "伤寒7-8日不解，默默心烦，腹中有干粪，谵语。"
+  },
+  {
+   "syndrome_id": "S-10",
+   "name": "大竹叶汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《外台》卷十六引《古今录验》",
+   "function": "虚劳客热，百病之后，虚劳烦扰，不得眠卧，骨间劳热，面目青黄，口干烦躁，短气乏力，食不得味，纵食不生肌肤，胸中痰热，烦满愦闷。"
+  },
+  {
+   "syndrome_id": "S-10",
+   "name": "大补延龄膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "调和五脏，配合阴阳。主气血两衰证。"
+  },
+  {
+   "syndrome_id": "S-10",
+   "name": "安胎膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "保胎。主妇人胎前诸症。凡感受风寒暑湿，或妊娠之初，头目昏晕，肢体沉重，憎闻食气，好食酸咸，恶心呕吐，或心烦躁闷，或咳嗽，或痢，或泻，或寒热往来；或胎中有水，面目身体脚膝肿胀，足指出"
+  },
+  {
+   "syndrome_id": "S-10",
+   "name": "柴梗汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医学入门》卷四",
+   "function": "主胸胁痞满或痛。"
+  },
+  {
+   "syndrome_id": "S-10",
+   "name": "柴胡加大黄汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《袖珍小儿》卷二",
+   "function": "小儿惊风，痰热。"
+  },
+  {
+   "syndrome_id": "S-10",
+   "name": "柴胡加龙骨牡蛎汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《伤寒论》",
+   "function": "和解清热，镇惊安神。主伤寒往来寒热，胸胁苦满，烦躁惊狂不安，时有谵语，身重难以转侧，现用于癫痫、神经官能症、美尼尔氏综合征以及高血压病等见有胸满烦惊为主证者。"
+  },
+  {
+   "syndrome_id": "S-10",
+   "name": "柴胡瓜蒌干姜汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医学摘粹》",
+   "function": "寒疟。"
+  },
+  {
+   "syndrome_id": "S-10",
+   "name": "柴芩栝楼芍药汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《四圣悬枢》卷四",
+   "function": "少阳疹病，目眩耳聋，口苦咽干，胸痛胁痞。"
+  },
+  {
+   "syndrome_id": "S-10",
+   "name": "柴芩退热汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《陈素庵妇科补解》卷三",
+   "function": "妇人妊娠寒热如疟。"
+  },
+  {
+   "syndrome_id": "S-10",
+   "name": "桂枝柴胡各半汤加吴萸楝子茴香木香",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《温病条辨》卷一",
+   "function": "燥金司令，头痛，身寒热，胸胁痛，甚则疝瘕痛者。\n各家论述\n此金胜克木也，木病与金病并见，表里齐病。故以柴胡达少阳之气，即所以达肝木之气，合桂枝而外出太阳，加芳香定痛，苦温通降也。湿"
+  },
+  {
+   "syndrome_id": "S-10",
+   "name": "清心温胆汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷七",
+   "function": "治痫病，突然晕倒，身软咬牙，吐涎沫，不省人事，醒后外观如常人。"
+  },
+  {
+   "syndrome_id": "S-10",
+   "name": "清瘴汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《中医内科学》",
+   "function": "解毒除瘴，清热保津。治瘴疟，热重寒轻，或壮热不寒，头痛，肢体烦疼，面红目赤，胸闷呕吐，烦渴饮冷，大便秘结，小便热赤，甚至神昏谵语，舌红绛，苔黄腻或垢黑，脉洪数或弦数。"
+  },
+  {
+   "syndrome_id": "S-10",
+   "name": "蒿芩清胆汤",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《重订通俗伤寒论》",
+   "function": "清胆利湿，和胃化痰。治少阳湿热痰浊证。症见寒热如疟，寒轻热重，口苦膈闷，吐酸苦水或呕黄涎而粘，胸胁胀痛，舌红苔白腻，脉濡数。现用于感受暑湿、疟疾、急性黄疸性肝炎等证属湿热偏重者。"
+  },
+  {
+   "syndrome_id": "S-10",
+   "name": "辅正除邪汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《会约》卷十五",
+   "function": "产后疟疾。"
+  },
+  {
+   "syndrome_id": "S-10",
+   "name": "黄耆竹叶汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《千金》卷二十二",
+   "function": "痈疽发背。痈疽气血虚，胃火盛，而作渴干呕。"
+  },
+  {
+   "syndrome_id": "S-10",
+   "name": "黄连消痞丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《兰室秘藏》卷上",
+   "function": "治心下痞满，壅滞不散，烦热喘促不安。"
+  },
+  {
+   "syndrome_id": "S-11",
+   "name": "六味木香散",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "开郁行气，止痛。用于脾胃气滞，胃痛，腹痛，嗳气呕吐。"
+  },
+  {
+   "syndrome_id": "S-11",
+   "name": "大补脾丸",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《陈素庵妇科补解》卷三",
+   "function": "大补脾胃，开郁。主妊娠忧郁不解，以致阴血衰耗，胎燥而萎。\n各家论述\n是方四君以补气，归、芍、熟地以养血，芩、术清热凉血，佐以木香、香附、砂仁行气开郁，而总以补脾土为主，故曰大补脾丸"
+  },
+  {
+   "syndrome_id": "S-11",
+   "name": "理气通经汤",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中医症状鉴别诊断学》",
+   "function": "开郁行气，活血调经。主肝气郁结，经行后期，经色紫红有块，小腹胀痛，胸胁或乳房作胀。"
+  },
+  {
+   "syndrome_id": "S-11",
+   "name": "芩连半夏竹茹汤",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《中医妇科治疗学》",
+   "function": "清肝和胃，化痰降逆。治妊娠肝火犯胃，致患恶阻，口干而苦，烦热愦闷，夜寐不安，便秘溲黄，苔黄腻，脉滑数者。"
+  },
+  {
+   "syndrome_id": "S-11",
+   "name": "莱菔子粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《老老恒言》",
+   "function": "化痰平喘，行气消食。适用于老年慢性气管炎、肺气肿。"
+  },
+  {
+   "syndrome_id": "S-12",
+   "name": "枇杷叶粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《老老恒言》",
+   "function": "清肺化痰，止咳降气。适用于急性气管炎、大叶性肺炎、衄血以及胃热呕吐呃逆等症。"
+  },
+  {
+   "syndrome_id": "S-12",
+   "name": "桂龙咳喘宁胶囊",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "止咳化痰，降气平喘。用于外感风寒、痰湿阻肺引起的咳嗽、气喘、痰涎壅盛等症；急、慢性支气管炎见上述证候者。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "丁沉透膈汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《卜世医得效方》卷五",
+   "function": "主胸膈痞闷，或时膨胀，腹中刺痛，饮食不入。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "丁香透膈汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医学入门》卷八",
+   "function": "脾胃不和，痰逆恶心呕吐，饮食不进，十膈五噎，痞塞不通。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "二十四味断疟饮",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医统》卷三十七引《辩疑》",
+   "function": "久疟、母疟，邪气散漫，表里俱乱。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "五饮汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医垒元戎》卷二十",
+   "function": "治饮停肺胃，喘咳胸闷，恶心呕吐。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "人参健脾丸",
+   "shared": 4,
+   "lexeme_hits": 3,
+   "source": "《中国药典》",
+   "function": "健脾益气，和胃止泻。用于脾胃虚弱引起的饮食不化，倒饱嘈杂，恶心呕吐，腹痛便溏，不思饮食，体弱倦怠。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "保胎资生丸",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《先醒斋医学广笔记》卷二",
+   "function": "益气健脾固胎。主妊娠三月，阳明脉衰，胎无所养，而胎堕者。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "健脾化痰汤",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《何氏济生论》卷三",
+   "function": "健脾化痰。主疟疾。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "儿康宁糖浆",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "益气健脾，和中开胃。用于儿童身体瘦弱，消化不良，食欲不佳。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "六味安消散",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "和胃健脾，导滞消积，行血止痛。用于胃痛胀满，消化不良，便秘，痛经。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "加减参苓白术散",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《中医妇科治疗学》",
+   "function": "健脾和胃。主妇女脾虚，经行无定期，色淡红，量少质薄，时夹粘液，腰腹无胀痛，舌淡苔白润，脉濡。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "加减天麻汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《回春》卷四",
+   "function": "头目四肢麻木，饮食少用，不时眼黑。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "加减黄耆汤",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《张皆春眼科证治》",
+   "function": "补中益气，健脾除湿。主胞虚如球。初起不痛不痒，不热不红，胞睑浮肿如悬球状，举脸无力，稍有下垂，按之绵软，没有硬结之处，有的可兼发痒，日久渐渐发红，或觉胞睑稍有胀痛，白睛淡赤，结眵稀"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "加味六君汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《辨证录》卷七",
+   "function": "小儿因风热湿三者合之成痉，头摇手劲，眼目上视，身体发颤，或吐而不泻，或泻而不吐。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "加味益气汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《辨证录》卷九",
+   "function": "贪眠乐卧，终日徜徉枕席之上，脾气内伤，遂至风邪袭之，身痛背疼，发热恶风。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "加味胃苓汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《外科正宗》卷四",
+   "function": "脾胃受伤，胸膈不宽，两胁膨胀，小水不利，面目四肢浮肿者。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "加味补养心肾方",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "方出《刘惠民医案》，名见《千家妙方》卷上",
+   "function": "补养心肾，清热豁痰，健脾益气。主心肾不足，痰热内阻所致的夜游症。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "加味调中健脾汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《济阳纲目》卷十二",
+   "function": "调养脾胃。主"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "十二味正气散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "明·方贤着《奇效良方》",
+   "function": "治风中气中。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "半夏人参酒",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《伤寒论》",
+   "function": "和胃降逆，开结散痞。主治胃气不和，寒热互结，心下痞硬，呕恶，呕恶上逆，肠呜下利，不思饮食，倦怠乏力。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "半豆饮子",
+   "shared": 5,
+   "lexeme_hits": 2,
+   "source": "《陈素庵妇科补解》卷五",
+   "function": "温中祛寒，健脾和胃。主治产后脏腑虚损，触冒风冷，阴阳不和，饮食失调，或冷或热，致成上吐下泻，肚腹疼痛者。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "参术半夏汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "方出《医学正传》卷八，名见《东医宝鉴·杂病篇》卷十一",
+   "function": "小儿慢惊风。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "参苏温肺饮",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医略六书》卷二十二",
+   "function": "补肺散寒。主肺虚寒滞喘促，脉紧细。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "参苓粥",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《圣济总录》卷一八八",
+   "function": "益气补虚，健脾养胃。主伤寒胃气不和，全不思食，日渐虚羸。气虚体弱，脾胃不足，倦怠无力，面色(白光)白，饮食减少，食欲不振，反胃呕吐，大便稀薄。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "和阴益阳汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《会约》卷三",
+   "function": "伤寒吐下后，元气不足，以致饮食不思，腹满而呕，口吐冷涎，大便溏泄，小便不禁，六脉虚弱，四肢无力。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "四兽饮",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《三因极一病证方论》卷六",
+   "function": "和胃化痰，治疟。治五脏气虚，喜怒不节，劳逸兼并，致阴阳相胜，结聚涎饮，与卫气相得，发为疟疾。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "四君子丸",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "益气健脾。用于脾胃气虚，胃纳不佳，食少便溏。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "四君子汤加味",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "曾广盛方",
+   "function": "益气健脾，祛瘀通络。主脾虚湿阻，瘀血阻滞胞宫。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "回正散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《石室秘录》卷三",
+   "function": "中邪，尸厥，卒倒，中毒，中恶。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "回阳救急汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《伤寒六书》卷三",
+   "function": "寒邪直中阴经真寒证。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "回阳返本汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷七",
+   "function": "治急阴证，手足冷，指甲青，小腹疼痛，外肾挛缩。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "复方扶芳藤合剂",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "益气补血，健脾养心。用于气血不足,心脾两虚，症见气短胸闷,少气懒言，神疲乏力，自汗，心悸健忘，失眠多梦，面色不华，纳谷不馨，脘腹胀满，大便溏软，舌淡胖或有齿痕，脉细弱；神经衰弱、白"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "大枣陈皮竹叶汤",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《民间方》",
+   "function": "健脾益气，止涎。适用于小儿流涎。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "夺命还真丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医方类聚》卷二十四引《施圆端效方》",
+   "function": "一切瘫痪，中风癞病，将死不救，洗头风，惊痫吐涎，暗风血风，妇人产前产后血气不调，及诸筋骨节疼痛。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "宽中愈胀汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《女科指南》",
+   "function": "中满单胀。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "归养心脾汤",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《理虚元鉴》卷下",
+   "function": "益气健脾，补肾固精。治脾肾两虚，梦遗滑精。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "归脾汤",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《正体类要》卷下",
+   "function": "健脾养心，益气补血。治心脾两虚，气血不足，心悸健忘，失眠多梦，发热，体倦食少，面色萎黄，舌质淡，苔薄白，脉细弱；以及脾不统血所致便血，妇女月经超前，量多色淡，或淋漓不止者。现用于心"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "敛汗益脾汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《简明医彀》卷四",
+   "function": "气虚脾弱，盗汗。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "柴术六君汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《叶氏女科》卷一",
+   "function": "肥人气虚生痰，多下白带。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "柴胡六君子汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《扶寿精方》",
+   "function": "伤寒热解，平复后，或劳碌过食，复作大热。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "桂附理中汤",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《产科发蒙》卷二",
+   "function": "健脾益气，温中祛寒。主脾胃寒湿。妊娠腹泻 。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "洁白丸",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "健脾和胃，止痛止吐，分清泌浊。用于胸腹胀满，胃脘疼痛，消化不良，呕逆泄泻，小便不利。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "清心温胆汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷七",
+   "function": "治痫病，突然晕倒，身软咬牙，吐涎沫，不省人事，醒后外观如常人。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "清肝解郁汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《外科正宗》卷二",
+   "function": "治肝经郁火，发为鬓疽，头眩，痛彻两颞，胸膈痞闷，呕吐酸水。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "温中补脾汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医宗金鉴》卷五十一",
+   "function": "治小儿慢脾风，闭目摇头，面唇青黯，额汗昏睡，四肢厥冷，舌短声哑，频呕清水者。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "理中加丁香汤",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《丹溪心法》卷三",
+   "function": "益气温中，降逆止呕。治中脘停寒，喜食辛辣，入口即吐；产后呃逆。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "甘蔗生姜汁",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《民间方》",
+   "function": "清热和胃，润燥生津，降逆止呕。适用于妊娠胃虚呕吐者。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "白术猪肚粥",
+   "shared": 2,
+   "lexeme_hits": 3,
+   "source": "《圣济总录》卷一九○",
+   "function": "补中益气，健脾和胃。主妇人腹胁血癖气痛，冲头面熻熻，呕吐酸水，四肢烦热腹胀;脾胃气弱，消化不良，不思饮食，倦怠少气，腹部虚胀，大便泄泻不爽。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "石膏竹茹汤",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《圣济总录》卷六十三",
+   "function": "清热降逆，益气和中。治上焦热壅，见食呕吐，头痛目赤。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "红薯粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《药粥疗法》引《粥谱》",
+   "function": "健脾养胃，益气通乳。主维生素A缺乏症，夜盲症，大便带血，便秘，湿热黄疸。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "芩连半夏竹茹汤",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《中医妇科治疗学》",
+   "function": "清肝和胃，化痰降逆。治妊娠肝火犯胃，致患恶阻，口干而苦，烦热愦闷，夜寐不安，便秘溲黄，苔黄腻，脉滑数者。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "苍附六君汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《竹林女科》卷一",
+   "function": "形盛多痰，气虚，至数月而经始行。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "茴香粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《寿世青编》卷下",
+   "function": "和胃。行气止痛，健脾开胃。主小肠疝气，脘腹胀气，睾丸肿胀偏坠，胃寒呕吐，食欲减退以及鞘膜积液，阴囊象皮肿。乳汁缺乏。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "补脾益真汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《小儿病源》卷三",
+   "function": "小儿胎禀怯弱，外实里虚，因呕吐乳奶，粪便青色而成慢惊风。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "金玉散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《墨宝斋集验方》卷上",
+   "function": "诸般咳嗽喘急。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "防己茯苓汤",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《金匮要略》卷中",
+   "function": "益气健脾，温阳利水。主治皮水。四肢肿，水气在皮肤中，四肢肌肉晌动。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "饴糖饮",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《经验方》",
+   "function": "补中益气，健脾胃，止疼痛。此饮状如胶蜜，有保护粘膜作用，故能缓解胃痛。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "香砂六君丸",
+   "shared": 4,
+   "lexeme_hits": 3,
+   "source": "《中国药典》",
+   "function": "益气健脾，和胃。用于脾虚气滞，消化不良，嗳气食少，脘腹胀满，大便溏泄。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "黄耆九物汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医醇剩义》卷一",
+   "function": "治气虚，手足弛纵，食少神疲，不能步履。"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "黄芪建中汤加味",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "林如金方",
+   "function": "补中益气，甘温除热。主机体伤损，正气虚弱。（胃癌术后发热）"
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "黑丑散",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《医略六书》卷二十八",
+   "function": "健脾和胃，行气化饮。主水饮停胃。（妊娠胃痛）"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "丁香透膈汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医学入门》卷八",
+   "function": "脾胃不和，痰逆恶心呕吐，饮食不进，十膈五噎，痞塞不通。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "中满分消汤",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《兰室秘藏》卷上",
+   "function": "治中满寒胀，寒疝，腹中冷，心下痞，大小便不通，四肢逆冷，食入反出，虚烦躁动，下肢不收。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "九仙王道糕",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《回春》卷二",
+   "function": "养精神，扶元气，健脾胃，进饮食，补虚损，生肌肉，除湿热。主"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "九子还阳丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《北京市中药成方选集》",
+   "function": "补肾固精，散寒止痛。主身体衰弱，梦遗滑精，偏坠疝气，腰酸腿软。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "九江太守散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《千金翼》卷十六",
+   "function": "延年益寿，轻身明目，强筋骨，愈折伤。主男子五劳七伤，妇人产后余疾，五脏六腑诸风。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "二十四味断疟饮",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医统》卷三十七引《辩疑》",
+   "function": "久疟、母疟，邪气散漫，表里俱乱。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "五饮汤",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《医垒元戎》卷二十",
+   "function": "治饮停肺胃，喘咳胸闷，恶心呕吐。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "人参健脾丸",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "健脾益气，和胃止泻。用于脾胃虚弱引起的饮食不化，倒饱嘈杂，恶心呕吐，腹痛便溏，不思饮食，体弱倦怠。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "保中汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷五",
+   "function": "呕吐不止，饮食不下。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "健脾化痰汤",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《何氏济生论》卷三",
+   "function": "健脾化痰。主疟疾。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "健脾肥儿丸",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《痘疹传心录》卷十五",
+   "function": "健脾。主"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "健脾解毒汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《痧疹辑要》卷二",
+   "function": "痧后肺经余毒流注大肠，或饮食失调所致之痢疾下红白。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "六味安消散",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "和胃健脾，导滞消积，行血止痛。用于胃痛胀满，消化不良，便秘，痛经。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "净府散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷十三",
+   "function": "小儿腹中癖块，发热口干，小便赤。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "净腑汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《回春》卷七",
+   "function": "小儿一切癖块，发热口干，小便赤，或泄泻。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "加减分消丸",
+   "shared": 12,
+   "lexeme_hits": 0,
+   "source": "《方症会要》卷二",
+   "function": "中满气胀、鼓胀、水胀。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "加减参苓白术散",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《中医妇科治疗学》",
+   "function": "健脾和胃。主妇女脾虚，经行无定期，色淡红，量少质薄，时夹粘液，腰腹无胀痛，舌淡苔白润，脉濡。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "加减广茂溃坚汤",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《方症会要》卷二",
+   "function": "中满腹有积块，坚硬如石，坐卧不宁，二便涩赤，上气喘促，通身虚肿。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "加减术苓汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《女科指南》",
+   "function": "身发浮肿，大便不实，及治肺胀、胃泄之症。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "加减清脾饮",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《方症会要》卷二",
+   "function": "疟疾先寒后热者。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "加减痞气丸",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《东垣试效方》卷二",
+   "function": "脾积痞气。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "加减白术散",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷十二",
+   "function": "妊娠霍乱，阴阳清浊相干，甚则伤胎。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "加味胃苓丸",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《温热暑疫全书》卷三",
+   "function": "暑病。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "加味胃苓汤",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《外科正宗》卷四",
+   "function": "脾胃受伤，胸膈不宽，两胁膨胀，小水不利，面目四肢浮肿者。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "加味葛花解酲汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《不知医必要》卷二",
+   "function": "饮酒过多而吐血。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "加味解酲汤",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《外科证治全书》卷四",
+   "function": "疏利湿热。主平素好饮，毒壅经络，而为痼发。其症多生于手足掌心，或腰腿臂下伸缩动处，疼如痛风，漫肿无头，其色淡红，憎寒发热，四肢沉重，烦渴，经治表症已解者。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "化滞和中汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《济阳纲目》卷三十六",
+   "function": "脾胃弱，为饮食所伤，胸膈噎塞，食不运化。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "半夏人参酒",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《伤寒论》",
+   "function": "和胃降逆，开结散痞。主治胃气不和，寒热互结，心下痞硬，呕恶，呕恶上逆，肠呜下利，不思饮食，倦怠乏力。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "半豆饮子",
+   "shared": 6,
+   "lexeme_hits": 2,
+   "source": "《陈素庵妇科补解》卷五",
+   "function": "温中祛寒，健脾和胃。主治产后脏腑虚损，触冒风冷，阴阳不和，饮食失调，或冷或热，致成上吐下泻，肚腹疼痛者。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "厚朴泻心汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《伤寒微旨论》卷下",
+   "function": "伤寒2-3日，两脉沉数微涩，寸脉不甚浮大，胸腹满闷，按之不痛。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "参耆内托十宣散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《疮疡经验全书》卷二",
+   "function": "流注发背。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "反魂丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《宋·太平惠民和剂局方》",
+   "function": "治小儿诸风癫，潮发，口眼相引，项背强直，牙关紧急，目睛上视，及诸病久虚，变生虚风，多睡昏困，荏苒不解，速宜服之。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "君子汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《女科旨要》卷一",
+   "function": "妇人经后潮热，误食生冷，聚成痰饮，腹心胀满，气升上隔，饮食不思，腹结块成瘼。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "回春方",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《女科秘要》卷一",
+   "function": "恶阻。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "圣散子",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《宋·太平惠民和剂局方》",
+   "function": "治伤寒、时行疫疠、风温、湿温，一切不问阴阳两感，表里未辨，或外热内寒，或内热外寒，头项腰脊拘急疼痛，发热恶寒，肢节疼重，呕逆喘咳，鼻塞声重；及食饮生冷，伤在胃，胸膈满闷，腹胁胀痛，"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "大五饮丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《千金》卷十八",
+   "function": "由饮酒后及伤寒饮冷水过多所致5饮：留饮，停水在心下；澼饮，水澼在两胁下；淡饮，水在胃中；溢饮，水溢在膈上五脏间：流饮，水在肠间，动摇有声。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "大效紫菀丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《鸡峰》卷二十五",
+   "function": "积聚癖块，大如拳掌，亦如杯碗；及黄疸病，朝起呕吐，上攻心膈，两肋分痛胀，彻连甲脊，痛无休息，时常绕脐；九种心痛，五淋、五痔；胃口闭塞，吐逆，饮食积年不消；妇人断续多年；诸风，身体顽"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "大消痞丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医钞类编》卷九",
+   "function": "苦寒泄热。主热痞，烦渴溺赤。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "大草乌头丸",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《千金翼》卷十五",
+   "function": "破积聚。主寒冷虚损，50年心腹积聚，百病邪气往来，厥逆抢心，痹顽羸瘦骨立，不能食。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "大补内黄耆汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《千金翼》卷五",
+   "function": "妇人七伤，骨髓疼，小腹急满，面目黄黑，不能饮食；诸虚不足，少气，心悸不安。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "大补延龄膏",
+   "shared": 8,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "调和五脏，配合阴阳。主气血两衰证。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "大黄甘草丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《千金翼》卷十九",
+   "function": "久寒，胸胁支满，忧思伤损，奔气膈气，肠中虚冷，呼吸短气，不得饮食，淡气肿聚，辄转上下，眩冒厥绝，颜色恍惚，梦寐不定，羸瘦萎黄，经年不起。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "大黄耆酒",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《千金》卷七引胡洽方",
+   "function": "补虚祛风。主风虚脚疼，痿弱气闷，不自收摄。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "夺命还真丹",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《医方类聚》卷二十四引《施圆端效方》",
+   "function": "一切瘫痪，中风癞病，将死不救，洗头风，惊痫吐涎，暗风血风，妇人产前产后血气不调，及诸筋骨节疼痛。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "妇女救苦金丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《全国中药成药处方集》（沈阳方）",
+   "function": "调经养血，平肝理气。主妇女气虚血弱，经水不调，赤白带下，不思饮食，行经腹痛。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "安胎膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "保胎。主妇人胎前诸症。凡感受风寒暑湿，或妊娠之初，头目昏晕，肢体沉重，憎闻食气，好食酸咸，恶心呕吐，或心烦躁闷，或咳嗽，或痢，或泻，或寒热往来；或胎中有水，面目身体脚膝肿胀，足指出"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "家传和中丸",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《育婴秘诀》卷三",
+   "function": "休息痢，及疳痢。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "家传西圣膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《外科大成》卷一",
+   "function": "男妇小儿，远年近日，五劳七伤，左瘫右痪，手足麻木，遍身筋骨疼痛，咳嗽痰喘，疟疾痢疾，痞疾走气，遗精白浊，偏坠疝气，寒湿脚气；及妇人经脉不调，赤白带下，血崩经漏；并跌打损伤，一切肿毒"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "宽中愈胀汤",
+   "shared": 12,
+   "lexeme_hits": 0,
+   "source": "《女科指南》",
+   "function": "中满单胀。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "寒胀中满分消汤",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《金鉴》卷四十一",
+   "function": "气虚胀病，形气虚少寒者。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "导气清利汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《准绳·类方》卷三引《体仁汇编》",
+   "function": "关格吐逆，大小便不通。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "平肝舒络丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《中国药典》",
+   "function": "平肝疏络，活血祛风。用于肝气郁结，经络不疏引起的胸胁胀痛，肩背串痛，手足麻木，筋脉拘挛。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "当归治痛饮",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《女科万金方》",
+   "function": "产后足踏湿地，以成湿毒。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "扶脾消肿汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《鲁府禁方》卷二",
+   "function": "水肿。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "拈痛汤",
+   "shared": 7,
+   "lexeme_hits": 1,
+   "source": "《兰室秘藏》卷中",
+   "function": "治湿热为病，肩背沉重，肢节疼痛，胸膈不利。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "捣关救肾汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《辨证录》卷十",
+   "function": "补肾攻胃。主卒中肾气之水邪，眼目昏花，遂至心魂牵缠，谵语淫乱，低声自语，忽忽如失。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "救苦金丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《全国中药成药处方集》（北京方）",
+   "function": "益气调经。主经期不准，腹部胀痛，症瘕痞块，精神疲倦。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "无价金丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《寿世保元》卷五",
+   "function": "治诸积在胃，当心而痛，痞满嘈杂，恶心呕吐，嗳气吞酸。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "枇杷叶前胡散",
+   "shared": 7,
+   "lexeme_hits": 1,
+   "source": "《传家秘宝》",
+   "function": "益五脏，大补肺脏，去风疼，补肾虚，正元气。通心肺，健脾胃，止逆进食。主劳气及上逆痰涎。三焦风壅，五脏虚弱，遍身风气劳闷，手脚风毒气，寒热烦躁。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "枳实参朴汤",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "王校方",
+   "function": "补脾益气，理气消导。主脾虚气陷。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "枳术丸",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "健脾消食，行气化湿。用于脾胃虚弱，食少不化，脘腹痞满。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "柴苓平胃汤",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《医便》卷二",
+   "function": "疟初起，热多寒少。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "柴苓扶元汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《玉案》卷三",
+   "function": "疟疾。阴阳不和，元气虚弱，寒热渐盛。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "柴苓栀子汤",
+   "shared": 8,
+   "lexeme_hits": 0,
+   "source": "《医统》卷十八",
+   "function": "黄疸。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "橘半胃苓汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《痈疽神秘验方》",
+   "function": "痈疽呕吐，不下食，不知味。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "洁白丸",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "健脾和胃，止痛止吐，分清泌浊。用于胸腹胀满，胃脘疼痛，消化不良，呕逆泄泻，小便不利。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "淮安狗皮膏",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《疡科选粹》卷八",
+   "function": "诸般肿痛，跌打损伤，痈疽发背。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "温中补脾汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医宗金鉴》卷五十一",
+   "function": "治小儿慢脾风，闭目摇头，面唇青黯，额汗昏睡，四肢厥冷，舌短声哑，频呕清水者。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "滴虫汤",
+   "shared": 2,
+   "lexeme_hits": 3,
+   "source": "方出《中医临证撮要》，名见《古今名方》",
+   "function": "清化湿热。主滴虫性阴道炎。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "王道无忧散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《万病回春》卷三",
+   "function": "治噎膈反胃。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "理气膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "气郁，气逆，气胀，气痛。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "理血膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "衄、吐、溺、便血，一切气郁、血积诸症。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "白术猪肚粥",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《圣济总录》卷一九○",
+   "function": "补中益气，健脾和胃。主妇人腹胁血癖气痛，冲头面熻熻，呕吐酸水，四肢烦热腹胀;脾胃气弱，消化不良，不思饮食，倦怠少气，腹部虚胀，大便泄泻不爽。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "白术调中汤",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《良朋汇集》卷四",
+   "function": "妇人胎前血泻，妊娠期大便稀溏，腹痛肠鸣，或兼烦渴，少食，胸脘痞闷。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "百补增力丸",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《全国中药成药处方集》（北京方）",
+   "function": "健胃消导，益气养血。主身体虚弱，过劳咯血，精神疲倦，食欲不振。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "神奇散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷五",
+   "function": "治噎食翻胃，三阳枯竭，血虚有火者。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "离济膏",
+   "shared": 8,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "扶阳益火，温肾固真。主元阳衰耗，火不生土，胃冷成膈；或脾寒便溏，泄泻浮肿作胀；或肾气虚寒，腰脊重痛，腹脐腿足常冷；或肾气衰败，茎痿精寒；或精滑，随触随泄；或夜多漩溺，甚则脬冷，遗尿"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "红薯粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《药粥疗法》引《粥谱》",
+   "function": "健脾养胃，益气通乳。主维生素A缺乏症，夜盲症，大便带血，便秘，湿热黄疸。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "肝炎Ⅲ号冲剂",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "常玉英方",
+   "function": "健脾化湿，理气降浊。主脾虚湿阻。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "苏叶黄连汤",
+   "shared": 0,
+   "lexeme_hits": 3,
+   "source": "《湿热病篇》",
+   "function": "清热化湿，和胃止呕。治湿热症，呕恶不止；亦治妊娠恶阻。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "茴香粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《寿世青编》卷下",
+   "function": "和胃。行气止痛，健脾开胃。主小肠疝气，脘腹胀气，睾丸肿胀偏坠，胃寒呕吐，食欲减退以及鞘膜积液，阴囊象皮肿。乳汁缺乏。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "葛花解酲丸",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《北京市中药成方选集》",
+   "function": "宽膈解酒，和胃止呕。主饮酒过度，呕吐痰涎，胸膈痞闷，饮食减少。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "蒿芩清胆汤",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《重订通俗伤寒论》",
+   "function": "清胆利湿，和胃化痰。治少阳湿热痰浊证。症见寒热如疟，寒轻热重，口苦膈闷，吐酸苦水或呕黄涎而粘，胸胁胀痛，舌红苔白腻，脉濡数。现用于感受暑湿、疟疾、急性黄疸性肝炎等证属湿热偏重者。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "薷苓汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医统》卷三十五引《太平惠民和剂局方》",
+   "function": "治夏月暑泻，欲成痢疾。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "薷苓清暑汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《陈素庵妇科补解》卷三",
+   "function": "清暑益气，利湿安胎。主外感暑邪。（妊娠外感）"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "补中行湿汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《幼科证治大全》引《幼幼集》",
+   "function": "小儿诸般虚肿，小水不利者。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "补脾饮",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《万氏家抄方》卷五",
+   "function": "脾虚受湿，浮肿。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "解利汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《辨证录》卷六",
+   "function": "解暑利湿。主夏日伤暑而湿气不解，自汗，两足逆冷至膝下，腹胀满，不省人事。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "解毒薷苓汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《增补内经拾遗》卷三",
+   "function": "解暑热。主痎疟。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "解酲丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医林纂要》卷六",
+   "function": "酒积受伤，及因酒伤呕吐泄泻者。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "调元养荣丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《北京市中药成方选集》",
+   "function": "调元补气，和血养荣。主妇女气虚血亏，行经腹痛，经期不准，腰膝无力。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "进退黄连汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《法律》卷五",
+   "function": "握运中枢透达。主关格。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "金不换神仙膏",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷十六",
+   "function": "生肌定痛，调血祛风湿。主劳伤筋骨疼痛，痰喘咳嗽，左瘫右痪，手足麻木，赤白痢疾，疝气，疟疾，偏正头风，心气疼痛，寒湿脚气，男子遗精白浊，女子赤白带下，一切无名肿毒，跌打损伤。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "金不换神化膏",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《全国中药成药处方集》（青岛方）",
+   "function": "散风活血，止痛。主手足麻木，腰腿疼痛及跌打损伤。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "金仙膏",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "开胸膈，进饮食，化痰消痞；升降阴阳，流通气血。主风寒暑湿，气血痰食，六郁五积诸病，中州脾胃之病，四时外感内伤，表里不分，寒热相杂，非一偏所能治者；夏时暑湿、湿温之症偏于阴湿者；一切"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "金钱汤",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《银海精微》卷上",
+   "function": "眼弦赤烂。因脾土蕴积湿热，不能化湿，湿热之气相攻，传发于胞睑之间，致使羞明泪出，含在睑胞之内，致使眼弦赤烂。春夏烂者用本方。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "长春浸酒",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《证治汇补》卷一",
+   "function": "中风久而真气渐复，邪气未除者；或中之轻者，自醒能言能食，惟身体不遂，或手足挛蜷亸曳者。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "香砂六君丸",
+   "shared": 5,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "益气健脾，和胃。用于脾虚气滞，消化不良，嗳气食少，脘腹胀满，大便溏泄。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "麻黄桂枝升麻汤",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《兰室秘藏》卷中",
+   "function": "妇人先患浑身麻木，睡觉则少减，开目则已而全愈；证已痊，又因心中烦恼，遍身骨节痛，身体沉重，饮食减少，腹中气不运转。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "黄耆补中汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医学发明》卷一",
+   "function": "一切心下痞闷，及积年久不愈者。脾胃不能渗湿，内痞外浮。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "黄连消痞丸",
+   "shared": 8,
+   "lexeme_hits": 0,
+   "source": "《兰室秘藏》卷上",
+   "function": "治心下痞满，壅滞不散，烦热喘促不安。"
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "黑丑散",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《医略六书》卷二十八",
+   "function": "健脾和胃，行气化饮。主水饮停胃。（妊娠胃痛）"
+  },
+  {
+   "syndrome_id": "S-15",
+   "name": "健脾化痰汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《何氏济生论》卷三",
+   "function": "健脾化痰。主疟疾。"
+  },
+  {
+   "syndrome_id": "S-15",
+   "name": "加味逍遥丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《中国药典》",
+   "function": "舒肝清热，健脾养血。用于肝郁血虚，肝脾不和，两胁胀痛，头晕目眩，倦怠食少，月经不调，脐腹胀痛。"
+  },
+  {
+   "syndrome_id": "S-15",
+   "name": "发阳通阴汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《辨证录》卷三",
+   "function": "阳虚气闭耳鸣。耳痛虽愈，耳鸣如故，用祛风散火药，耳鸣更甚，以手按耳，则耳鸣稍息者。"
+  },
+  {
+   "syndrome_id": "S-15",
+   "name": "和气八物汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《女科旨要》卷一",
+   "function": "妇女十七八岁，脾胃虚弱，气血不行，经脉不通，或阻半月，或阻百日半年，颜色青黄，饮食不思，寒热头痛，目晕，肚中结块，烦闷，呕吐，膨胀。"
+  },
+  {
+   "syndrome_id": "S-15",
+   "name": "妇女养血丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《中药制剂手册》",
+   "function": "益气养血，调经止痛。主妇女血亏，月经愆期，时来时止，血枯色淡，腹痛腰酸，精神倦怠，日晡潮热，咳嗽自汗。"
+  },
+  {
+   "syndrome_id": "S-15",
+   "name": "救肝开郁汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《石室秘录》卷六",
+   "function": "气郁不能言。"
+  },
+  {
+   "syndrome_id": "S-15",
+   "name": "柴术参苓汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《校注妇人良方》卷二十四",
+   "function": "妇人肝火血热，遍身瘙痒，或起赤晕，或筋挛结核。"
+  },
+  {
+   "syndrome_id": "S-15",
+   "name": "柴芍参苓散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《明医杂着》卷八",
+   "function": "脾胃不和，饮食少进，或呕吐泄泻。小儿肝火血热，遍身搔痒，或起赤晕，或筋挛结核；肝胆经分患天泡等疮，或热毒瘰疬。"
+  },
+  {
+   "syndrome_id": "S-15",
+   "name": "清肝解郁汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《外科正宗》卷二",
+   "function": "治肝经郁火，发为鬓疽，头眩，痛彻两颞，胸膈痞闷，呕吐酸水。"
+  },
+  {
+   "syndrome_id": "S-15",
+   "name": "调元养荣丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《北京市中药成方选集》",
+   "function": "调元补气，和血养荣。主妇女气虚血亏，行经腹痛，经期不准，腰膝无力。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "丁沉透膈汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《卜世医得效方》卷五",
+   "function": "主胸膈痞闷，或时膨胀，腹中刺痛，饮食不入。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "丁香透膈汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医学入门》卷八",
+   "function": "脾胃不和，痰逆恶心呕吐，饮食不进，十膈五噎，痞塞不通。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "二十四味断疟饮",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医统》卷三十七引《辩疑》",
+   "function": "久疟、母疟，邪气散漫，表里俱乱。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "五饮汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医垒元戎》卷二十",
+   "function": "治饮停肺胃，喘咳胸闷，恶心呕吐。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "保胎资生丸",
+   "shared": 7,
+   "lexeme_hits": 1,
+   "source": "《先醒斋医学广笔记》卷二",
+   "function": "益气健脾固胎。主妊娠三月，阳明脉衰，胎无所养，而胎堕者。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "健脾化痰汤",
+   "shared": 6,
+   "lexeme_hits": 1,
+   "source": "《何氏济生论》卷三",
+   "function": "健脾化痰。主疟疾。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "分水止泻丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《北京市中药成方选集》",
+   "function": "分解利水，理脾止泻。主脾虚伤水，小便不利，腹痛泄泻。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "加减天麻汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《回春》卷四",
+   "function": "头目四肢麻木，饮食少用，不时眼黑。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "加味六君汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《辨证录》卷七",
+   "function": "小儿因风热湿三者合之成痉，头摇手劲，眼目上视，身体发颤，或吐而不泻，或泻而不吐。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "加味益气汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《辨证录》卷九",
+   "function": "贪眠乐卧，终日徜徉枕席之上，脾气内伤，遂至风邪袭之，身痛背疼，发热恶风。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "加味胃苓汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《外科正宗》卷四",
+   "function": "脾胃受伤，胸膈不宽，两胁膨胀，小水不利，面目四肢浮肿者。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "加味调中健脾汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《济阳纲目》卷十二",
+   "function": "调养脾胃。主"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "十二味正气散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "明·方贤着《奇效良方》",
+   "function": "治风中气中。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "参术半夏汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "方出《医学正传》卷八，名见《东医宝鉴·杂病篇》卷十一",
+   "function": "小儿慢惊风。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "参苏温肺饮",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医略六书》卷二十二",
+   "function": "补肺散寒。主肺虚寒滞喘促，脉紧细。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "参苓和脾散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《种痘新书》卷十二",
+   "function": "脾胃两虚，泄泻腹痛，痘不起发。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "参苓白术丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《片玉心书》卷五",
+   "function": "小儿疳症。因脾胃久虚，不能运转，以荣其气，或胎中受毒，脏腑血少，以致手足极细，项小骨高，尻削体瘦，若前丁奚、哺露之症者。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "参茸保胎丸",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《中国药典》",
+   "function": "滋养肝肾，补血安胎。用于肝肾不足，营血亏虚，身体虚弱，腰膝酸痛，少腹坠胀，妊娠下血，胎动不安。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "和阴益阳汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《会约》卷三",
+   "function": "伤寒吐下后，元气不足，以致饮食不思，腹满而呕，口吐冷涎，大便溏泄，小便不禁，六脉虚弱，四肢无力。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "四兽饮",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《三因极一病证方论》卷六",
+   "function": "和胃化痰，治疟。治五脏气虚，喜怒不节，劳逸兼并，致阴阳相胜，结聚涎饮，与卫气相得，发为疟疾。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "回正散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《石室秘录》卷三",
+   "function": "中邪，尸厥，卒倒，中毒，中恶。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "回阳救急汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《伤寒六书》卷三",
+   "function": "寒邪直中阴经真寒证。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "回阳返本汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷七",
+   "function": "治急阴证，手足冷，指甲青，小腹疼痛，外肾挛缩。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "夺命还真丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医方类聚》卷二十四引《施圆端效方》",
+   "function": "一切瘫痪，中风癞病，将死不救，洗头风，惊痫吐涎，暗风血风，妇人产前产后血气不调，及诸筋骨节疼痛。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "宽中愈胀汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《女科指南》",
+   "function": "中满单胀。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "敛汗益脾汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《简明医彀》卷四",
+   "function": "气虚脾弱，盗汗。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "枳术丸",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "健脾消食，行气化湿。用于脾胃虚弱，食少不化，脘腹痞满。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "柴术六君汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《叶氏女科》卷一",
+   "function": "肥人气虚生痰，多下白带。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "柴胡六君子汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《扶寿精方》",
+   "function": "伤寒热解，平复后，或劳碌过食，复作大热。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "沉香金粟散",
+   "shared": 7,
+   "lexeme_hits": 0,
+   "source": "《魏氏家藏方》卷五",
+   "function": "温中和气，调养心脾，进食止痢。主"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "清心温胆汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷七",
+   "function": "治痫病，突然晕倒，身软咬牙，吐涎沫，不省人事，醒后外观如常人。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "清肝解郁汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《外科正宗》卷二",
+   "function": "治肝经郁火，发为鬓疽，头眩，痛彻两颞，胸膈痞闷，呕吐酸水。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "温中补脾汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《医宗金鉴》卷五十一",
+   "function": "治小儿慢脾风，闭目摇头，面唇青黯，额汗昏睡，四肢厥冷，舌短声哑，频呕清水者。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "肝炎Ⅲ号冲剂",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "常玉英方",
+   "function": "健脾化湿，理气降浊。主脾虚湿阻。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "苍附六君汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《竹林女科》卷一",
+   "function": "形盛多痰，气虚，至数月而经始行。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "补脾益真汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《小儿病源》卷三",
+   "function": "小儿胎禀怯弱，外实里虚，因呕吐乳奶，粪便青色而成慢惊风。"
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "金玉散",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《墨宝斋集验方》卷上",
+   "function": "诸般咳嗽喘急。"
+  },
+  {
+   "syndrome_id": "S-17",
+   "name": "灵脾肉桂酒",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《普济方》",
+   "function": "温补肾阳，健脾利湿。主治脾肾两虚，脘腹冷痛，食欲不佳，腰酸体弱。"
+  },
+  {
+   "syndrome_id": "S-17",
+   "name": "狗肉粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "方出《证类本草》卷十七引《食医心镜》，名见《长寿药粥谱》",
+   "function": "温补脾肾，去寒助阳，轻身益气。主脾胃冷弱，肠中积冷，胀满刺痛。年老体衰，阳气不足，营养不良，畏寒肢冷，腰膝软弱。"
+  },
+  {
+   "syndrome_id": "S-17",
+   "name": "离济膏",
+   "shared": 8,
+   "lexeme_hits": 0,
+   "source": "《理瀹》",
+   "function": "扶阳益火，温肾固真。主元阳衰耗，火不生土，胃冷成膈；或脾寒便溏，泄泻浮肿作胀；或肾气虚寒，腰脊重痛，腹脐腿足常冷；或肾气衰败，茎痿精寒；或精滑，随触随泄；或夜多漩溺，甚则脬冷，遗尿"
+  },
+  {
+   "syndrome_id": "S-18",
+   "name": "三金片",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "清热解毒，利湿通淋，益肾。用于下焦湿热，热淋，小便短赤，淋沥涩痛；急、慢性肾盂肾炎，膀肮炎，尿路感染属肾虚湿热下注证者。"
+  },
+  {
+   "syndrome_id": "S-18",
+   "name": "分清饮",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中医妇科治疗学》",
+   "function": "清热利湿。主转服热盛。妊娠数月，小便短黄，继则不通，小腹胀痛，面色微黄，心烦不安，舌质微红，苔腻而黄，脉滑数。"
+  },
+  {
+   "syndrome_id": "S-18",
+   "name": "利湿清热方",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《朱仁康临床经验集》",
+   "function": "利湿清热。主急性湿疹、下肢丹毒，带状疱疹，舌红、苔黄腻、脉滑者。\n各家论述\n方中生地凉血清热；黄芩燥湿清热；赤苓、泽泻、六一散淡惨利湿，车前子、木通导湿从小便而泄。"
+  },
+  {
+   "syndrome_id": "S-18",
+   "name": "利胆排石片",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "清热利湿，利胆排石。用于胆道结石，胆道感染，胆囊炎。"
+  },
+  {
+   "syndrome_id": "S-18",
+   "name": "四味胶囊",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "许耀芳方",
+   "function": "清热利湿，活血解毒止痛。主肝气郁结，郁久化火，兼挟湿热。"
+  },
+  {
+   "syndrome_id": "S-18",
+   "name": "妇科分清丸",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "清热利湿，活血止痛。用于湿热下注膀胱，尿频涩痛，短赤浑浊。"
+  },
+  {
+   "syndrome_id": "S-18",
+   "name": "犀角地黄汤合白虎汤加减",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "朱宗元方",
+   "function": "凉血，清热，解毒，利湿。主热入血分，外发斑疹。"
+  },
+  {
+   "syndrome_id": "S-18",
+   "name": "甘露消毒丹",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《医效秘传》卷一",
+   "function": "清热利湿，化浊解毒。治瘟疫、暑温、湿温，邪在气分。发热目黄，胸闷腹胀，肢酸咽肿，丹疹，颐肿口渴，泄泻，舌苔薄白或厚腻，或舌心干焦。亦治疟痢、淋浊、疮疡，现用于急性胃肠炎、肠伤寒、传"
+  },
+  {
+   "syndrome_id": "S-18",
+   "name": "甘露饮子",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《阎氏小儿方论》",
+   "function": "清热利湿，润肺利咽；滋阴清热，行气利湿。主心胃之热上冲，牙龈、咽喉肿痛，口舌生疮，目赤肿痛；湿热黄疸，阴虚盗汗，胃脘疼痛；又疗脾胃受湿，瘀热在里；或醉饱房劳，湿热相搏，致生疸病，肢"
+  },
+  {
+   "syndrome_id": "S-18",
+   "name": "茅根菠萝速溶饮",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《民间方》",
+   "function": "清热利湿。适用于肾炎。"
+  },
+  {
+   "syndrome_id": "S-18",
+   "name": "逐石汤",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "邓铁涛方",
+   "function": "清热利湿，通淋逐石。主湿热蕴结。"
+  },
+  {
+   "syndrome_id": "S-18",
+   "name": "青麟丸",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《中药成方配本》",
+   "function": "清热利湿。治湿毒疮疡，目赤口碎，头痛齿痛，二便不利。"
+  },
+  {
+   "syndrome_id": "S-19",
+   "name": "乳块消片",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "疏肝理气，活血化瘀，消散乳块。用于肝气郁结，气滞血瘀，乳腺增生，乳房胀痛。"
+  },
+  {
+   "syndrome_id": "S-19",
+   "name": "化铁金丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《回春》卷三",
+   "function": "积块。"
+  },
+  {
+   "syndrome_id": "S-19",
+   "name": "复方大柴胡汤",
+   "shared": 3,
+   "lexeme_hits": 2,
+   "source": "《中西医结合治疗急腹症》",
+   "function": "疏肝理气，清热解毒，通里攻下。治溃疡病急性穿孔第二期，从气血郁闭证转化为里实热证者。"
+  },
+  {
+   "syndrome_id": "S-19",
+   "name": "复方红藤煎",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "李树人方",
+   "function": "清热解毒，通里攻下，疏肝理气，活血化瘀。主热毒炽盛，蕴结肠腑，气滞血瘀。"
+  },
+  {
+   "syndrome_id": "S-19",
+   "name": "完带汤",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《傅青主女科》卷上",
+   "function": "健脾燥湿，疏肝理气。治脾虚肝郁，湿浊下注，带下色白或淡黄，清稀无臭，倦怠便溏，面色咣白，舌淡苔白，脉缓或濡弱者。"
+  },
+  {
+   "syndrome_id": "S-19",
+   "name": "护肝片",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "疏肝理气，健脾消食。具有降低转氨酶作用。用于慢性肝炎及早期肝硬化等。"
+  },
+  {
+   "syndrome_id": "S-19",
+   "name": "柴胡疏肝糖浆",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《传统方》",
+   "function": "疏肝解郁，理气宽中，健胃消食。用于慢性肝炎、肝郁气滞之胁痛低热者有效。"
+  },
+  {
+   "syndrome_id": "S-19",
+   "name": "栝楼牛蒡汤",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《医宗金鉴》卷六十六",
+   "function": "理气疏肝，清热解毒，消肿排脓。治肝气郁结，热毒壅滞，致成乳疽、乳痈，初起憎寒壮热者。"
+  },
+  {
+   "syndrome_id": "S-19",
+   "name": "槟榔四消丸（水丸）",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "消食导滞，行气泻水。用于食积痰饮，消化不良，脘腹胀满，嗳气吞酸，大便秘结。"
+  },
+  {
+   "syndrome_id": "S-19",
+   "name": "沉香降气丹",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《古今医鉴》卷五引李大尹方",
+   "function": "翻胃，腹中有积块。"
+  },
+  {
+   "syndrome_id": "S-19",
+   "name": "疏肝解郁汤",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《中医妇科治疗学》",
+   "function": "疏肝理气，活血调经。治肝郁气滞，经行不畅，色淡红，量少，间有血块，胸胁胀满，有时嗳气，舌苔黄，脉弦者。"
+  },
+  {
+   "syndrome_id": "S-19",
+   "name": "胃肠安丸",
+   "shared": 4,
+   "lexeme_hits": 2,
+   "source": "《中国药典》",
+   "function": "芳香化浊，理气止痛，健胃导滞。用于消化不良引起的腹泻，肠炎，菌痢，脘腹胀满，腹痛，食积乳积。"
+  },
+  {
+   "syndrome_id": "S-19",
+   "name": "调气四物汤",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《张皆春眼科证治》",
+   "function": "行气活血，收敛瞳神。主瞳神受损而散大者。\n各家论述\n方中四物汤活血养血；陈皮、香附理气以助血行；五味子收敛瞳神。诸药合用，共起养血活血，行气缩瞳之功。"
+  },
+  {
+   "syndrome_id": "S-19",
+   "name": "通闭方",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《医略六书》卷二十八",
+   "function": "导滞通幽，清热行气。主大肠实热。（妊娠便秘）"
+  },
+  {
+   "syndrome_id": "S-20",
+   "name": "松仁粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《本草纲目》",
+   "function": "润肠通便。适用于老年气血不足或热病伤津引起的大便秘结者。"
+  },
+  {
+   "syndrome_id": "S-20",
+   "name": "柏子仁粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《粥谱》",
+   "function": "润肠通便，养心安神。适用于心悸、失眠健忘、长期便秘或老年性便秘。"
+  },
+  {
+   "syndrome_id": "S-20",
+   "name": "桑椹密膏",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《民间方》",
+   "function": "滋阴养血，润肠通便。适用于血虚津枯的便秘，特别对老年体虚、气血虚亏者久服有良效。"
+  },
+  {
+   "syndrome_id": "S-20",
+   "name": "火麻仁酒",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《太平圣惠方》",
+   "function": "润肠通便，兼补中虚。主治肠燥便秘、小腹胀满疼痛、消渴、热淋、风痹、痢疾、月经不调、疥疮、癣癞等症。"
+  },
+  {
+   "syndrome_id": "S-20",
+   "name": "紫苏麻仁粥",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《普济本事方》",
+   "function": "润肠通便。适用于老人、产妇体虚肠燥、大便干结难解者。"
+  },
+  {
+   "syndrome_id": "S-20",
+   "name": "苁蓉羊肉粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "方出《证类本草》卷七引《药性论》，名见《药粥疗法》",
+   "function": "补肾助阳，健脾养胃，润肠通便。主精败面黑，劳伤。肾阳虚衰所致的阳萎、遗精、早泄，女子不孕，腰膝冷痛，小便频数，夜间多尿、遗尿，以及平素体质羸弱，劳倦内伤，恶寒怕冷，四肢欠温，脾胃虚"
+  },
+  {
+   "syndrome_id": "S-21",
+   "name": "双解散",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《宜明论方》卷六",
+   "function": "疏风解表，通便泻热。治风寒暑湿、饥饱劳疫、内外诸邪所致恶寒发热。或小儿生疮疹，透发不快，有汗或无汗，大便干结，小便短赤者。"
+  },
+  {
+   "syndrome_id": "S-21",
+   "name": "松仁粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《本草纲目》",
+   "function": "润肠通便。适用于老年气血不足或热病伤津引起的大便秘结者。"
+  },
+  {
+   "syndrome_id": "S-21",
+   "name": "柏子仁粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《粥谱》",
+   "function": "润肠通便，养心安神。适用于心悸、失眠健忘、长期便秘或老年性便秘。"
+  },
+  {
+   "syndrome_id": "S-21",
+   "name": "桑椹密膏",
+   "shared": 0,
+   "lexeme_hits": 3,
+   "source": "《民间方》",
+   "function": "滋阴养血，润肠通便。适用于血虚津枯的便秘，特别对老年体虚、气血虚亏者久服有良效。"
+  },
+  {
+   "syndrome_id": "S-21",
+   "name": "火麻仁酒",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《太平圣惠方》",
+   "function": "润肠通便，兼补中虚。主治肠燥便秘、小腹胀满疼痛、消渴、热淋、风痹、痢疾、月经不调、疥疮、癣癞等症。"
+  },
+  {
+   "syndrome_id": "S-21",
+   "name": "紫苏麻仁粥",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《普济本事方》",
+   "function": "润肠通便。适用于老人、产妇体虚肠燥、大便干结难解者。"
+  },
+  {
+   "syndrome_id": "S-21",
+   "name": "苁蓉羊肉粥",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "方出《证类本草》卷七引《药性论》，名见《药粥疗法》",
+   "function": "补肾助阳，健脾养胃，润肠通便。主精败面黑，劳伤。肾阳虚衰所致的阳萎、遗精、早泄，女子不孕，腰膝冷痛，小便频数，夜间多尿、遗尿，以及平素体质羸弱，劳倦内伤，恶寒怕冷，四肢欠温，脾胃虚"
+  },
+  {
+   "syndrome_id": "S-21",
+   "name": "防风通圣散",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《宜明论方》卷三",
+   "function": "疏风解表，泻热通便。主风热壅盛，表里俱实，憎寒壮热，头目昏眩，偏正头痛，目赤睛痛，口苦口干，咽喉不利，胸膈痞闷，咳呕喘满，涕唾稠粘，大便秘结，小便赤涩；疮疡肿毒，肠风痔漏，风瘙瘾疹"
+  },
+  {
+   "syndrome_id": "S-21",
+   "name": "黄连清胃丸",
+   "shared": 2,
+   "lexeme_hits": 2,
+   "source": "《全国中药成药处方集》（沈阳方）",
+   "function": "泻热解毒，清胃通便。主口燥舌干，两腮焮肿，牙齿疼痛，齿根溃烂，口流热涎，烦渴饮冷，气息臭秽，头痛目赤，尿涩便结。"
+  },
+  {
+   "syndrome_id": "S-22",
+   "name": "松仁粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《本草纲目》",
+   "function": "润肠通便。适用于老年气血不足或热病伤津引起的大便秘结者。"
+  },
+  {
+   "syndrome_id": "S-22",
+   "name": "柏子仁粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《粥谱》",
+   "function": "润肠通便，养心安神。适用于心悸、失眠健忘、长期便秘或老年性便秘。"
+  },
+  {
+   "syndrome_id": "S-22",
+   "name": "桑椹密膏",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《民间方》",
+   "function": "滋阴养血，润肠通便。适用于血虚津枯的便秘，特别对老年体虚、气血虚亏者久服有良效。"
+  },
+  {
+   "syndrome_id": "S-22",
+   "name": "火麻仁酒",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《太平圣惠方》",
+   "function": "润肠通便，兼补中虚。主治肠燥便秘、小腹胀满疼痛、消渴、热淋、风痹、痢疾、月经不调、疥疮、癣癞等症。"
+  },
+  {
+   "syndrome_id": "S-22",
+   "name": "紫苏麻仁粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《普济本事方》",
+   "function": "润肠通便。适用于老人、产妇体虚肠燥、大便干结难解者。"
+  },
+  {
+   "syndrome_id": "S-22",
+   "name": "苁蓉羊肉粥",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "方出《证类本草》卷七引《药性论》，名见《药粥疗法》",
+   "function": "补肾助阳，健脾养胃，润肠通便。主精败面黑，劳伤。肾阳虚衰所致的阳萎、遗精、早泄，女子不孕，腰膝冷痛，小便频数，夜间多尿、遗尿，以及平素体质羸弱，劳倦内伤，恶寒怕冷，四肢欠温，脾胃虚"
+  },
+  {
+   "syndrome_id": "S-23",
+   "name": "参术调中汤",
+   "shared": 6,
+   "lexeme_hits": 0,
+   "source": "《卫生宝鉴》卷五",
+   "function": "内伤自利，脐腹痛，肢体倦，不喜食，食即呕，嗜卧懒言，足胻冷，头目昏。"
+  },
+  {
+   "syndrome_id": "S-23",
+   "name": "松仁粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《本草纲目》",
+   "function": "润肠通便。适用于老年气血不足或热病伤津引起的大便秘结者。"
+  },
+  {
+   "syndrome_id": "S-23",
+   "name": "柏子仁粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "《粥谱》",
+   "function": "润肠通便，养心安神。适用于心悸、失眠健忘、长期便秘或老年性便秘。"
+  },
+  {
+   "syndrome_id": "S-23",
+   "name": "桑椹密膏",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《民间方》",
+   "function": "滋阴养血，润肠通便。适用于血虚津枯的便秘，特别对老年体虚、气血虚亏者久服有良效。"
+  },
+  {
+   "syndrome_id": "S-23",
+   "name": "火麻仁酒",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《太平圣惠方》",
+   "function": "润肠通便，兼补中虚。主治肠燥便秘、小腹胀满疼痛、消渴、热淋、风痹、痢疾、月经不调、疥疮、癣癞等症。"
+  },
+  {
+   "syndrome_id": "S-23",
+   "name": "紫苏麻仁粥",
+   "shared": 1,
+   "lexeme_hits": 2,
+   "source": "《普济本事方》",
+   "function": "润肠通便。适用于老人、产妇体虚肠燥、大便干结难解者。"
+  },
+  {
+   "syndrome_id": "S-23",
+   "name": "苁蓉羊肉粥",
+   "shared": 0,
+   "lexeme_hits": 2,
+   "source": "方出《证类本草》卷七引《药性论》，名见《药粥疗法》",
+   "function": "补肾助阳，健脾养胃，润肠通便。主精败面黑，劳伤。肾阳虚衰所致的阳萎、遗精、早泄，女子不孕，腰膝冷痛，小便频数，夜间多尿、遗尿，以及平素体质羸弱，劳倦内伤，恶寒怕冷，四肢欠温，脾胃虚"
+  }
+ ],
+ "C_missed_count": 694,
+ "D_shared_in_top20": [
+  {
+   "syndrome_id": "S-02",
+   "name": "六君子汤",
+   "shared_by": 13,
+   "total": 0.4716,
+   "rank": 6
+  },
+  {
+   "syndrome_id": "S-03",
+   "name": "六君子汤",
+   "shared_by": 13,
+   "total": 0.3975,
+   "rank": 11
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "六君子汤",
+   "shared_by": 13,
+   "total": 0.4854,
+   "rank": 6
+  },
+  {
+   "syndrome_id": "S-11",
+   "name": "六君子汤",
+   "shared_by": 13,
+   "total": 0.4055,
+   "rank": 17
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "六君子汤",
+   "shared_by": 13,
+   "total": 0.541,
+   "rank": 1
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "六君子汤",
+   "shared_by": 13,
+   "total": 0.3743,
+   "rank": 9
+  },
+  {
+   "syndrome_id": "S-19",
+   "name": "六君子汤",
+   "shared_by": 13,
+   "total": 0.4156,
+   "rank": 2
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "参苓白术散",
+   "shared_by": 11,
+   "total": 0.4577,
+   "rank": 8
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "理中化痰丸",
+   "shared_by": 11,
+   "total": 0.514,
+   "rank": 1
+  },
+  {
+   "syndrome_id": "S-05",
+   "name": "参苓白术散",
+   "shared_by": 11,
+   "total": 0.4577,
+   "rank": 9
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "参苓白术散",
+   "shared_by": 11,
+   "total": 0.541,
+   "rank": 1
+  },
+  {
+   "syndrome_id": "S-07",
+   "name": "理中化痰丸",
+   "shared_by": 11,
+   "total": 0.4307,
+   "rank": 14
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "参苓白术散",
+   "shared_by": 11,
+   "total": 0.5377,
+   "rank": 2
+  },
+  {
+   "syndrome_id": "S-13",
+   "name": "理中化痰丸",
+   "shared_by": 11,
+   "total": 0.4183,
+   "rank": 17
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "参苓白术散",
+   "shared_by": 11,
+   "total": 0.4577,
+   "rank": 3
+  },
+  {
+   "syndrome_id": "S-14",
+   "name": "理中化痰丸",
+   "shared_by": 11,
+   "total": 0.4216,
+   "rank": 9
+  },
+  {
+   "syndrome_id": "S-16",
+   "name": "参苓白术散",
+   "shared_by": 11,
+   "total": 0.3882,
+   "rank": 5
+  },
+  {
+   "syndrome_id": "S-01",
+   "name": "和胃圆",
+   "shared_by": 10,
+   "total": 0.3519,
+   "rank": 20
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "香砂六君子丸",
+   "shared_by": 10,
+   "total": 0.4723,
+   "rank": 5
+  },
+  {
+   "syndrome_id": "S-02",
+   "name": "和中丸",
+   "shared_by": 10,
+   "total": 0.4505,
+   "rank": 13
+  }
+ ],
+ "D_shared_in_top20_count": 243
+}
