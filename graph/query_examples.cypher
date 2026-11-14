@@ -35,3 +35,38 @@ RETURN m.rank AS 排名, f.name AS 方名, round(m.sem, 2) AS 语义,
        round(m.total, 3) AS 总分, m.reasons AS 命中理由
 ORDER BY m.rank ASC
 LIMIT 5;
+
+// ===== 分级查询（2026-11-14 新增）=====
+// 证型→方剂的边分两类：TCM_MATCHES（evidence≥0.10 的强映射）、
+// TCM_CANDIDATE_FOR（候选池成员）。边上带 evidence 数值，可按阈值动态筛。
+
+// 6. 跨证型共推方（只走强映射）——泛方被过滤，共用度显著下降
+MATCH (s:TCM_Syndrome)-[m:TCM_MATCHES]->(f:TCM_Formula)
+WITH f, count(s) AS n, collect(s.name) AS sids
+WHERE n >= 3
+RETURN f.name AS 方, n AS 证型数, sids
+ORDER BY n DESC, f.name LIMIT 10;
+
+// 7. 同上但走全集（含候选关系）——对照用，可见泛方污染程度
+MATCH (s:TCM_Syndrome)-[m]->(f:TCM_Formula)
+WITH f, count(s) AS n
+WHERE n >= 3
+RETURN f.name AS 方, n AS 证型数
+ORDER BY n DESC, f.name LIMIT 10;
+
+// 8. 按证据强度分档取某证型的强映射
+MATCH (s:TCM_Syndrome {syndrome_id:'S-01'})-[m]->(f:TCM_Formula)
+WHERE m.evidence >= 0.15
+RETURN f.name AS 方, m.rank AS 排名, m.evidence AS 证据分,
+       m.sem AS 语义, m.lex AS 词面, m.comp AS 组成
+ORDER BY m.rank LIMIT 10;
+
+// 9. 证据分量的分布（诊断某证型候选质量）
+MATCH (s:TCM_Syndrome {syndrome_id:'S-01'})-[m]->(f:TCM_Formula)
+RETURN type(m) AS 关系, count(m) AS 边数,
+       round(avg(m.evidence),3) AS 平均证据分, round(max(m.evidence),3) AS 最高证据分;
+
+// 10. 某方被哪些证型映射（用于查泛方与真共性）
+MATCH (s:TCM_Syndrome)-[m]->(f:TCM_Formula {name:'六君子汤'})
+RETURN s.name AS 证型, type(m) AS 关系, m.evidence AS 证据分, m.rank AS 排名
+ORDER BY 关系, 排名;

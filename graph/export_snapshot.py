@@ -242,6 +242,9 @@ def export(out_dir) -> dict:
                 "source": c.get("source", ""), "usage": c.get("usage", ""),
                 "authority": c.get("authority"),
                 "strong": bool(c.get("strong")),
+                # evidence = 词面 + 组成的证据分，落到边上后查询侧可按阈值动态分级，
+                # 不必只靠 strong 布尔这一刀。
+                "evidence": (c.get("scores") or {}).get("evidence"),
             }
             (matches_rows if row["strong"] else cand_rows).append(row)
 

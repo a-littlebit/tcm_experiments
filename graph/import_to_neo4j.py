@@ -51,7 +51,8 @@ EDGE_QUERIES = {
             m.auth=row.auth, m.total=row.total, m.reasons=row.reasons,
             m.name=row.name, m.function=row.function,
             m.composition=row.composition, m.source=row.source,
-            m.usage=row.usage, m.authority=row.authority
+            m.usage=row.usage, m.authority=row.authority,
+            m.evidence=row.evidence
     """,
     "candidates": """
         UNWIND $rows AS row
@@ -61,7 +62,9 @@ EDGE_QUERIES = {
         SET c.rank=row.rank, c.total=row.total, c.name=row.name,
             c.function=row.function, c.composition=row.composition,
             c.source=row.source, c.usage=row.usage,
-            c.authority=row.authority, c.reasons=row.reasons
+            c.authority=row.authority, c.reasons=row.reasons,
+            c.sem=row.sem, c.lex=row.lex, c.comp=row.comp,
+            c.auth=row.auth, c.evidence=row.evidence
     """,
     "criterion": """
         UNWIND $rows AS row
