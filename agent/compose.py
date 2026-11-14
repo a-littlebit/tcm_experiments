@@ -107,6 +107,20 @@ def patient_intro(result: DiagnosisResult) -> str:
         lines.append("建议补充：胃脘部是否胀闷或疼痛、食欲与大便情况、是否怕凉或口干口苦。")
         return "\n".join(lines)
 
+    if result.insufficient:
+        lines.append("【初步判断】")
+        lines.append(
+            "你描述的情况里，能明确认定的症状还比较少，暂时不足以下结论。"
+            "（信息不够时硬给一个判断，反而容易指错方向。）"
+        )
+        if result.followup:
+            lines.append("")
+            lines.append("【还需要了解】")
+            for q in result.followup:
+                lines.append(f"· {q}")
+            lines.append("补充这几点之后，判断会清楚很多。")
+        return "\n".join(lines)
+
     tier_word = "较符合" if top.tier == "confirmed" else "可能偏向"
     lines.append("【初步判断】")
     lines.append(f"根据你描述的情况，{tier_word}中医的「{top.name.replace('（弱）', '')}」。")

@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
-from functools import cached_property
+from functools import cached_property, lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -17,6 +17,24 @@ KNOWLEDGE = ROOT / "knowledge"
 
 def _load(name: str) -> dict:
     return json.loads((KNOWLEDGE / name).read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def expansions() -> dict[str, list[str]]:
+    """口语扩词表。缺失时退化为空表（老快照 / 精简部署仍可跑）。"""
+    path = KNOWLEDGE / "colloquial_expansions.json"
+    if not path.exists():
+        return {}
+    return dict(_load("colloquial_expansions.json").get("atoms") or {})
+
+
+@lru_cache(maxsize=1)
+def extra_patterns() -> tuple[dict, ...]:
+    """补充正则模式。缺失时退化为空表。"""
+    path = KNOWLEDGE / "symptom_patterns.json"
+    if not path.exists():
+        return ()
+    return tuple(_load("symptom_patterns.json").get("patterns") or [])
 
 
 @dataclass
@@ -28,6 +46,11 @@ class Knowledge:
     _l1_index: dict = field(default_factory=dict, repr=False)
     _herb_index: dict = field(default_factory=dict, repr=False)
     _resolution: dict = field(default_factory=dict, repr=False)
+    # 消融开关：只供 eval 做机制拆解，生产路径保持默认 True。
+    # 三者都只影响文本归一（term_index / pattern_index / from_text），不影响判据与选方。
+    use_expansions: bool = True
+    use_fuzzy: bool = True
+    use_extra_patterns: bool = True
 
     # ---- L1 ----
     @cached_property
@@ -83,7 +106,7 @@ class Knowledge:
     def term_index(self) -> dict[str, list[tuple[str, float]]]:
         """term -> [(atom_id, confidence)]，同名词按置信度降序。
 
-        收录三类词：L1 正名、患者口语说法、L2 古籍术语。
+        收录四类词：L1 正名、患者口语说法、L2 古籍术语、扩词表（colloquial_expansions）。
         """
         idx: dict[str, list[tuple[str, float]]] = {}
 
@@ -102,6 +125,13 @@ class Knowledge:
                 add(m["term"], s["id"], 0.8)
                 add(m["name"], s["id"], 0.8)
 
+        if self.use_expansions:
+            for atom_id, extra in expansions().items():
+                if atom_id not in self.symptoms:
+                    raise KeyError(f"colloquial_expansions 里的 {atom_id} 不在 L1 原子表中")
+                for term in extra:
+                    add(term, atom_id, 0.95)
+
         for bucket in idx.values():
             bucket.sort(key=lambda x: -x[1])
         return idx
@@ -111,19 +141,32 @@ class Knowledge:
         """修饰类症状的正则模式。
 
         「生气后加重」与「生气后更明显」是同一件事，逐条枚举变体必然漏，
-        这类症状用模式匹配（见 L1 的 patterns 字段）。
+        这类症状用模式匹配（见 L1 的 patterns 字段 + symptom_patterns.json）。
         """
         out: list[tuple[re.Pattern[str], str]] = []
         for s in self.l1["symptoms"]:
             for p in s.get("patterns") or []:
                 out.append((re.compile(p), s["id"]))
+        if self.use_extra_patterns:
+            for item in extra_patterns():
+                if item["atom"] not in self.symptoms:
+                    raise KeyError(f"symptom_patterns 里的 {item['atom']} 不在 L1 原子表中")
+                out.append((re.compile(item["regex"]), item["atom"]))
         return out
 
 
-def load_knowledge() -> Knowledge:
+def load_knowledge(
+    *,
+    use_expansions: bool = True,
+    use_fuzzy: bool = True,
+    use_extra_patterns: bool = True,
+) -> Knowledge:
     return Knowledge(
         l1=_load("l1_symptoms.json"),
         syndromes=_load("syndromes.json"),
         herbs=_load("herb_properties.json"),
         safety=_load("safety_rules.json"),
+        use_expansions=use_expansions,
+        use_fuzzy=use_fuzzy,
+        use_extra_patterns=use_extra_patterns,
     )

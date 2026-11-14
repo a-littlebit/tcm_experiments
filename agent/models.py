@@ -20,7 +20,13 @@ SafetyAction = Literal["ok", "downgrade", "block"]
 
 @dataclass(frozen=True)
 class SymptomHit:
-    """归一后的单个症状命中。"""
+    """归一后的单个症状命中。
+
+    `match` 记录证据来源方式，用于证据分级（见 docs/superpowers/specs/
+    2026-11-14-symptom-atom-matching-design.md §6）：
+    exact 1.00 / click 1.00 / modality 1.00 / defiller 0.90 / pattern 0.90 /
+    llm 0.85 / fuzzy 0.75。低于 0.85 的不计入「确证原子」。
+    """
 
     atom_id: str
     name: str
@@ -28,11 +34,17 @@ class SymptomHit:
     confidence: float = 1.0
     raw: str = ""
     span: tuple[int, int] | None = None
+    match: str = ""
 
     @property
     def is_objective(self) -> bool:
         """舌象/脉象属客观证据，可信度高于自述。"""
         return self.source in ("tongue", "pulse")
+
+    @property
+    def is_confirmed(self) -> bool:
+        """是否计入「确证原子」。模糊命中只是线索，不足以支撑出方。"""
+        return self.confidence >= 0.85
 
 
 @dataclass
@@ -153,6 +165,7 @@ class AblationConfig:
     no_gating: bool = False       # 排序不看档位，纯得分排序
     no_ancient: bool = False      # 不做古籍同类方检索
     strict_groups: bool = False   # 合并组只认第一个原子，模拟"不做痞满/胀满合并"
+    no_insufficient_gate: bool = False  # 关掉"证据不足不出方"闸门，用于对照方向错误率
 
 
 @dataclass
@@ -166,6 +179,9 @@ class DiagnosisResult:
     red_flags: list[str] = field(default_factory=list)
     halted: bool = False
     trace: list[str] = field(default_factory=list)
+    # 证据不足：识别到了倾向，但证据不足以支撑出方。此时不出方，只给追问清单。
+    insufficient: bool = False
+    followup: list[str] = field(default_factory=list)
 
     @property
     def confirmed(self) -> list[SyndromeCandidate]:

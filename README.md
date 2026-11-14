@@ -45,6 +45,29 @@ uv run python main.py "最近吃不下饭，肚子胀" --llm-all    # 两端都�
 # 5. 评测与消融
 uv run python eval/run_eval.py --verbose    # 55 例 gold set × 5 组配置
 uv run python eval/run_eval.py --llm        # 额外测 LLM 改写采用率（消耗 token，有缓存）
+uv run python eval/colloquial_eval.py       # 口语输入评测（96 条冻结集，dev + holdout）
+uv run python eval/colloquial_eval.py --split dev --ablate fuzzy   # 机制消融
+uv run python eval/eval_all.py              # 全部指标 + 阶段验收（退出码 0 = 全过）
+```
+
+## 口语输入（症状原子匹配）
+
+患者用大白话描述时，`agent/normalize.py` 走**分层匹配**而不是固定短语子串：
+
+| 层 | 机制 | 置信度 |
+|---|---|---|
+| L1 | 精确匹配（正名 / 口语说法 / 古籍术语 / 扩词表） | 1.00 |
+| L2 | 虚词剥离后再匹配（`两边肋骨下面**也发**胀`） | 0.90 |
+| L3 | 字符 2-gram 模糊 + 端字护栏（首字末字都必须命中） | 0.75 |
+| L4 | 正则模式（诱因 / 时间 / 频次 / 程度 / 性质） | 0.90 |
+
+低于 0.85 的命中只是线索，**不计入「确证原子」**；确证证据不足时系统不出方，改输出追问清单
+（`result.insufficient` + `result.followup`）。设计见
+`docs/superpowers/specs/2026-11-14-symptom-atom-matching-design.md`。
+
+```bash
+uv run python main.py "胃里老是隐隐地不舒服，捂着热乎乎的就舒服点儿" --trace
+uv run python main.py "最近工作忙，天天加班到很晚" --trace   # 无关输入 → 正确拒答
 ```
 
 ## 古籍同类方索引（可选，默认自动生效）

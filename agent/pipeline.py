@@ -24,6 +24,17 @@ from .store import Knowledge, load_knowledge
 _KB: Knowledge | None = None
 _CORPUS: Corpus | None = None
 
+# 出方所需的最少「确证原子」数（confidence ≥ 0.85）。
+# 含义：至少 N 条独立症状是患者明确说出/点选/客观检出、或由高精度规则命中的。
+# 模糊命中不算数（见 models.SymptomHit.is_confirmed）。
+MIN_CONFIRMED_ATOMS = 3
+# suspected 档出方的补充条件：要么有次症（s≥1），要么主症足够多（m≥3）。
+# 只放宽一项 —— 指南是 2/2，这里不允许"2 主症 + 0 次症"就开方。
+SUSPECTED_MIN_S = 1
+SUSPECTED_STRONG_M = 3
+# 是否允许 suspected 档出方。False = 只有判据满足（confirmed）才出方。
+ALLOW_SUSPECTED = True
+
 
 def _resources() -> tuple[Knowledge, Corpus]:
     global _KB, _CORPUS
@@ -76,6 +87,35 @@ def _evaluate_formulas(
         primary = [head]
 
     return primary, backup + blocked
+
+
+def _followup(candidates, kb: Knowledge, limit: int = 5) -> list[str]:
+    """证据不足时该问什么。
+
+    取前 3 个非 excluded 证型仍未满足的判据项，去重后返回。
+    这样问的都是"真的能把结论定下来"的信息，不是泛泛的问卷。
+    """
+    out: list[str] = []
+    seen: set[str] = set()
+    ranked = [c for c in candidates if c.tier != "excluded"][:3]
+    for i, cand in enumerate(ranked):
+        # 首推证型自己就能问满 3 条时，不再掺入其他证型的条目 ——
+        # 追问要围绕最可能的判断，混进第三候选次症会显得像问卷。
+        if i > 0 and len(out) >= min(limit, 3):
+            break
+        for e in cand.evidence:
+            if e.satisfied or e.kind not in ("primary", "secondary"):
+                continue
+            text = (e.text or "").strip()
+            if not text or text in seen:
+                continue
+            seen.add(text)
+            out.append(text)
+            if len(out) >= limit:
+                return out
+    if not out:
+        out = ["胃脘部是否胀闷或疼痛", "食欲与大便情况", "是否怕凉、口干口苦"]
+    return out
 
 
 def run(
@@ -147,6 +187,35 @@ def run(
         result.trace.append("5 个证型均不满足判据，不出方")
         result.advice = compose(result, kb, rewriter=rewriter, rewrite_targets=rewrite_targets)
         return result
+
+    # 证据充分性闸门：识别到了倾向，不等于证据够开方。
+    # 口语输入漏识别时，suspected 档（主症≥2 或 次症≥2，见 diagnose.py:193）会被
+    # 恰好满足，pipeline 原本会无条件选方 —— 那是"错答"而不是"少答"。
+    # 判据本身一点不动，只在出方前加一道"确证证据"检查。
+    if not ablation.no_insufficient_gate:
+        confirmed_atoms = {h.atom_id for h in hits if h.is_confirmed}
+        sufficient = top.tier == "confirmed"
+        if not sufficient and ALLOW_SUSPECTED:
+            strong_primary = any(
+                e.satisfied and set(e.satisfied_by) & confirmed_atoms
+                for e in top.evidence if e.kind == "primary"
+            )
+            sufficient = (
+                len(confirmed_atoms) >= MIN_CONFIRMED_ATOMS
+                and strong_primary
+                and (top.s >= SUSPECTED_MIN_S or top.m >= SUSPECTED_STRONG_M)
+            )
+        if not sufficient:
+            result.insufficient = True
+            result.followup = _followup(candidates, kb)
+            result.trace.append(
+                f"证据不足：确证原子 {len(confirmed_atoms)} 个"
+                f"（需 ≥{MIN_CONFIRMED_ATOMS} 且主症中至少 1 项为确证证据），"
+                f"倾向证型 {top.name}（{top.tier}），不出方，改追问"
+            )
+            result.advice = compose(result, kb, rewriter=rewriter, rewrite_targets=rewrite_targets)
+            return result
+        result.trace.append(f"确证原子 {len(confirmed_atoms)} 个，证据充分度通过")
 
     composites = detect_composite(candidates)
     if composites:

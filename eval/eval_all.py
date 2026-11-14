@@ -34,6 +34,10 @@ BASELINE = {
     "syndrome_coverage": (23, 23),      # 有贴切候选的证型 23/23
     "strong_edges": (900, 0),           # 强映射边不少于 900
     "backend_parity": (23, 23),         # 两后端 top5 逐条一致的证型数
+    # 口语输入（holdout 冻结集，改造后一次性测量）
+    "colloquial_recall": (0.75, 0),
+    "colloquial_precision": (0.85, 0),
+    "colloquial_sentence": (0.85, 0),
 }
 
 
@@ -119,7 +123,19 @@ def main() -> int:
             graph = {"available": False, "reason": f"{type(e).__name__}: {e}"[:120]}
     out["graph"] = graph
 
-    # ---------- 5. 验收判定 ----------
+    # ---------- 5. 口语输入（症状原子匹配）----------
+    from agent.store import load_knowledge  # noqa: E402
+    from colloquial_eval import evaluate as eval_colloquial  # noqa: E402
+    from colloquial_eval import load_cases as load_colloquial  # noqa: E402
+
+    kb_text = load_knowledge()
+    col = {split: eval_colloquial(load_colloquial(split), kb_text)
+           for split in ("dev", "holdout")}
+    out["colloquial"] = {
+        split: {k: v for k, v in m.items() if k != "failures"} for split, m in col.items()
+    }
+
+    # ---------- 6. 验收判定 ----------
     checks = []
     def chk(name, ok, detail):
         checks.append({"name": name, "ok": bool(ok), "detail": detail})
@@ -144,6 +160,13 @@ def main() -> int:
     else:
         checks.append({"name": "两后端 top5 逐条一致", "ok": True,
                        "detail": "跳过（Neo4j 不可达）"})
+    ho = col["holdout"]
+    chk("口语句子级有原子率", ho["sentence_recall"] >= BASELINE["colloquial_sentence"][0],
+        f"{ho['sentence_recall']:.3f} (holdout，门槛 ≥{BASELINE['colloquial_sentence'][0]})")
+    chk("口语原子 recall", ho["atom_recall"] >= BASELINE["colloquial_recall"][0],
+        f"{ho['atom_recall']:.3f} (holdout，门槛 ≥{BASELINE['colloquial_recall'][0]})")
+    chk("口语原子 precision", ho["atom_precision"] >= BASELINE["colloquial_precision"][0],
+        f"{ho['atom_precision']:.3f} (holdout，门槛 ≥{BASELINE['colloquial_precision'][0]})")
     out["checks"] = checks
     out["passed"] = all(c["ok"] for c in checks)
 
@@ -180,7 +203,19 @@ def main() -> int:
             f"≥{k}: {v}" for k, v in graph["edges_by_evidence"].items()))
     else:
         lines.append(f"  跳过（{graph.get('reason', 'Neo4j 不可达')}）")
-    lines += ["", "【5】阶段验收"]
+    lines += ["", "【5】口语输入（症状原子匹配，冻结评测集）"]
+    for split in ("dev", "holdout"):
+        c = col[split]
+        lines.append(
+            f"  {split:<8} 句子有原子 {c['sentence_recall']:.3f} | 原子 P {c['atom_precision']:.3f}"
+            f" / R {c['atom_recall']:.3f} / F1 {c['atom_f1']:.3f}"
+            f" | 负向假阳性 {c['neg_fp']:.3f}"
+        )
+        lines.append(
+            f"           端到端一致 {c['e2e']:.3f} | 正确拒答 {c['refuse_ok']:.3f}"
+            f" | 方向错误出方 {c['wrong_direction']}"
+        )
+    lines += ["", "【6】阶段验收"]
     for c in checks:
         lines.append(f"  [{'PASS' if c['ok'] else 'FAIL'}] {c['name']:<22} {c['detail']}")
     lines += ["", "=" * 62,

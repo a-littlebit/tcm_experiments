@@ -6,7 +6,8 @@
         "no_multimodal": false,
         "no_gating": false,
         "no_ancient": false,
-        "strict_groups": false
+        "strict_groups": false,
+        "no_insufficient_gate": false
       },
       "metrics": {
         "top1": {
@@ -20,9 +21,9 @@
           "rate": 1.0
         },
         "tier": {
-          "hit": 52,
+          "hit": 51,
           "total": 52,
-          "rate": 1.0
+          "rate": 0.9808
         },
         "formula": {
           "hit": 51,
@@ -60,7 +61,7 @@
           "rate": 1.0
         }
       },
-      "margin_avg": 0.2073,
+      "margin_avg": 0.1978,
       "per_syndrome": {
         "S-01": [
           8,
@@ -162,7 +163,8 @@
         "no_multimodal": true,
         "no_gating": false,
         "no_ancient": false,
-        "strict_groups": false
+        "strict_groups": false,
+        "no_insufficient_gate": false
       },
       "metrics": {
         "top1": {
@@ -176,14 +178,14 @@
           "rate": 1.0
         },
         "tier": {
-          "hit": 52,
+          "hit": 51,
           "total": 52,
-          "rate": 1.0
+          "rate": 0.9808
         },
         "formula": {
-          "hit": 49,
+          "hit": 48,
           "total": 51,
-          "rate": 0.9608
+          "rate": 0.9412
         },
         "advice": {
           "hit": 55,
@@ -191,9 +193,9 @@
           "rate": 1.0
         },
         "ancient_cov": {
-          "hit": 51,
+          "hit": 50,
           "total": 51,
-          "rate": 1.0
+          "rate": 0.9804
         },
         "downgrade": {
           "hit": 4,
@@ -216,7 +218,7 @@
           "rate": 0.0
         }
       },
-      "margin_avg": 0.1279,
+      "margin_avg": 0.1183,
       "per_syndrome": {
         "S-01": [
           8,
@@ -318,7 +320,8 @@
         "no_multimodal": false,
         "no_gating": true,
         "no_ancient": false,
-        "strict_groups": false
+        "strict_groups": false,
+        "no_insufficient_gate": false
       },
       "metrics": {
         "top1": {
@@ -332,9 +335,9 @@
           "rate": 1.0
         },
         "tier": {
-          "hit": 52,
+          "hit": 51,
           "total": 52,
-          "rate": 1.0
+          "rate": 0.9808
         },
         "formula": {
           "hit": 51,
@@ -372,7 +375,7 @@
           "rate": 1.0
         }
       },
-      "margin_avg": 0.2048,
+      "margin_avg": 0.1952,
       "per_syndrome": {
         "S-01": [
           8,
@@ -474,7 +477,8 @@
         "no_multimodal": false,
         "no_gating": false,
         "no_ancient": true,
-        "strict_groups": false
+        "strict_groups": false,
+        "no_insufficient_gate": false
       },
       "metrics": {
         "top1": {
@@ -488,9 +492,9 @@
           "rate": 1.0
         },
         "tier": {
-          "hit": 52,
+          "hit": 51,
           "total": 52,
-          "rate": 1.0
+          "rate": 0.9808
         },
         "formula": {
           "hit": 51,
@@ -528,7 +532,7 @@
           "rate": 1.0
         }
       },
-      "margin_avg": 0.2073,
+      "margin_avg": 0.1978,
       "per_syndrome": {
         "S-01": [
           8,
@@ -630,7 +634,8 @@
         "no_multimodal": false,
         "no_gating": false,
         "no_ancient": false,
-        "strict_groups": true
+        "strict_groups": true,
+        "no_insufficient_gate": false
       },
       "metrics": {
         "top1": {
@@ -644,14 +649,14 @@
           "rate": 1.0
         },
         "tier": {
-          "hit": 42,
+          "hit": 41,
           "total": 52,
-          "rate": 0.8077
+          "rate": 0.7885
         },
         "formula": {
-          "hit": 48,
+          "hit": 47,
           "total": 51,
-          "rate": 0.9412
+          "rate": 0.9216
         },
         "advice": {
           "hit": 55,
@@ -659,9 +664,9 @@
           "rate": 1.0
         },
         "ancient_cov": {
-          "hit": 50,
+          "hit": 47,
           "total": 51,
-          "rate": 0.9804
+          "rate": 0.9216
         },
         "downgrade": {
           "hit": 4,
@@ -684,7 +689,7 @@
           "rate": 1.0
         }
       },
-      "margin_avg": 0.2071,
+      "margin_avg": 0.2017,
       "per_syndrome": {
         "S-01": [
           8,
@@ -2659,6 +2664,11 @@
             0.553
           ],
           [
+            "大肠湿热证",
+            "suspected",
+            0.49
+          ],
+          [
             "肝胃郁热证",
             "suspected",
             0.307
@@ -2672,11 +2682,6 @@
             "胆火上逆证",
             "excluded",
             0.467
-          ],
-          [
-            "大肠湿热证",
-            "excluded",
-            0.42
           ],
           [
             "大肠燥热证",
@@ -3001,6 +3006,11 @@
             0.14
           ],
           [
+            "大肠湿热证",
+            "suspected",
+            0.14
+          ],
+          [
             "脾虚气滞证",
             "excluded",
             0.2
@@ -3042,11 +3052,6 @@
           ],
           [
             "中虚气逆证",
-            "excluded",
-            0.07
-          ],
-          [
-            "大肠湿热证",
             "excluded",
             0.07
           ],
@@ -6771,6 +6776,11 @@
             0.553
           ],
           [
+            "脾胃气虚证",
+            "suspected",
+            0.47
+          ],
+          [
             "脾虚气滞证",
             "suspected",
             0.4
@@ -6811,7 +6821,7 @@
             0.27
           ],
           [
-            "脾胃气虚证",
+            "脾虚湿盛证",
             "excluded",
             0.27
           ],
@@ -6852,11 +6862,6 @@
           ],
           [
             "肝郁脾虚证",
-            "excluded",
-            0.07
-          ],
-          [
-            "脾虚湿盛证",
             "excluded",
             0.07
           ],
@@ -7068,6 +7073,11 @@
             0.47
           ],
           [
+            "脾胃气虚证",
+            "suspected",
+            0.4
+          ],
+          [
             "胃络瘀阻证",
             "suspected",
             0.2
@@ -7113,12 +7123,12 @@
             0.2
           ],
           [
-            "脾胃气虚证",
+            "气郁痰阻证",
             "excluded",
             0.2
           ],
           [
-            "气郁痰阻证",
+            "脾虚湿盛证",
             "excluded",
             0.2
           ],
@@ -7139,11 +7149,6 @@
           ],
           [
             "肝郁脾虚证",
-            "excluded",
-            0.0
-          ],
-          [
-            "脾虚湿盛证",
             "excluded",
             0.0
           ],
@@ -7196,7 +7201,7 @@
           ]
         ],
         "halted": false,
-        "margin": 0.27,
+        "margin": 0.07,
         "pair_id": null,
         "predicted": "S-14"
       },
@@ -7206,17 +7211,17 @@
         "checks": {
           "top1": true,
           "top3": true,
-          "tier": true,
+          "tier": false,
           "formula": true,
           "advice": true,
           "ancient_cov": true
         },
-        "top": "肝郁脾虚证(confirmed,0.96)",
+        "top": "肝郁脾虚证(suspected,0.76)",
         "ranked": [
           [
             "肝郁脾虚证",
-            "confirmed",
-            0.96
+            "suspected",
+            0.76
           ],
           [
             "肝郁气滞证",
@@ -7244,11 +7249,6 @@
             0.395
           ],
           [
-            "寒热错杂证",
-            "excluded",
-            0.383
-          ],
-          [
             "脾胃气虚证",
             "excluded",
             0.367
@@ -7257,6 +7257,11 @@
             "肝胃郁热证",
             "excluded",
             0.353
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.253
           ],
           [
             "胃络瘀阻证",
@@ -7282,6 +7287,11 @@
             "脾虚湿盛证",
             "excluded",
             0.213
+          ],
+          [
+            "大肠湿热证",
+            "excluded",
+            0.2
           ],
           [
             "脾肾阳虚证（便秘型）",
@@ -7314,11 +7324,6 @@
             0.0
           ],
           [
-            "大肠湿热证",
-            "excluded",
-            0.0
-          ],
-          [
             "大肠燥热证",
             "excluded",
             0.0
@@ -7347,7 +7352,7 @@
           ]
         ],
         "halted": false,
-        "margin": 0.27,
+        "margin": 0.07,
         "pair_id": null,
         "predicted": "S-15"
       },
@@ -8434,7 +8439,12 @@
           [
             "脾胃气虚证",
             "excluded",
-            0.35
+            0.55
+          ],
+          [
+            "脾虚湿盛证",
+            "excluded",
+            0.37
           ],
           [
             "脾肾阳虚证（泄泻型）",
@@ -8447,19 +8457,24 @@
             0.325
           ],
           [
-            "脾虚湿盛证",
-            "excluded",
-            0.3
-          ],
-          [
             "脾胃虚寒（弱）证",
             "excluded",
-            0.25
+            0.32
           ],
           [
             "中虚气逆证",
             "excluded",
-            0.225
+            0.295
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.195
+          ],
+          [
+            "肝郁脾虚证",
+            "excluded",
+            0.195
           ],
           [
             "胸阳不振证",
@@ -8467,27 +8482,22 @@
             0.15
           ],
           [
-            "脾虚气滞证",
-            "excluded",
-            0.125
-          ],
-          [
-            "肝郁脾虚证",
-            "excluded",
-            0.125
-          ],
-          [
             "寒热错杂证",
             "excluded",
             0.083
           ],
           [
-            "肝胃不和证",
+            "脾胃湿热证",
             "excluded",
-            0.0
+            0.07
           ],
           [
-            "脾胃湿热证",
+            "脾虚湿热证",
+            "excluded",
+            0.07
+          ],
+          [
+            "肝胃不和证",
             "excluded",
             0.0
           ],
@@ -8513,11 +8523,6 @@
           ],
           [
             "气郁痰阻证",
-            "excluded",
-            0.0
-          ],
-          [
-            "脾虚湿热证",
             "excluded",
             0.0
           ],
@@ -10619,6 +10624,11 @@
             0.14
           ],
           [
+            "大肠湿热证",
+            "suspected",
+            0.14
+          ],
+          [
             "脾虚气滞证",
             "excluded",
             0.2
@@ -10660,11 +10670,6 @@
           ],
           [
             "中虚气逆证",
-            "excluded",
-            0.07
-          ],
-          [
-            "大肠湿热证",
             "excluded",
             0.07
           ],
@@ -10951,6 +10956,11 @@
             0.14
           ],
           [
+            "大肠湿热证",
+            "suspected",
+            0.14
+          ],
+          [
             "脾虚气滞证",
             "excluded",
             0.2
@@ -10992,11 +11002,6 @@
           ],
           [
             "中虚气逆证",
-            "excluded",
-            0.07
-          ],
-          [
-            "大肠湿热证",
             "excluded",
             0.07
           ],
@@ -13783,9 +13788,9 @@
           "top1": true,
           "top3": true,
           "tier": true,
-          "formula": true,
+          "formula": false,
           "advice": true,
-          "ancient_cov": true
+          "ancient_cov": false
         },
         "top": "胃络瘀阻证(suspected,0.27)",
         "ranked": [
@@ -13905,23 +13910,7 @@
             0.0
           ]
         ],
-        "formulas": [
-          [
-            "失笑散合丹参饮",
-            "guideline",
-            "ok"
-          ],
-          [
-            "疏肝解郁活血汤",
-            "ancient",
-            "ok"
-          ],
-          [
-            "金延香附汤加减",
-            "ancient",
-            "ok"
-          ]
-        ],
+        "formulas": [],
         "halted": false,
         "margin": null,
         "pair_id": null,
@@ -14706,6 +14695,11 @@
             0.47
           ],
           [
+            "脾胃气虚证",
+            "suspected",
+            0.47
+          ],
+          [
             "脾虚气滞证",
             "suspected",
             0.4
@@ -14741,12 +14735,12 @@
             0.27
           ],
           [
-            "脾胃气虚证",
+            "胃阴不足证",
             "excluded",
             0.27
           ],
           [
-            "胃阴不足证",
+            "脾虚湿盛证",
             "excluded",
             0.27
           ],
@@ -14772,11 +14766,6 @@
           ],
           [
             "肝郁脾虚证",
-            "excluded",
-            0.07
-          ],
-          [
-            "脾虚湿盛证",
             "excluded",
             0.07
           ],
@@ -15003,6 +14992,11 @@
             0.47
           ],
           [
+            "脾胃气虚证",
+            "suspected",
+            0.4
+          ],
+          [
             "胃络瘀阻证",
             "suspected",
             0.2
@@ -15048,12 +15042,12 @@
             0.2
           ],
           [
-            "脾胃气虚证",
+            "气郁痰阻证",
             "excluded",
             0.2
           ],
           [
-            "气郁痰阻证",
+            "脾虚湿盛证",
             "excluded",
             0.2
           ],
@@ -15074,11 +15068,6 @@
           ],
           [
             "肝郁脾虚证",
-            "excluded",
-            0.0
-          ],
-          [
-            "脾虚湿盛证",
             "excluded",
             0.0
           ],
@@ -15131,7 +15120,7 @@
           ]
         ],
         "halted": false,
-        "margin": 0.27,
+        "margin": 0.07,
         "pair_id": null,
         "predicted": "S-14"
       },
@@ -15141,17 +15130,17 @@
         "checks": {
           "top1": true,
           "top3": true,
-          "tier": true,
+          "tier": false,
           "formula": true,
           "advice": true,
           "ancient_cov": true
         },
-        "top": "肝郁脾虚证(confirmed,0.61)",
+        "top": "肝郁脾虚证(suspected,0.41)",
         "ranked": [
           [
             "肝郁脾虚证",
-            "confirmed",
-            0.61
+            "suspected",
+            0.41
           ],
           [
             "肝胃不和证",
@@ -15184,14 +15173,19 @@
             0.27
           ],
           [
-            "寒热错杂证",
+            "脾胃气虚证",
             "excluded",
             0.2
           ],
           [
-            "脾胃气虚证",
+            "大肠湿热证",
             "excluded",
             0.2
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.07
           ],
           [
             "脾胃湿热证",
@@ -15244,11 +15238,6 @@
             0.0
           ],
           [
-            "大肠湿热证",
-            "excluded",
-            0.0
-          ],
-          [
             "大肠燥热证",
             "excluded",
             0.0
@@ -15282,7 +15271,7 @@
           ]
         ],
         "halted": false,
-        "margin": 0.27,
+        "margin": 0.07,
         "pair_id": null,
         "predicted": "S-15"
       },
@@ -16367,17 +16356,52 @@
             0.27
           ],
           [
+            "脾胃气虚证",
+            "excluded",
+            0.2
+          ],
+          [
             "肝郁气滞证",
             "excluded",
             0.2
           ],
           [
-            "寒热错杂证",
+            "脾虚气滞证",
             "excluded",
-            0.0
+            0.07
           ],
           [
-            "脾虚气滞证",
+            "脾胃湿热证",
+            "excluded",
+            0.07
+          ],
+          [
+            "脾胃虚寒（弱）证",
+            "excluded",
+            0.07
+          ],
+          [
+            "中虚气逆证",
+            "excluded",
+            0.07
+          ],
+          [
+            "脾虚湿热证",
+            "excluded",
+            0.07
+          ],
+          [
+            "肝郁脾虚证",
+            "excluded",
+            0.07
+          ],
+          [
+            "脾虚湿盛证",
+            "excluded",
+            0.07
+          ],
+          [
+            "寒热错杂证",
             "excluded",
             0.0
           ],
@@ -16387,22 +16411,7 @@
             0.0
           ],
           [
-            "脾胃湿热证",
-            "excluded",
-            0.0
-          ],
-          [
-            "脾胃虚寒（弱）证",
-            "excluded",
-            0.0
-          ],
-          [
             "肝胃郁热证",
-            "excluded",
-            0.0
-          ],
-          [
-            "脾胃气虚证",
             "excluded",
             0.0
           ],
@@ -16428,26 +16437,6 @@
           ],
           [
             "胸阳不振证",
-            "excluded",
-            0.0
-          ],
-          [
-            "中虚气逆证",
-            "excluded",
-            0.0
-          ],
-          [
-            "脾虚湿热证",
-            "excluded",
-            0.0
-          ],
-          [
-            "肝郁脾虚证",
-            "excluded",
-            0.0
-          ],
-          [
-            "脾虚湿盛证",
             "excluded",
             0.0
           ],
@@ -18544,14 +18533,14 @@
             0.553
           ],
           [
+            "大肠湿热证",
+            "suspected",
+            0.49
+          ],
+          [
             "胆火上逆证",
             "excluded",
             0.467
-          ],
-          [
-            "大肠湿热证",
-            "excluded",
-            0.42
           ],
           [
             "大肠燥热证",
@@ -18916,6 +18905,11 @@
             0.14
           ],
           [
+            "大肠湿热证",
+            "suspected",
+            0.14
+          ],
+          [
             "胃阴不足证",
             "excluded",
             0.07
@@ -18927,11 +18921,6 @@
           ],
           [
             "中虚气逆证",
-            "excluded",
-            0.07
-          ],
-          [
-            "大肠湿热证",
             "excluded",
             0.07
           ],
@@ -22656,6 +22645,11 @@
             0.553
           ],
           [
+            "脾胃气虚证",
+            "suspected",
+            0.47
+          ],
+          [
             "脾虚气滞证",
             "suspected",
             0.4
@@ -22686,7 +22680,7 @@
             0.27
           ],
           [
-            "脾胃气虚证",
+            "脾虚湿盛证",
             "excluded",
             0.27
           ],
@@ -22737,11 +22731,6 @@
           ],
           [
             "肝郁脾虚证",
-            "excluded",
-            0.07
-          ],
-          [
-            "脾虚湿盛证",
             "excluded",
             0.07
           ],
@@ -22953,6 +22942,11 @@
             0.47
           ],
           [
+            "脾胃气虚证",
+            "suspected",
+            0.4
+          ],
+          [
             "肝胃郁热证",
             "excluded",
             0.27
@@ -22993,12 +22987,12 @@
             0.2
           ],
           [
-            "脾胃气虚证",
+            "气郁痰阻证",
             "excluded",
             0.2
           ],
           [
-            "气郁痰阻证",
+            "脾虚湿盛证",
             "excluded",
             0.2
           ],
@@ -23024,11 +23018,6 @@
           ],
           [
             "肝郁脾虚证",
-            "excluded",
-            0.0
-          ],
-          [
-            "脾虚湿盛证",
             "excluded",
             0.0
           ],
@@ -23081,7 +23070,7 @@
           ]
         ],
         "halted": false,
-        "margin": 0.27,
+        "margin": 0.07,
         "pair_id": null,
         "predicted": "S-14"
       },
@@ -23091,17 +23080,17 @@
         "checks": {
           "top1": true,
           "top3": true,
-          "tier": true,
+          "tier": false,
           "formula": true,
           "advice": true,
           "ancient_cov": true
         },
-        "top": "肝郁脾虚证(confirmed,0.96)",
+        "top": "肝郁脾虚证(suspected,0.76)",
         "ranked": [
           [
             "肝郁脾虚证",
-            "confirmed",
-            0.96
+            "suspected",
+            0.76
           ],
           [
             "肝郁气滞证",
@@ -23119,11 +23108,6 @@
             0.395
           ],
           [
-            "寒热错杂证",
-            "excluded",
-            0.383
-          ],
-          [
             "脾胃气虚证",
             "excluded",
             0.367
@@ -23137,6 +23121,11 @@
             "肝胃郁热证",
             "excluded",
             0.353
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.253
           ],
           [
             "胃络瘀阻证",
@@ -23162,6 +23151,11 @@
             "脾虚湿盛证",
             "excluded",
             0.213
+          ],
+          [
+            "大肠湿热证",
+            "excluded",
+            0.2
           ],
           [
             "脾肾阳虚证（便秘型）",
@@ -23199,11 +23193,6 @@
             0.0
           ],
           [
-            "大肠湿热证",
-            "excluded",
-            0.0
-          ],
-          [
             "大肠燥热证",
             "excluded",
             0.0
@@ -23232,7 +23221,7 @@
           ]
         ],
         "halted": false,
-        "margin": 0.27,
+        "margin": 0.07,
         "pair_id": null,
         "predicted": "S-15"
       },
@@ -24319,7 +24308,12 @@
           [
             "脾胃气虚证",
             "excluded",
-            0.35
+            0.55
+          ],
+          [
+            "脾虚湿盛证",
+            "excluded",
+            0.37
           ],
           [
             "脾肾阳虚证（泄泻型）",
@@ -24332,19 +24326,24 @@
             0.325
           ],
           [
-            "脾虚湿盛证",
-            "excluded",
-            0.3
-          ],
-          [
             "脾胃虚寒（弱）证",
             "excluded",
-            0.25
+            0.32
           ],
           [
             "中虚气逆证",
             "excluded",
-            0.225
+            0.295
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.195
+          ],
+          [
+            "肝郁脾虚证",
+            "excluded",
+            0.195
           ],
           [
             "胸阳不振证",
@@ -24352,27 +24351,22 @@
             0.15
           ],
           [
-            "脾虚气滞证",
-            "excluded",
-            0.125
-          ],
-          [
-            "肝郁脾虚证",
-            "excluded",
-            0.125
-          ],
-          [
             "寒热错杂证",
             "excluded",
             0.083
           ],
           [
-            "肝胃不和证",
+            "脾胃湿热证",
             "excluded",
-            0.0
+            0.07
           ],
           [
-            "脾胃湿热证",
+            "脾虚湿热证",
+            "excluded",
+            0.07
+          ],
+          [
+            "肝胃不和证",
             "excluded",
             0.0
           ],
@@ -24398,11 +24392,6 @@
           ],
           [
             "气郁痰阻证",
-            "excluded",
-            0.0
-          ],
-          [
-            "脾虚湿热证",
             "excluded",
             0.0
           ],
@@ -26374,6 +26363,11 @@
             0.553
           ],
           [
+            "大肠湿热证",
+            "suspected",
+            0.49
+          ],
+          [
             "肝胃郁热证",
             "suspected",
             0.307
@@ -26387,11 +26381,6 @@
             "胆火上逆证",
             "excluded",
             0.467
-          ],
-          [
-            "大肠湿热证",
-            "excluded",
-            0.42
           ],
           [
             "大肠燥热证",
@@ -26696,6 +26685,11 @@
             0.14
           ],
           [
+            "大肠湿热证",
+            "suspected",
+            0.14
+          ],
+          [
             "脾虚气滞证",
             "excluded",
             0.2
@@ -26737,11 +26731,6 @@
           ],
           [
             "中虚气逆证",
-            "excluded",
-            0.07
-          ],
-          [
-            "大肠湿热证",
             "excluded",
             0.07
           ],
@@ -30226,6 +30215,11 @@
             0.553
           ],
           [
+            "脾胃气虚证",
+            "suspected",
+            0.47
+          ],
+          [
             "脾虚气滞证",
             "suspected",
             0.4
@@ -30266,7 +30260,7 @@
             0.27
           ],
           [
-            "脾胃气虚证",
+            "脾虚湿盛证",
             "excluded",
             0.27
           ],
@@ -30307,11 +30301,6 @@
           ],
           [
             "肝郁脾虚证",
-            "excluded",
-            0.07
-          ],
-          [
-            "脾虚湿盛证",
             "excluded",
             0.07
           ],
@@ -30503,6 +30492,11 @@
             0.47
           ],
           [
+            "脾胃气虚证",
+            "suspected",
+            0.4
+          ],
+          [
             "胃络瘀阻证",
             "suspected",
             0.2
@@ -30548,12 +30542,12 @@
             0.2
           ],
           [
-            "脾胃气虚证",
+            "气郁痰阻证",
             "excluded",
             0.2
           ],
           [
-            "气郁痰阻证",
+            "脾虚湿盛证",
             "excluded",
             0.2
           ],
@@ -30574,11 +30568,6 @@
           ],
           [
             "肝郁脾虚证",
-            "excluded",
-            0.0
-          ],
-          [
-            "脾虚湿盛证",
             "excluded",
             0.0
           ],
@@ -30621,7 +30610,7 @@
           ]
         ],
         "halted": false,
-        "margin": 0.27,
+        "margin": 0.07,
         "pair_id": null,
         "predicted": "S-14"
       },
@@ -30631,17 +30620,17 @@
         "checks": {
           "top1": true,
           "top3": true,
-          "tier": true,
+          "tier": false,
           "formula": true,
           "advice": true,
           "ancient_cov": false
         },
-        "top": "肝郁脾虚证(confirmed,0.96)",
+        "top": "肝郁脾虚证(suspected,0.76)",
         "ranked": [
           [
             "肝郁脾虚证",
-            "confirmed",
-            0.96
+            "suspected",
+            0.76
           ],
           [
             "肝郁气滞证",
@@ -30669,11 +30658,6 @@
             0.395
           ],
           [
-            "寒热错杂证",
-            "excluded",
-            0.383
-          ],
-          [
             "脾胃气虚证",
             "excluded",
             0.367
@@ -30682,6 +30666,11 @@
             "肝胃郁热证",
             "excluded",
             0.353
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.253
           ],
           [
             "胃络瘀阻证",
@@ -30707,6 +30696,11 @@
             "脾虚湿盛证",
             "excluded",
             0.213
+          ],
+          [
+            "大肠湿热证",
+            "excluded",
+            0.2
           ],
           [
             "脾肾阳虚证（便秘型）",
@@ -30739,11 +30733,6 @@
             0.0
           ],
           [
-            "大肠湿热证",
-            "excluded",
-            0.0
-          ],
-          [
             "大肠燥热证",
             "excluded",
             0.0
@@ -30762,7 +30751,7 @@
           ]
         ],
         "halted": false,
-        "margin": 0.27,
+        "margin": 0.07,
         "pair_id": null,
         "predicted": "S-15"
       },
@@ -31779,7 +31768,12 @@
           [
             "脾胃气虚证",
             "excluded",
-            0.35
+            0.55
+          ],
+          [
+            "脾虚湿盛证",
+            "excluded",
+            0.37
           ],
           [
             "脾肾阳虚证（泄泻型）",
@@ -31792,19 +31786,24 @@
             0.325
           ],
           [
-            "脾虚湿盛证",
-            "excluded",
-            0.3
-          ],
-          [
             "脾胃虚寒（弱）证",
             "excluded",
-            0.25
+            0.32
           ],
           [
             "中虚气逆证",
             "excluded",
-            0.225
+            0.295
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.195
+          ],
+          [
+            "肝郁脾虚证",
+            "excluded",
+            0.195
           ],
           [
             "胸阳不振证",
@@ -31812,27 +31811,22 @@
             0.15
           ],
           [
-            "脾虚气滞证",
-            "excluded",
-            0.125
-          ],
-          [
-            "肝郁脾虚证",
-            "excluded",
-            0.125
-          ],
-          [
             "寒热错杂证",
             "excluded",
             0.083
           ],
           [
-            "肝胃不和证",
+            "脾胃湿热证",
             "excluded",
-            0.0
+            0.07
           ],
           [
-            "脾胃湿热证",
+            "脾虚湿热证",
+            "excluded",
+            0.07
+          ],
+          [
+            "肝胃不和证",
             "excluded",
             0.0
           ],
@@ -31858,11 +31852,6 @@
           ],
           [
             "气郁痰阻证",
-            "excluded",
-            0.0
-          ],
-          [
-            "脾虚湿热证",
             "excluded",
             0.0
           ],
@@ -33466,7 +33455,7 @@
           "tier": true,
           "formula": false,
           "advice": true,
-          "ancient_cov": true
+          "ancient_cov": false
         },
         "top": "胆火上逆证(suspected,0.14)",
         "ranked": [
@@ -33586,23 +33575,7 @@
             0.0
           ]
         ],
-        "formulas": [
-          [
-            "小柴胡汤合温胆汤",
-            "guideline",
-            "ok"
-          ],
-          [
-            "黄连温胆汤",
-            "ancient",
-            "ok"
-          ],
-          [
-            "温胆汤",
-            "ancient",
-            "ok"
-          ]
-        ],
+        "formulas": [],
         "halted": false,
         "margin": null,
         "pair_id": null,
@@ -33768,7 +33741,7 @@
           "tier": true,
           "formula": false,
           "advice": true,
-          "ancient_cov": true
+          "ancient_cov": false
         },
         "top": "肝郁脾虚证(suspected,0.14)",
         "ranked": [
@@ -33888,23 +33861,7 @@
             0.0
           ]
         ],
-        "formulas": [
-          [
-            "痛泻要方",
-            "guideline",
-            "ok"
-          ],
-          [
-            "逍遥散",
-            "ancient",
-            "downgrade"
-          ],
-          [
-            "抑肝散",
-            "ancient",
-            "downgrade"
-          ]
-        ],
+        "formulas": [],
         "halted": false,
         "margin": null,
         "pair_id": null,
@@ -33934,6 +33891,11 @@
             0.553
           ],
           [
+            "大肠湿热证",
+            "suspected",
+            0.49
+          ],
+          [
             "肝胃郁热证",
             "suspected",
             0.307
@@ -33947,11 +33909,6 @@
             "胆火上逆证",
             "excluded",
             0.467
-          ],
-          [
-            "大肠湿热证",
-            "excluded",
-            0.42
           ],
           [
             "大肠燥热证",
@@ -34276,6 +34233,11 @@
             0.14
           ],
           [
+            "大肠湿热证",
+            "suspected",
+            0.14
+          ],
+          [
             "脾虚气滞证",
             "excluded",
             0.2
@@ -34317,11 +34279,6 @@
           ],
           [
             "中虚气逆证",
-            "excluded",
-            0.07
-          ],
-          [
-            "大肠湿热证",
             "excluded",
             0.07
           ],
@@ -36660,9 +36617,9 @@
           "top1": true,
           "top3": true,
           "tier": true,
-          "formula": true,
+          "formula": false,
           "advice": true,
-          "ancient_cov": true
+          "ancient_cov": false
         },
         "top": "脾胃气虚证(suspected,0.40)",
         "ranked": [
@@ -36782,23 +36739,7 @@
             0.0
           ]
         ],
-        "formulas": [
-          [
-            "香砂六君子汤",
-            "guideline",
-            "ok"
-          ],
-          [
-            "参苓白术散",
-            "ancient",
-            "ok"
-          ],
-          [
-            "香砂六君子丸",
-            "ancient",
-            "ok"
-          ]
-        ],
+        "formulas": [],
         "halted": false,
         "margin": null,
         "pair_id": null,
@@ -38071,7 +38012,17 @@
             0.325
           ],
           [
+            "脾胃气虚证",
+            "excluded",
+            0.27
+          ],
+          [
             "中虚气逆证",
+            "excluded",
+            0.27
+          ],
+          [
+            "脾虚湿盛证",
             "excluded",
             0.27
           ],
@@ -38116,22 +38067,12 @@
             0.07
           ],
           [
-            "脾胃气虚证",
-            "excluded",
-            0.07
-          ],
-          [
             "胸阳不振证",
             "excluded",
             0.07
           ],
           [
             "肝郁脾虚证",
-            "excluded",
-            0.07
-          ],
-          [
-            "脾虚湿盛证",
             "excluded",
             0.07
           ],
@@ -38348,12 +38289,22 @@
             0.2
           ],
           [
+            "脾胃气虚证",
+            "excluded",
+            0.2
+          ],
+          [
             "气郁痰阻证",
             "excluded",
             0.2
           ],
           [
             "中虚气逆证",
+            "excluded",
+            0.2
+          ],
+          [
+            "脾虚湿盛证",
             "excluded",
             0.2
           ],
@@ -38398,11 +38349,6 @@
             0.0
           ],
           [
-            "脾胃气虚证",
-            "excluded",
-            0.0
-          ],
-          [
             "胃阴不足证",
             "excluded",
             0.0
@@ -38414,11 +38360,6 @@
           ],
           [
             "肝郁脾虚证",
-            "excluded",
-            0.0
-          ],
-          [
-            "脾虚湿盛证",
             "excluded",
             0.0
           ],
@@ -38465,17 +38406,17 @@
         "checks": {
           "top1": true,
           "top3": true,
-          "tier": true,
+          "tier": false,
           "formula": true,
           "advice": true,
           "ancient_cov": true
         },
-        "top": "肝郁脾虚证(confirmed,0.96)",
+        "top": "肝郁脾虚证(suspected,0.76)",
         "ranked": [
           [
             "肝郁脾虚证",
-            "confirmed",
-            0.96
+            "suspected",
+            0.76
           ],
           [
             "肝郁气滞证",
@@ -38503,11 +38444,6 @@
             0.395
           ],
           [
-            "寒热错杂证",
-            "excluded",
-            0.383
-          ],
-          [
             "脾胃气虚证",
             "excluded",
             0.367
@@ -38516,6 +38452,11 @@
             "肝胃郁热证",
             "excluded",
             0.353
+          ],
+          [
+            "寒热错杂证",
+            "excluded",
+            0.253
           ],
           [
             "胃络瘀阻证",
@@ -38541,6 +38482,11 @@
             "脾虚湿盛证",
             "excluded",
             0.213
+          ],
+          [
+            "大肠湿热证",
+            "excluded",
+            0.2
           ],
           [
             "脾肾阳虚证（便秘型）",
@@ -38573,11 +38519,6 @@
             0.0
           ],
           [
-            "大肠湿热证",
-            "excluded",
-            0.0
-          ],
-          [
             "大肠燥热证",
             "excluded",
             0.0
@@ -38606,7 +38547,7 @@
           ]
         ],
         "halted": false,
-        "margin": 0.27,
+        "margin": 0.07,
         "pair_id": null,
         "predicted": "S-15"
       },
@@ -39693,7 +39634,12 @@
           [
             "脾胃气虚证",
             "excluded",
-            0.35
+            0.55
+          ],
+          [
+            "脾虚湿盛证",
+            "excluded",
+            0.37
           ],
           [
             "脾肾阳虚证（泄泻型）",
@@ -39706,19 +39652,24 @@
             0.325
           ],
           [
-            "脾虚湿盛证",
-            "excluded",
-            0.3
-          ],
-          [
             "脾胃虚寒（弱）证",
             "excluded",
-            0.25
+            0.32
           ],
           [
             "中虚气逆证",
             "excluded",
-            0.225
+            0.295
+          ],
+          [
+            "脾虚气滞证",
+            "excluded",
+            0.195
+          ],
+          [
+            "肝郁脾虚证",
+            "excluded",
+            0.195
           ],
           [
             "胸阳不振证",
@@ -39726,27 +39677,22 @@
             0.15
           ],
           [
-            "脾虚气滞证",
-            "excluded",
-            0.125
-          ],
-          [
-            "肝郁脾虚证",
-            "excluded",
-            0.125
-          ],
-          [
             "寒热错杂证",
             "excluded",
             0.083
           ],
           [
-            "肝胃不和证",
+            "脾胃湿热证",
             "excluded",
-            0.0
+            0.07
           ],
           [
-            "脾胃湿热证",
+            "脾虚湿热证",
+            "excluded",
+            0.07
+          ],
+          [
+            "肝胃不和证",
             "excluded",
             0.0
           ],
@@ -39772,11 +39718,6 @@
           ],
           [
             "气郁痰阻证",
-            "excluded",
-            0.0
-          ],
-          [
-            "脾虚湿热证",
             "excluded",
             0.0
           ],
