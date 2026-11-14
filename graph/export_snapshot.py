@@ -96,6 +96,7 @@ def export(out_dir) -> dict:
     map_by_id = {e["syndrome_id"]: e for e in fmap["syndromes"]}
     resolution: dict[str, str] = herbs_doc["name_resolution"]
     herbs: list[dict] = herbs_doc["herbs"]
+    herb_names = {h["name"] for h in herbs}
 
     # ---- 方剂与出处 ----
     formula_by_name: dict[str, str] = {}
@@ -103,6 +104,7 @@ def export(out_dir) -> dict:
     source_rows: dict[str, dict] = {}
     contains_rows: list[dict] = []
     sourced_rows: list[dict] = []
+    unresolved = 0
 
     for d in corpus:
         name = d["name"]
@@ -123,7 +125,16 @@ def export(out_dir) -> dict:
                                        "kind": _source_kind(source)})
         sourced_rows.append({"formula_id": fid, "source_id": srcid})
         for h in comp:
-            contains_rows.append({"formula_id": fid, "herb_name": h, "raw_name": h})
+            # 方剂书写名（炙甘草/姜半夏）先归一到 Herb 规范名，否则导入时
+            # MATCH (h:TCM_Herb {name:...}) 匹配不到，14.5 万条边会大面积丢失。
+            canon = resolution.get(h, h)
+            if canon not in herb_names:
+                # 未收录写法多数是 composition_raw 里混入的说明文字被切分出来的
+                # 噪声（如「①熏洗方：五味」「《千金翼》有杏仁」），不建占位节点，
+                # 避免把 1.3 万个垃圾词灌进图谱；丢弃数量记入 manifest 以便核查。
+                unresolved += 1
+                continue
+            contains_rows.append({"formula_id": fid, "herb_name": canon, "raw_name": h})
 
     # ---- 药材：自带别名 ∪ name_resolution 映射键 ----
     aliases_by_herb: dict[str, set[str]] = {h["name"]: set(h.get("aliases") or [])
@@ -264,6 +275,7 @@ def export(out_dir) -> dict:
         "antagonizes": _write(out / "edges_antagonizes.jsonl", antagon_rows,
                               lambda r: (r["rule_id"], r["herb_a"], r["herb_b"])),
         "alias_count": len(resolution),
+        "contains_unresolved": unresolved,
     }
 
     manifest = {
