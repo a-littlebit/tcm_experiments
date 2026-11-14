@@ -54,19 +54,30 @@ uv run python eval/run_eval.py --llm        # 额外测 LLM 改写采用率（�
 
 ```bash
 # 离线构建：需 conda py310 + GPU，模型用本地缓存的 BAAI/bge-small-zh-v1.5
+# 默认每证型落盘 top100（去重 612 首 / 2.4 MB）；--top-n 50|100|200 可调
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
   D:/workspace/env/miniconda3/envs/py310/python.exe etl/build_ancient_index.py
 
-# 重建人工标注集（改映射表或权重后）
-uv run python eval/build_relevance_set.py && uv run python eval/label_relevance.py
+# 在线默认仍输出 2 首；--ancient-k 可按需展开更大的候选池
+uv run python main.py "胃脘隐痛，喜温喜按，手脚凉，大便稀" --ancient-k 10
 ```
 
 在线侧仍是**零第三方依赖、纯 Python 查表**，模型不进在线链路。
 索引含 6 个源文件/脚本的内容哈希，数据或权重变更后不重建会被判过期并回退。
+`--ancient-k` 只改变佐证方条数，**不改辨证、指南方与安全校验**。
+
+覆盖口径（详见设计文档 §11.1）：全库 20,989 → 准入池 1,830（全部被三路打分）
+→ 落盘索引 **612 首**（占准入池 33.4%、全库 2.92%）。
+这里的「古籍」指**有权威性的典籍来源**、不按年代筛；权威性由语料的
+`authority` 字段量化（0.15 融合权重）。文件仍是纯 JSON，后续可迁知识图谱。
 
 实测（230 条人工标注，见 `eval/RELEVANCE_CHANGELOG.md`）：
 top5 无关率 **44.3% → 12.2%**、有贴切方的证型 **17/23 → 23/23**；
 实际输出的 top2 无关率 **37.0% → 8.7%**。
+
+> `eval/ancient_relevance.jsonl` 是已冻结的人工判读产物。
+> `build_relevance_set.py` 会清空 `label` 重新生成候选，仅在需要新一轮标注时运行，
+> 且 bm25 对照侧可能变化、需重新判读；`label_relevance.py` 应用的是既有标注表。
 
 ## LLM 层怎么用
 

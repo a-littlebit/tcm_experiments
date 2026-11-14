@@ -188,3 +188,62 @@ class TestRelevanceBaseline(unittest.TestCase):
         sub = [r for r in self.rows if r["impl"] == "index" and r["rank"] <= 2]
         bad = sum(1 for r in sub if r["label"] == "无关")
         self.assertLessEqual(bad, 4, "实际输出 top2 的无关条目不应增加")
+
+
+class TestExtendedCandidatePool(unittest.TestCase):
+    """TOP_N 扩到 100 后：覆盖池扩大、默认输出不变、候选可按需展开。"""
+
+    def test_pool_covers_more_formulas(self):
+        if not INDEX_PATH.exists():
+            self.skipTest("未构建静态索引")
+        idx = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(idx["top_n"], 100)
+        names = {c["name"] for v in idx["syndromes"].values()
+                 for c in v["candidates"]}
+        self.assertGreaterEqual(len(names), 500, "扩池后去重方剂应显著多于 225 首")
+        for sid, v in idx["syndromes"].items():
+            self.assertGreaterEqual(len(v["candidates"]), 50, sid)
+
+    def test_default_top2_unchanged_and_expandable(self):
+        text = "胃脘隐痛，喜温喜按，手脚凉，大便稀"
+        base = run(text)
+        expanded = run(text, top_k_ancient=10)
+        pick = lambda r: [x.formula.name for x in r.recommendations
+                          if x.formula.source_kind == "ancient"]
+        a, b = pick(base), pick(expanded)
+        self.assertEqual(len(a), 2, "默认仍是 2 首，严谨辨证论治路径输出不变")
+        self.assertGreaterEqual(len(b), 5, "扩大的候选池应可按需访问")
+        self.assertEqual(a, b[:2], "展开不得改变前两名的排序")
+
+
+class TestBM25Determinism(unittest.TestCase):
+    """bm25 对照侧曾因 set 迭代顺序跨进程漂移，锁住跨 hash seed 一致性。"""
+
+    CODE = """
+import json
+from agent.store import load_knowledge
+from agent.retrieve import Corpus
+from agent.normalize import normalize
+from agent.diagnose import diagnose
+from agent.rerank import build_query, _rank_ancient_bm25
+kb = load_knowledge(); corpus = Corpus()
+hits = normalize(text='胃脘隐痛，喜温喜按，手脚凉，大便稀', kb=kb)
+top = next(c for c in diagnose(hits, kb) if c.syndrome_id == 'S-05')
+q = build_query(top, hits, kb)
+res = _rank_ancient_bm25(q, top, kb, corpus, set(), top_k=5, pool=60)
+print(json.dumps([c.name for c in res], ensure_ascii=False))
+"""
+
+    def test_same_result_across_hash_seed(self):
+        import os
+        import subprocess
+        import sys
+
+        def out(seed: int) -> str:
+            env = dict(os.environ, PYTHONHASHSEED=str(seed))
+            p = subprocess.run([sys.executable, "-c", self.CODE], cwd=str(ROOT),
+                               env=env, capture_output=True, text=True)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            return p.stdout.strip()
+
+        self.assertEqual(out(0), out(7))

@@ -67,7 +67,9 @@ def build_query(
         if ev.satisfied:
             terms.append(ev.text.split("或")[0].strip())
 
-    hit_atoms = {h.atom_id for h in hits}
+    # 必须排序：set 的迭代顺序随 PYTHONHASHSEED 变化，会让 deduped[:max_terms]
+    # 截到不同的词，BM25 结果跨进程不可复现（人工标注集对照侧曾因此漂移）。
+    hit_atoms = sorted({h.atom_id for h in hits})
     for atom_id in hit_atoms:
         s = kb.atom(atom_id)
         terms.append(s["name"])

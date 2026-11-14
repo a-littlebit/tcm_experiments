@@ -33,7 +33,12 @@ CORPUS = ROOT / ".cache" / "corpus.jsonl"
 OUT = ROOT / ".cache" / "ancient_index.json"
 
 W_SEM, W_LEX, W_COMP, W_AUTH = 0.35, 0.25, 0.25, 0.15
-TOP_N = 20
+# 每证型落盘候选数。20 时全库仅覆盖 225 首（1.07%）；100 时覆盖 612 首
+# （占准入池 33.4%、全库 2.92%，文件约 2.4 MB）。索引是纯文件、在线零依赖
+# 查表，文件体积不是瓶颈；后续迁知识图谱或接其他在线检索路径时，这些候选
+# 连同三路分数即构成现成的「证型—方剂」边集。用 --top-n 可继续放大
+# （200 → 859 首 / 4.7 MB），无需改架构。
+TOP_N = 100
 K1, B = 1.2, 0.75
 MIN_HERBS = 3
 MODEL_NAME = "BAAI/bge-small-zh-v1.5"

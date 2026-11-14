@@ -39,6 +39,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--json", action="store_true", help="输出 JSON")
     ap.add_argument("--trace", action="store_true", help="显示推理轨迹")
     ap.add_argument("--scope", action="store_true", help="打印本系统的能力范围声明")
+    ap.add_argument(
+        "--ancient-k", type=int, default=2,
+        help="古籍佐证方展开条数（默认 2，索引池内按融合分降序取；"
+             "不改变辨证、指南方与安全校验，仅用于查看扩大的候选池）",
+    )
     args = ap.parse_args(argv)
 
     if args.scope:
@@ -77,6 +82,7 @@ def main(argv: list[str] | None = None) -> int:
         clicked=_split(args.click),
         modality=modality or None,
         profile=profile,
+        top_k_ancient=max(1, args.ancient_k),
         use_llm=args.llm or args.llm_all,
         rewrite_targets=("patient", "clinician") if args.llm_all else ("patient",),
     )

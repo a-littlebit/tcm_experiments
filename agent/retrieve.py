@@ -87,7 +87,9 @@ class Corpus:
                 scores[idx] = scores.get(idx, 0.0) + idf * (tf * (K1 + 1)) / denom
                 matched.setdefault(idx, []).append(term)
 
-        ranked = sorted(scores.items(), key=lambda kv: -kv[1])[:top_k]
+        # 并列分数按 doc_idx 稳定排序，避免 dict 插入顺序（受查询词顺序影响）
+        # 决定谁进 top_k；这是纯确定性修复，不改变非并列时的排序。
+        ranked = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))[:top_k]
         return [(idx, round(score, 4), matched[idx]) for idx, score in ranked]
 
     def doc(self, idx: int) -> dict:
