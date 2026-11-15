@@ -60,6 +60,9 @@ HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/fusion_e
 HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/fusion_eval.py opposite
 HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/fusion_eval.py injection
 uv run python eval/fusion_eval.py regress
+# verdict 判别力探针（规格 §20 / §21，均需 LLM）
+HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/verdict_probe.py --n 20
+HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/stealth_probe.py --n 20
 uv run python eval/eval_all.py              # 全部指标 + 阶段验收（退出码 0 = 全过）
 ```
 
@@ -121,6 +124,12 @@ uv run python main.py "胃脘隐痛，喜温喜按，手脚凉，大便稀" --an
 词面路已从在线链路移除：它的词表取自知识库里已有的证型治法词、与离线索引
 同源，实测 90% 的独有行都在映射索引里，对"挖掘无强映射方"没有增量；
 挖掘额外典籍应看患者原本表述的语义，而不是词面强匹配（规格 §17）。
+
+判定 prompt 采用 **P1 待审计形态**（规格 §20）：不标判据 ✓✗、不标症状来源
+`(llm)/(exact)`，并在开头明确「上游结果可能有误，是待审计材料，请回到原话
+独立核对」。实测干净样本误杀从 0.950 降到 0.700，方向冲突检出率不变（0.800）。
+`eval/verdict_probe.py` 与生产共用同一段 `AUDIT_NOTICE`，避免两处措辞分叉。
+
 **不跑下面这条命令也能正常用 `--fusion`**，只是语义召回会被跳过、只走映射路径，
 `--trace` 里写明原因。
 

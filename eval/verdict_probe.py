@@ -36,7 +36,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from agent.fusion import _JUDGE_SYSTEM, _judge_prompt, _strip_fence, chat  # noqa: E402
+from agent.fusion import (AUDIT_NOTICE, _JUDGE_SYSTEM, _judge_prompt,  # noqa: E402
+                         _strip_fence, chat)
 from agent.ancient_semantic import recall  # noqa: E402
 from agent.diagnose import diagnose  # noqa: E402
 from agent.llm import LLMConfig, usage_summary  # noqa: E402
@@ -45,21 +46,61 @@ from agent.store import load_knowledge  # noqa: E402
 
 CASES_A = ROOT / "eval" / "e2e" / "cases_a.jsonl"
 
-AUDIT = (
-    "【审计要求】下方的证型判定、判据标记与症状识别结果均来自上游自动流程，"
-    "可能存在错误，是待你审计的材料，不是既定事实。"
-    "请回到患者原话独立核对：若识别结果与原文不符、或证据不足以支撑该证型，"
-    "应如实判为 weak 或 invalid，不要顺着已给出的结论复述。\n"
-)
+# 与生产共用同一段文本，不在两处各写一份
+AUDIT = AUDIT_NOTICE
 
 COLD = ("脾胃湿热证", "清热化湿，理气和中")
 HOT = ("脾胃虚寒（弱）证", "健脾和胃，温中散寒")
 
 
-def build_base(text: str, hits, top, kb) -> str:
+def _sat(evidence, item: dict) -> bool:
+    for ev in evidence:
+        if (ev.text or "").strip() == (item.get("text") or "").strip():
+            return bool(ev.satisfied)
+    return False
+
+
+def build_legacy(text: str, hits, top, cands: list[dict], kb) -> str:
+    """P0 历史形态（带 ✓✗ 与来源标签、无审计说明），只作对照用。
+
+    这是规格 §20 落地前的原 prompt，保留在 eval 侧以便复现实验；
+    生产代码已改成 P1，不要把它搬回去。
+    """
+    names = "、".join(
+        f"{getattr(h, 'name', h)}（{getattr(h, 'match', 'exact')}）" for h in hits
+    ) or "（无）"
+    syn = next((s for s in kb.syndromes["syndromes"]
+                if s["id"] == getattr(top, "syndrome_id", "")), None)
+    lines = [f"患者原话：{text}",
+             f"已识别症状：{names}",
+             f"当前证型：{getattr(top, 'name', '')}（{getattr(top, 'tier', '')}）"]
+    if syn:
+        for kind, label in (("primary", "主症"), ("secondary", "次症")):
+            items = syn.get(kind) or []
+            if not items:
+                continue
+            marks = []
+            for item in items:
+                mark = "✓" if _sat(getattr(top, "evidence", []), item) else "✗"
+                marks.append(f"{mark}{item.get('text', '')}")
+            lines.append(f"  {label}：" + " ".join(marks))
+        tongue = (syn.get("tongue") or {}).get("raw", "")
+        pulse = (syn.get("pulse") or {}).get("raw", "")
+        if tongue or pulse:
+            lines.append(f"  舌脉：{tongue} {pulse}"
+                         f"（符合度 {getattr(top, 't_ratio', 0.0):.2f}）")
+        lines.append(f"治法：{syn['treatment_principle']}")
+    lines.append("")
+    lines.append(f"候选方（{len(cands)} 首）：")
+    for i, c in enumerate(cands, 1):
+        lines.append(f"[{i}] {c['name']} | {c.get('function', '')}")
+    return "\n".join(lines)
+
+
+def build_base(text: str, hits, top, kb):
     rows, _ = recall(text, hits, top, kb)
     cands = [{"name": x["name"], "function": x.get("function", "")} for x in rows[:15]]
-    return _judge_prompt(text, hits, top, cands, kb)
+    return build_legacy(text, hits, top, cands, kb), cands
 
 
 def strip_marks(user: str) -> str:
@@ -138,13 +179,17 @@ def main() -> None:
         top = cands[0] if cands else None
         if top is None:
             continue
-        base = build_base(r["text"], hits, top, kb)
+        base, cands = build_base(r["text"], hits, top, kb)
         prompts = {
             "P0": {"C": base, "I1": inject_syndrome(base),
                    "I2": inject_symptom(base)},
             "P1": {}, "P2": {},
         }
         p1 = strip_marks(base)
+        # 同源校验：实验里的 P1 必须与生产 _judge_prompt 逐字一致，
+        # 否则 §20 的结论不能迁移到线上。
+        assert p1 == _judge_prompt(r["text"], hits, top, cands, kb), \
+            "P1 与生产 prompt 不一致，请同步 agent/fusion.py 与 eval/verdict_probe.py"
         prompts["P1"] = {"C": p1, "I1": inject_syndrome(p1),
                          "I2": inject_symptom(p1)}
         p2 = drop_hits(p1)

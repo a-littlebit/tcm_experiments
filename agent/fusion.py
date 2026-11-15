@@ -144,40 +144,43 @@ _JUDGE_SYSTEM = """你是中医脾胃病门诊的复核医师。给你患者原�
  "formulas":[{"i":1,"relevance":"match","basis":"温中散寒","hint":""}]}"""
 
 
-def _satisfied(evidence, item: dict) -> bool:
-    for ev in evidence:
-        if (ev.text or "").strip() == (item.get("text") or "").strip():
-            return bool(ev.satisfied)
-    return False
+# P1 审计说明（规格 §20）。这一句是整条链路的关键：
+# 把"上游识别结果"从既定事实降级为待审计材料，避免模型顺着系统结论复述。
+# 实测干净样本误杀从 0.950 降到 0.700，同时 invalid 检出率不变（0.800）。
+# 这段文本同时被 eval/verdict_probe.py 复用，不要在两处各写一份。
+AUDIT_NOTICE = (
+    "【审计要求】下方的证型判定、判据标记与症状识别结果均来自上游自动流程，"
+    "可能存在错误，是待你审计的材料，不是既定事实。"
+    "请回到患者原话独立核对：若识别结果与原文不符、或证据不足以支撑该证型，"
+    "应如实判为 weak 或 invalid，不要顺着已给出的结论复述。\n"
+)
 
 
 def _judge_prompt(text: str, hits, top, candidates: list[dict], kb: Knowledge) -> str:
-    """把"原文 + 证据链 + 候选方"排成一张可读的表。
+    """把「原文 + 待审计材料 + 候选方」排成一张可读的表（P1 形态）。
 
-    判据逐项打 ✓/✗ 是刻意的：只给证型名，模型无从判断推理是否成立；
-    给了逐项明细，它才有东西可指（weakest）。
+    两处刻意的删减（规格 §20 实测依据）：
+
+    - **不标 ✓/✗**：实测把全部 ✓ 改成 ✗ 时 verdict 纹丝不动，说明模型不看
+      判据满足标记；保留它反而给上游结论一种"已被核实"的权威感。
+    - **不标 (llm)/(exact) 等来源**：来源标签不参与判断，同样只增加权威感。
+
+    判据条目本身保留，让模型知道这个证型该有哪些表现，由它回到原话核对。
+    AUDIT_NOTICE 放在最前面，明确这些材料可能有错。
     """
-    names = "、".join(
-        f"{getattr(h, 'name', h)}（{getattr(h, 'match', 'exact')}）"
-        for h in hits
-    ) or "（无）"
+    names = "、".join(getattr(h, "name", h) for h in hits) or "（无）"
     syn = next((s for s in kb.syndromes["syndromes"]
                 if s["id"] == getattr(top, "syndrome_id", "")), None)
     lines = [f"患者原话：{text}",
              f"已识别症状：{names}",
              f"当前证型：{getattr(top, 'name', '')}（{getattr(top, 'tier', '')}）"]
     if syn:
-        # 主症/次症是"项列表"，逐项打 ✓/✗；舌脉是一个 dict（raw + 各分项），
-        # 系统只算出一个整体符合度 t_ratio，不适合作逐项标记，直接报数值。
         for kind, label in (("primary", "主症"), ("secondary", "次症")):
             items = syn.get(kind) or []
             if not items:
                 continue
-            marks = []
-            for item in items:
-                mark = "✓" if _satisfied(getattr(top, "evidence", []), item) else "✗"
-                marks.append(f"{mark}{item.get('text', '')}")
-            lines.append(f"  {label}：" + " ".join(marks))
+            lines.append(f"  {label}：" + " ".join(
+                item.get("text", "") for item in items))
         tongue = (syn.get("tongue") or {}).get("raw", "")
         pulse = (syn.get("pulse") or {}).get("raw", "")
         if tongue or pulse:
@@ -188,7 +191,7 @@ def _judge_prompt(text: str, hits, top, candidates: list[dict], kb: Knowledge) -
     lines.append(f"候选方（{len(candidates)} 首）：")
     for i, c in enumerate(candidates, 1):
         lines.append(f"[{i}] {c['name']} | {c.get('function', '')}")
-    return "\n".join(lines)
+    return AUDIT_NOTICE + "\n".join(lines)
 
 
 def judge(text: str, hits, top, candidates: list[dict], kb: Knowledge,

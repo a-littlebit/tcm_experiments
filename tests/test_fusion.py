@@ -148,6 +148,33 @@ class JudgeCallTest(unittest.TestCase):
         self.assertIn("脾胃虚寒，呕吐腹痛", user)
         self.assertIn("温中散寒", user)          # 治法必须在 prompt 里，否则 basis 无从引用
 
+    def test_p1_has_no_authority_marks(self) -> None:
+        """P1：去掉勾叉与来源标签，加待审计说明（规格 §20）。
+
+        这两类标记实测不参与判断，只给上游结论增加"已被核实"的权威感。
+        """
+        from unittest.mock import patch
+
+        from agent.fusion import AUDIT_NOTICE, judge
+        from agent.llm import LLMConfig
+
+        captured = {}
+
+        def fake_chat(messages, cfg=None):
+            captured["user"] = messages[1]["content"]
+            return '{"reasoning":{"verdict":"valid"},"formulas":[]}'
+
+        with patch("agent.fusion.chat", fake_chat):
+            judge("胃隐隐地疼，一吃凉的就加重", ["遇冷加重"], self.top,
+                  self.cands, self.kb, LLMConfig(model="m", temperature=0.0))
+        user = captured["user"]
+        self.assertTrue(user.startswith(AUDIT_NOTICE))
+        self.assertNotIn("✓", user)
+        self.assertNotIn("✗", user)
+        self.assertNotIn("（llm）", user)
+        self.assertNotIn("（exact）", user)
+        self.assertIn("已识别症状：遇冷加重", user)
+
     def test_llm_error_returns_none(self) -> None:
         from unittest.mock import patch
 
