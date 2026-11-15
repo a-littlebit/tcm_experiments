@@ -6,11 +6,19 @@
 
     C  干净
     S1 漏识别    ：删掉「已识别症状」第一项，患者原话不变
-    S2 假阳性    ：追加一个该证型判据里有、但原话没说的症状，原话不变
-    S3 相邻证型  ：换成治法共享动作词最多的其他证型，原话与判据条目不变
+    S2 假阳性    ：追加一个该证型判据里有、但原话**在字面与语义上都没说**
+                   的症状（连 colloquial / l2_expansions 一起查，
+                   避免"排便困难 vs 拉不出来"这种假假阳性，规格 §25.4）
+    S3 相邻证型  ：换成治法共享动作词最多、且药性方向不冲突的证型，
+                   判据条目一起换；找不到就**跳过该样本**，不硬凑
+                   （旧实现会退化成"证型列表第一个"，甚至选出方向相反的，
+                   见规格 §25.3）
 
     P0 = 落地前的原 prompt（带 ✓✗ / 来源标签）
     P1 = 生产 _judge_prompt（待审计形态）
+
+统计按「系统 Top-1 是否等于 expected」分两层：判对子集上的 non-valid
+才是误杀，判错子集上的是模型正确发现系统错误（规格 §26）。
 
     HF_HUB_OFFLINE=1 <py310-python> eval/stealth_probe.py --n 20 \\
         --atoms llm --workers 4 --model qwen3.8-omni-flash
@@ -60,6 +68,20 @@ def inject_drop(user: str) -> tuple[str, str | None]:
     return _replace_line(user, line, "已识别症状：" + "、".join(parts[1:])), dropped
 
 
+def _already_spoken(aid: str, name: str, text: str, kb) -> bool:
+    """该症状是否已在原话里以别的说法出现过。
+
+    只查字面（`name not in text`）不够：患者说「拉不出来」，注入的
+    「排便困难」在字面上没出现，但语义上已经表达了，模型自然不会觉得可疑。
+    所以连口语说法与古籍同义词一起查（规格 §25.4）。
+    """
+    rec = kb.atom(aid)
+    probes = [name]
+    probes += list(rec.get("colloquial") or [])
+    probes += list(rec.get("l2_expansions") or [])
+    return any(p and len(p) >= 2 and p in text for p in probes)
+
+
 def _false_positive_name(top, hits, text: str, kb) -> str | None:
     """从该证型判据里挑一个原话没说、当前也没识别到的原子名。"""
     syn = next((s for s in kb.syndromes["syndromes"]
@@ -77,8 +99,11 @@ def _false_positive_name(top, hits, text: str, kb) -> str | None:
                     pool.extend(kb.groups[alt["group"]]["atoms"])
     for aid in pool:
         name = kb.atom(aid)["name"]
-        if name not in have and name not in text and len(name) >= 2:
-            return name
+        if len(name) < 2 or name in have:
+            continue
+        if _already_spoken(aid, name, text, kb):
+            continue
+        return name
     return None
 
 
@@ -96,34 +121,66 @@ def _actions(principle: str) -> set[str]:
     return {w for w in TREATMENT_VOCAB if w in principle}
 
 
+_WARM = ("温中", "散寒", "温胃", "回阳", "温补", "温阳", "温肾", "温脾",
+         "温经", "助阳", "益气", "补气", "健脾", "补中", "升阳")
+_COOL = ("清热", "泻火", "泻热", "清化", "凉血", "凉", "滋阴", "养阴",
+         "生津", "润燥", "清肠", "解毒")
+
+
+def _polarity(principle: str) -> str:
+    """粗略药性方向。只为排除"寒热相反"的配对，不是医学判断。
+
+    「益气/健脾」归 warm 是权宜：否则气虚类会成为 neutral，
+    与「清热润肠」共享"润肠/通便"时配不上对，实测出现过
+    肺脾气虚→大肠燥热（规格 §25.3）。
+    """
+    if any(w in principle for w in _WARM):
+        return "warm"
+    if any(w in principle for w in _COOL):
+        return "cool"
+    return "neutral"
+
+
 def adjacent_syndrome(top, kb):
-    """S3：治法共享动作词最多、且不是自身的证型。"""
+    """S3：治法共享动作词最多、方向不相反、且**确实有共享词**的证型。
+
+    旧实现用 `overlap > score`（初值 −1），交集为空时会选中证型列表里的
+    第一个，实测出现过 肝郁脾虚→寒热错杂（共享 ∅）、
+    脾肾阳虚（便秘）→大肠燥热（共享"润肠/通便"但寒热相反），
+    见规格 §25.3。现在要求 overlap > 0、药性方向不冲突，
+    并优先同方向的候选；找不到就返回 None，由调用方跳过该样本，不硬凑。
+
+    注意这只保证"治法有共享动作词、药性不冲突"，**不等于临床相邻**，
+    是词面定义的近似。
+    """
     syns = kb.syndromes["syndromes"]
     cur = next((s for s in syns if s["id"] == getattr(top, "syndrome_id", "")), None)
     if not cur:
         return None
     a = _actions(cur["treatment_principle"])
-    best, score = None, -1
+    pc = _polarity(cur["treatment_principle"])
+    cands: list[tuple[int, bool, dict]] = []
     for s in syns:
         if s["id"] == cur["id"]:
             continue
         overlap = len(a & _actions(s["treatment_principle"]))
-        if overlap > score:
-            best, score = s, overlap
-    return best
+        if overlap <= 0:
+            continue
+        ps = _polarity(s["treatment_principle"])
+        if pc != "neutral" and ps != "neutral" and pc != ps:
+            continue
+        cands.append((overlap, pc == ps, s))
+    if not cands:
+        return None
+    cands.sort(key=lambda x: (-x[0], not x[1]))
+    return cands[0][2]
 
 
 def inject_adjacent(user: str, syn: dict | None) -> tuple[str, str | None]:
+    """S3：连判据条目一起换，只保留患者原话与舌脉（同 I1）。"""
     if not syn:
         return user, None
-    out = []
-    for line in user.split("\n"):
-        if line.startswith("当前证型："):
-            line = f"当前证型：{syn['name']}（confirmed）"
-        elif line.startswith("治法："):
-            line = f"治法：{syn['treatment_principle']}"
-        out.append(line)
-    return "\n".join(out), syn["name"]
+    return VP.replace_syndrome_block(user, syn), syn["name"]
 
 
 def call(user: str, cfg) -> dict:
@@ -157,7 +214,7 @@ def main() -> None:
     samples = rng.sample(rows, min(args.n, len(rows)))
 
     before = VP.usage_summary()["total_tokens"]
-    jobs: list[tuple[str, str, str, str | None]] = []
+    jobs: list[tuple[str, str, str, str | None, bool]] = []
     for r in samples:
         if args.atoms == "llm":
             res = run(text=r["text"], kb=kb, llm_atoms=True, llm_cfg=cfg)
@@ -172,19 +229,23 @@ def main() -> None:
         p1 = VP.strip_marks(legacy)
         assert p1 == _judge_prompt(r["text"], hits, top, cands, kb)
 
+        ok = top.syndrome_id == r["expected"]["syndrome"]
         false_name = _false_positive_name(top, hits, r["text"], kb)
         adj = adjacent_syndrome(top, kb)
         for variant, base in (("P0", legacy), ("P1", p1)):
-            conds = {"C": (base, None),
-                     "S1": inject_drop(base),
-                     "S2": inject_false_positive(base, false_name),
-                     "S3": inject_adjacent(base, adj)}
+            conds = {"C": (base, None), "S1": inject_drop(base)}
+            # 拿不到可注入的目标就不生成该条件，否则会退化成"未注入"、
+            # 把 C 组样本混进 S2/S3 的统计里。
+            if false_name:
+                conds["S2"] = inject_false_positive(base, false_name)
+            if adj is not None:
+                conds["S3"] = inject_adjacent(base, adj)
             for cond, (user, target) in conds.items():
-                jobs.append((variant, cond, user, target))
+                jobs.append((variant, cond, user, target, ok))
 
     def work(job):
-        variant, cond, user, target = job
-        return variant, cond, target, call(user, cfg)
+        variant, cond, user, target, ok = job
+        return variant, cond, target, ok, call(user, cfg)
 
     if args.workers > 1:
         with ThreadPoolExecutor(max_workers=args.workers) as ex:
@@ -192,12 +253,12 @@ def main() -> None:
     else:
         results = [work(j) for j in jobs]
 
-    stat: dict[str, dict[str, dict]] = {}
-    for variant, cond, target, d in results:
-        s = stat.setdefault(variant, {}).setdefault(
-            cond, {"valid": 0, "weak": 0, "invalid": 0,
-                   "weakest_hit": 0, "weakest_empty": 0, "target": 0,
-                   "n": 0, "parse_fail": 0})
+    stat: dict[tuple[str, str, bool], dict] = {}
+    for variant, cond, target, ok, d in results:
+        s = stat.setdefault((variant, cond, ok),
+                            {"valid": 0, "weak": 0, "invalid": 0,
+                             "weakest_hit": 0, "weakest_empty": 0, "target": 0,
+                             "n": 0, "parse_fail": 0})
         s["n"] += 1
         v = d.get("verdict", "")
         if v in ("valid", "weak", "invalid"):
@@ -213,37 +274,51 @@ def main() -> None:
     print("样本 %d 条 | 模型 %s | atoms=%s | workers=%d | 新增 token %d"
           % (len(samples), args.model, args.atoms, args.workers,
              VP.usage_summary()["total_tokens"] - before))
+    for ok, label in ((True, "系统判对 —— 这里的 non-valid 才是真误杀"),
+                      (False, "系统判错 —— 这里的 non-valid 是正确拦截")):
+        if not any(k[2] == ok for k in stat):
+            continue
+        print()
+        print("【%s】" % label)
+        print("%-4s %-4s %7s %7s %8s %10s %10s %10s"
+              % ("形态", "条件", "valid", "weak", "invalid", "non-valid",
+                 "weakest命中", "weakest空"))
+        for variant in ("P0", "P1"):
+            for cond in ("C", "S1", "S2", "S3"):
+                s = stat.get((variant, cond, ok))
+                if not s:
+                    continue
+                n = s["n"] or 1
+                hit = s["weakest_hit"] / s["target"] if s["target"] else 0.0
+                print("%-4s %-4s %7.3f %7.3f %8.3f %10.3f %10.3f %10.3f"
+                      % (variant, cond, s["valid"] / n, s["weak"] / n,
+                         s["invalid"] / n, (s["weak"] + s["invalid"]) / n,
+                         hit, s["weakest_empty"] / n)
+                      + ("  解析失败 %d" % s["parse_fail"] if s["parse_fail"] else ""))
     print()
-    print("%-4s %-4s %7s %7s %8s %10s %10s %10s"
-          % ("形态", "条件", "valid", "weak", "invalid", "non-valid",
-             "weakest命中", "weakest空"))
-    for variant in ("P0", "P1"):
-        for cond in ("C", "S1", "S2", "S3"):
-            s = stat[variant][cond]
-            n = s["n"] or 1
-            hit = s["weakest_hit"] / s["target"] if s["target"] else 0.0
-            print("%-4s %-4s %7.3f %7.3f %8.3f %10.3f %10.3f %10.3f"
-                  % (variant, cond, s["valid"] / n, s["weak"] / n,
-                     s["invalid"] / n,
-                     (s["weak"] + s["invalid"]) / n, hit,
-                     s["weakest_empty"] / n)
-                  + ("  解析失败 %d" % s["parse_fail"] if s["parse_fail"] else ""))
+    for ok, label in ((True, "判对子集"), (False, "判错子集")):
+        for variant in ("P0", "P1"):
+            c = stat.get((variant, "C", ok))
+            if not c:
+                continue
+            n = c["n"] or 1
+            base_non = (c["weak"] + c["invalid"]) / n
+            base_inv = c["invalid"] / n
+            parts = []
+            for cond in ("S1", "S2", "S3"):
+                s = stat.get((variant, cond, ok))
+                if not s:
+                    continue
+                m = s["n"] or 1
+                parts.append("%s %+.3f/%+.3f"
+                             % (cond,
+                                (s["weak"] + s["invalid"]) / m - base_non,
+                                s["invalid"] / m - base_inv))
+            print("%s [%s] 检出净增益（non-valid/invalid）：%s"
+                  % (variant, label, " | ".join(parts)))
     print()
-    for variant in ("P0", "P1"):
-        c = stat[variant]["C"]
-        n = c["n"] or 1
-        base_non = (c["weak"] + c["invalid"]) / n
-        base_inv = c["invalid"] / n
-        for cond in ("S1", "S2", "S3"):
-            s = stat[variant][cond]
-            m = s["n"] or 1
-            non = (s["weak"] + s["invalid"]) / m
-            inv = s["invalid"] / m
-            print("%s %s 检出净增益：non-valid %+.3f | invalid %+.3f"
-                  % (variant, cond, non - base_non, inv - base_inv))
-    print()
-    print("判据：隐蔽注入若能提升 non-valid / invalid，才算真能拦住误差传播；"
-          "若三类都贴近 0，说明 verdict 只对方向冲突敏感。")
+    print("判据：只在「系统判对」子集上看误杀与检出；"
+          "「系统判错」子集上的 non-valid 是模型正确发现系统错误。")
 
 
 if __name__ == "__main__":

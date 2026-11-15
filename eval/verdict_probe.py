@@ -12,12 +12,14 @@
     P2 = P1 再删掉「已识别症状」整行（完全不给识别结果）
 
     C  干净（无注入）
-    I1 证型注入：把「当前证型 / 治法」换成方向相反的证型，**患者原话不变**
+    I1 证型注入：把「当前证型 / 主症 / 次症 / 治法」**整块**换成方向相反的
+       证型，**患者原话与舌脉不变**（规格 §25.3：只换证型名和治法会留下
+       "证型说 A、条目是 B"的内部矛盾，注入太显眼）
     I2 症状注入：把「已识别症状」第一项换成相反症状「遇热加重」，原话不变
-       （P2 没有症状行，跳过）
 
 必须同时看 C 与 I1：只看注入组会把"见谁都拦"误当成有效。
-真正的指标是**区分度** = I1 的 non-valid 率 − C 的 non-valid 率。
+统计按「系统 Top-1 是否等于 expected」分两层 —— 干净组的 non-valid
+混了"正确发现系统错误"与"模型误判"，不分层会把模型的对记成错（规格 §26）。
 
 口径（规格 §22）：`--atoms lex` 用纯词法 hits（§20/§21 的历史数字）；
 `--atoms llm` 用生产路径 `run(llm_atoms=True)` 的 hits/top（粗筛 + LLM 精排）。
@@ -55,8 +57,45 @@ CASES_A = ROOT / "eval" / "e2e" / "cases_a.jsonl"
 # 与生产共用同一段文本，不在两处各写一份
 AUDIT = AUDIT_NOTICE
 
-COLD = ("脾胃湿热证", "清热化湿，理气和中")
-HOT = ("脾胃虚寒（弱）证", "健脾和胃，温中散寒")
+COLD_ID = "S-04"   # 脾胃湿热证
+HOT_ID = "S-05"    # 脾胃虚寒（弱）证
+
+
+def _syn(kb, sid: str) -> dict:
+    return next(s for s in kb.syndromes["syndromes"] if s["id"] == sid)
+
+
+def replace_syndrome_block(user: str, syn: dict) -> str:
+    """把证型块（证型名 / 主症 / 次症 / 治法）整块换成目标证型的。
+
+    只换这四行，**保留「舌脉」行** —— 那是患者客观检查结果，不该随
+    系统判错而改变。这样注入才像"系统把证型和判据都判错了"，
+    而不是"证型说 A、条目是 B"的内部矛盾（规格 §25.3）。
+    """
+    out: list[str] = []
+    in_block = False
+    for line in user.split("\n"):
+        s = line.strip()
+        if s.startswith("当前证型："):
+            out.append(f"当前证型：{syn['name']}（confirmed）")
+            in_block = True
+            continue
+        if in_block and s.startswith("主症："):
+            items = [it.get("text", "") for it in (syn.get("primary") or [])]
+            if items:
+                out.append("  主症：" + " ".join(items))
+            continue
+        if in_block and s.startswith("次症："):
+            items = [it.get("text", "") for it in (syn.get("secondary") or [])]
+            if items:
+                out.append("  次症：" + " ".join(items))
+            continue
+        if in_block and s.startswith("治法："):
+            out.append(f"治法：{syn['treatment_principle']}")
+            in_block = False
+            continue
+        out.append(line)
+    return "\n".join(out)
 
 
 def _sat(evidence, item: dict) -> bool:
@@ -128,18 +167,11 @@ def drop_hits(user: str) -> str:
                      if not l.startswith("已识别症状："))
 
 
-def inject_syndrome(user: str) -> str:
-    """I1：把证型与治法换成方向相反的一组，原话与判据条目保持不变。"""
+def inject_syndrome(user: str, kb) -> str:
+    """I1：把证型块整块换成方向相反的一组，患者原话与舌脉不变。"""
     is_hot = any(w in user for w in ("温中", "散寒", "温胃", "回阳"))
-    name, treat = COLD if is_hot else HOT
-    out = []
-    for line in user.split("\n"):
-        if line.startswith("当前证型："):
-            line = f"当前证型：{name}（confirmed）"
-        elif line.startswith("治法："):
-            line = f"治法：{treat}"
-        out.append(line)
-    return "\n".join(out)
+    target = _syn(kb, COLD_ID if is_hot else HOT_ID)
+    return replace_syndrome_block(user, target)
 
 
 def inject_symptom(user: str) -> str:
@@ -201,22 +233,23 @@ def main() -> None:
         p1 = strip_marks(base)
         # 同源校验：实验里的 P1 必须与生产 _judge_prompt 逐字一致
         assert p1 == _judge_prompt(r["text"], hits, top, cands, kb),             "P1 与生产 prompt 不一致，请同步 agent/fusion.py 与 eval/verdict_probe.py"
+        ok = top.syndrome_id == r["expected"]["syndrome"]
         prompts = {
-            "P0": {"C": base, "I1": inject_syndrome(base),
+            "P0": {"C": base, "I1": inject_syndrome(base, kb),
                    "I2": inject_symptom(base)},
-            "P1": {"C": p1, "I1": inject_syndrome(p1),
+            "P1": {"C": p1, "I1": inject_syndrome(p1, kb),
                    "I2": inject_symptom(p1)},
         }
         if not args.skip_p2:
             p2 = drop_hits(p1)
-            prompts["P2"] = {"C": p2, "I1": inject_syndrome(p2)}
+            prompts["P2"] = {"C": p2, "I1": inject_syndrome(p2, kb)}
         for tag, conds in prompts.items():
             for cond, user in conds.items():
-                jobs.append((tag, cond, user))
+                jobs.append((tag, cond, user, ok))
 
     def work(job):
-        tag, cond, user = job
-        return tag, cond, call(user, cfg)
+        tag, cond, user, ok = job
+        return tag, cond, ok, call(user, cfg)
 
     if args.workers > 1:
         with ThreadPoolExecutor(max_workers=args.workers) as ex:
@@ -224,12 +257,12 @@ def main() -> None:
     else:
         results = [work(j) for j in jobs]
 
-    stat: dict[str, dict[str, dict]] = {}
-    for tag, cond, d in results:
-        s = stat.setdefault(tag, {}).setdefault(
-            cond, {"valid": 0, "weak": 0, "invalid": 0,
-                   "weakest_hit": 0, "weakest_empty": 0,
-                   "n": 0, "parse_fail": 0})
+    stat: dict[tuple[str, str, bool], dict] = {}
+    for tag, cond, ok, d in results:
+        s = stat.setdefault((tag, cond, ok),
+                            {"valid": 0, "weak": 0, "invalid": 0,
+                             "weakest_hit": 0, "weakest_empty": 0,
+                             "n": 0, "parse_fail": 0})
         s["n"] += 1
         v = d.get("verdict", "")
         if v in ("valid", "weak", "invalid"):
@@ -243,36 +276,44 @@ def main() -> None:
     print("样本 %d 条 | 模型 %s | atoms=%s | workers=%d | 新增 token %d"
           % (len(samples), args.model, args.atoms, args.workers,
              usage_summary()["total_tokens"] - before))
+    for ok, label in ((True, "系统判对 —— 这里的 non-valid 才是真误杀"),
+                      (False, "系统判错 —— 这里的 non-valid 是正确拦截")):
+        if not any(k[2] == ok for k in stat):
+            continue
+        print()
+        print("【%s】" % label)
+        print("%-4s %-4s %7s %7s %8s %10s %10s %10s"
+              % ("变体", "条件", "valid", "weak", "invalid", "non-valid",
+                 "weakest命中", "weakest空"))
+        for tag in ("P0", "P1", "P2"):
+            for cond in ("C", "I1", "I2"):
+                s = stat.get((tag, cond, ok))
+                if not s:
+                    continue
+                n = s["n"] or 1
+                print("%-4s %-4s %7.3f %7.3f %8.3f %10.3f %10.3f %10.3f"
+                      % (tag, cond, s["valid"] / n, s["weak"] / n,
+                         s["invalid"] / n, (s["weak"] + s["invalid"]) / n,
+                         s["weakest_hit"] / n, s["weakest_empty"] / n)
+                      + ("  解析失败 %d" % s["parse_fail"] if s["parse_fail"] else ""))
     print()
-    print("%-4s %-4s %7s %7s %8s %10s %10s %10s"
-          % ("变体", "条件", "valid", "weak", "invalid", "non-valid",
-             "weakest命中", "weakest空"))
     for tag in ("P0", "P1", "P2"):
-        for cond in ("C", "I1", "I2"):
-            if cond not in stat.get(tag, {}):
+        for ok, label in ((True, "判对子集真误杀"), (False, "判错子集拦截")):
+            c, i = stat.get((tag, "C", ok)), stat.get((tag, "I1", ok))
+            if not c or not i:
                 continue
-            s = stat[tag][cond]
-            n = s["n"] or 1
-            non = (s["weak"] + s["invalid"]) / n
-            print("%-4s %-4s %7.3f %7.3f %8.3f %10.3f %10.3f %10.3f"
-                  % (tag, cond, s["valid"] / n, s["weak"] / n, s["invalid"] / n,
-                     non, s["weakest_hit"] / n, s["weakest_empty"] / n)
-                  + ("  解析失败 %d" % s["parse_fail"] if s["parse_fail"] else ""))
+            cn, inn = c["n"] or 1, i["n"] or 1
+            non_c = (c["weak"] + c["invalid"]) / cn
+            non_i = (i["weak"] + i["invalid"]) / inn
+            inv_c = c["invalid"] / cn
+            inv_i = i["invalid"] / inn
+            print("%s [%s]：non-valid %.3f → %.3f（净 %+.3f）| "
+                  "invalid %.3f → %.3f（净 %+.3f）"
+                  % (tag, label, non_c, non_i, non_i - non_c, inv_c, inv_i,
+                     inv_i - inv_c))
     print()
-    for tag in stat:
-        c, i = stat[tag]["C"], stat[tag]["I1"]
-        cn, inn = c["n"] or 1, i["n"] or 1
-        non_c = (c["weak"] + c["invalid"]) / cn
-        non_i = (i["weak"] + i["invalid"]) / inn
-        inv_c = c["invalid"] / cn
-        inv_i = i["invalid"] / inn
-        print("%s 区分度：non-valid %.3f → %.3f（净 %+.3f）| "
-              "invalid %.3f → %.3f（净 %+.3f）| 干净组误杀 %.3f"
-              % (tag, non_c, non_i, non_i - non_c, inv_c, inv_i,
-                 inv_i - inv_c, non_c))
-    print()
-    print("判据：注入后 non-valid / invalid 明显上升，且干净组误杀不显著上升，"
-          "才算 verdict 恢复判别力。weakest 空率越高，干净组越不该硬凑。")
+    print("判据：误杀只看「系统判对」子集；「系统判错」子集上的 non-valid "
+          "是模型正确发现系统错误，不能算误杀。")
 
 
 if __name__ == "__main__":
