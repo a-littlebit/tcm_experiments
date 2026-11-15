@@ -5,7 +5,7 @@ from __future__ import annotations
 import unittest
 
 from agent.models import (DiagnosisResult, FormulaVerdict, HealthAdvice,
-                          ReasoningAudit)
+                          ReasoningAudit, SymptomHit)
 from agent.store import load_knowledge
 
 
@@ -117,3 +117,168 @@ class ValidateJudgeTest(unittest.TestCase):
         raw = {"reasoning": {"verdict": "valid"},
                "formulas": [{"i": 1, "relevance": "match", "basis": ""} ]}
         self.assertEqual(self._run(raw).verdicts[0].relevance, "unrelated")
+
+
+class JudgeCallTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.kb = load_knowledge()
+        cls.cands = [{"name": "理中汤", "function": "脾胃虚寒，呕吐腹痛"},
+                     {"name": "大黄甘草汤", "function": "胃肠积热，大便秘结"}]
+        cls.top = FakeTop()
+
+    def test_prompt_contains_evidence_and_candidates(self) -> None:
+        from unittest.mock import patch
+
+        from agent.fusion import judge
+        from agent.llm import LLMConfig
+
+        captured = {}
+
+        def fake_chat(messages, cfg=None):
+            captured["msgs"] = messages
+            return '{"reasoning":{"verdict":"valid"},"formulas":[]}'
+
+        with patch("agent.fusion.chat", fake_chat):
+            judge("胃隐隐地疼，一吃凉的就加重", ["遇冷加重"], self.top,
+                  self.cands, self.kb, LLMConfig(model="m", temperature=0.0))
+        user = captured["msgs"][1]["content"]
+        self.assertIn("遇冷加重", user)
+        self.assertIn("理中汤", user)
+        self.assertIn("脾胃虚寒，呕吐腹痛", user)
+        self.assertIn("温中散寒", user)          # 治法必须在 prompt 里，否则 basis 无从引用
+
+    def test_llm_error_returns_none(self) -> None:
+        from unittest.mock import patch
+
+        from agent.fusion import judge
+        from agent.llm import LLMConfig, LLMError
+
+        def boom(messages, cfg=None):
+            raise LLMError("403")
+
+        with patch("agent.fusion.chat", boom):
+            out = judge("x", [], self.top, self.cands, self.kb,
+                        LLMConfig(model="m"))
+        self.assertIsNone(out)
+
+    def test_broken_json_returns_none(self) -> None:
+        from unittest.mock import patch
+
+        from agent.fusion import judge
+        from agent.llm import LLMConfig
+
+        with patch("agent.fusion.chat", lambda m, cfg=None: "不是 JSON"):
+            self.assertIsNone(judge("x", [], self.top, self.cands, self.kb,
+                                    LLMConfig(model="m")))
+
+    def test_no_candidates_skips_call(self) -> None:
+        from agent.fusion import judge
+        from agent.llm import LLMConfig
+
+        self.assertIsNone(judge("x", [], self.top, [], self.kb,
+                                LLMConfig(model="m")))
+
+
+class HintTest(unittest.TestCase):
+    """提名必须由现有 atoms 重跑 diagnose 裁定，不采信 LLM 的自我陈述。"""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.kb = load_knowledge()
+
+    def test_supported_hint_gets_tier(self) -> None:
+        from agent.fusion import adjudicate_hint
+
+        hits = [_hit(a) for a in _atoms_of("S-05", self.kb, 4)]
+        v = FormulaVerdict(name="理中汤", relevance="match", syndrome_hint="S-05")
+        out = adjudicate_hint(v, hits, self.kb)
+        self.assertIn(out.syndrome_hint_tier, ("confirmed", "suspected"))
+        self.assertEqual(out.syndrome_hint, "S-05")
+
+    def test_unsupported_hint_is_cleared(self) -> None:
+        from agent.fusion import adjudicate_hint
+
+        v = FormulaVerdict(name="理中汤", relevance="match", syndrome_hint="S-05")
+        out = adjudicate_hint(v, [], self.kb)
+        self.assertEqual(out.syndrome_hint, "")
+        self.assertEqual(out.syndrome_hint_tier, "")
+
+    def test_no_hint_is_returned_unchanged(self) -> None:
+        from agent.fusion import adjudicate_hint
+
+        v = FormulaVerdict(name="理中汤", relevance="match")
+        self.assertEqual(adjudicate_hint(v, [], self.kb), v)
+
+
+def _hit(atom_id: str) -> SymptomHit:
+    from agent.store import load_knowledge as _load
+
+    kb = _load()
+    return SymptomHit(atom_id=atom_id, name=kb.atom(atom_id)["name"],
+                      source="text", confidence=1.0, match="exact")
+
+
+def _atoms_of(syndrome_id: str, kb, n: int = 4) -> list[str]:
+    """取该证型的前 n 个主症原子，用于构造"够格"的 hits。"""
+    syn = next(s for s in kb.syndromes["syndromes"] if s["id"] == syndrome_id)
+    out: list[str] = []
+    for item in syn["primary"]:
+        for alt in item.get("alternatives") or []:
+            if "atom" in alt:
+                out.append(alt["atom"])
+            elif "group" in alt:
+                out.extend(kb.groups[alt["group"]]["atoms"])
+        if len(out) >= n:
+            break
+    return out[:n]
+
+
+class AdviseTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.kb = load_knowledge()
+        cls.top = FakeTop()
+
+    def test_keeps_advice_with_valid_basis(self) -> None:
+        from agent.fusion import validate_advice
+
+        raw = [{"text": "少吃生冷，水果放常温再吃", "basis": "温中散寒"},
+               {"text": "注意腹部保暖，睡觉盖好肚子", "basis": "温中散寒"},
+               {"text": "三餐定时，别饿一顿饱一顿", "basis": "健脾和胃"}]
+        self.assertEqual(len(validate_advice(raw, self.top, self.kb)), 3)
+
+    def test_drops_advice_with_foreign_basis(self) -> None:
+        """引用别的证型的治法（清热化湿）→ 整条丢弃。"""
+        from agent.fusion import validate_advice
+
+        raw = [{"text": "多吃点绿豆汤解暑", "basis": "清热化湿"}]
+        self.assertEqual(validate_advice(raw, self.top, self.kb), [])
+
+    def test_drops_advice_containing_herb_names(self) -> None:
+        from agent.fusion import validate_advice
+
+        raw = [{"text": "可以泡点黄芪水喝", "basis": "温中散寒"},
+               {"text": "注意腹部保暖", "basis": "温中散寒"},
+               {"text": "三餐定时", "basis": "温中散寒"}]
+        out = validate_advice(raw, self.top, self.kb)
+        self.assertNotIn("黄芪", " ".join(a.text for a in out))
+
+    def test_below_three_falls_back(self) -> None:
+        from agent.fusion import validate_advice
+
+        raw = [{"text": "注意腹部保暖", "basis": "温中散寒"}]
+        self.assertEqual(validate_advice(raw, self.top, self.kb), [])
+
+    def test_rejects_overlong_and_short(self) -> None:
+        from agent.fusion import validate_advice
+
+        raw = [{"text": "短", "basis": "温中散寒"},
+               {"text": "长" * 100, "basis": "温中散寒"},
+               {"text": "三餐定时", "basis": "温中散寒"}]
+        self.assertEqual(validate_advice(raw, self.top, self.kb), [])
+
+    def test_non_list_returns_empty(self) -> None:
+        from agent.fusion import validate_advice
+
+        self.assertEqual(validate_advice({"text": "x"}, self.top, self.kb), [])

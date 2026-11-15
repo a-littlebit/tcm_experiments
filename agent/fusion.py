@@ -19,7 +19,8 @@ import json
 import re
 from dataclasses import dataclass, field
 
-from .models import FormulaVerdict, ReasoningAudit
+from .llm import LLMConfig, LLMError, chat
+from .models import FormulaVerdict, HealthAdvice, ReasoningAudit
 from .rerank import TREATMENT_VOCAB
 from .store import Knowledge
 
@@ -117,3 +118,189 @@ def validate_judge(raw, candidates: list[dict], top, kb: Knowledge,
         verdicts.append(FormulaVerdict(name=cand.get("name", ""), relevance=relevance,
                                        basis=basis, syndrome_hint=hint))
     return FusionOutcome(audit=audit, verdicts=verdicts)
+
+
+_JUDGE_SYSTEM = """你是中医脾胃病门诊的复核医师。给你患者原话、系统识别到的症状、
+系统给出的证型及其判据明细，以及若干首从典籍检索到的候选方。你要做两件事。
+
+一、复核推理链。判断这些症状能否支撑这个证型：
+   - valid：识别到的症状足以支撑，且没有相互矛盾的证据
+   - weak：方向大致对，但关键判据不全，或有一条证据把握不大
+   - invalid：证据与结论冲突（例如判为虚寒，却只有热象）
+   并指出 weakest：已识别症状里"若它不成立、结论就会翻转"的那一条。
+   只能从给出的症状里选，不要编造；没有就留空。
+
+二、判断每首候选方与本证型的方向：
+   - match：方向一致（如虚寒证 → 温中散寒类）
+   - opposite：方向相反（寒热相反、虚实相反、升降相反、补泻相反）
+   - unrelated：方向不冲突，但主治别的病（如治咽喉肿痛）
+   必须给 basis：要么引用本证型治法里的一个动作词（如「温中散寒」），
+   要么引用该方功效段里的原文片段。两者都不占就不要给这条。
+   若某首方让你怀疑"真正的证型可能不是给出的这个"，可在 hint 里填证型编号
+   （形如 S-05），没有就留空。
+
+只输出 JSON，不要解释、不要代码块围栏：
+{"reasoning":{"verdict":"valid|weak|invalid","weakest":"...","note":"不超过30字"},
+ "formulas":[{"i":1,"relevance":"match","basis":"温中散寒","hint":""}]}"""
+
+
+def _satisfied(evidence, item: dict) -> bool:
+    for ev in evidence:
+        if (ev.text or "").strip() == (item.get("text") or "").strip():
+            return bool(ev.satisfied)
+    return False
+
+
+def _judge_prompt(text: str, hits, top, candidates: list[dict], kb: Knowledge) -> str:
+    """把"原文 + 证据链 + 候选方"排成一张可读的表。
+
+    判据逐项打 ✓/✗ 是刻意的：只给证型名，模型无从判断推理是否成立；
+    给了逐项明细，它才有东西可指（weakest）。
+    """
+    names = "、".join(
+        f"{getattr(h, 'name', h)}（{getattr(h, 'match', 'exact')}）"
+        for h in hits
+    ) or "（无）"
+    syn = next((s for s in kb.syndromes["syndromes"]
+                if s["id"] == getattr(top, "syndrome_id", "")), None)
+    lines = [f"患者原话：{text}",
+             f"已识别症状：{names}",
+             f"当前证型：{getattr(top, 'name', '')}（{getattr(top, 'tier', '')}）"]
+    if syn:
+        # 主症/次症是"项列表"，逐项打 ✓/✗；舌脉是一个 dict（raw + 各分项），
+        # 系统只算出一个整体符合度 t_ratio，不适合作逐项标记，直接报数值。
+        for kind, label in (("primary", "主症"), ("secondary", "次症")):
+            items = syn.get(kind) or []
+            if not items:
+                continue
+            marks = []
+            for item in items:
+                mark = "✓" if _satisfied(getattr(top, "evidence", []), item) else "✗"
+                marks.append(f"{mark}{item.get('text', '')}")
+            lines.append(f"  {label}：" + " ".join(marks))
+        tongue = (syn.get("tongue") or {}).get("raw", "")
+        pulse = (syn.get("pulse") or {}).get("raw", "")
+        if tongue or pulse:
+            lines.append(f"  舌脉：{tongue} {pulse}"
+                         f"（符合度 {getattr(top, 't_ratio', 0.0):.2f}）")
+        lines.append(f"治法：{syn['treatment_principle']}")
+    lines.append("")
+    lines.append(f"候选方（{len(candidates)} 首）：")
+    for i, c in enumerate(candidates, 1):
+        lines.append(f"[{i}] {c['name']} | {c.get('function', '')}")
+    return "\n".join(lines)
+
+
+def judge(text: str, hits, top, candidates: list[dict], kb: Knowledge,
+          cfg=None) -> FusionOutcome | None:
+    """一次判定调用。无 key / 超时 / 格式坏一律返回 None，不抛。"""
+    if not text or not candidates:
+        return None
+    cfg = cfg or LLMConfig(temperature=0.0)
+    if not cfg.available():
+        return None
+    msgs = [{"role": "system", "content": _JUDGE_SYSTEM},
+            {"role": "user", "content": _judge_prompt(text, hits, top, candidates, kb)}]
+    try:
+        raw = chat(msgs, cfg)
+    except (LLMError, OSError, TimeoutError):
+        return None
+    try:
+        data = json.loads(_strip_fence(raw))
+    except (json.JSONDecodeError, TypeError):
+        return None
+    atom_names = {getattr(h, "name", h) for h in hits}
+    return validate_judge(data, candidates, top, kb, atom_names)
+
+
+def adjudicate_hint(v: FormulaVerdict, hits, kb: Knowledge) -> FormulaVerdict:
+    """提名裁定：用**现有 atoms** 重跑 diagnose，LLM 自己说的话不算数。
+
+    达 suspected/confirmed 才保留，否则清空 —— 宁可漏一个真方向，
+    也不凭空多一个假结论。
+    """
+    if not v.syndrome_hint:
+        return v
+    if not hits:
+        return FormulaVerdict(v.name, v.relevance, v.basis, "", "")
+    from .diagnose import diagnose  # noqa: PLC0415  避免循环导入
+
+    tier = ""
+    for c in diagnose(hits, kb):
+        if c.syndrome_id == v.syndrome_hint:
+            tier = c.tier
+            break
+    if tier in ("confirmed", "suspected"):
+        return FormulaVerdict(v.name, v.relevance, v.basis, v.syndrome_hint, tier)
+    return FormulaVerdict(v.name, v.relevance, v.basis, "", "")
+
+
+_ADVISE_SYSTEM = """你是中医脾胃病门诊的健康宣教员。根据给出的证型与治法，写 3–5 条
+饮食起居建议。硬性要求：
+
+1. 每条必须标注 basis：从「治法」里原样挑一个词填写，表示这条建议服务于哪个治法。
+2. 只谈饮食、起居、作息、情绪、运动，不得出现任何中药名、中成药名、剂量。
+3. 每条 10–60 字，具体可执行，不要写"注意饮食"这类空话。
+4. 不说"可以治愈""一定有效"，不用证型名以外的诊断术语。
+5. 不要出现与治法方向相反的建议（如治法为温中散寒时，不要建议清热、吃寒凉之物）。
+
+只输出 JSON 数组，不要解释、不要代码块围栏：
+[{"text":"少吃生冷，水果放常温再吃","basis":"温中散寒"}]"""
+
+ADVICE_MIN, ADVICE_MAX = 3, 5
+ADVICE_LEN = (10, 60)
+
+
+def validate_advice(raw, top, kb: Knowledge) -> list:
+    """三道校验：治法锚定 / 不含药名 / 条数与长度。
+
+    药名检查会连带拦掉「生姜、大枣、山药」这类药食同源词 —— 有意为之。
+    不为它们开白名单：白名单本身会变成新的知识散落处，而"建议里别出现药"
+    这条红线比"少说一句姜茶"重要。
+    """
+    if not isinstance(raw, list):
+        return []
+    actions = _treatment_actions(top, kb)
+    # 单字药名（如「桂」）做子串匹配会大面积误伤，只用两字以上的
+    herbs = [h for h in kb.herb_index if len(h) >= 2]
+    out = []
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        text = str(item.get("text", "") or "").strip()
+        basis = str(item.get("basis", "") or "").strip()
+        if not (ADVICE_LEN[0] <= len(text) <= ADVICE_LEN[1]):
+            continue
+        if not any(a in basis for a in actions):
+            continue
+        if any(h in text for h in herbs):
+            continue
+        out.append(HealthAdvice(text=text, basis=basis))
+        if len(out) >= ADVICE_MAX:
+            break
+    return out if len(out) >= ADVICE_MIN else []
+
+
+def advise(top, hits, kb: Knowledge, cfg=None) -> list:
+    """生成健康建议。任何失败返回空列表，调用方回退到模板条款。"""
+    if not cfg:
+        cfg = LLMConfig(temperature=0.4)
+    if not cfg.available() or top is None:
+        return []
+    syn = next((s for s in kb.syndromes["syndromes"]
+                if s["id"] == getattr(top, "syndrome_id", "")), None)
+    if not syn:
+        return []
+    symptoms = "、".join(getattr(h, "name", str(h)) for h in hits[:6]) or "（未记录）"
+    user = (f"证型：{syn['name']}\n治法：{syn['treatment_principle']}\n"
+            f"主要症状：{symptoms}\n\n只输出 JSON 数组。")
+    try:
+        raw = chat([{"role": "system", "content": _ADVISE_SYSTEM},
+                    {"role": "user", "content": user}], cfg)
+    except (LLMError, OSError, TimeoutError):
+        return []
+    try:
+        data = json.loads(_strip_fence(raw))
+    except (json.JSONDecodeError, TypeError):
+        return []
+    return validate_advice(data, top, kb)
