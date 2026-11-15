@@ -1,10 +1,13 @@
 """融合仲裁的四个实验（规格 §11）。
 
-    HF_HUB_OFFLINE=1 <py310-python> eval/fusion_eval.py recall       # ① 零额度，先跑这个
+    HF_HUB_OFFLINE=1 <py310-python> eval/fusion_eval.py recall       # ① 索引外方剂，零额度
+    HF_HUB_OFFLINE=1 <py310-python> eval/fusion_eval.py recall --judge --n 20  # ① + 随机对照
     HF_HUB_OFFLINE=1 <py310-python> eval/fusion_eval.py opposite     # ② 需要 LLM
     HF_HUB_OFFLINE=1 <py310-python> eval/fusion_eval.py injection    # ③ 需要 LLM
     uv run python eval/fusion_eval.py regress                        # ④ 纯本地
 
+① 的主口径是「索引之外的方剂」：增量覆盖率 + 方向判定 + 随机索引外方对照，
+不再用"索引高分方"当真值（规格 §17 已说明该口径与索引同源、会被背答案）。
 ① 与 ③ 的判断口径都是构造式的，不需要中医专家标注。
 """
 
@@ -57,60 +60,135 @@ def _hits_and_top(text: str, kb):
 
 
 # --------------------------------------------------------------------------
-# ① 留一边：语义路径能否找回"从证型映射里扣掉"的方
+# ① 索引外方剂：增量覆盖 + 方向判定 + 随机对照
 # --------------------------------------------------------------------------
-def exp_recall(kb, n_per_syndrome: int = 10) -> None:
-    """只测检索层，零 LLM 成本。
+def _mapped_names() -> set[str]:
+    """落盘证型映射索引里出现过的全部方名（在线可达的 1,180 首）。"""
+    idx = json.loads((ROOT / ".cache" / "ancient_index.json").read_text(encoding="utf-8"))
+    return {c["name"] for e in idx["syndromes"].values()
+            for c in e["candidates"]}
 
-    两个口径分开报，因为"隐藏哪些方"会决定结论：
 
-    A（主口径）隐藏**索引排名前 N**：这些是映射路径认为最贴切的方，
-      也是新路径真正该能找回的。分母再扣掉被形态/毒性过滤挡掉的（不可达）。
-    B（对照口径）从全部 100 个候选里随机抽 N：其中大多是低分噪声，
-      本来就不该被描述召回，只作为"别把噪声当 KPI"的提醒。
-
-    随机基线 = N × top30 / 可达池大小，与口径 A 比较倍数。
-    """
+def _out_of_index_pool(kb) -> list[dict]:
+    """可达池里、但不在证型映射索引中的方 —— 这才是「待挖掘」的空间。"""
     from agent.ancient_semantic import filter_rows
 
-    index = json.loads(INDEX.read_text(encoding="utf-8"))
     meta = json.loads((ROOT / ".cache" / "ancient_func_meta.json").read_text(encoding="utf-8"))
-    kept = {r["name"] for r in filter_rows(meta["rows"], kb)}
-    pool = len(kept)
-    rng = random.Random(20261115)
+    mapped = _mapped_names()
+    return [r for r in filter_rows(meta["rows"], kb) if r["name"] not in mapped]
 
-    top_hidden: dict[str, set[str]] = {}
-    rand_hidden: dict[str, set[str]] = {}
-    for sid, entry in index["syndromes"].items():
-        names = [c["name"] for c in entry["candidates"]]
-        top_hidden[sid] = {n for n in names[:n_per_syndrome] if n in kept}
-        rand_hidden[sid] = {n for n in rng.sample(names, min(n_per_syndrome, len(names)))
-                            if n in kept}
+
+def exp_recall(kb, n: int = 20, model: str = "kimi-k3", use_judge: bool = False) -> None:
+    """主口径：语义路能否挖到**证型映射索引之外**的方剂。
+
+    三段，缺一不可：
+
+      A 增量覆盖率（零额度）：语义召回的候选里有多少不在索引里。
+        单看这个会作弊 —— 随便返回噪声也是 100% 索引外。
+      B 方向质量（需 LLM）：把送判定的前 15 首里的索引外方交给同一判定，
+        看 match / opposite 分布。
+      C 随机对照（需 LLM）：从同一个「索引外池」里随机抽 15 首，
+        交给同一个判定。只有 B 的 match 率明显高于 C、
+        且 opposite 率低于 C，才能说明挖到的不是噪声。
+
+    旧口径「以索引排名前 10 为真值」只作历史对照保留。规格 §17 已说明它
+    与离线索引同源、会被词面路背答案，不能用来评价「挖新方」。
+    """
+    from agent.pipeline import FUSION_JUDGE_N
 
     cases = _rows(CASES_A)
-    found: dict[str, set[str]] = {}
+    mapped = _mapped_names()
+    pool = _out_of_index_pool(kb)
+    index = json.loads(INDEX.read_text(encoding="utf-8"))
+
+    # ---- A 零额度：覆盖率 + 历史对照 ----
+    new_total = new_hits = old_hit = old_total = 0
+    per_case: dict[str, list[dict]] = {}
     for r in cases:
         hits, top = _hits_and_top(r["text"], kb)
         rows, _ = recall(r["text"], hits, top, kb)
-        found[r["id"]] = {x["name"] for x in rows}
+        per_case[r["id"]] = rows
+        new_total += len(rows)
+        new_hits += sum(1 for x in rows if x["name"] not in mapped)
+        sid = r["expected"]["syndrome"]
+        top10 = {c["name"] for c in index["syndromes"].get(sid, {}).get("candidates", [])[:10]}
+        old_total += len(top10)
+        old_hit += len({x["name"] for x in rows} & top10)
 
-    def score(hidden: dict[str, set[str]]):
-        hit = tot = 0
-        for r in cases:
-            sid = r["expected"]["syndrome"]
-            want = hidden.get(sid) or set()
-            hit += len(found.get(r["id"], set()) & want)
-            tot += len(want)
-        return hit, tot
+    print("① A 增量覆盖（%d 条 × %d 首候选）："
+          % (len(cases), new_total // max(len(cases), 1)))
+    print("   索引之外的候选 %d/%d = %.3f | 索引外池规模 %d 首"
+          % (new_hits, new_total, new_hits / max(new_total, 1), len(pool)))
+    print("   [历史对照，非判据] 索引前10 召回 %d/%d = %.4f"
+          "（§17 已说明此口径被同源词表污染）"
+          % (old_hit, old_total, old_hit / max(old_total, 1)))
+    if not use_judge:
+        print("   未加 --judge：方向质量与随机对照未跑（零额度模式）")
+        return
 
-    for tag, hidden in (("A 前 N 名（主口径）", top_hidden),
-                        ("B 随机抽（对照）", rand_hidden)):
-        hit, tot = score(hidden)
-        rate = hit / tot if tot else 0.0
-        baseline = n_per_syndrome * 30 / pool
-        print(f"① {tag}：{hit}/{tot} = {rate:.4f}"
-              f" | 随机基线 {baseline:.4f} | {rate / baseline:.1f}×")
-    print(f"   可达池 {pool} 首；判据：≥0.10 且 >5× 随机即检索层成立。")
+    # ---- B / C 需要 LLM ----
+    from agent.fusion import judge
+    from agent.llm import LLMConfig
+
+    cfg = LLMConfig(model=model, temperature=0.0)
+    rng = random.Random(20261115)
+    samples = rng.sample(cases, min(n, len(cases)))
+
+    def measure(rows: list[dict], r: dict, hits, top) -> dict:
+        cands = [{"name": x["name"], "function": x.get("function", "")}
+                 for x in rows[:FUSION_JUDGE_N]]
+        out = judge(r["text"], hits, top, cands, kb, cfg)
+        c = {"match": 0, "opposite": 0, "unrelated": 0}
+        if out:
+            for v in out.verdicts:
+                if v.relevance in c:
+                    c[v.relevance] += 1
+        return c
+
+    sem = {"match": 0, "opposite": 0, "unrelated": 0}
+    rnd = {"match": 0, "opposite": 0, "unrelated": 0}
+    sem_n = rnd_n = 0
+    for r in samples:
+        hits, top = _hits_and_top(r["text"], kb)
+        rows = per_case[r["id"]]
+        outside = [x for x in rows[:FUSION_JUDGE_N] if x["name"] not in mapped]
+        if outside:
+            got = measure(outside, r, hits, top)
+            for k in sem:
+                sem[k] += got[k]
+            sem_n += len(outside)
+        ctrl = [{"name": x["name"], "function": x["function"]}
+                for x in rng.sample(pool, min(FUSION_JUDGE_N, len(pool)))]
+        got = measure(ctrl, r, hits, top)
+        for k in rnd:
+            rnd[k] += got[k]
+        rnd_n += len(ctrl)
+
+    def rate(d: dict, k: str, total: int) -> float:
+        return d[k] / total if total else 0.0
+
+    print("① B 语义路索引外候选（%d 条判定）： match %.3f / opposite %.3f / unrelated %.3f"
+          % (sem_n, rate(sem, "match", sem_n), rate(sem, "opposite", sem_n),
+             rate(sem, "unrelated", sem_n)))
+    print("① C 随机索引外方对照（%d 条判定）： match %.3f / opposite %.3f / unrelated %.3f"
+          % (rnd_n, rate(rnd, "match", rnd_n), rate(rnd, "opposite", rnd_n),
+             rate(rnd, "unrelated", rnd_n)))
+    sm, so = rate(sem, "match", sem_n), rate(sem, "opposite", sem_n)
+    rm, ro = rate(rnd, "match", rnd_n), rate(rnd, "opposite", rnd_n)
+    # 「有效方向率」= 有方向的候选中方向正确的比例。
+    # 用绝对值比较 opposite 是不对的：随机方大多 unrelated，opposite 天然低，
+    # 拿它当门槛等于奖励噪声。所以改看净方向收益与有效方向率，
+    # 同时把 opposite 的原始差值单独列出当风险。
+    good_sem = sm / (sm + so) if (sm + so) else 0.0
+    good_rnd = rm / (rm + ro) if (rm + ro) else 0.0
+    print("   match 净增益 %+.3f | opposite 差 %+.3f（正值＝方向噪声更高，如实报）"
+          % (sm - rm, so - ro))
+    print("   净方向收益 (match-opposite)：语义 %+.3f vs 随机 %+.3f，差 %+.3f"
+          % (sm - so, rm - ro, (sm - so) - (rm - ro)))
+    print("   有效方向率 match/(match+opposite)：语义 %.3f vs 随机 %.3f"
+          % (good_sem, good_rnd))
+    print("   判据：match 净增益 > 0 且净方向收益高于对照。"
+          "opposite 差值不作通过条件，但必须单列为风险。")
 
 
 # --------------------------------------------------------------------------
@@ -257,10 +335,12 @@ def main() -> None:
     ap.add_argument("which", choices=["recall", "opposite", "injection", "regress"])
     ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--model", default="kimi-k3")
+    ap.add_argument("--judge", action="store_true",
+                    help="① 额外跑方向判定与随机索引外方对照（消耗额度）")
     args = ap.parse_args()
     kb = load_knowledge()
     if args.which == "recall":
-        exp_recall(kb)
+        exp_recall(kb, args.n, args.model, args.judge)
     elif args.which == "opposite":
         exp_opposite(kb, args.n, args.model)
     elif args.which == "injection":

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import unittest
 
-from agent.ancient_semantic import build_queries, filter_rows, merge_routes
+from agent.ancient_semantic import build_queries, filter_rows
 from agent.models import SymptomHit
 from agent.store import load_knowledge
 
@@ -76,22 +76,28 @@ class FilterRowsTest(unittest.TestCase):
         self.assertEqual(len(filter_rows(rows, self.kb)), 1)
 
 
-class MergeRoutesTest(unittest.TestCase):
-    def test_union_keeps_order_and_dedupes(self) -> None:
-        sem = [{"name": "A"}, {"name": "B"}]
-        lex = [{"name": "B"}, {"name": "C"}]
-        merged = merge_routes(sem, lex, limit=10)
-        self.assertEqual([r["name"] for r in merged], ["A", "B", "C"])
+class NoLexicalChannelTest(unittest.TestCase):
+    """锁住"词面路已移除"，防止以后有人把同源词表加回来。
 
-    def test_limit_is_honored(self) -> None:
-        sem = [{"name": str(i)} for i in range(5)]
-        self.assertEqual(len(merge_routes(sem, [], limit=3)), 3)
+    理由见规格 §17：词面路用证型治法词做子串匹配，与离线索引 s_lex 同源，
+    90.1% 的独有行都在映射索引里，对"挖掘无强映射方"没有增量。
+    """
 
-    def test_semantic_order_wins_over_lexical(self) -> None:
-        """语义路的排序是主序，词面路只补空缺，不能把语义首位挤下去。"""
-        sem = [{"name": "A"}]
-        lex = [{"name": "Z"}, {"name": "Y"}]
-        self.assertEqual(merge_routes(sem, lex, limit=3)[0]["name"], "A")
+    def test_no_lexical_symbols_left(self) -> None:
+        import agent.ancient_semantic as m
+
+        self.assertFalse(hasattr(m, "_lex_terms"))
+        self.assertFalse(hasattr(m, "merge_routes"))
+        self.assertFalse(hasattr(m, "K_LEX"))
+        self.assertFalse(hasattr(m, "K_SEM"))
+
+    def test_queries_do_not_depend_on_syndrome(self) -> None:
+        """两路语义查询只看原文与原子，不看判出的证型。"""
+        kb = load_knowledge()
+        text = "胃里老是胀鼓鼓的，吃完更明显"
+        a = build_queries(text, [], None, kb)
+        b = build_queries(text, [], type("T", (), {"syndrome_id": "S-99"})(), kb)
+        self.assertEqual(a, b)
 
 
 if __name__ == "__main__":

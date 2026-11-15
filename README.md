@@ -55,7 +55,8 @@ uv run python eval/atom_eval.py --llm-atoms # 同上，启用 LLM 仲裁层
 uv run python eval/atom_eval.py --llm-atoms --model qwen3.8-27b   # 换模型
 uv run python eval/model_compare.py --n 44  # 模型横评（消耗额度）
 # 融合仲裁四实验：①零额度，②③需 LLM（py310 环境跑），④纯本地
-HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/fusion_eval.py recall
+HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/fusion_eval.py recall   # ① 索引外方剂，零额度
+HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/fusion_eval.py recall --judge --n 20  # ① + 随机对照
 HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/fusion_eval.py opposite
 HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/fusion_eval.py injection
 uv run python eval/fusion_eval.py regress
@@ -113,8 +114,13 @@ uv run python main.py "胃脘隐痛，喜温喜按，手脚凉，大便稀" --an
 
 ### 典籍语义召回（配合 `--fusion`）
 
-`--fusion` 会并行跑一条「患者描述 → 功效段」的三路召回，覆盖从 1,180 首
-扩到形态清洗池的 14,835 首，再由最终融合的 LLM 判定决定去留。
+`--fusion` 会并行跑一条「患者描述 → 功效段」的**两路语义召回**（原话 + 原子古籍
+同义词扩写，逐元素取 max），覆盖从 1,180 首扩到形态清洗池的 14,835 首，
+再由最终融合的 LLM 判定决定去留。
+
+词面路已从在线链路移除：它的词表取自知识库里已有的证型治法词、与离线索引
+同源，实测 90% 的独有行都在映射索引里，对"挖掘无强映射方"没有增量；
+挖掘额外典籍应看患者原本表述的语义，而不是词面强匹配（规格 §17）。
 **不跑下面这条命令也能正常用 `--fusion`**，只是语义召回会被跳过、只走映射路径，
 `--trace` 里写明原因。
 
