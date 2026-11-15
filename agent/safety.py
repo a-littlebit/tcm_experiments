@@ -203,6 +203,33 @@ def _check_symptom_taboo(
     return findings
 
 
+def _hit_outside_except(text: str, key: str, excepts: list[str]) -> bool:
+    """关键词命中，且该次出现不落在任何排除短语内。
+
+    红旗是纯子串匹配，`发热` 会命中「手心发热」「五心烦热」——那是阴虚内热的
+    典型表述，不是感染性发热，误判会直接把患者踢出辨证流程。
+    排除短语写在 KB 的 `except` 字段里，保持"知识归知识、代码归代码"。
+    """
+    start = 0
+    while True:
+        i = text.find(key, start)
+        if i < 0:
+            return False
+        start = i + 1
+        covered = False
+        for e in excepts:
+            j = text.find(e)
+            while j >= 0:
+                if j <= i and i + len(key) <= j + len(e):
+                    covered = True
+                    break
+                j = text.find(e, j + 1)
+            if covered:
+                break
+        if not covered:
+            return True
+
+
 def check_red_flags(
     raw_text: str,
     kb: Knowledge,
@@ -217,7 +244,9 @@ def check_red_flags(
     interrupt = False
 
     for rf in kb.syndromes.get("red_flags", []):
-        hit = [k for k in rf.get("keywords") or [] if k in raw_text]
+        excepts = rf.get("except") or []
+        hit = [k for k in rf.get("keywords") or []
+               if _hit_outside_except(raw_text, k, excepts)]
         if hit:
             alerts.append(f"{rf['text']}（命中：{'、'.join(hit)}）→ {rf['action']}")
             if rf.get("interrupt", True):
