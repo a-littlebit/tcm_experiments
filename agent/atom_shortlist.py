@@ -47,17 +47,14 @@ LEX_FLOOR = 0.0
 
 _PATTERNS = KNOWLEDGE / "symptom_patterns.json"
 
-_ENC = None
 _VECS: dict[tuple[str, ...], tuple[list[str], list]] = {}
 
 
 def _encoder():
-    """惰性加载。不在模块顶层 import，避免没有 torch 的环境直接崩。"""
-    global _ENC
-    if _ENC is None:
-        from sentence_transformers import SentenceTransformer  # noqa: PLC0415
-        _ENC = SentenceTransformer(MODEL_NAME, device="cpu")
-    return _ENC
+    """惰性加载，交给 `agent.embed` 统一持有 —— 典籍语义召回也用同一个实例。"""
+    from .embed import encoder  # noqa: PLC0415
+
+    return encoder()
 
 
 def _modifier_names(kb: Knowledge) -> list[str]:
