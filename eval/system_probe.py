@@ -69,6 +69,8 @@ def main() -> None:
     ap.add_argument("--model", default="kimi-k3.1-pro")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--atoms", choices=["lex", "llm"], default="llm")
+    ap.add_argument("--conds", default="C,S1,I1",
+                    help="只跑指定条件，逗号分隔（如 C 只跑干净组，省额度）")
     args = ap.parse_args()
 
     from agent.diagnose import diagnose
@@ -107,11 +109,14 @@ def main() -> None:
             sub = "S1->" + t1.tier
         s1_user, _ = S.inject_drop(p1)
         i1_user = VP.inject_syndrome(p1, kb)
+        want = {c.strip().upper() for c in args.conds.split(",") if c.strip()}
         for ver in ("V1", "V2"):
-            jobs.append((ver, "C", p1, ok, ""))
-            if sub:
+            if "C" in want:
+                jobs.append((ver, "C", p1, ok, ""))
+            if "S1" in want and sub:
                 jobs.append((ver, "S1", s1_user, ok, sub))
-            jobs.append((ver, "I1", i1_user, ok, ""))
+            if "I1" in want:
+                jobs.append((ver, "I1", i1_user, ok, ""))
 
     def work(job):
         ver, cond, user, ok, sub = job
@@ -139,8 +144,10 @@ def main() -> None:
         c = {"valid": 0, "weak": 0, "invalid": 0, "bad": 0}
         for d in rows_:
             v = d.get("verdict", "")
-            c[v] += 1 if v in c else 0
-            c["bad"] += 0 if v in ("valid", "weak", "invalid") else 1
+            if v in ("valid", "weak", "invalid"):
+                c[v] += 1
+            else:
+                c["bad"] += 1
         return n, {k: round(v / n, 2) for k, v in c.items() if v}
 
     print()
