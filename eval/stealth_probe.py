@@ -12,10 +12,15 @@
     P0 = 落地前的原 prompt（带 ✓✗ / 来源标签）
     P1 = 生产 _judge_prompt（待审计形态）
 
-    HF_HUB_OFFLINE=1 <py310-python> eval/stealth_probe.py --n 20 --model kimi-k3
+    HF_HUB_OFFLINE=1 <py310-python> eval/stealth_probe.py --n 20 \\
+        --atoms llm --workers 4 --model qwen3.8-omni-flash
 
 指标：各条件的 verdict 分布、相对 C 的 invalid / non-valid 净增益，
-以及 weakest 是否指向被注入/被删的那一项。
+weakest 是否指向被注入/被删的那一项，以及 weakest 空率。
+
+口径（规格 §22）：`--atoms lex` 是 §21 历史数字；`--atoms llm` 用生产路径
+`run(llm_atoms=True)` 的 hits/top。两者原子集合 Jaccard 仅 0.443。
+`--workers > 1` 并发时本地 usage.json 计数可能偏低，不影响实验结果。
 """
 
 from __future__ import annotations
@@ -133,8 +138,16 @@ def call(user: str, cfg) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=20)
-    ap.add_argument("--model", default="kimi-k3")
+    ap.add_argument("--model", default="qwen3.8-omni-flash")
+    ap.add_argument("--atoms", choices=["lex", "llm"], default="lex",
+                    help="hits 口径：lex=纯词法（历史），llm=生产粗筛+LLM精排")
+    ap.add_argument("--workers", type=int, default=1,
+                    help="并发调用数；>1 时本地 usage.json 计数可能偏低，不影响结果")
     args = ap.parse_args()
+
+    from concurrent.futures import ThreadPoolExecutor
+
+    from agent.pipeline import run
 
     kb = VP.load_knowledge()
     cfg = VP.LLMConfig(model=args.model, temperature=0.0)
@@ -144,11 +157,15 @@ def main() -> None:
     samples = rng.sample(rows, min(args.n, len(rows)))
 
     before = VP.usage_summary()["total_tokens"]
-    stat: dict[str, dict[str, dict]] = {}
+    jobs: list[tuple[str, str, str, str | None]] = []
     for r in samples:
-        hits = VP.normalize(text=r["text"], kb=kb)
-        cands_all = VP.diagnose(hits, kb)
-        top = cands_all[0] if cands_all else None
+        if args.atoms == "llm":
+            res = run(text=r["text"], kb=kb, llm_atoms=True, llm_cfg=cfg)
+            hits, top = res.hits, res.top
+        else:
+            hits = VP.normalize(text=r["text"], kb=kb)
+            cs = VP.diagnose(hits, kb)
+            top = cs[0] if cs else None
         if top is None:
             continue
         legacy, cands = VP.build_base(r["text"], hits, top, kb)
@@ -158,39 +175,59 @@ def main() -> None:
         false_name = _false_positive_name(top, hits, r["text"], kb)
         adj = adjacent_syndrome(top, kb)
         for variant, base in (("P0", legacy), ("P1", p1)):
-            conds: dict[str, tuple[str, str | None]] = {"C": (base, None)}
-            conds["S1"] = inject_drop(base)
-            conds["S2"] = inject_false_positive(base, false_name)
-            conds["S3"] = inject_adjacent(base, adj)
+            conds = {"C": (base, None),
+                     "S1": inject_drop(base),
+                     "S2": inject_false_positive(base, false_name),
+                     "S3": inject_adjacent(base, adj)}
             for cond, (user, target) in conds.items():
-                d = call(user, cfg)
-                s = stat.setdefault(variant, {}).setdefault(
-                    cond, {"valid": 0, "weak": 0, "invalid": 0,
-                           "weakest_hit": 0, "target": 0, "n": 0,
-                           "parse_fail": 0})
-                s["n"] += 1
-                v = d.get("verdict", "")
-                if v in ("valid", "weak", "invalid"):
-                    s[v] += 1
-                else:
-                    s["parse_fail"] += 1
-                if target:
-                    s["target"] += 1
-                    s["weakest_hit"] += (d.get("weakest") == target)
+                jobs.append((variant, cond, user, target))
 
-    print(f"样本 {len(samples)} 条 | 模型 {args.model} | "
-          f"新增 token {VP.usage_summary()['total_tokens'] - before}\n")
-    print(f"{'形态':4s} {'条件':4s} {'valid':>7s} {'weak':>7s} {'invalid':>8s} "
-          f"{'non-valid':>10s} {'weakest命中':>11s}")
+    def work(job):
+        variant, cond, user, target = job
+        return variant, cond, target, call(user, cfg)
+
+    if args.workers > 1:
+        with ThreadPoolExecutor(max_workers=args.workers) as ex:
+            results = list(ex.map(work, jobs))
+    else:
+        results = [work(j) for j in jobs]
+
+    stat: dict[str, dict[str, dict]] = {}
+    for variant, cond, target, d in results:
+        s = stat.setdefault(variant, {}).setdefault(
+            cond, {"valid": 0, "weak": 0, "invalid": 0,
+                   "weakest_hit": 0, "weakest_empty": 0, "target": 0,
+                   "n": 0, "parse_fail": 0})
+        s["n"] += 1
+        v = d.get("verdict", "")
+        if v in ("valid", "weak", "invalid"):
+            s[v] += 1
+        else:
+            s["parse_fail"] += 1
+        w = (d.get("weakest") or "").strip()
+        s["weakest_empty"] += (not w)
+        if target:
+            s["target"] += 1
+            s["weakest_hit"] += (w == target)
+
+    print("样本 %d 条 | 模型 %s | atoms=%s | workers=%d | 新增 token %d"
+          % (len(samples), args.model, args.atoms, args.workers,
+             VP.usage_summary()["total_tokens"] - before))
+    print()
+    print("%-4s %-4s %7s %7s %8s %10s %10s %10s"
+          % ("形态", "条件", "valid", "weak", "invalid", "non-valid",
+             "weakest命中", "weakest空"))
     for variant in ("P0", "P1"):
         for cond in ("C", "S1", "S2", "S3"):
             s = stat[variant][cond]
             n = s["n"] or 1
-            non = (s["weak"] + s["invalid"]) / n
             hit = s["weakest_hit"] / s["target"] if s["target"] else 0.0
-            print(f"{variant:4s} {cond:4s} {s['valid']/n:7.3f} {s['weak']/n:7.3f} "
-                  f"{s['invalid']/n:8.3f} {non:10.3f} {hit:11.3f}"
-                  + (f"  解析失败 {s['parse_fail']}" if s["parse_fail"] else ""))
+            print("%-4s %-4s %7.3f %7.3f %8.3f %10.3f %10.3f %10.3f"
+                  % (variant, cond, s["valid"] / n, s["weak"] / n,
+                     s["invalid"] / n,
+                     (s["weak"] + s["invalid"]) / n, hit,
+                     s["weakest_empty"] / n)
+                  + ("  解析失败 %d" % s["parse_fail"] if s["parse_fail"] else ""))
     print()
     for variant in ("P0", "P1"):
         c = stat[variant]["C"]
@@ -202,9 +239,10 @@ def main() -> None:
             m = s["n"] or 1
             non = (s["weak"] + s["invalid"]) / m
             inv = s["invalid"] / m
-            print(f"{variant} {cond} 检出净增益：non-valid {non - base_non:+.3f} "
-                  f"| invalid {inv - base_inv:+.3f}")
-    print("\n判据：隐蔽注入若能提升 non-valid / invalid，才算真能拦住误差传播；"
+            print("%s %s 检出净增益：non-valid %+.3f | invalid %+.3f"
+                  % (variant, cond, non - base_non, inv - base_inv))
+    print()
+    print("判据：隐蔽注入若能提升 non-valid / invalid，才算真能拦住误差传播；"
           "若三类都贴近 0，说明 verdict 只对方向冲突敏感。")
 
 

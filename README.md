@@ -60,9 +60,10 @@ HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/fusion_e
 HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/fusion_eval.py opposite
 HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/fusion_eval.py injection
 uv run python eval/fusion_eval.py regress
-# verdict 判别力探针（规格 §20 / §21，均需 LLM）
-HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/verdict_probe.py --n 20
-HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/stealth_probe.py --n 20
+# verdict 判别力探针（规格 §20 / §21 / §23，均需 LLM）
+# --atoms lex 复现历史数字；--atoms llm 用生产「粗筛+LLM精排」口径
+HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/verdict_probe.py --n 20 --atoms llm --workers 4 --skip-p2
+HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/stealth_probe.py --n 20 --atoms llm --workers 4
 uv run python eval/eval_all.py              # 全部指标 + 阶段验收（退出码 0 = 全过）
 ```
 

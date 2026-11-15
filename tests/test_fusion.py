@@ -148,6 +148,19 @@ class JudgeCallTest(unittest.TestCase):
         self.assertIn("脾胃虚寒，呕吐腹痛", user)
         self.assertIn("温中散寒", user)          # 治法必须在 prompt 里，否则 basis 无从引用
 
+    def test_weakest_is_explicitly_optional(self) -> None:
+        """干净样本不该硬凑 weakest：prompt 必须把它写成可选项。
+
+        旧措辞是命令式「并指出 weakest」，实测干净样本 19/20 都填了值，
+        且常指向 exact 原子 —— 这个字段因此没有判别力。
+        """
+        from agent.fusion import _JUDGE_SYSTEM
+
+        self.assertIn("可选项", _JUDGE_SYSTEM)
+        self.assertIn("留空字符串", _JUDGE_SYSTEM)
+        self.assertNotIn("并指出 weakest", _JUDGE_SYSTEM)
+        self.assertIn('"weakest":""', _JUDGE_SYSTEM)
+
     def test_p1_has_no_authority_marks(self) -> None:
         """P1：去掉勾叉与来源标签，加待审计说明（规格 §20）。
 
