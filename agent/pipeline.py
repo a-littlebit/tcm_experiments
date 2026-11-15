@@ -5,9 +5,11 @@
 
 from __future__ import annotations
 
+from .ancient_semantic import recall
 from .compose import compose
 from .rewrite import make_rewriter
 from .diagnose import detect_composite, diagnose
+from .fusion import adjudicate_hint, advise, judge
 from .models import (
     AblationConfig,
     DiagnosisResult,
@@ -175,6 +177,8 @@ def run(
     min_score_gap: float | None = None,
     rewrite_targets: tuple[str, ...] = ("patient",),
     backend: str = "json",
+    fusion: bool = False,
+    fusion_mode: str = "downgrade",
 ) -> DiagnosisResult:
     """backend="graph" 时改用图谱知识源，算法链路完全不变。
 
@@ -183,6 +187,8 @@ def run(
     """
     if backend not in ("json", "graph"):
         raise ValueError(f"未知 backend: {backend}，可选 json / graph")
+    if fusion and fusion_mode not in ("downgrade", "veto"):
+        raise ValueError(f"未知 fusion_mode: {fusion_mode}，可选 downgrade / veto")
     if backend == "graph":
         from .graph_kb import GraphKnowledge, GraphCorpus
         kb, corpus = GraphKnowledge(), GraphCorpus()
@@ -384,8 +390,98 @@ def run(
         else:
             result.trace.append("古籍语料不可用（未构建 .cache/corpus.jsonl）")
 
-    # 6. 生成
+    # 6. 语义召回 + 判定仲裁（规格 §5）。全在闸门之后：证据不足已在上方返回。
+    if fusion:
+        _run_fusion(result, text or "", hits, top, active, profile, kb, llm_cfg,
+                    fusion_mode)
+
+    # 7. 生成
     result.advice = compose(result, kb, rewriter=rewriter, rewrite_targets=rewrite_targets)
     if result.advice.degraded:
         result.trace.extend(result.advice.degraded)
     return result
+
+
+def _run_fusion(result: DiagnosisResult, text: str, hits, top, active: set[str],
+                profile, kb: Knowledge, llm_cfg, mode: str) -> None:
+    """步骤 6：语义召回 → 判定 → 建议。
+
+    三条不变量：
+      1 只增不删 —— 语义方单独放在 `semantic_formulas`，绝不从
+        `result.recommendations` 里移除任何项（降级档例外，见下）
+      2 只能降级 —— `verdict=invalid` 转追问，但不能换证型
+      3 新方同样过 `check_formula` —— 新路径不能成为绕过安全层的后门
+    """
+    if mode != "downgrade":
+        raise ValueError(f"未实现的 fusion_mode: {mode}")
+
+    rows, status = recall(text, hits, top, kb)
+    result.fusion_status = status
+    if not rows:
+        result.trace.append(f"语义召回：{status}")
+        return
+    result.trace.append(f"语义召回：{len(rows)} 首候选（{status}）")
+
+    outcome = judge(text, hits, top, rows, kb, llm_cfg)
+    if outcome is None:
+        # 判定失败一律保守：不加任何语义方，推理按原结论走
+        result.trace.append("判定未生效：不加语义方，推理按原结论走")
+        return
+    result.audit = outcome.audit
+    result.fusion_status = f"{status}/judged"
+
+    if outcome.audit.verdict == "invalid":
+        result.insufficient = True
+        result.followup = _followup(
+            [c for c in result.candidates if c.tier != "excluded"], kb)
+        result.recommendations = []
+        result.trace.append(
+            f"判定为 invalid（最不可靠证据：{outcome.audit.weakest or '未指明'}），"
+            f"按降级档不出方，转追问"
+        )
+        return
+    if outcome.audit.verdict == "weak":
+        result.trace.append(
+            f"判定为 weak（最不可靠证据：{outcome.audit.weakest or '未指明'}），"
+            f"保留出方，语义方仅取 match"
+        )
+
+    by_name = {r["name"]: r for r in rows}
+    existing = {r.formula.name for r in result.recommendations}
+    for v in outcome.verdicts:
+        result.verdicts.append(adjudicate_hint(v, hits, kb))
+        if v.relevance != "match" or v.name not in by_name or v.name in existing:
+            continue
+        row = by_name[v.name]
+        cand = FormulaCandidate(
+            name=row["name"], source_kind="ancient",
+            composition=list(row.get("composition") or []),
+            local_source=row.get("source", ""), local_usage=row.get("usage", ""),
+            dosage=row.get("usage", ""), score=float(row.get("sem", 0.0)),
+            rank_reason=[f"语义召回 {row.get('sem', 0.0):.2f}", f"依据 {v.basis}"],
+            syndrome_id=top.syndrome_id, syndrome_name=top.name,
+        )
+        report = check_formula(cand, kb, profile=profile, active_atoms=active,
+                               syndrome_id=top.syndrome_id,
+                               syndrome_name=top.name, raw_text=text)
+        if report.action == "block":
+            result.trace.append(f"语义方《{cand.name}》命中安全禁忌，不输出")
+            continue
+        result.semantic_formulas.append(
+            FormulaRecommendation(formula=cand, safety=report, is_backup=True))
+        existing.add(cand.name)
+
+    if result.semantic_formulas:
+        result.trace.append(
+            f"语义方落地 {len(result.semantic_formulas)} 首："
+            f"{'、'.join(r.formula.name for r in result.semantic_formulas)}"
+        )
+    else:
+        result.trace.append("语义方：判定后无可用候选")
+
+    advice = advise(top, hits, kb, llm_cfg)
+    if advice:
+        result.health_advice = advice
+        result.trace.append(f"健康建议：生成 {len(advice)} 条（已过治法锚定校验）")
+    else:
+        result.trace.append("健康建议：生成失败或校验不足，回退模板条款")
