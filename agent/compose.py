@@ -98,6 +98,19 @@ def patient_intro(result: DiagnosisResult) -> str:
     top = result.top
     lines: list[str] = []
 
+    # 红旗中断必须排在所有分支之前：命中红旗时 top 恒为 None，
+    # 若落到下面的「症状较少、建议补充」分支，就会出现自相矛盾的两段话
+    # （一边说"尽快就医、中断辨证"，一边说"再补充几点"）。
+    if result.halted:
+        lines.append("【需要优先处理】")
+        lines.append(
+            "你描述的情况里有需要优先排查的信号，这类情况不适合按常见证型自行调理，"
+            "所以这里不做辨证。"
+        )
+        lines.append("请尽快到消化内科就诊；如果症状较重或突然加重，请直接去急诊。")
+        lines.append("具体原因见下方【需要尽快就医】。")
+        return "\n".join(lines)
+
     if top is None:
         lines.append("【初步判断】")
         lines.append(
@@ -166,9 +179,13 @@ def patient_intro(result: DiagnosisResult) -> str:
 
 def patient_tail(result: DiagnosisResult, kb: Knowledge) -> str:
     """固定段：指南原文 + 就医提示 + 免责，永不交给模型。"""
-    lines: list[str] = ["", "【生活调理】"]
-    for i, item in enumerate(kb.syndromes.get("lifestyle", []), 1):
-        lines.append(f"{i}. {item['text']}")
+    # 红旗中断时不谈生活调理：此时结论是"先去排查"，给一堆日常建议会稀释重点，
+    # 也容易被误读成"问题不大，调理一下就行"。
+    lines: list[str] = []
+    if not result.halted:
+        lines += ["", "【生活调理】"]
+        for i, item in enumerate(kb.syndromes.get("lifestyle", []), 1):
+            lines.append(f"{i}. {item['text']}")
     if result.red_flags:
         lines.append("")
         lines.append("【需要尽快就医】")
