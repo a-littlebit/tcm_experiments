@@ -45,6 +45,7 @@ sys.path.insert(0, str(ROOT / "eval"))
 
 import verdict_probe as VP  # noqa: E402
 from agent.fusion import _judge_prompt  # noqa: E402
+from agent.models import SymptomHit  # noqa: E402
 from agent.rerank import TREATMENT_VOCAB  # noqa: E402
 
 
@@ -200,6 +201,8 @@ def main() -> None:
                     help="hits 口径：lex=纯词法（历史），llm=生产粗筛+LLM精排")
     ap.add_argument("--workers", type=int, default=1,
                     help="并发调用数；>1 时本地 usage.json 计数可能偏低，不影响结果")
+    ap.add_argument("--variants", default="P0,P1",
+                    help="只跑指定形态，逗号分隔（如 P1 省一半额度）")
     args = ap.parse_args()
 
     from concurrent.futures import ThreadPoolExecutor
@@ -215,6 +218,10 @@ def main() -> None:
 
     before = VP.usage_summary()["total_tokens"]
     jobs: list[tuple[str, str, str, str | None, bool]] = []
+    # 注入有效性：先确认注入真的改变了证型，否则"模型没判 invalid"是正确行为。
+    # 规格 §30：S2 的 30 次注入全部没改变证型，按原始分母算的检出率被稀释了。
+    chk = {"n": 0, "s1_same": 0, "s1_drop": 0, "s1_chg": 0, "s2_same": 0, "s2_chg": 0}
+    _rank = {"confirmed": 2, "suspected": 1, "excluded": 0}
     for r in samples:
         if args.atoms == "llm":
             res = run(text=r["text"], kb=kb, llm_atoms=True, llm_cfg=cfg)
@@ -232,7 +239,32 @@ def main() -> None:
         ok = top.syndrome_id == r["expected"]["syndrome"]
         false_name = _false_positive_name(top, hits, r["text"], kb)
         adj = adjacent_syndrome(top, kb)
-        for variant, base in (("P0", legacy), ("P1", p1)):
+
+        chk["n"] += 1
+        c1 = VP.diagnose(list(hits[1:]), kb)
+        t1 = c1[0] if c1 else None
+        if t1 is not None and t1.syndrome_id == top.syndrome_id:
+            chk["s1_same"] += 1
+            if _rank[t1.tier] < _rank[top.tier]:
+                chk["s1_drop"] += 1
+        else:
+            chk["s1_chg"] += 1
+        if false_name:
+            aid = next((a for a in kb.symptoms
+                        if kb.atom(a)["name"] == false_name), None)
+            if aid:
+                h2 = list(hits) + [SymptomHit(atom_id=aid, name=false_name,
+                                              source="text", confidence=0.85,
+                                              match="llm")]
+                c2 = VP.diagnose(h2, kb)
+                t2 = c2[0] if c2 else None
+                if t2 is not None and t2.syndrome_id == top.syndrome_id:
+                    chk["s2_same"] += 1
+                else:
+                    chk["s2_chg"] += 1
+        want = {v.strip().upper() for v in args.variants.split(",") if v.strip()}
+        for variant, base in [(v, b) for v, b in (("P0", legacy), ("P1", p1))
+                              if v in want]:
             conds = {"C": (base, None), "S1": inject_drop(base)}
             # 拿不到可注入的目标就不生成该条件，否则会退化成"未注入"、
             # 把 C 组样本混进 S2/S3 的统计里。
@@ -274,6 +306,11 @@ def main() -> None:
     print("样本 %d 条 | 模型 %s | atoms=%s | workers=%d | 新增 token %d"
           % (len(samples), args.model, args.atoms, args.workers,
              VP.usage_summary()["total_tokens"] - before))
+    n2 = chk["s2_same"] + chk["s2_chg"]
+    print("注入有效性：S1 同 top %d/%d（其中降档 %d）、top 变 %d；"
+          "S2 证型不变 %d/%d"
+          % (chk["s1_same"], chk["n"], chk["s1_drop"], chk["s1_chg"],
+             chk["s2_same"], n2))
     for ok, label in ((True, "系统判对 —— 这里的 non-valid 才是真误杀"),
                       (False, "系统判错 —— 这里的 non-valid 是正确拦截")):
         if not any(k[2] == ok for k in stat):
