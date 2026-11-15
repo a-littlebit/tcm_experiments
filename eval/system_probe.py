@@ -44,8 +44,10 @@ def set_tier(user: str, tier: str) -> str:
     用于测「原话与证型吻合、系统却给了低档位」这一类**档位错误**：
     证型名、判据条目、症状、原话都不变，只把 confirmed 改成 excluded。
     """
-    return re.sub(r"当前证型：(.+?)（(?:confirmed|suspected|excluded)）",
-                  r"当前证型：（%s）" % tier, user, count=1)
+    return re.sub(
+        r"当前证型：(.+?)（(?:confirmed|suspected|excluded)）",
+        lambda m: "当前证型：%s（%s）" % (m.group(1), tier),
+        user, count=1)
 
 
 SYSTEM_V1 = """你是中医脾胃病门诊的复核医师。给你患者原话、系统识别到的症状、
