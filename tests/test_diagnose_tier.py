@@ -92,3 +92,56 @@ class FollowupTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CompositeTest(unittest.TestCase):
+    """两个证型同时成立时：结构化输出 + 平分时生成鉴别追问。"""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.kb = load_knowledge()
+        from agent.pipeline import run
+        from agent.models import AblationConfig
+        # 「痞满 + 口苦 + 纳呆 + 恶心 + 口干」同时满足寒热错杂与脾胃湿热，且得分持平
+        cls.res = run(text="胃脘痞满，口干口苦，不想吃饭，恶心",
+                      kb=cls.kb, ablation=AblationConfig(no_ancient=True))
+
+    def test_composites_structured(self) -> None:
+        self.assertTrue(self.res.composites)
+        c = self.res.composites[0]
+        self.assertEqual(c.primary_name, "寒热错杂证")
+        self.assertEqual(c.secondary_name, "脾胃湿热证")
+        self.assertTrue(c.tie)
+        self.assertEqual(c.gap, 0.0)
+
+    def test_tie_generates_discrimination(self) -> None:
+        self.assertTrue(self.res.discrimination)
+        self.assertLessEqual(len(self.res.discrimination), 4)
+
+    def test_discriminators_come_from_challenger(self) -> None:
+        """鉴别项应来自挑战者（第二个证型）独有的未满足项。
+
+        「身体困重」「大便黏滞或溏滞」是脾胃湿热（挑战者）独有，
+        问它们才能把天平推向另一方；问首推自己独有的项只是加固结论。
+        """
+        self.assertIn("身体困重", self.res.discrimination)
+        self.assertIn("大便黏滞或溏滞", self.res.discrimination)
+
+    def test_no_composite_for_plain_case(self) -> None:
+        from agent.pipeline import run
+        from agent.models import AblationConfig
+        res = run(text="胃胀，两边肋骨下面也胀，老打嗝，爱叹气，一生气就更难受",
+                  kb=self.kb, ablation=AblationConfig(no_ancient=True))
+        self.assertEqual(res.composites, [])
+        self.assertEqual(res.discrimination, [])
+
+    def test_patient_text_mentions_composite(self) -> None:
+        text = self.res.advice.patient_text
+        self.assertIn("【兼证提示】", text)
+        self.assertIn("【需要区分】", text)
+        self.assertIn("脾胃湿热证", text)
+
+    def test_clinician_text_marks_tie(self) -> None:
+        text = self.res.advice.clinician_text
+        self.assertIn("【兼证】", text)
+        self.assertIn("得分持平", text)

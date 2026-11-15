@@ -141,6 +141,12 @@ def main(argv: list[str] | None = None) -> int:
                 "clinician": result.advice.clinician_text if result.advice else "",
                 "citations": result.advice.citations if result.advice else [],
             },
+            "composites": [
+                {"primary": c.primary_name, "secondary": c.secondary_name,
+                 "gap": c.gap, "tie": c.tie, "discriminators": c.discriminators}
+                for c in result.composites
+            ],
+            "discrimination": result.discrimination,
             "trace": result.trace,
             "degraded": result.advice.degraded if result.advice else [],
         }

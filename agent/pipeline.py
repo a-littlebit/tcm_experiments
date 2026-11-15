@@ -256,9 +256,27 @@ def run(
             return result
         result.trace.append(f"确证原子 {len(confirmed_atoms)} 个，证据充分度通过")
 
-    composites = detect_composite(candidates)
-    if composites:
-        result.trace.extend(f"可能为复合证：{a} 兼 {b}" for a, b in composites)
+    # 复合证：结构化输出，不再只写 trace。持平的证型对无法靠打分区分，
+    # 生成鉴别追问（只问一方独有的项，问共有的项没有鉴别力）。
+    result.composites = detect_composite(candidates)
+    if result.composites:
+        for c in result.composites:
+            note = "证据持平，暂无法区分" if c.tie else f"分差 {c.gap:.2f}"
+            result.trace.append(
+                f"可能为复合证：{c.primary_name} 兼 {c.secondary_name}（{note}）"
+            )
+        seen: set[str] = set()
+        qs: list[str] = []
+        for c in result.composites:
+            if not c.tie:
+                continue
+            for d in c.discriminators:
+                if d not in seen:
+                    seen.add(d)
+                    qs.append(d)
+        if qs:
+            result.discrimination = qs[:4]
+            result.trace.append(f"平分证型需鉴别：{'；'.join(result.discrimination)}")
     result.trace.append(f"首推证型：{top.name}（{top.tier}，得分 {top.score:.2f}）")
 
     # 4. 选方 + 安全校验

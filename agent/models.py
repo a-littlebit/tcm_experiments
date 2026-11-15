@@ -80,6 +80,24 @@ class SyndromeCandidate:
     gate_relaxed: bool = False
 
 
+@dataclass(frozen=True)
+class CompositeHint:
+    """两个证型同时成立时的提示。
+
+    `tie=True` 表示两者得分完全持平 —— 现有证据无法区分，应该追问而不是硬选。
+    `discriminators` 是「只属于其中一方、且尚未满足」的判据项：
+    问这些才能把天平推向一边，问两者共有的项没有鉴别力。
+    """
+
+    primary_id: str
+    primary_name: str
+    secondary_id: str
+    secondary_name: str
+    gap: float
+    tie: bool
+    discriminators: list[str] = field(default_factory=list)
+
+
 @dataclass
 class FormulaCandidate:
     name: str
@@ -185,6 +203,9 @@ class DiagnosisResult:
     # 证据不足：识别到了倾向，但证据不足以支撑出方。此时不出方，只给追问清单。
     insufficient: bool = False
     followup: list[str] = field(default_factory=list)
+    # 两个及以上证型同时成立（判据重叠或真兼证）。持平者无法区分，靠 discrimination 追问。
+    composites: list[CompositeHint] = field(default_factory=list)
+    discrimination: list[str] = field(default_factory=list)
 
     @property
     def confirmed(self) -> list[SyndromeCandidate]:

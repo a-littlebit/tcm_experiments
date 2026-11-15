@@ -6,7 +6,7 @@
 
 from __future__ import annotations
 
-from .models import EvidenceItem, SymptomHit, SyndromeCandidate
+from .models import CompositeHint, EvidenceItem, SymptomHit, SyndromeCandidate
 from .store import Knowledge
 
 # 档内排序权重（见设计文档 4.2）
@@ -284,12 +284,51 @@ def diagnose(hits: list[SymptomHit], kb: Knowledge,
     return out
 
 
-def detect_composite(candidates: list[SyndromeCandidate]) -> list[tuple[str, str]]:
-    """两个证型同进 confirmed 且分差 < COMPOSITE_GAP 时，判为可能复合证。"""
+def _missing_unique_to(a, b) -> list[str]:
+    """只在 a 的判据里出现、且尚未满足、且有对应原子的项。
+
+    问这些才有鉴别力：答"是"只会抬高 a 的分数，不会同时抬高 b。
+    两者共有的项问再多也分不开。
+    """
+    keys_b = {(e.text or "").strip() for e in b.evidence}
+    out: list[str] = []
+    for e in a.evidence:
+        text = (e.text or "").strip()
+        if e.satisfied or not text or not e.matched_atoms:
+            continue
+        if e.kind not in ("primary", "secondary"):
+            continue
+        if text in keys_b:
+            continue
+        out.append(text)
+    return out
+
+
+def detect_composite(candidates: list[SyndromeCandidate]) -> list[CompositeHint]:
+    """找出同时成立且分数接近的证型对。
+
+    `tie` 表示两者分数完全相等 —— 判据重叠（如「脾胃湿热」与「虚类」共用纳呆/便溏）
+    会造成这种局面，此时靠任何打分都分不出来，只能靠追问鉴别。
+    旧实现只把名字写进 trace，下游拿不到、也没法据此追问。
+    """
     confirmed = [c for c in candidates if c.tier == "confirmed"]
-    pairs: list[tuple[str, str]] = []
+    out: list[CompositeHint] = []
     for i in range(len(confirmed)):
         for j in range(i + 1, len(confirmed)):
-            if abs(confirmed[i].score - confirmed[j].score) < COMPOSITE_GAP:
-                pairs.append((confirmed[i].name, confirmed[j].name))
-    return pairs
+            a, b = confirmed[i], confirmed[j]
+            gap = abs(a.score - b.score)
+            if gap >= COMPOSITE_GAP:
+                continue
+            # 先问「挑战者」b 独有的项：答"是"才会把 b 抬过 a、翻转结论；
+            # 先问 a 独有的项只会加固当前首推，对鉴别没有帮助。
+            disc = _missing_unique_to(b, a) + _missing_unique_to(a, b)
+            out.append(CompositeHint(
+                primary_id=a.syndrome_id,
+                primary_name=a.name,
+                secondary_id=b.syndrome_id,
+                secondary_name=b.name,
+                gap=round(gap, 4),
+                tie=gap <= 1e-9,
+                discriminators=disc[:4],
+            ))
+    return out

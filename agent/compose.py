@@ -131,6 +131,24 @@ def patient_intro(result: DiagnosisResult) -> str:
     lines.append("【判断依据】")
     lines.append(f"你提到的：{_hit_summary(result)}")
 
+    if result.composites:
+        lines.append("")
+        lines.append("【兼证提示】")
+        for c in result.composites:
+            if c.tie:
+                lines.append(
+                    f"· 「{c.primary_name}」与「{c.secondary_name}」的判据同时成立，"
+                    f"现有描述分不出主次，下面先按前者给方向。"
+                )
+            else:
+                lines.append(f"· 可能兼见「{c.secondary_name}」，与主证得分接近。")
+        if result.discrimination:
+            lines.append("")
+            lines.append("【需要区分】")
+            for q in result.discrimination:
+                lines.append(f"· {q}")
+            lines.append("补充这几点，才能分清上面两个证型。")
+
     if top.tier == "suspected" and top.missing_for_confirm:
         lines.append("")
         lines.append("【还需要了解】")
@@ -197,6 +215,24 @@ def clinician_body(result: DiagnosisResult, kb: Knowledge) -> str:
         lines.append("【红旗症状】")
         for f in result.red_flags:
             lines.append(f"  ! {f}")
+
+    if result.composites:
+        lines.append("")
+        lines.append("【兼证】")
+        for c in result.composites:
+            if c.tie:
+                lines.append(
+                    f"  · {c.primary_name} 与 {c.secondary_name} 判据同时成立且得分持平，"
+                    f"现有证据无法区分"
+                )
+            else:
+                lines.append(
+                    f"  · 疑兼 {c.secondary_name}（与 {c.primary_name} 分差 {c.gap:.2f}）"
+                )
+        if result.discrimination:
+            lines.append("  鉴别要点（任一项成立即偏向对应证型）：")
+            for q in result.discrimination:
+                lines.append(f"    - {q}")
 
     if result.recommendations:
         lines.append("")
