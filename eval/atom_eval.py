@@ -168,6 +168,12 @@ def _fmt(tag: str, m: dict) -> str:
         f"  端到端 {m['e2e_hit']}/{m['e2e_n']}  ← 分母不足，不作判据",
         f"  命中来源 {share}",
     ]
+    if "prompt_tokens" in m:
+        n = m["n"] or 1
+        lines.append(
+            f"  token prompt {m['prompt_tokens']} / completion {m['completion_tokens']}"
+            f"（每例 {(m['prompt_tokens'] + m['completion_tokens']) / n:.0f}）"
+        )
     return "\n".join(lines)
 
 
