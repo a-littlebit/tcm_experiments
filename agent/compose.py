@@ -111,15 +111,6 @@ def patient_intro(result: DiagnosisResult) -> str:
         lines.append("具体原因见下方【需要尽快就医】。")
         return "\n".join(lines)
 
-    if top is None:
-        lines.append("【初步判断】")
-        lines.append(
-            "你描述的情况还不足以对应本平台覆盖的证型。这可能是因为提供的症状较少，"
-            "或症状不属于功能性消化不良的常见表现。"
-        )
-        lines.append("建议补充：胃脘部是否胀闷或疼痛、食欲与大便情况、是否怕凉或口干口苦。")
-        return "\n".join(lines)
-
     if result.insufficient:
         lines.append("【初步判断】")
         lines.append(
@@ -132,6 +123,15 @@ def patient_intro(result: DiagnosisResult) -> str:
             for q in result.followup:
                 lines.append(f"· {q}")
             lines.append("补充这几点之后，判断会清楚很多。")
+        return "\n".join(lines)
+
+    if top is None:
+        lines.append("【初步判断】")
+        lines.append(
+            "你描述的情况还不足以对应本平台覆盖的证型。这可能是因为提供的症状较少，"
+            "或症状不属于功能性消化不良的常见表现。"
+        )
+        lines.append("建议补充：胃脘部是否胀闷或疼痛、食欲与大便情况、是否怕凉或口干口苦。")
         return "\n".join(lines)
 
     tier_word = "较符合" if top.tier == "confirmed" else "可能偏向"

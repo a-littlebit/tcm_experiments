@@ -89,7 +89,8 @@ def _evaluate_formulas(
     return primary, backup + blocked
 
 
-def _followup(candidates, kb: Knowledge, limit: int = 5) -> list[str]:
+def _followup(candidates, kb: Knowledge, limit: int = 5,
+              asked: set[str] | None = None) -> list[str]:
     """证据不足时该问什么：按「能覆盖几个候选」排序，而不是按候选顺序取。
 
     旧做法是遍历前 3 个候选、各取自己缺的项，结果被「判据最松」的证型带偏：
@@ -101,7 +102,10 @@ def _followup(candidates, kb: Knowledge, limit: int = 5) -> list[str]:
     的判据里，答一次就同时推进多条线，信息增益最高；同分时主症优先。
     门槛被放宽过的候选（gate_relaxed）只有在该档没有别的候选时才参与。
     """
-    pool = [c for c in candidates if c.tier != "excluded"]
+    asked = asked or set()
+    # 由调用方决定候选范围：正常路径传非 excluded，无线索时传线索级（含 excluded）。
+    # 这里再按 tier 过滤一次会把线索级清空，追问就退化成通用问卷。
+    pool = list(candidates)
     hard = [c for c in pool if not getattr(c, "gate_relaxed", False)] or pool
     ranked = hard[:3]
 
@@ -113,6 +117,8 @@ def _followup(candidates, kb: Knowledge, limit: int = 5) -> list[str]:
             text = (e.text or "").strip()
             if not text or not e.matched_atoms:
                 continue  # 无对应原子的判据项问不出来，也没法判
+            if text in asked:
+                continue           # 多轮会话里不重复问已经问过的项
             st = stats.setdefault(text, {"shared": 0, "primary": 0, "rank": i})
             st["shared"] += 1
             if e.kind == "primary":
@@ -141,6 +147,9 @@ def run(
     llm_cfg=None,
     llm_atoms: bool = False,
     atom_table: str = "shortlist",
+    asked: set[str] | None = None,
+    min_confirmed_atoms: int | None = None,
+    min_score_gap: float | None = None,
     rewrite_targets: tuple[str, ...] = ("patient",),
     backend: str = "json",
 ) -> DiagnosisResult:
@@ -223,7 +232,19 @@ def run(
     result.candidates = candidates
     top = result.top
     if top is None:
-        result.trace.append("5 个证型均不满足判据，不出方")
+        # 没有任何证型达到 suspected 时，仍然要能给出追问。
+        # 追问只需要"往哪个方向问"，不需要"已经能定哪个证"——
+        # 退回线索级候选（m+s≥1）即可。这些候选永远不用于出方，
+        # 只服务追问：否则多轮问诊会在第 1 轮就断掉（D 组实测 8/30 卡在这里）。
+        leads = [c for c in candidates if c.m + c.s >= 1]
+        if not ablation.no_insufficient_gate and leads:
+            result.insufficient = True
+            result.followup = _followup(leads, kb, asked=asked)
+            result.trace.append(
+                f"无证型达到疑似，退到线索级（{len(leads)} 个有 ≥1 项证据）生成追问"
+            )
+        else:
+            result.trace.append("5 个证型均不满足判据，不出方")
         result.advice = compose(result, kb, rewriter=rewriter, rewrite_targets=rewrite_targets)
         return result
 
@@ -232,6 +253,22 @@ def run(
     # 恰好满足，pipeline 原本会无条件选方 —— 那是"错答"而不是"少答"。
     # 判据本身一点不动，只在出方前加一道"确证证据"检查。
     if not ablation.no_insufficient_gate:
+        # 领先幅度太小说明"能定到这个证，但定不死"——再多问一两个问题比直接出方安全。
+        # 单轮场景不启用（信息已经都在文本里，再问也没用），多轮会话才开。
+        if min_score_gap:
+            rivals = [c for c in candidates if c.tier != "excluded"
+                      and c.syndrome_id != top.syndrome_id]
+            if rivals and (top.score - rivals[0].score) < min_score_gap:
+                result.insufficient = True
+                result.followup = _followup(
+                    [c for c in candidates if c.tier != "excluded"], kb, asked=asked)
+                result.trace.append(
+                    f"领先幅度不足（{top.score:.2f} vs {rivals[0].score:.2f} < {min_score_gap}），"
+                    f"不出方，继续追问"
+                )
+                result.advice = compose(result, kb, rewriter=rewriter,
+                                        rewrite_targets=rewrite_targets)
+                return result
         confirmed_atoms = {h.atom_id for h in hits if h.is_confirmed}
         sufficient = top.tier == "confirmed"
         if not sufficient and ALLOW_SUSPECTED:
@@ -239,17 +276,20 @@ def run(
                 e.satisfied and set(e.satisfied_by) & confirmed_atoms
                 for e in top.evidence if e.kind == "primary"
             )
+            need_atoms = min_confirmed_atoms or MIN_CONFIRMED_ATOMS
             sufficient = (
-                len(confirmed_atoms) >= MIN_CONFIRMED_ATOMS
+                len(confirmed_atoms) >= need_atoms
                 and strong_primary
                 and (top.s >= SUSPECTED_MIN_S or top.m >= SUSPECTED_STRONG_M)
             )
         if not sufficient:
             result.insufficient = True
-            result.followup = _followup(candidates, kb)
+            result.followup = _followup(
+                [c for c in candidates if c.tier != "excluded"], kb, asked=asked
+            )
             result.trace.append(
                 f"证据不足：确证原子 {len(confirmed_atoms)} 个"
-                f"（需 ≥{MIN_CONFIRMED_ATOMS} 且主症中至少 1 项为确证证据），"
+                f"（需 ≥{need_atoms} 且主症中至少 1 项为确证证据），"
                 f"倾向证型 {top.name}（{top.tier}），不出方，改追问"
             )
             result.advice = compose(result, kb, rewriter=rewriter, rewrite_targets=rewrite_targets)
