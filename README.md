@@ -43,6 +43,7 @@ uv run python main.py "最近吃不下饭，肚子胀" --llm        # 只改患�
 uv run python main.py "最近吃不下饭，肚子胀" --llm-all    # 两端都改（token 约 5 倍）
 uv run python main.py "吃完就鼓包，胸口火辣辣" --llm-atoms  # LLM 识别症状（约 600 token/次）
 uv run python main.py "吃完就鼓包" --llm-atoms --atom-table full  # 高精度档（69 个原子）
+uv run python main.py "胃隐隐地疼，一吃凉的就加重" --llm-atoms --fusion  # 典籍语义召回 + 融合仲裁
 
 # 5. 评测与消融
 uv run python eval/run_eval.py --verbose    # 55 例 gold set × 5 组配置
@@ -53,6 +54,11 @@ uv run python eval/atom_eval.py             # 独立评测集（240 句，另一
 uv run python eval/atom_eval.py --llm-atoms # 同上，启用 LLM 仲裁层
 uv run python eval/atom_eval.py --llm-atoms --model qwen3.8-27b   # 换模型
 uv run python eval/model_compare.py --n 44  # 模型横评（消耗额度）
+# 融合仲裁四实验：①零额度，②③需 LLM（py310 环境跑），④纯本地
+HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/fusion_eval.py recall
+HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/fusion_eval.py opposite
+HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/fusion_eval.py injection
+uv run python eval/fusion_eval.py regress
 uv run python eval/eval_all.py              # 全部指标 + 阶段验收（退出码 0 = 全过）
 ```
 
@@ -101,10 +107,25 @@ uv run python main.py "胃脘隐痛，喜温喜按，手脚凉，大便稀" --an
 索引含 6 个源文件/脚本的内容哈希，数据或权重变更后不重建会被判过期并回退。
 `--ancient-k` 只改变佐证方条数，**不改辨证、指南方与安全校验**。
 
-覆盖口径（详见设计文档 §11.1）：全库 20,989 → 准入池 1,830（全部被三路打分）
-→ 落盘索引 **612 首**（占准入池 33.4%、全库 2.92%）。
-这里的「古籍」指**有权威性的典籍来源**、不按年代筛；权威性由语料的
-`authority` 字段量化（0.15 融合权重）。文件仍是纯 JSON，后续可迁知识图谱。
+覆盖口径（当前构建实测）：全库 20,989 → 形态清洗池 **14,835** → 证型映射索引
+落盘去重 **1,180 首**（全库 5.6%）。这里的「古籍」指**有权威性的典籍来源**、
+不按年代筛；权威性由语料的 `authority` 字段量化（0.15 融合权重）。
+
+### 典籍语义召回（配合 `--fusion`）
+
+`--fusion` 会并行跑一条「患者描述 → 功效段」的三路召回，覆盖从 1,180 首
+扩到形态清洗池的 14,835 首，再由最终融合的 LLM 判定决定去留。
+**不跑下面这条命令也能正常用 `--fusion`**，只是语义召回会被跳过、只走映射路径，
+`--trace` 里写明原因。
+
+```bash
+# 离线构建功效段向量（约 40 秒）：产物 15.2 MB 向量 + 5.7 MB 元数据，均不入库
+HF_HUB_OFFLINE=1 \
+  D:/workspace/env/miniconda3/envs/py310/python.exe etl/build_ancient_func_index.py
+```
+
+设计见 `docs/superpowers/specs/2026-11-15-fusion-and-semantic-ancient-retrieval-design.md`。
+语义召回只增不删：被判定拒绝的方不会影响映射路径原有的候选。
 
 实测（230 条人工标注，见 `eval/RELEVANCE_CHANGELOG.md`）：
 top5 无关率 **44.3% → 12.2%**、有贴切方的证型 **17/23 → 23/23**；
