@@ -36,6 +36,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--condition", action="append", default=[], help="既往史，可重复")
     ap.add_argument("--llm", action="store_true", help="用 LLM 改写患者端措辞（默认走模板）")
     ap.add_argument("--llm-all", action="store_true", help="患者端与医生端都用 LLM 改写")
+    ap.add_argument(
+        "--llm-atoms",
+        action="store_true",
+        help="词法层没解释的分句交给 LLM 在 95 原子闭集内判定（无 key 自动跳过）",
+    )
     ap.add_argument("--json", action="store_true", help="输出 JSON")
     ap.add_argument("--trace", action="store_true", help="显示推理轨迹")
     ap.add_argument("--scope", action="store_true", help="打印本系统的能力范围声明")
@@ -90,6 +95,7 @@ def main(argv: list[str] | None = None) -> int:
         top_k_ancient=max(1, args.ancient_k),
         backend=args.backend,
         use_llm=args.llm or args.llm_all,
+        llm_atoms=args.llm_atoms,
         rewrite_targets=("patient", "clinician") if args.llm_all else ("patient",),
     )
 

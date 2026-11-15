@@ -28,8 +28,14 @@ from __future__ import annotations
 from .models import SymptomHit
 from .store import Knowledge
 
-# 否定词：命中位置前 3 字内出现则视为否定，丢弃该命中
+# 否定词：命中位置前的窗口内出现则视为否定，丢弃该命中
 NEGATIONS = ("不", "无", "未", "没", "非", "否认")
+# 否定窗口长度。3 字太窄：「不是天天拉不出来」里「不」距目标 5 字，
+# 「不是一直拉稀」隔 4 字，都会漏判成肯定。放宽到 6 字，
+# 再用标点与转折词截断，避免把转折前的否定算到转折后的症状上。
+NEG_WINDOW = 6
+# 转折/肯定标记：出现在否定词与目标之间时，说明否定已被推翻
+NEG_STOPS = ("就是", "只是", "而是", "但是", "可是", "不过", "反而", "但")
 
 # 分句符：匹配不跨分句，避免「大便干，肚子痛」拼出一个不存在的长词
 CLAUSE_SEPS = frozenset("，,。；;、！？!?\n\t 　")
@@ -54,21 +60,31 @@ CONF_PATTERN = 0.90
 CONF_FUZZY = 0.75
 CONF_LLM = 0.85
 
+# 左邻字护栏：少数短词是高频词的子串，单纯子串匹配会误命中。
+# 「口气」在「叹口气」「喘口气」「一口气」里都不是口臭，只有「口气重」才是。
+TERM_LEFT_GUARD = {"口气": "叹喘一"}
+
 
 def _negated(text: str, start: int) -> bool:
-    """否定词只在同一分句内、且不越过动词体标记时有效。
+    """否定词只在同一分句内、且不越过转折或动词体标记时有效。
 
-    两个必须处理的坑：
+    三个必须处理的坑：
     1. 「排便不爽，总想拉拉不出」—— 前一分句的「不」不应否定后一分句，遇标点截断。
     2. 「睡不着心里烦」—— 「不」属于前一个动词，不应否定紧随其后的「心里烦」。
        因此命中前一个字若是体标记（着/了/过/的/地/得），否定不越过它。
+    3. 「不是天天拉不出来」「不是一直拉稀」—— 否定词与目标之间隔着 4–5 个字，
+       窗口太窄会漏判。所以窗口放到 6 字，再用标点与转折词截断，
+       使「不是疼，是胀」里的「胀」不被否定（标点在中间）。
     """
     if start > 0 and text[start - 1] in "着了过的地得":
         return False
-    window = text[max(0, start - 3):start]
+    window = text[max(0, start - NEG_WINDOW):start]
     for sep in ("，", ",", "。", "；", ";", "、"):
         if sep in window:
             window = window.rsplit(sep, 1)[1]
+    for stop in NEG_STOPS:
+        if stop in window:
+            window = window.rsplit(stop, 1)[1]
     return any(n in window for n in NEGATIONS)
 
 
@@ -195,6 +211,10 @@ def from_text(text: str, kb: Knowledge) -> list[SymptomHit]:
             match=kind,
         ))
 
+    def left_guarded(term: str, a: int) -> bool:
+        g = TERM_LEFT_GUARD.get(term, "")
+        return bool(g) and a > 0 and text[a - 1] in g
+
     for cs, ce in _clauses(text):
         clause = text[cs:ce]
         stripped, pos = _strip_fillers(clause)
@@ -208,7 +228,7 @@ def from_text(text: str, kb: Knowledge) -> list[SymptomHit]:
                     break
                 start = p + len(term)
                 a, b = cs + p, cs + p + len(term)
-                if overlaps(a, b) or _negated(text, a):
+                if left_guarded(term, a) or overlaps(a, b) or _negated(text, a):
                     continue
                 taken.append((a, b))
                 for atom_id, _conf in _top_bucket(index[term]):
@@ -226,7 +246,7 @@ def from_text(text: str, kb: Knowledge) -> list[SymptomHit]:
                     break
                 start = p + len(st)
                 a, b = cs + pos[p], cs + pos[p + len(st) - 1] + 1
-                if blocked_by_longer(a, b) or _negated(text, a):
+                if left_guarded(term, a) or blocked_by_longer(a, b) or _negated(text, a):
                     continue
                 taken.append((a, b))
                 for atom_id, _conf in _top_bucket(index[term]):
@@ -247,7 +267,7 @@ def from_text(text: str, kb: Knowledge) -> list[SymptomHit]:
                     if any(covered[p:q]):
                         continue
                     a, b = cs + pos[p], cs + pos[q - 1] + 1
-                    if overlaps(a, b) or _negated(text, a):
+                    if left_guarded(term, a) or overlaps(a, b) or _negated(text, a):
                         continue
                     taken.append((a, b))
                     for i in range(p, q):

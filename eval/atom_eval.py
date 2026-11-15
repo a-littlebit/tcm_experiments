@@ -51,8 +51,9 @@ def load_cases(split: str) -> list[dict]:
     return rows
 
 
-def predict(row: dict, kb) -> dict:
-    res = run(text=row["text"], kb=kb, ablation=AblationConfig(no_ancient=True))
+def predict(row: dict, kb, llm_atoms: bool = False) -> dict:
+    res = run(text=row["text"], kb=kb, ablation=AblationConfig(no_ancient=True),
+              llm_atoms=llm_atoms)
     hits = [h for h in res.hits if h.source == "text"]
     top = res.top
     insufficient = bool(getattr(res, "insufficient", False))
@@ -65,7 +66,7 @@ def predict(row: dict, kb) -> dict:
     }
 
 
-def evaluate(rows: list[dict], kb) -> dict:
+def evaluate(rows: list[dict], kb, llm_atoms: bool = False) -> dict:
     tp = fp = fn = 0
     pos_total = pos_hit = 0
     neg_total = neg_fp_rows = 0
@@ -77,7 +78,7 @@ def evaluate(rows: list[dict], kb) -> dict:
     failures: list[dict] = []
 
     for r in rows:
-        o = predict(r, kb)
+        o = predict(r, kb, llm_atoms)
         pred, exp = set(o["pred"]), set(r["atoms"])
         hit = exp & pred
         miss_a = exp - pred
@@ -173,6 +174,7 @@ def main() -> int:
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--errors", type=int, default=0)
     ap.add_argument("--ablate", default="", choices=["", "expansions", "fuzzy", "patterns", "all"])
+    ap.add_argument("--llm-atoms", action="store_true", help="启用 LLM 仲裁层（需 DASHSCOPE_API_KEY）")
     args = ap.parse_args()
 
     kw = {}
@@ -187,7 +189,7 @@ def main() -> int:
     splits = ["dev", "holdout"] if args.split == "all" else [args.split]
     out = {}
     for sp in splits:
-        out[sp] = evaluate(load_cases(sp), kb)
+        out[sp] = evaluate(load_cases(sp), kb, args.llm_atoms)
 
     if args.json:
         print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk != "failures"}

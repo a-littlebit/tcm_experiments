@@ -15,7 +15,7 @@ from .models import (
     FormulaRecommendation,
     PatientProfile,
 )
-from .normalize import normalize
+from .normalize import merge, normalize
 from .rerank import build_query, guideline_formulas, rank_ancient
 from .retrieve import Corpus
 from .safety import check_formula, check_red_flags
@@ -129,6 +129,7 @@ def run(
     ablation: AblationConfig | None = None,
     use_llm: bool = False,
     llm_cfg=None,
+    llm_atoms: bool = False,
     rewrite_targets: tuple[str, ...] = ("patient",),
     backend: str = "json",
 ) -> DiagnosisResult:
@@ -168,6 +169,18 @@ def run(
     if ablation.no_multimodal:
         hits = [h for h in hits if h.source in ("text", "click")]
         result.trace.append("消融：已丢弃多模态证据")
+    if llm_atoms and text:
+        # 只把词法层没解释的分句交给 LLM（见 agent/atom_llm.py）。
+        # 失败即降级：无 key / 超时 / JSON 不合法都返回空列表，主流程照跑。
+        from .atom_llm import arbitrate
+        extra, status = arbitrate(text, hits, kb, llm_cfg)
+        if extra:
+            hits = merge([hits, extra])
+            result.trace.append(
+                f"LLM 仲裁：新增 {len(extra)} 个症状（{'、'.join(h.name for h in extra)}）"
+            )
+        else:
+            result.trace.append(f"LLM 仲裁：无新增（{status}）")
     result.hits = hits
     result.trace.append(f"归一得到 {len(hits)} 个症状")
 
