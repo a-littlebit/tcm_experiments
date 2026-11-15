@@ -23,12 +23,21 @@ import os
 import time
 import urllib.error
 import urllib.request
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE_DIR = ROOT / ".cache" / "llm"
 USAGE_FILE = CACHE_DIR / "usage.json"
+
+# 各模型对推理开关的约束不同，实测：
+# - qwen3 系列是推理模型，reasoning_tokens 约占 70% 且拖慢响应，必须显式关掉；
+# - glm-5.3 反过来，`enable_thinking` 只接受 True，传 False 会 400。
+# 所以默认值不能全局统一，按模型查表。
+MODEL_EXTRA: dict[str, dict] = {"glm-5.3": {}}
+# glm 的 enable_thinking 只能为 True，思维链会吃掉输出预算，
+# 900 token 时正文只剩一个 "["。给它单独的预算。
+MODEL_MAX_TOKENS: dict[str, int] = {"glm-5.3": 4000}
 
 
 @dataclass
@@ -37,12 +46,17 @@ class LLMConfig:
     base_url: str = "https://maas.qianwenaiapi.com/compatible-mode/v1"
     api_key_env: str = "DASHSCOPE_API_KEY"
     timeout: int = 60
-    max_tokens: int = 900
+    max_tokens: int | None = None
     temperature: float = 0.4
     use_cache: bool = True
-    # 关键：qwen3 系列是推理模型，改写措辞不需要思考过程。
-    # 实测 reasoning_tokens 占总用量约 70%，且导致长输入超时，故默认关闭。
-    extra: dict = field(default_factory=lambda: {"enable_thinking": False})
+    # None = 按 MODEL_EXTRA 查表；显式传入则以此为准
+    extra: dict | None = None
+
+    def __post_init__(self) -> None:
+        if self.extra is None:
+            self.extra = MODEL_EXTRA.get(self.model, {"enable_thinking": False})
+        if self.max_tokens is None:
+            self.max_tokens = MODEL_MAX_TOKENS.get(self.model, 900)
 
     @property
     def api_key(self) -> str:

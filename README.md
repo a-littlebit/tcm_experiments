@@ -50,6 +50,8 @@ uv run python eval/colloquial_eval.py       # 口语输入评测（96 条冻结�
 uv run python eval/colloquial_eval.py --split dev --ablate fuzzy   # 机制消融
 uv run python eval/atom_eval.py             # 独立评测集（240 句，另一模型生成 + 另一 Agent 盲标）
 uv run python eval/atom_eval.py --llm-atoms # 同上，启用 LLM 仲裁层
+uv run python eval/atom_eval.py --llm-atoms --model qwen3.8-27b   # 换模型
+uv run python eval/model_compare.py --n 44  # 模型横评（消耗额度）
 uv run python eval/eval_all.py              # 全部指标 + 阶段验收（退出码 0 = 全过）
 ```
 

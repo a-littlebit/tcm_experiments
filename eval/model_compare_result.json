@@ -1,0 +1,57 @@
+[
+  {
+    "model": "qwen3.8-omni-flash",
+    "n": 44,
+    "P": 0.6588,
+    "R": 0.8358,
+    "F1": 0.7368,
+    "llm_correct": 28,
+    "degraded": 0,
+    "lat_avg": 1.18,
+    "tok": 93623
+  },
+  {
+    "model": "deepseek-v4.1-flash",
+    "n": 44,
+    "P": 0.6404,
+    "R": 0.8507,
+    "F1": 0.7308,
+    "llm_correct": 29,
+    "degraded": 0,
+    "lat_avg": 0.78,
+    "tok": 82951
+  },
+  {
+    "model": "qwen3.8-27b",
+    "n": 44,
+    "P": 0.6914,
+    "R": 0.8358,
+    "F1": 0.7568,
+    "llm_correct": 28,
+    "degraded": 0,
+    "lat_avg": 1.09,
+    "tok": 93393
+  },
+  {
+    "model": "deepseek-v4.1-flash-1017",
+    "n": 44,
+    "P": 0.6629,
+    "R": 0.8806,
+    "F1": 0.7564,
+    "llm_correct": 31,
+    "degraded": 0,
+    "lat_avg": 0.85,
+    "tok": 82941
+  },
+  {
+    "model": "glm-5.3",
+    "n": 44,
+    "P": 0.8235,
+    "R": 0.4179,
+    "F1": 0.5545,
+    "llm_correct": 0,
+    "degraded": 44,
+    "lat_avg": 0.19,
+    "tok": 0
+  }
+]
