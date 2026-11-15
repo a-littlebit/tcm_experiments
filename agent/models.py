@@ -98,6 +98,42 @@ class CompositeHint:
     discriminators: list[str] = field(default_factory=list)
 
 
+@dataclass(frozen=True)
+class ReasoningAudit:
+    """对推理链的复核结论。
+
+    `verdict=invalid` 时按降级档处理：不出方、转追问。`weakest` 必须是本次
+    已识别原子之一（闭集校验），指向"若它不成立、结论就会翻转"的那一条。
+    """
+
+    verdict: Literal["valid", "weak", "invalid"]
+    weakest: str = ""
+    note: str = ""
+
+
+@dataclass(frozen=True)
+class FormulaVerdict:
+    """对一首候选方的方向判定。
+
+    `basis` 必须二选一：该证型治法的动作词，或该方功效段的原文子串。
+    两者都不占，说明依据是编的（见规格 §7.1 第 4 道校验）。
+    """
+
+    name: str
+    relevance: Literal["match", "opposite", "unrelated"]
+    basis: str = ""
+    syndrome_hint: str = ""
+    syndrome_hint_tier: str = ""
+
+
+@dataclass(frozen=True)
+class HealthAdvice:
+    """一条健康建议。`basis` 是该证型治法里的动作词，程序可校验。"""
+
+    text: str
+    basis: str = ""
+
+
 @dataclass
 class FormulaCandidate:
     name: str
@@ -206,6 +242,15 @@ class DiagnosisResult:
     # 两个及以上证型同时成立（判据重叠或真兼证）。持平者无法区分，靠 discrimination 追问。
     composites: list[CompositeHint] = field(default_factory=list)
     discrimination: list[str] = field(default_factory=list)
+    # 语义召回并经判定采纳的典籍方。与 recommendations 分开存放：
+    # 映射路径的候选「只增不删」，语义方被拒也不影响它们。
+    semantic_formulas: list[FormulaRecommendation] = field(default_factory=list)
+    # 判定结论。audit 为 None 表示未启用或判定失败，调用方据此决定是否保守处理。
+    audit: ReasoningAudit | None = None
+    verdicts: list[FormulaVerdict] = field(default_factory=list)
+    fusion_status: str = ""
+    # 证型相关的健康建议（已过治法锚定与药名检查）。为空时 compose 回退模板条款。
+    health_advice: list[HealthAdvice] = field(default_factory=list)
 
     @property
     def confirmed(self) -> list[SyndromeCandidate]:
