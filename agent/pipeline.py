@@ -90,7 +90,7 @@ def _evaluate_formulas(
 
 
 def _followup(candidates, kb: Knowledge, limit: int = 5,
-              asked: set[str] | None = None) -> list[str]:
+              asked: set[str] | None = None, explore: int = 0) -> list[str]:
     """证据不足时该问什么：按「能覆盖几个候选」排序，而不是按候选顺序取。
 
     旧做法是遍历前 3 个候选、各取自己缺的项，结果被「判据最松」的证型带偏：
@@ -131,7 +131,29 @@ def _followup(candidates, kb: Knowledge, limit: int = 5,
     order = sorted(stats.items(),
                    key=lambda kv: (-kv[1]["shared"], -kv[1]["primary"],
                                    kv[1]["rank"], len(kv[0]), kv[0]))
-    return [text for text, _ in order[:limit]]
+    core = [text for text, _ in order[: max(limit - explore, 1)]]
+
+    # 探索位：从 top3 之外的候选里各取一个未满足项，并**排在最前面**。
+    # 全部押在当前假设上有致命缺陷 —— D 组实测 6 轮后对隐藏症状的覆盖率只有 0.55：
+    # 一旦初始假设错了，就永远问不到真证型的判据项，错误假设无法翻盘。
+    # 放在末尾没用：调用方每轮只取前两条，探索项根本轮不到。
+    if explore > 0:
+        front: list[str] = []
+        for cand in hard[3:]:
+            if len(front) >= explore:
+                break
+            for e in cand.evidence:
+                text = (e.text or "").strip()
+                if (e.satisfied or not text or not e.matched_atoms
+                        or e.kind not in ("primary", "secondary")):
+                    continue
+                if text in asked or text in core or text in front:
+                    continue
+                front.append(text)
+                break
+        core = front + core
+
+    return core[:limit]
 
 
 def run(
@@ -148,6 +170,7 @@ def run(
     llm_atoms: bool = False,
     atom_table: str = "shortlist",
     asked: set[str] | None = None,
+    explore: int = 0,
     min_confirmed_atoms: int | None = None,
     min_score_gap: float | None = None,
     rewrite_targets: tuple[str, ...] = ("patient",),
@@ -239,7 +262,7 @@ def run(
         leads = [c for c in candidates if c.m + c.s >= 1]
         if not ablation.no_insufficient_gate and leads:
             result.insufficient = True
-            result.followup = _followup(leads, kb, asked=asked)
+            result.followup = _followup(leads, kb, asked=asked, explore=explore)
             result.trace.append(
                 f"无证型达到疑似，退到线索级（{len(leads)} 个有 ≥1 项证据）生成追问"
             )
@@ -285,7 +308,8 @@ def run(
         if not sufficient:
             result.insufficient = True
             result.followup = _followup(
-                [c for c in candidates if c.tier != "excluded"], kb, asked=asked
+                [c for c in candidates if c.tier != "excluded"], kb,
+                asked=asked, explore=explore
             )
             result.trace.append(
                 f"证据不足：确证原子 {len(confirmed_atoms)} 个"

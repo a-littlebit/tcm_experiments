@@ -53,14 +53,14 @@ def _load_jsonl(p: Path) -> list[dict]:
 
 def simulate(case: dict, kb, item_atoms: dict, item_ans: dict, opening: str,
              cfg, max_turns: int = MAX_TURNS, min_atoms: int = 3,
-             min_gap: float | None = None) -> dict:
+             min_gap: float | None = None, explore: int = 0) -> dict:
     hidden = set(case["atoms"])
     text = opening
     asked: set[str] = set()
     turns = 0
     for turns in range(1, max_turns + 1):
         res = run(text=text, kb=kb, llm_atoms=True, llm_cfg=cfg, asked=asked,
-                  min_confirmed_atoms=min_atoms, min_score_gap=min_gap)
+                  min_confirmed_atoms=min_atoms, min_score_gap=min_gap, explore=explore)
         if res.recommendations:
             return {"id": case["id"], "turns": turns, "got": res.top.syndrome_id,
                     "target": case["expected"]["syndrome"], "text": text, "reason": "出方"}
@@ -84,6 +84,7 @@ def main() -> int:
     ap.add_argument("--show", type=int, default=0)
     ap.add_argument("--min-atoms", type=int, default=3)
     ap.add_argument("--min-gap", type=float, default=None)
+    ap.add_argument("--explore", type=int, default=0, help="每轮留几个探索性问题")
     args = ap.parse_args()
 
     kb = load_knowledge()
@@ -106,7 +107,8 @@ def main() -> int:
         if cid not in cases:
             continue
         out.append(simulate(cases[cid], kb, item_atoms, ans_by_item, opening, cfg,
-                            min_atoms=args.min_atoms, min_gap=args.min_gap))
+                            min_atoms=args.min_atoms, min_gap=args.min_gap,
+                            explore=args.explore))
 
     n = len(out)
     solved = [r for r in out if r["got"]]
