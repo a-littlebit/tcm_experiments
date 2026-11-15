@@ -63,6 +63,24 @@ class Knowledge:
     def groups(self) -> dict[str, dict]:
         return self.syndromes.get("groups", {})
 
+    @cached_property
+    def name_index(self) -> dict[str, str]:
+        """名称 -> atom_id。LLM 直接用名称当标识，这张表负责回填。
+
+        要求 95 个名称全局唯一：重名会让 Model 输出无法回填，且校验层无法区分。
+        唯一性由 tests/test_atom_table.py 守着，改库时直接红。
+        """
+        idx: dict[str, str] = {}
+        for s in self.l1["symptoms"]:
+            name = s["name"]
+            if name in idx:
+                raise ValueError(
+                    f"症状名称重复：{name!r}（{idx[name]} 与 {s['id']}）。"
+                    "LLM 以名称为标识，重名会导致回填歧义。"
+                )
+            idx[name] = s["id"]
+        return idx
+
     def atom(self, atom_id: str) -> dict:
         return self.symptoms[atom_id]
 

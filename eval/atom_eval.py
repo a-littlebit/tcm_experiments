@@ -44,16 +44,18 @@ THRESHOLDS = {
 }
 
 
-def load_cases(split: str) -> list[dict]:
-    rows = [json.loads(line) for line in CASES.read_text(encoding="utf-8").splitlines() if line.strip()]
+def load_cases(split: str, path: Path | None = None) -> list[dict]:
+    p = path or CASES
+    rows = [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
     if split != "all":
         rows = [r for r in rows if r["split"] == split]
     return rows
 
 
-def predict(row: dict, kb, llm_atoms: bool = False, llm_cfg=None) -> dict:
+def predict(row: dict, kb, llm_atoms: bool = False, llm_cfg=None,
+            atom_table: str = "shortlist") -> dict:
     res = run(text=row["text"], kb=kb, ablation=AblationConfig(no_ancient=True),
-              llm_atoms=llm_atoms, llm_cfg=llm_cfg)
+              llm_atoms=llm_atoms, llm_cfg=llm_cfg, atom_table=atom_table)
     hits = [h for h in res.hits if h.source == "text"]
     top = res.top
     insufficient = bool(getattr(res, "insufficient", False))
@@ -66,7 +68,8 @@ def predict(row: dict, kb, llm_atoms: bool = False, llm_cfg=None) -> dict:
     }
 
 
-def evaluate(rows: list[dict], kb, llm_atoms: bool = False, llm_cfg=None) -> dict:
+def evaluate(rows: list[dict], kb, llm_atoms: bool = False, llm_cfg=None,
+             atom_table: str = "shortlist") -> dict:
     tp = fp = fn = 0
     pos_total = pos_hit = 0
     neg_total = neg_fp_rows = 0
@@ -78,7 +81,7 @@ def evaluate(rows: list[dict], kb, llm_atoms: bool = False, llm_cfg=None) -> dic
     failures: list[dict] = []
 
     for r in rows:
-        o = predict(r, kb, llm_atoms, llm_cfg)
+        o = predict(r, kb, llm_atoms, llm_cfg, atom_table)
         pred, exp = set(o["pred"]), set(r["atoms"])
         hit = exp & pred
         miss_a = exp - pred
@@ -176,6 +179,9 @@ def main() -> int:
     ap.add_argument("--ablate", default="", choices=["", "expansions", "fuzzy", "patterns", "all"])
     ap.add_argument("--llm-atoms", action="store_true", help="启用 LLM 仲裁层（需 DASHSCOPE_API_KEY）")
     ap.add_argument("--model", default="", help="仲裁层使用的模型名（默认 qwen3.8-flash）")
+    ap.add_argument("--cases", default="", help="标注文件路径（默认 labeled_all.jsonl；v2 用 labeled_all_v2.jsonl）")
+    ap.add_argument("--atom-table", default="shortlist", choices=["shortlist", "full"])
+    ap.add_argument("--tokens", action="store_true", help="统计每例 prompt/completion token")
     args = ap.parse_args()
 
     kw = {}
@@ -187,6 +193,7 @@ def main() -> int:
         kw["use_extra_patterns"] = False
     kb = load_knowledge(**kw)
 
+    path = Path(args.cases) if args.cases else None
     splits = ["dev", "holdout"] if args.split == "all" else [args.split]
     out = {}
     for sp in splits:
@@ -194,7 +201,15 @@ def main() -> int:
         if args.model:
             from agent.llm import LLMConfig
             cfg = LLMConfig(model=args.model, temperature=0.0)
-        out[sp] = evaluate(load_cases(sp), kb, args.llm_atoms, cfg)
+        if args.tokens:
+            from agent.llm import usage_summary
+            before = usage_summary()
+            out[sp] = evaluate(load_cases(sp, path), kb, args.llm_atoms, cfg, args.atom_table)
+            after = usage_summary()
+            out[sp]["prompt_tokens"] = after["prompt_tokens"] - before["prompt_tokens"]
+            out[sp]["completion_tokens"] = after["completion_tokens"] - before["completion_tokens"]
+        else:
+            out[sp] = evaluate(load_cases(sp, path), kb, args.llm_atoms, cfg, args.atom_table)
 
     if args.json:
         print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk != "failures"}

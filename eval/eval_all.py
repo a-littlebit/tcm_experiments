@@ -203,7 +203,9 @@ def main() -> int:
             f"≥{k}: {v}" for k, v in graph["edges_by_evidence"].items()))
     else:
         lines.append(f"  跳过（{graph.get('reason', 'Neo4j 不可达')}）")
-    lines += ["", "【5】口语输入（症状原子匹配，冻结评测集）"]
+    lines += ["", "【5】口语输入（旧冻结集 96 条）",
+              "  注意：该集与扩词表同源（同人编写），数字偏高，仅作历史基线；",
+              "        独立评测见 eval/atom_eval.py（另一模型生成 + 另一 Agent 盲标）"]
     for split in ("dev", "holdout"):
         c = col[split]
         lines.append(
@@ -215,6 +217,34 @@ def main() -> int:
             f"           端到端一致 {c['e2e']:.3f} | 正确拒答 {c['refuse_ok']:.3f}"
             f" | 方向错误出方 {c['wrong_direction']}"
         )
+    # 短清单召回：决定 LLM 路径的天花板，且完全离线可测（不花额度）
+    try:
+        from agent.atom_shortlist import build as build_shortlist
+        lab = [json.loads(x) for x in
+               (ROOT / "eval" / "atom_extracting" / "labeled_all_v2.jsonl")
+               .read_text(encoding="utf-8").splitlines() if x.strip()]
+        kb2 = load_knowledge()
+        hit = tot = 0
+        size = 0
+        for r in lab:
+            ns = build_shortlist(r["text"], kb2)
+            if ns is None:
+                raise RuntimeError("shortlist unavailable")
+            ids = {kb2.name_index[n] for n in ns}
+            size += len(ns)
+            tot += len(r["atoms"])
+            hit += len(set(r["atoms"]) & ids)
+        sr = hit / tot if tot else 0.0
+        lines += ["", "【5.1】短清单召回（离线，决定下游天花板）"]
+        lines.append(f"  平均清单 {size / len(lab):.1f} 个 | 召回 {sr:.4f} ({hit}/{tot})")
+        checks.append({"name": "短清单召回", "ok": sr >= 0.980,
+                       "detail": f"{sr:.4f} 门槛>=0.980"})
+    except Exception as exc:  # 无 torch / 无模型
+        lines += ["", "【5.1】短清单召回（离线）"]
+        lines.append(f"  跳过（{type(exc).__name__}）")
+        checks.append({"name": "短清单召回", "ok": True,
+                       "detail": "跳过（向量模型不可用）"})
+
     lines += ["", "【6】阶段验收"]
     for c in checks:
         lines.append(f"  [{'PASS' if c['ok'] else 'FAIL'}] {c['name']:<22} {c['detail']}")

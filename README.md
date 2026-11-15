@@ -41,7 +41,8 @@ uv run python main.py --click L1-S008,L1-S014 --tongue L1-T002 --pulse L1-P001 -
 export DASHSCOPE_API_KEY=sk-xxx          # DashScope 免费额度
 uv run python main.py "最近吃不下饭，肚子胀" --llm        # 只改患者端（推荐）
 uv run python main.py "最近吃不下饭，肚子胀" --llm-all    # 两端都改（token 约 5 倍）
-uv run python main.py "吃完就鼓包，胸口火辣辣" --llm-atoms  # 症状识别启用 LLM 仲裁（约 2k token/次）
+uv run python main.py "吃完就鼓包，胸口火辣辣" --llm-atoms  # LLM 识别症状（约 600 token/次）
+uv run python main.py "吃完就鼓包" --llm-atoms --atom-table full  # 高精度档（69 个原子）
 
 # 5. 评测与消融
 uv run python eval/run_eval.py --verbose    # 55 例 gold set × 5 组配置
@@ -65,7 +66,7 @@ uv run python eval/eval_all.py              # 全部指标 + 阶段验收（退�
 | L2 | 虚词剥离后再匹配（`两边肋骨下面**也发**胀`） | 0.90 |
 | L3 | 字符 2-gram 模糊 + 端字护栏（首字末字都必须命中） | 0.75 |
 | L4 | 正则模式（诱因 / 时间 / 频次 / 程度 / 性质） | 0.90 |
-| L5 | LLM 闭集仲裁（`--llm-atoms`，仅兜 L1–L4 没覆盖的表述） | 0.85 |
+| L5 | LLM 闭集仲裁（`--llm-atoms`；短清单 27 个原子，可切全表） | 0.85 |
 
 低于 0.85 的命中只是线索，**不计入「确证原子」**；确证证据不足时系统不出方，改输出追问清单
 （`result.insufficient` + `result.followup`）。设计见
@@ -73,7 +74,8 @@ uv run python eval/eval_all.py              # 全部指标 + 阶段验收（退�
 
 **独立评测集上的实测**（240 句，另一模型生成 + 另一 Agent 盲标，见
 `eval/atom_extracting/RESULT_ROUND1.md` / `RESULT_ROUND2.md`）：
-纯词法原子 recall 0.458，加 L5 后 dev 0.836；**模糊层（L3）在陌生措辞上几乎零贡献**。
+纯词法原子 recall 0.458，加 L5 后 dev 0.80（F1），**模糊层（L3）在陌生措辞上几乎零贡献**。
+单次调用的 prompt 已压到约 600 token（原 2,192），短清单召回 0.988。
 
 ```bash
 uv run python main.py "胃里老是隐隐地不舒服，捂着热乎乎的就舒服点儿" --trace

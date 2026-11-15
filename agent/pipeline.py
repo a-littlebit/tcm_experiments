@@ -130,6 +130,7 @@ def run(
     use_llm: bool = False,
     llm_cfg=None,
     llm_atoms: bool = False,
+    atom_table: str = "shortlist",
     rewrite_targets: tuple[str, ...] = ("patient",),
     backend: str = "json",
 ) -> DiagnosisResult:
@@ -170,17 +171,32 @@ def run(
         hits = [h for h in hits if h.source in ("text", "click")]
         result.trace.append("消融：已丢弃多模态证据")
     if llm_atoms and text:
-        # 只把词法层没解释的分句交给 LLM（见 agent/atom_llm.py）。
-        # 失败即降级：无 key / 超时 / JSON 不合法都返回空列表，主流程照跑。
+        # 两条路径互斥（规格 D6）：
+        #   LLM 成功 → 文本命中只认 LLM 的判定；词法结果不参与最终命中，也不当提示。
+        #     依据：独立集上纯 LLM F1 .816 vs 词法+LLM .777（bootstrap 显著）。
+        #     词法的误命中（拉稀→便溏）一旦并进最终集就没人能删，而「已标」提示
+        #     还会让模型少报。
+        #   LLM 失败 → 整条回退词法，行为与无 LLM 时完全一致。
         from .atom_llm import arbitrate
-        extra, status = arbitrate(text, hits, kb, llm_cfg)
-        if extra:
-            hits = merge([hits, extra])
+        names = None
+        if atom_table == "shortlist":
+            from .atom_shortlist import build as build_shortlist
+            names = build_shortlist(text, kb)
+            if names is None:
+                result.trace.append("短清单不可用，回退全表")
+        elif atom_table != "full":
+            raise ValueError(f"未知 atom_table: {atom_table}，可选 shortlist / full")
+
+        extra, status = arbitrate(text, kb, llm_cfg, names=names)
+        if status.startswith("ok:"):
+            external = [h for h in hits if h.source in ("click", "modality")]
+            table_note = f"短清单 {len(names)} 个" if names is not None else "全表"
+            hits = merge([external, extra])
             result.trace.append(
-                f"LLM 仲裁：新增 {len(extra)} 个症状（{'、'.join(h.name for h in extra)}）"
+                f"LLM 仲裁：{len(extra)} 个症状（{status}；{table_note}）"
             )
         else:
-            result.trace.append(f"LLM 仲裁：无新增（{status}）")
+            result.trace.append(f"LLM 仲裁未生效，回退词法：{status}")
     result.hits = hits
     result.trace.append(f"归一得到 {len(hits)} 个症状")
 

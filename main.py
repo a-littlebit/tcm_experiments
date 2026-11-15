@@ -39,7 +39,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--llm-atoms",
         action="store_true",
-        help="词法层没解释的分句交给 LLM 在 95 原子闭集内判定（无 key 自动跳过）",
+        help="用 LLM 做症状识别（无 key 自动回退词法）",
+    )
+    ap.add_argument(
+        "--atom-table",
+        default="shortlist",
+        choices=["shortlist", "full"],
+        help="LLM 看到的原子表规模：shortlist 约 28 个（默认）/ full 69 个",
     )
     ap.add_argument("--json", action="store_true", help="输出 JSON")
     ap.add_argument("--trace", action="store_true", help="显示推理轨迹")
@@ -96,6 +102,7 @@ def main(argv: list[str] | None = None) -> int:
         backend=args.backend,
         use_llm=args.llm or args.llm_all,
         llm_atoms=args.llm_atoms,
+        atom_table=args.atom_table,
         rewrite_targets=("patient", "clinician") if args.llm_all else ("patient",),
     )
 
