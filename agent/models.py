@@ -75,6 +75,9 @@ class SyndromeCandidate:
     evidence: list[EvidenceItem] = field(default_factory=list)
     missing_for_confirm: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
+    # 是否靠「被放宽的主症门槛」进的档（如胃络瘀阻 gate.min_primary=1）。
+    # 这类候选在排序里要让位于达标门槛与标准一致的候选，否则会挤占追问的焦点。
+    gate_relaxed: bool = False
 
 
 @dataclass

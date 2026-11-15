@@ -90,32 +90,42 @@ def _evaluate_formulas(
 
 
 def _followup(candidates, kb: Knowledge, limit: int = 5) -> list[str]:
-    """证据不足时该问什么。
+    """证据不足时该问什么：按「能覆盖几个候选」排序，而不是按候选顺序取。
 
-    取前 3 个非 excluded 证型仍未满足的判据项，去重后返回。
-    这样问的都是"真的能把结论定下来"的信息，不是泛泛的问卷。
+    旧做法是遍历前 3 个候选、各取自己缺的项，结果被「判据最松」的证型带偏：
+    胃络瘀阻的主症只有 1 项（gate.min_primary=1），比其他证型少一道门槛，
+    更容易挤进 top3，于是「胃痛日久不愈 / 痛如针刺」成了最常见的首问 ——
+    患者只说「胃里堵得慌」，医生端却在问瘀血。
+
+    新做法把候选的缺失项放到一起按共享度排序：同一个缺失项若出现在多个候选
+    的判据里，答一次就同时推进多条线，信息增益最高；同分时主症优先。
+    门槛被放宽过的候选（gate_relaxed）只有在该档没有别的候选时才参与。
     """
-    out: list[str] = []
-    seen: set[str] = set()
-    ranked = [c for c in candidates if c.tier != "excluded"][:3]
+    pool = [c for c in candidates if c.tier != "excluded"]
+    hard = [c for c in pool if not getattr(c, "gate_relaxed", False)] or pool
+    ranked = hard[:3]
+
+    stats: dict[str, dict] = {}
     for i, cand in enumerate(ranked):
-        # 首推证型自己就能问满 3 条时，不再掺入其他证型的条目 ——
-        # 追问要围绕最可能的判断，混进第三候选次症会显得像问卷。
-        if i > 0 and len(out) >= min(limit, 3):
-            break
         for e in cand.evidence:
             if e.satisfied or e.kind not in ("primary", "secondary"):
                 continue
             text = (e.text or "").strip()
-            if not text or text in seen:
-                continue
-            seen.add(text)
-            out.append(text)
-            if len(out) >= limit:
-                return out
-    if not out:
-        out = ["胃脘部是否胀闷或疼痛", "食欲与大便情况", "是否怕凉、口干口苦"]
-    return out
+            if not text or not e.matched_atoms:
+                continue  # 无对应原子的判据项问不出来，也没法判
+            st = stats.setdefault(text, {"shared": 0, "primary": 0, "rank": i})
+            st["shared"] += 1
+            if e.kind == "primary":
+                st["primary"] += 1
+            st["rank"] = min(st["rank"], i)
+
+    if not stats:
+        return ["胃脘部是否胀闷或疼痛", "食欲与大便情况", "是否怕凉、口干口苦"]
+
+    order = sorted(stats.items(),
+                   key=lambda kv: (-kv[1]["shared"], -kv[1]["primary"],
+                                   kv[1]["rank"], len(kv[0]), kv[0]))
+    return [text for text, _ in order[:limit]]
 
 
 def run(

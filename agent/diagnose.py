@@ -137,11 +137,20 @@ def diagnose(hits: list[SymptomHit], kb: Knowledge,
     for syn in kb.syndromes["syndromes"]:
         evidence: list[EvidenceItem] = []
 
+        # 没有 alternatives 的判据项永远无法满足，必须排除在计分之外：
+        # 否则它既把证型永久卡在 suspected（如 S-09 的「胃痛日久不愈」），
+        # 又会在追问里被当成"永远缺的一项"反复问。
+        # 保留在 evidence 里供医生端查看，但不计分、不当追问。
+        unjudgeable: list[str] = []
+
         primary_items = []
         for item in syn["primary"]:
             ev = _eval_item(kb, item, by_atom, strict_groups)
             ev.kind = "primary"
             evidence.append(ev)
+            if not item.get("alternatives"):
+                unjudgeable.append(item.get("text", ""))
+                continue
             primary_items.append(ev)
 
         secondary_items = []
@@ -149,6 +158,9 @@ def diagnose(hits: list[SymptomHit], kb: Knowledge,
             ev = _eval_item(kb, item, by_atom, strict_groups)
             ev.kind = "secondary"
             evidence.append(ev)
+            if not item.get("alternatives"):
+                unjudgeable.append(item.get("text", ""))
+                continue
             secondary_items.append(ev)
 
         tp_entries, t_ratio = _eval_tongue_pulse(
@@ -190,12 +202,20 @@ def diagnose(hits: list[SymptomHit], kb: Knowledge,
         min_p = gate.get("min_primary", 2)
         min_s = gate.get("min_secondary", 2)
 
+        # 疑似还需要「至少两项证据」。标准证型天然满足（m≥2 或 s≥2 已是两项），
+        # 但被放宽过主症门槛的 S-09（min_primary=1）会因 m=1、s=0 就进 suspected ——
+        # 单凭一个「胃脘痞满」就成候选，是它挤占 top3 的主因。
         if m >= min_p and s >= min_s:
             tier = "confirmed"
-        elif m >= min_p or s >= min_s:
+        elif (m + s) >= 2 and (m >= min_p or s >= min_s):
             tier = "suspected"
         else:
             tier = "excluded"
+
+        # 标准判据是「主症≥2」。若某证型因原文结构只列 1 项主症而被放宽到 min_primary=1，
+        # 那么它在 m<2 时属于「靠放宽进的档」，排序时让位于达标门槛正常的候选。
+        # 放宽本身不改（它忠实于原文），改的是谁该排在前面。
+        gate_relaxed = bool(gate) and m < 2
 
         p_ratio = min(m / PRIMARY_REF, 1.0)
         s_ratio = min(s / SECONDARY_REF, 1.0)
@@ -236,6 +256,10 @@ def diagnose(hits: list[SymptomHit], kb: Knowledge,
 
         if t_ratio == 0 and any(not e.satisfied for e in tp_entries):
             notes.append("舌脉证据不足，本标准下判定以问诊为主")
+        if unjudgeable:
+            notes.append(
+                "以下判据项无对应症状原子，未计分：" + "、".join(t for t in unjudgeable if t)
+            )
 
         out.append(SyndromeCandidate(
             syndrome_id=syn["id"],
@@ -250,11 +274,13 @@ def diagnose(hits: list[SymptomHit], kb: Knowledge,
             evidence=evidence,
             missing_for_confirm=missing_for_confirm,
             notes=notes,
+            gate_relaxed=gate_relaxed,
         ))
 
-    # 先按档位（confirmed > suspected > excluded），档内按得分降序
+    # 先按档位（confirmed > suspected > excluded）；档内「门槛正常的」优先于
+    # 「靠放宽门槛进来的」，再按得分降序。
     tier_rank = {"confirmed": 0, "suspected": 1, "excluded": 2}
-    out.sort(key=lambda c: (tier_rank[c.tier], -c.score))
+    out.sort(key=lambda c: (tier_rank[c.tier], c.gate_relaxed, -c.score))
     return out
 
 
