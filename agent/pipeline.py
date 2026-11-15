@@ -37,6 +37,13 @@ SUSPECTED_STRONG_M = 3
 # 是否允许 suspected 档出方。False = 只有判据满足（confirmed）才出方。
 ALLOW_SUSPECTED = True
 
+# 最终融合：一次送多少候选给判定、最多落地多少首语义方。
+# 上限是实测逼出来的：首跑时 30 首里 20 首被判 match 并全部落地，
+# 医生端一下出现 20 首佐证 —— 判定对"给了候选就挑几首"有明显殷勤倾向，
+# 靠 prompt 说"宁缺勿滥"挡不住，必须由编排层兜底。
+FUSION_JUDGE_N = 15
+MAX_SEMANTIC_ADD = 3
+
 
 def _resources() -> tuple[Knowledge, Corpus]:
     global _KB, _CORPUS
@@ -422,7 +429,8 @@ def _run_fusion(result: DiagnosisResult, text: str, hits, top, active: set[str],
         return
     result.trace.append(f"语义召回：{len(rows)} 首候选（{status}）")
 
-    outcome = judge(text, hits, top, rows, kb, llm_cfg)
+    judged_rows = rows[:FUSION_JUDGE_N]
+    outcome = judge(text, hits, top, judged_rows, kb, llm_cfg)
     if outcome is None:
         # 判定失败一律保守：不加任何语义方，推理按原结论走
         result.trace.append("判定未生效：不加语义方，推理按原结论走")
@@ -446,12 +454,24 @@ def _run_fusion(result: DiagnosisResult, text: str, hits, top, active: set[str],
             f"保留出方，语义方仅取 match"
         )
 
-    by_name = {r["name"]: r for r in rows}
+    by_name = {r["name"]: r for r in judged_rows}
     existing = {r.formula.name for r in result.recommendations}
-    for v in outcome.verdicts:
-        result.verdicts.append(adjudicate_hint(v, hits, kb))
-        if v.relevance != "match" or v.name not in by_name or v.name in existing:
-            continue
+    result.verdicts.extend(adjudicate_hint(v, hits, kb) for v in outcome.verdicts)
+
+    # 只取 match 且未在映射路径出现过的，按语义分降序，最多 MAX_SEMANTIC_ADD 首
+    eligible = [v for v in outcome.verdicts
+                if v.relevance == "match" and v.name in by_name
+                and v.name not in existing]
+    eligible.sort(key=lambda v: -float(by_name[v.name].get("sem", 0.0)))
+    if len(eligible) > MAX_SEMANTIC_ADD:
+        result.trace.append(
+            f"语义方候选 {len(eligible)} 首判为 match，最多输出 {MAX_SEMANTIC_ADD} 首"
+        )
+    # 上限按"成功落地"计数：被安全校验拦掉的方不占名额，否则会出现
+    # "取前 3、2 首被拦、最后只剩 1 首"的空转。
+    for v in eligible:
+        if len(result.semantic_formulas) >= MAX_SEMANTIC_ADD:
+            break
         row = by_name[v.name]
         cand = FormulaCandidate(
             name=row["name"], source_kind="ancient",

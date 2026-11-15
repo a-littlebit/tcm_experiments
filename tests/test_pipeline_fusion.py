@@ -146,6 +146,46 @@ class FusionOnTest(unittest.TestCase):
             res = run(text=TEXT, kb=self.kb, fusion=True)
         self.assertEqual([r.formula.name for r in res.semantic_formulas], ["理中汤"])
 
+    def test_match_results_are_capped_by_semantic_score(self) -> None:
+        """判定把 6 首都判 match 时，只取语义分最高的 3 首。
+
+        实测首跑有 20 首被判 match 并全部落地，医生端被佐证刷屏；
+        靠 prompt 的"宁缺勿滥"挡不住，必须由编排层兜底。
+        """
+        from agent.pipeline import MAX_SEMANTIC_ADD
+
+        rows = [{"name": f"方{i}", "function": "脾胃虚寒", "source": "",
+                 "composition": ["人参", "干姜", "白术"], "usage": "",
+                 "sem": 0.9 - i * 0.05} for i in range(6)]
+
+        def fake_judge(text, hits, top, cands, kb, cfg=None):
+            return FusionOutcome(
+                audit=ReasoningAudit(verdict="valid"),
+                verdicts=[FormulaVerdict(name=c["name"], relevance="match",
+                                         basis="温中散寒") for c in cands])
+
+        with patch("agent.pipeline.recall", lambda *a, **k: (rows, "ok:6")),              patch("agent.pipeline.judge", fake_judge),              patch("agent.pipeline.advise", lambda *a, **k: []):
+            res = run(text=TEXT, kb=self.kb, fusion=True)
+        self.assertEqual(len(res.semantic_formulas), MAX_SEMANTIC_ADD)
+        self.assertEqual([r.formula.name for r in res.semantic_formulas],
+                         ["方0", "方1", "方2"])
+
+    def test_judge_receives_at_most_fifteen_candidates(self) -> None:
+        from agent.pipeline import FUSION_JUDGE_N
+
+        rows = [{"name": f"方{i}", "function": "脾胃虚寒", "source": "",
+                 "composition": ["人参", "干姜", "白术"], "usage": "",
+                 "sem": 0.9 - i * 0.01} for i in range(30)]
+        seen = {}
+
+        def fake_judge(text, hits, top, cands, kb, cfg=None):
+            seen["n"] = len(cands)
+            return FusionOutcome(audit=ReasoningAudit(verdict="valid"), verdicts=[])
+
+        with patch("agent.pipeline.recall", lambda *a, **k: (rows, "ok:30")),              patch("agent.pipeline.judge", fake_judge),              patch("agent.pipeline.advise", lambda *a, **k: []):
+            run(text=TEXT, kb=self.kb, fusion=True)
+        self.assertEqual(seen["n"], FUSION_JUDGE_N)
+
     def test_unsupported_fusion_mode_raises(self) -> None:
         with self.assertRaises(ValueError):
             run(text=TEXT, kb=self.kb, fusion=True, fusion_mode="veto")
@@ -153,3 +193,36 @@ class FusionOnTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CapAfterSafetyTest(unittest.TestCase):
+    """被安全校验拦掉的方不能占用落地名额。"""
+
+    def test_blocked_rows_do_not_consume_slots(self) -> None:
+        from agent.pipeline import MAX_SEMANTIC_ADD
+
+        kb = load_knowledge()
+        # 前 2 首含十八反组合会被 block，后 3 首正常
+        rows = []
+        for i in range(2):
+            rows.append({"name": f"反方{i}", "function": "脾胃虚寒", "source": "",
+                         "composition": ["甘草", "甘遂", "干姜"], "usage": "",
+                         "sem": 0.95 - i * 0.01})
+        for i in range(MAX_SEMANTIC_ADD):
+            rows.append({"name": f"良方{i}", "function": "脾胃虚寒", "source": "",
+                         "composition": ["人参", "干姜", "白术"], "usage": "",
+                         "sem": 0.90 - i * 0.01})
+
+        def fake_judge(text, hits, top, cands, kb, cfg=None):
+            return FusionOutcome(
+                audit=ReasoningAudit(verdict="valid"),
+                verdicts=[FormulaVerdict(name=c["name"], relevance="match",
+                                         basis="温中散寒") for c in cands])
+
+        with patch("agent.pipeline.recall", lambda *a, **k: (rows, "ok:N")), \
+             patch("agent.pipeline.judge", fake_judge), \
+             patch("agent.pipeline.advise", lambda *a, **k: []):
+            res = run(text=TEXT, kb=kb, fusion=True)
+        names = [r.formula.name for r in res.semantic_formulas]
+        self.assertEqual(len(names), MAX_SEMANTIC_ADD)
+        self.assertEqual(names, [f"良方{i}" for i in range(MAX_SEMANTIC_ADD)])

@@ -47,6 +47,11 @@ def main(argv: list[str] | None = None) -> int:
         choices=["shortlist", "full"],
         help="LLM 看到的原子表规模：shortlist 约 28 个（默认）/ full 69 个",
     )
+    ap.add_argument(
+        "--fusion", action="store_true",
+        help="启用典籍语义召回 + 最终融合仲裁（需 DASHSCOPE_API_KEY 与已构建的 "
+             ".cache/ancient_func_emb.npy；任一缺失自动保守回退）",
+    )
     ap.add_argument("--json", action="store_true", help="输出 JSON")
     ap.add_argument("--trace", action="store_true", help="显示推理轨迹")
     ap.add_argument("--scope", action="store_true", help="打印本系统的能力范围声明")
@@ -103,6 +108,7 @@ def main(argv: list[str] | None = None) -> int:
         use_llm=args.llm or args.llm_all,
         llm_atoms=args.llm_atoms,
         atom_table=args.atom_table,
+        fusion=args.fusion,
         rewrite_targets=("patient", "clinician") if args.llm_all else ("patient",),
     )
 
@@ -147,6 +153,25 @@ def main(argv: list[str] | None = None) -> int:
                 for c in result.composites
             ],
             "discrimination": result.discrimination,
+            "semantic_formulas": [
+                {"name": r.formula.name, "source": r.formula.local_source,
+                 "basis": next((x.replace("依据 ", "") for x in r.formula.rank_reason
+                                if x.startswith("依据 ")), ""),
+                 "action": r.safety.action}
+                for r in result.semantic_formulas
+            ],
+            "audit": ({"verdict": result.audit.verdict,
+                       "weakest": result.audit.weakest,
+                       "note": result.audit.note} if result.audit else None),
+            "verdicts": [
+                {"name": v.name, "relevance": v.relevance, "basis": v.basis,
+                 "hint": v.syndrome_hint, "hint_tier": v.syndrome_hint_tier}
+                for v in result.verdicts
+            ],
+            "health_advice": [
+                {"text": a.text, "basis": a.basis} for a in result.health_advice
+            ],
+            "fusion_status": result.fusion_status,
             "trace": result.trace,
             "degraded": result.advice.degraded if result.advice else [],
         }

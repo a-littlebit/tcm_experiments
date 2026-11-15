@@ -1,0 +1,104 @@
+"""融合结果的呈现契约。
+
+两条不可退让的：
+- 患者端永远不出现方名（含语义方）—— 方名是可执行信息
+- 免责声明永远在
+"""
+
+from __future__ import annotations
+
+import unittest
+
+from agent.compose import compose
+from agent.models import (DiagnosisResult, FormulaCandidate,
+                          FormulaRecommendation, HealthAdvice, SafetyReport,
+                          SyndromeCandidate)
+from agent.store import load_knowledge
+
+KB = load_knowledge()
+
+
+def _result() -> DiagnosisResult:
+    r = DiagnosisResult()
+    r.candidates = [SyndromeCandidate(syndrome_id="S-05", name="脾胃虚寒（弱）证",
+                                      tier="confirmed", score=0.6, m=2, s=2,
+                                      t_ratio=0.0)]
+    f = FormulaCandidate(name="理中汤", source_kind="guideline")
+    r.recommendations = [FormulaRecommendation(formula=f,
+                                               safety=SafetyReport(action="ok"))]
+    return r
+
+
+class PatientAdviceTest(unittest.TestCase):
+    def test_uses_health_advice_when_present(self) -> None:
+        r = _result()
+        r.health_advice = [HealthAdvice(text="少吃生冷，水果放常温", basis="温中散寒"),
+                           HealthAdvice(text="注意腹部保暖", basis="温中散寒"),
+                           HealthAdvice(text="三餐定时", basis="健脾和胃")]
+        text = compose(r, KB).patient_text
+        self.assertIn("少吃生冷", text)
+        self.assertNotIn("慎起居", text)
+
+    def test_falls_back_to_template(self) -> None:
+        text = compose(_result(), KB).patient_text
+        self.assertIn("慎起居", text)
+
+    def test_patient_never_sees_formula_names(self) -> None:
+        """既有安全不变量：患者端不出现方名（含语义方）。"""
+        r = _result()
+        r.semantic_formulas = [FormulaRecommendation(
+            formula=FormulaCandidate(name="干姜粥", source_kind="ancient"),
+            safety=SafetyReport(action="ok"), is_backup=True)]
+        text = compose(r, KB).patient_text
+        self.assertNotIn("干姜粥", text)
+        self.assertIn("典籍", text)
+
+    def test_disclaimer_always_present(self) -> None:
+        self.assertIn("不能替代", compose(_result(), KB).patient_text)
+
+
+class ClinicianSemanticTest(unittest.TestCase):
+    def _with_semantic(self) -> DiagnosisResult:
+        r = _result()
+        r.semantic_formulas = [FormulaRecommendation(
+            formula=FormulaCandidate(name="干姜粥", source_kind="ancient",
+                                     local_source="《寿亲养老新书》",
+                                     rank_reason=["语义召回 0.81", "依据 温中散寒"]),
+            safety=SafetyReport(action="ok"), is_backup=True)]
+        return r
+
+    def test_lists_semantic_formulas_with_basis(self) -> None:
+        text = compose(self._with_semantic(), KB).clinician_text
+        self.assertIn("干姜粥", text)
+        self.assertIn("温中散寒", text)
+        self.assertIn("语义佐证", text)
+
+    def test_lists_opposite_verdicts(self) -> None:
+        from agent.models import FormulaVerdict
+
+        r = self._with_semantic()
+        r.verdicts = [FormulaVerdict(name="大黄甘草汤", relevance="opposite",
+                                     basis="胃肠积热")]
+        text = compose(r, KB).clinician_text
+        self.assertIn("方向相反", text)
+        self.assertIn("大黄甘草汤", text)
+
+    def test_lists_hinted_syndrome_only_with_tier(self) -> None:
+        from agent.models import FormulaVerdict
+
+        r = self._with_semantic()
+        r.verdicts = [FormulaVerdict(name="柴胡疏肝散", relevance="match",
+                                     basis="疏肝", syndrome_hint="S-99",
+                                     syndrome_hint_tier="suspected")]
+        text = compose(r, KB).clinician_text
+        self.assertIn("另一可能方向", text)
+        # S-99 不在 KB 里，退回显示编号本身，而不是崩
+        self.assertIn("S-99", text)
+
+    def test_no_semantic_block_when_empty(self) -> None:
+        text = compose(_result(), KB).clinician_text
+        self.assertNotIn("语义佐证", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

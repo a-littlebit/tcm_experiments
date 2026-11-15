@@ -18,7 +18,8 @@ from .store import Knowledge
 
 DISCLAIMER = (
     "本结果由人工智能依据公开诊疗指南与中药标准生成，仅用于健康参考，"
-    "不构成医学诊断或处方。用药须由执业中医师辨证后开具。"
+    "不构成医学诊断或处方，不能替代专业医师的诊断。"
+    "用药须由执业中医师辨证后开具。"
 )
 
 # 证型的通俗解释（面向患者，避免术语堆叠）
@@ -169,6 +170,16 @@ def patient_intro(result: DiagnosisResult) -> str:
             lines.append(f"· {m}")
         lines.append("补充这些信息后，判断会更准确。")
 
+    if result.semantic_formulas:
+        # 患者端不列方名：方名是可执行信息，一旦出现就可能被自行抓药。
+        # 但仍让患者知道"另有方向相反的记载已被排除"——这是他能自行判断的线索。
+        lines.append("")
+        lines.append("【典籍参考】")
+        lines.append(
+            f"另检索典籍记载中与你的描述方向相近的方剂 {len(result.semantic_formulas)} 首，"
+            "已交予医师参考；方向相反的记载已排除，不作为你的依据。"
+        )
+
     if any(not r.is_backup for r in result.recommendations):
         lines.append("")
         lines.append("【调理方向】")
@@ -184,8 +195,14 @@ def patient_tail(result: DiagnosisResult, kb: Knowledge) -> str:
     lines: list[str] = []
     if not result.halted:
         lines += ["", "【生活调理】"]
-        for i, item in enumerate(kb.syndromes.get("lifestyle", []), 1):
-            lines.append(f"{i}. {item['text']}")
+        if result.health_advice:
+            # 已过治法锚定与药名检查：针对本次证型，而不是所有患者共用的 4 条。
+            # 生成失败或校验不足时 health_advice 为空，自动回退模板。
+            for i, item in enumerate(result.health_advice, 1):
+                lines.append(f"{i}. {item.text}")
+        else:
+            for i, item in enumerate(kb.syndromes.get("lifestyle", []), 1):
+                lines.append(f"{i}. {item['text']}")
     if result.red_flags:
         lines.append("")
         lines.append("【需要尽快就医】")
@@ -270,6 +287,33 @@ def clinician_body(result: DiagnosisResult, kb: Knowledge) -> str:
             lines.append("【已拦截】")
             for rec in skipped:
                 lines.append(f"  × {rec.formula.name}：{rec.disabled_reason}")
+
+    if result.semantic_formulas:
+        lines.append("")
+        lines.append("【语义佐证（患者描述→功效段召回，未纳入证型映射）】")
+        for rec in result.semantic_formulas:
+            f = rec.formula
+            basis = next((x.replace("依据 ", "") for x in f.rank_reason
+                          if x.startswith("依据 ")), "")
+            lines.append(f"  · {f.name}｜{f.local_source or '未标注'}｜依据 {basis or '—'}")
+        lines.append("  注：本块未经证型映射验证，仅供医师复核。")
+
+    opposite = [v for v in result.verdicts if v.relevance == "opposite"]
+    if opposite:
+        lines.append("")
+        lines.append("【方向相反（已排除）】")
+        for v in opposite[:5]:
+            lines.append(f"  · {v.name}｜依据 {v.basis or '—'}")
+
+    hinted = [v for v in result.verdicts if v.syndrome_hint and v.syndrome_hint_tier]
+    if hinted:
+        lines.append("")
+        lines.append("【另一可能方向（供参考，未纳入首推）】")
+        for v in hinted[:3]:
+            name = next((c.name for c in result.candidates
+                         if c.syndrome_id == v.syndrome_hint), v.syndrome_hint)
+            lines.append(f"  · {name}（{v.syndrome_hint_tier}）"
+                         f"← 由《{v.name}》的方向推得，判据已复核")
     return "\n".join(lines)
 
 
