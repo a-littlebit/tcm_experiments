@@ -1,0 +1,530 @@
+[
+ {
+  "id": "Sb-10-2",
+  "base": "S-10-2",
+  "target": "S-10",
+  "target_name": "胆火上逆证",
+  "distractor": "S-14",
+  "atoms": [
+   "L1-S003",
+   "L1-S008",
+   "L1-S010",
+   "L1-S016",
+   "L1-S017",
+   "L1-S032",
+   "L1-S042"
+  ],
+  "ambiguous": true
+ },
+ {
+  "id": "Sb-04-5",
+  "base": "S-04-5",
+  "target": "S-04",
+  "target_name": "脾胃湿热证",
+  "distractor": "S-06",
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S010",
+   "L1-S016",
+   "L1-S017",
+   "L1-S018",
+   "L1-S025",
+   "L1-S027"
+  ],
+  "ambiguous": true
+ },
+ {
+  "id": "Sb-12-1",
+  "base": "S-12-1",
+  "target": "S-12",
+  "target_name": "胸阳不振证",
+  "distractor": "S-19",
+  "atoms": [
+   "L1-S004",
+   "L1-S007",
+   "L1-S010",
+   "L1-S034",
+   "L1-S035",
+   "L1-S037",
+   "L1-S044"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "Sb-19-4",
+  "base": "S-19-4",
+  "target": "S-19",
+  "target_name": "肝郁气滞证",
+  "distractor": "S-16",
+  "atoms": [
+   "L1-S006",
+   "L1-S007",
+   "L1-S010",
+   "L1-S014",
+   "L1-S021",
+   "L1-S026",
+   "L1-S029",
+   "L1-S037",
+   "L1-S049"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "Sb-02-2",
+  "base": "S-02-2",
+  "target": "S-02",
+  "target_name": "脾虚气滞证",
+  "distractor": "S-20",
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S008",
+   "L1-S010",
+   "L1-S014",
+   "L1-S015",
+   "L1-S026"
+  ],
+  "ambiguous": true
+ },
+ {
+  "id": "Sb-02-5",
+  "base": "S-02-5",
+  "target": "S-02",
+  "target_name": "脾虚气滞证",
+  "distractor": "S-07",
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S008",
+   "L1-S010",
+   "L1-S014",
+   "L1-S022",
+   "L1-S029"
+  ],
+  "ambiguous": true
+ },
+ {
+  "id": "Sb-15-4",
+  "base": "S-15-4",
+  "target": "S-15",
+  "target_name": "肝郁脾虚证",
+  "distractor": "S-18",
+  "atoms": [
+   "L1-S007",
+   "L1-S008",
+   "L1-S010",
+   "L1-S016",
+   "L1-S021",
+   "L1-S047",
+   "L1-S050",
+   "L1-S057",
+   "L1-S060",
+   "L1-S061",
+   "L1-S062"
+  ],
+  "ambiguous": true
+ },
+ {
+  "id": "Sb-03-3",
+  "base": "S-03-3",
+  "target": "S-03",
+  "target_name": "肝胃不和证",
+  "distractor": "S-11",
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S007",
+   "L1-S020",
+   "L1-S021",
+   "L1-S037",
+   "L1-S038"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "Sb-11-2",
+  "base": "S-11-2",
+  "target": "S-11",
+  "target_name": "气郁痰阻证",
+  "distractor": "S-06",
+  "atoms": [
+   "L1-S010",
+   "L1-S025",
+   "L1-S026",
+   "L1-S036",
+   "L1-S037",
+   "L1-S039"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "Sb-16-5",
+  "base": "S-16-5",
+  "target": "S-16",
+  "target_name": "脾虚湿盛证",
+  "distractor": "S-21",
+  "atoms": [
+   "L1-S006",
+   "L1-S014",
+   "L1-S016",
+   "L1-S022",
+   "L1-S024",
+   "L1-S026",
+   "L1-S029",
+   "L1-S050",
+   "L1-S066"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "Sb-02-3",
+  "base": "S-02-3",
+  "target": "S-02",
+  "target_name": "脾虚气滞证",
+  "distractor": "S-10",
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S008",
+   "L1-S010",
+   "L1-S022",
+   "L1-S032",
+   "L1-S046"
+  ],
+  "ambiguous": true
+ },
+ {
+  "id": "Sb-14-5",
+  "base": "S-14-5",
+  "target": "S-14",
+  "target_name": "脾虚湿热证",
+  "distractor": "S-22",
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S008",
+   "L1-S022",
+   "L1-S025",
+   "L1-S026",
+   "L1-S049",
+   "L1-S053"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "Sb-06-3",
+  "base": "S-06-3",
+  "target": "S-06",
+  "target_name": "肝胃郁热证",
+  "distractor": "S-23",
+  "atoms": [
+   "L1-S003",
+   "L1-S016",
+   "L1-S022",
+   "L1-S025",
+   "L1-S033",
+   "L1-S069"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "Sb-01-5",
+  "base": "S-01-5",
+  "target": "S-01",
+  "target_name": "寒热错杂证",
+  "distractor": "S-07",
+  "atoms": [
+   "L1-S011",
+   "L1-S012",
+   "L1-S022",
+   "L1-S024",
+   "L1-S029",
+   "L1-S050",
+   "L1-S054",
+   "L1-S057",
+   "L1-S068"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "Sb-03-2",
+  "base": "S-03-2",
+  "target": "S-03",
+  "target_name": "肝胃不和证",
+  "distractor": "S-11",
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S007",
+   "L1-S010",
+   "L1-S020",
+   "L1-S021",
+   "L1-S036"
+  ],
+  "ambiguous": true
+ },
+ {
+  "id": "Sb-13-1",
+  "base": "S-13-1",
+  "target": "S-13",
+  "target_name": "中虚气逆证",
+  "distractor": "S-03",
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S004",
+   "L1-S008",
+   "L1-S010",
+   "L1-S013",
+   "L1-S020",
+   "L1-S025"
+  ],
+  "ambiguous": true
+ },
+ {
+  "id": "Sb-12-4",
+  "base": "S-12-4",
+  "target": "S-12",
+  "target_name": "胸阳不振证",
+  "distractor": "S-05",
+  "atoms": [
+   "L1-S004",
+   "L1-S005",
+   "L1-S023",
+   "L1-S026",
+   "L1-S034",
+   "L1-S035"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "Sb-07-1",
+  "base": "S-07-1",
+  "target": "S-07",
+  "target_name": "脾胃气虚证",
+  "distractor": "S-03",
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S008",
+   "L1-S014",
+   "L1-S019",
+   "L1-S022",
+   "L1-S029"
+  ],
+  "ambiguous": true
+ },
+ {
+  "id": "Sb-21-1",
+  "base": "S-21-1",
+  "target": "S-21",
+  "target_name": "阴虚肠燥证",
+  "distractor": "S-01",
+  "atoms": [
+   "L1-S009",
+   "L1-S016",
+   "L1-S026",
+   "L1-S050",
+   "L1-S059",
+   "L1-S063",
+   "L1-S066",
+   "L1-S068"
+  ],
+  "ambiguous": true
+ },
+ {
+  "id": "Sb-16-1",
+  "base": "S-16-1",
+  "target": "S-16",
+  "target_name": "脾虚湿盛证",
+  "distractor": "S-05",
+  "atoms": [
+   "L1-S005",
+   "L1-S006",
+   "L1-S013",
+   "L1-S014",
+   "L1-S022",
+   "L1-S024",
+   "L1-S029",
+   "L1-S050"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "Sb-12-5",
+  "base": "S-12-5",
+  "target": "S-12",
+  "target_name": "胸阳不振证",
+  "distractor": "S-14",
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S008",
+   "L1-S026",
+   "L1-S034",
+   "L1-S035"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "Sb-21-5",
+  "base": "S-21-5",
+  "target": "S-21",
+  "target_name": "阴虚肠燥证",
+  "distractor": "S-07",
+  "atoms": [
+   "L1-S014",
+   "L1-S022",
+   "L1-S026",
+   "L1-S050",
+   "L1-S063",
+   "L1-S064",
+   "L1-S066",
+   "L1-S068"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "Sb-16-3",
+  "base": "S-16-3",
+  "target": "S-16",
+  "target_name": "脾虚湿盛证",
+  "distractor": "S-04",
+  "atoms": [
+   "L1-S006",
+   "L1-S011",
+   "L1-S012",
+   "L1-S014",
+   "L1-S015",
+   "L1-S022",
+   "L1-S024",
+   "L1-S029",
+   "L1-S050"
+  ],
+  "ambiguous": true
+ },
+ {
+  "id": "Sb-04-1",
+  "base": "S-04-1",
+  "target": "S-04",
+  "target_name": "脾胃湿热证",
+  "distractor": "S-06",
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S016",
+   "L1-S017",
+   "L1-S022",
+   "L1-S026",
+   "L1-S027",
+   "L1-S032"
+  ],
+  "ambiguous": true
+ },
+ {
+  "id": "Sb-06-4",
+  "base": "S-06-4",
+  "target": "S-06",
+  "target_name": "肝胃郁热证",
+  "distractor": "S-11",
+  "atoms": [
+   "L1-S016",
+   "L1-S025",
+   "L1-S032",
+   "L1-S033",
+   "L1-S038",
+   "L1-S039"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "Sb-22-1",
+  "base": "S-22-1",
+  "target": "S-22",
+  "target_name": "脾肾阳虚证（便秘型）",
+  "distractor": "S-09",
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S005",
+   "L1-S026",
+   "L1-S031",
+   "L1-S049",
+   "L1-S051",
+   "L1-S053",
+   "L1-S065"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "Sb-19-3",
+  "base": "S-19-3",
+  "target": "S-19",
+  "target_name": "肝郁气滞证",
+  "distractor": "S-06",
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S007",
+   "L1-S010",
+   "L1-S016",
+   "L1-S021",
+   "L1-S026",
+   "L1-S037",
+   "L1-S049"
+  ],
+  "ambiguous": true
+ },
+ {
+  "id": "Sb-16-4",
+  "base": "S-16-4",
+  "target": "S-16",
+  "target_name": "脾虚湿盛证",
+  "distractor": "S-09",
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S006",
+   "L1-S014",
+   "L1-S022",
+   "L1-S024",
+   "L1-S029",
+   "L1-S031",
+   "L1-S050"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "Sb-17-4",
+  "base": "S-17-4",
+  "target": "S-17",
+  "target_name": "脾肾阳虚证（泄泻型）",
+  "distractor": "S-06",
+  "atoms": [
+   "L1-S005",
+   "L1-S010",
+   "L1-S023",
+   "L1-S024",
+   "L1-S032",
+   "L1-S044",
+   "L1-S048",
+   "L1-S050",
+   "L1-S051",
+   "L1-S067"
+  ],
+  "ambiguous": false
+ }
+]

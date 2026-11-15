@@ -1,0 +1,2591 @@
+[
+ {
+  "id": "S-01-1",
+  "target": "S-01",
+  "target_name": "寒热错杂证",
+  "primary": [
+   "腹痛伴排便，腹泻便秘交作",
+   "胃脘痞满或疼痛，遇冷加重"
+  ],
+  "secondary": [
+   "排便不爽",
+   "口苦或口臭"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S017",
+   "L1-S027",
+   "L1-S050",
+   "L1-S055",
+   "L1-S059"
+  ],
+  "confirmed_by": [
+   "S-01"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-01-2",
+  "target": "S-01",
+  "target_name": "寒热错杂证",
+  "primary": [
+   "腹胀或肠鸣",
+   "口干或口苦"
+  ],
+  "secondary": [
+   "口苦或口臭",
+   "嘈杂"
+  ],
+  "atoms": [
+   "L1-S009",
+   "L1-S016",
+   "L1-S017",
+   "L1-S024",
+   "L1-S027",
+   "L1-S068"
+  ],
+  "confirmed_by": [
+   "S-01"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-01-3",
+  "target": "S-01",
+  "target_name": "寒热错杂证",
+  "primary": [
+   "便前腹痛，便后减轻",
+   "口干或口苦"
+  ],
+  "secondary": [
+   "嘈杂",
+   "纳呆"
+  ],
+  "atoms": [
+   "L1-S008",
+   "L1-S009",
+   "L1-S016",
+   "L1-S017",
+   "L1-S050",
+   "L1-S057"
+  ],
+  "confirmed_by": [
+   "S-01"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-01-4",
+  "target": "S-01",
+  "target_name": "寒热错杂证",
+  "primary": [
+   "口干或口苦",
+   "腹胀或肠鸣"
+  ],
+  "secondary": [
+   "恶心或呕吐",
+   "纳呆"
+  ],
+  "atoms": [
+   "L1-S008",
+   "L1-S011",
+   "L1-S012",
+   "L1-S016",
+   "L1-S017",
+   "L1-S024",
+   "L1-S068"
+  ],
+  "confirmed_by": [
+   "S-01"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-01-5",
+  "target": "S-01",
+  "target_name": "寒热错杂证",
+  "primary": [
+   "腹胀或肠鸣",
+   "便前腹痛，便后减轻"
+  ],
+  "secondary": [
+   "恶心或呕吐",
+   "肛门下坠"
+  ],
+  "atoms": [
+   "L1-S011",
+   "L1-S012",
+   "L1-S024",
+   "L1-S050",
+   "L1-S054",
+   "L1-S057",
+   "L1-S068"
+  ],
+  "confirmed_by": [
+   "S-01"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-02-1",
+  "target": "S-02",
+  "target_name": "脾虚气滞证",
+  "primary": [
+   "纳呆",
+   "胃脘痞闷或胀痛"
+  ],
+  "secondary": [
+   "嗳气",
+   "疲乏"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S008",
+   "L1-S010",
+   "L1-S022"
+  ],
+  "confirmed_by": [
+   "S-02"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-02-2",
+  "target": "S-02",
+  "target_name": "脾虚气滞证",
+  "primary": [
+   "纳呆",
+   "胃脘痞闷或胀痛"
+  ],
+  "secondary": [
+   "便溏",
+   "嗳气"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S008",
+   "L1-S010",
+   "L1-S014"
+  ],
+  "confirmed_by": [
+   "S-02"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-02-3",
+  "target": "S-02",
+  "target_name": "脾虚气滞证",
+  "primary": [
+   "胃脘痞闷或胀痛",
+   "纳呆"
+  ],
+  "secondary": [
+   "嗳气",
+   "疲乏"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S008",
+   "L1-S010",
+   "L1-S022"
+  ],
+  "confirmed_by": [
+   "S-02"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-02-4",
+  "target": "S-02",
+  "target_name": "脾虚气滞证",
+  "primary": [
+   "纳呆",
+   "胃脘痞闷或胀痛"
+  ],
+  "secondary": [
+   "嗳气",
+   "便溏"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S008",
+   "L1-S010",
+   "L1-S014"
+  ],
+  "confirmed_by": [
+   "S-02"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-02-5",
+  "target": "S-02",
+  "target_name": "脾虚气滞证",
+  "primary": [
+   "胃脘痞闷或胀痛",
+   "纳呆"
+  ],
+  "secondary": [
+   "疲乏",
+   "嗳气"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S008",
+   "L1-S010",
+   "L1-S022"
+  ],
+  "confirmed_by": [
+   "S-02"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-03-1",
+  "target": "S-03",
+  "target_name": "肝胃不和证",
+  "primary": [
+   "胃脘胀满或疼痛",
+   "两胁胀满"
+  ],
+  "secondary": [
+   "每因情志不畅而发作或加重",
+   "善叹息"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S007",
+   "L1-S020",
+   "L1-S021"
+  ],
+  "confirmed_by": [
+   "S-03"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-03-2",
+  "target": "S-03",
+  "target_name": "肝胃不和证",
+  "primary": [
+   "胃脘胀满或疼痛",
+   "两胁胀满"
+  ],
+  "secondary": [
+   "每因情志不畅而发作或加重",
+   "善叹息"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S007",
+   "L1-S020",
+   "L1-S021"
+  ],
+  "confirmed_by": [
+   "S-03"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-03-3",
+  "target": "S-03",
+  "target_name": "肝胃不和证",
+  "primary": [
+   "胃脘胀满或疼痛",
+   "两胁胀满"
+  ],
+  "secondary": [
+   "善叹息",
+   "每因情志不畅而发作或加重"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S007",
+   "L1-S020",
+   "L1-S021"
+  ],
+  "confirmed_by": [
+   "S-03"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-03-4",
+  "target": "S-03",
+  "target_name": "肝胃不和证",
+  "primary": [
+   "两胁胀满",
+   "胃脘胀满或疼痛"
+  ],
+  "secondary": [
+   "每因情志不畅而发作或加重",
+   "善叹息"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S007",
+   "L1-S020",
+   "L1-S021"
+  ],
+  "confirmed_by": [
+   "S-03"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-03-5",
+  "target": "S-03",
+  "target_name": "肝胃不和证",
+  "primary": [
+   "胃脘胀满或疼痛",
+   "两胁胀满"
+  ],
+  "secondary": [
+   "嗳气频作",
+   "每因情志不畅而发作或加重"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S007",
+   "L1-S010",
+   "L1-S021"
+  ],
+  "confirmed_by": [
+   "S-03",
+   "S-06"
+  ],
+  "ambiguous": true
+ },
+ {
+  "id": "S-04-1",
+  "target": "S-04",
+  "target_name": "脾胃湿热证",
+  "primary": [
+   "口干或口苦",
+   "脘腹痞满或疼痛"
+  ],
+  "secondary": [
+   "精神困倦",
+   "口臭"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S016",
+   "L1-S017",
+   "L1-S022",
+   "L1-S027"
+  ],
+  "confirmed_by": [
+   "S-04"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-04-2",
+  "target": "S-04",
+  "target_name": "脾胃湿热证",
+  "primary": [
+   "身体困重",
+   "脘腹痞满或疼痛"
+  ],
+  "secondary": [
+   "精神困倦",
+   "纳呆"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S008",
+   "L1-S022",
+   "L1-S028"
+  ],
+  "confirmed_by": [
+   "S-04"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-04-3",
+  "target": "S-04",
+  "target_name": "脾胃湿热证",
+  "primary": [
+   "口干或口苦",
+   "脘腹痞满或疼痛"
+  ],
+  "secondary": [
+   "小便短黄",
+   "精神困倦"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S015",
+   "L1-S016",
+   "L1-S017",
+   "L1-S022"
+  ],
+  "confirmed_by": [
+   "S-04"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-04-4",
+  "target": "S-04",
+  "target_name": "脾胃湿热证",
+  "primary": [
+   "脘腹痞满或疼痛",
+   "大便黏滞或溏滞"
+  ],
+  "secondary": [
+   "口臭",
+   "恶心或呕吐"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S011",
+   "L1-S012",
+   "L1-S014",
+   "L1-S027"
+  ],
+  "confirmed_by": [
+   "S-04"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-04-5",
+  "target": "S-04",
+  "target_name": "脾胃湿热证",
+  "primary": [
+   "口干或口苦",
+   "脘腹痞满或疼痛"
+  ],
+  "secondary": [
+   "口干不欲饮",
+   "口臭"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S016",
+   "L1-S017",
+   "L1-S018",
+   "L1-S027"
+  ],
+  "confirmed_by": [
+   "S-04"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-05-1",
+  "target": "S-05",
+  "target_name": "脾胃虚寒（弱）证",
+  "primary": [
+   "喜温喜按",
+   "胃脘隐痛或痞满"
+  ],
+  "secondary": [
+   "手足不温",
+   "食少或纳呆"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S004",
+   "L1-S005",
+   "L1-S008",
+   "L1-S023"
+  ],
+  "confirmed_by": [
+   "S-05"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-05-2",
+  "target": "S-05",
+  "target_name": "脾胃虚寒（弱）证",
+  "primary": [
+   "喜温喜按",
+   "胃脘隐痛或痞满"
+  ],
+  "secondary": [
+   "手足不温",
+   "食少或纳呆"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S004",
+   "L1-S005",
+   "L1-S008",
+   "L1-S023"
+  ],
+  "confirmed_by": [
+   "S-05"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-05-3",
+  "target": "S-05",
+  "target_name": "脾胃虚寒（弱）证",
+  "primary": [
+   "喜温喜按",
+   "胃脘隐痛或痞满"
+  ],
+  "secondary": [
+   "食少或纳呆",
+   "劳累或受凉后发作或加重"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S004",
+   "L1-S005",
+   "L1-S006",
+   "L1-S008"
+  ],
+  "confirmed_by": [
+   "S-05"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-05-4",
+  "target": "S-05",
+  "target_name": "脾胃虚寒（弱）证",
+  "primary": [
+   "喜温喜按",
+   "胃脘隐痛或痞满"
+  ],
+  "secondary": [
+   "便溏",
+   "劳累或受凉后发作或加重"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S004",
+   "L1-S005",
+   "L1-S006",
+   "L1-S014"
+  ],
+  "confirmed_by": [
+   "S-05"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-05-5",
+  "target": "S-05",
+  "target_name": "脾胃虚寒（弱）证",
+  "primary": [
+   "胃脘隐痛或痞满",
+   "喜温喜按"
+  ],
+  "secondary": [
+   "劳累或受凉后发作或加重",
+   "泛吐清水"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S004",
+   "L1-S005",
+   "L1-S006",
+   "L1-S013"
+  ],
+  "confirmed_by": [
+   "S-05"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-06-1",
+  "target": "S-06",
+  "target_name": "肝胃郁热证",
+  "primary": [
+   "反酸",
+   "两胁胀闷或疼痛"
+  ],
+  "secondary": [
+   "嗳气或反食",
+   "胸骨后灼痛"
+  ],
+  "atoms": [
+   "L1-S007",
+   "L1-S010",
+   "L1-S025",
+   "L1-S033"
+  ],
+  "confirmed_by": [
+   "S-06"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-06-2",
+  "target": "S-06",
+  "target_name": "肝胃郁热证",
+  "primary": [
+   "两胁胀闷或疼痛",
+   "胃脘灼痛"
+  ],
+  "secondary": [
+   "胸骨后灼痛",
+   "心烦易怒"
+  ],
+  "atoms": [
+   "L1-S003",
+   "L1-S007",
+   "L1-S019",
+   "L1-S033"
+  ],
+  "confirmed_by": [
+   "S-06"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-06-3",
+  "target": "S-06",
+  "target_name": "肝胃郁热证",
+  "primary": [
+   "反酸",
+   "胃脘灼痛"
+  ],
+  "secondary": [
+   "胸骨后灼痛",
+   "口干"
+  ],
+  "atoms": [
+   "L1-S003",
+   "L1-S016",
+   "L1-S025",
+   "L1-S033"
+  ],
+  "confirmed_by": [
+   "S-06"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-06-4",
+  "target": "S-06",
+  "target_name": "肝胃郁热证",
+  "primary": [
+   "烧心",
+   "反酸"
+  ],
+  "secondary": [
+   "胸骨后灼痛",
+   "口干"
+  ],
+  "atoms": [
+   "L1-S016",
+   "L1-S025",
+   "L1-S032",
+   "L1-S033"
+  ],
+  "confirmed_by": [
+   "S-06"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-06-5",
+  "target": "S-06",
+  "target_name": "肝胃郁热证",
+  "primary": [
+   "两胁胀闷或疼痛",
+   "反酸"
+  ],
+  "secondary": [
+   "易饥",
+   "心烦易怒"
+  ],
+  "atoms": [
+   "L1-S007",
+   "L1-S019",
+   "L1-S025",
+   "L1-S042"
+  ],
+  "confirmed_by": [
+   "S-06"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-07-1",
+  "target": "S-07",
+  "target_name": "脾胃气虚证",
+  "primary": [
+   "餐后加重",
+   "疲倦乏力"
+  ],
+  "secondary": [
+   "大便溏薄",
+   "纳呆"
+  ],
+  "atoms": [
+   "L1-S008",
+   "L1-S014",
+   "L1-S022",
+   "L1-S029"
+  ],
+  "confirmed_by": [
+   "S-07"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-07-2",
+  "target": "S-07",
+  "target_name": "脾胃气虚证",
+  "primary": [
+   "餐后加重",
+   "疲倦乏力"
+  ],
+  "secondary": [
+   "纳呆",
+   "大便溏薄"
+  ],
+  "atoms": [
+   "L1-S008",
+   "L1-S014",
+   "L1-S022",
+   "L1-S029"
+  ],
+  "confirmed_by": [
+   "S-07"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-07-3",
+  "target": "S-07",
+  "target_name": "脾胃气虚证",
+  "primary": [
+   "疲倦乏力",
+   "餐后加重"
+  ],
+  "secondary": [
+   "纳呆",
+   "大便溏薄"
+  ],
+  "atoms": [
+   "L1-S008",
+   "L1-S014",
+   "L1-S022",
+   "L1-S029"
+  ],
+  "confirmed_by": [
+   "S-07"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-07-4",
+  "target": "S-07",
+  "target_name": "脾胃气虚证",
+  "primary": [
+   "餐后加重",
+   "胃脘胀满或胃痛隐隐"
+  ],
+  "secondary": [
+   "纳呆",
+   "大便溏薄"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S004",
+   "L1-S008",
+   "L1-S014",
+   "L1-S029"
+  ],
+  "confirmed_by": [
+   "S-07"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-07-5",
+  "target": "S-07",
+  "target_name": "脾胃气虚证",
+  "primary": [
+   "疲倦乏力",
+   "餐后加重"
+  ],
+  "secondary": [
+   "纳呆",
+   "大便溏薄"
+  ],
+  "atoms": [
+   "L1-S008",
+   "L1-S014",
+   "L1-S022",
+   "L1-S029"
+  ],
+  "confirmed_by": [
+   "S-07"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-08-1",
+  "target": "S-08",
+  "target_name": "胃阴不足证",
+  "primary": [
+   "胃中嘈杂",
+   "饥而不欲食"
+  ],
+  "secondary": [
+   "大便干结",
+   "口干舌燥"
+  ],
+  "atoms": [
+   "L1-S009",
+   "L1-S016",
+   "L1-S026",
+   "L1-S030"
+  ],
+  "confirmed_by": [
+   "S-08"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-08-2",
+  "target": "S-08",
+  "target_name": "胃阴不足证",
+  "primary": [
+   "胃脘灼热疼痛",
+   "饥而不欲食"
+  ],
+  "secondary": [
+   "食后饱胀",
+   "大便干结"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S026",
+   "L1-S030"
+  ],
+  "confirmed_by": [
+   "S-08"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-08-3",
+  "target": "S-08",
+  "target_name": "胃阴不足证",
+  "primary": [
+   "胃中嘈杂",
+   "胃脘灼热疼痛"
+  ],
+  "secondary": [
+   "口干舌燥",
+   "大便干燥"
+  ],
+  "atoms": [
+   "L1-S003",
+   "L1-S009",
+   "L1-S016",
+   "L1-S026"
+  ],
+  "confirmed_by": [
+   "S-08"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-08-4",
+  "target": "S-08",
+  "target_name": "胃阴不足证",
+  "primary": [
+   "饥而不欲食",
+   "胃中嘈杂"
+  ],
+  "secondary": [
+   "食后饱胀",
+   "大便干燥"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S009",
+   "L1-S026",
+   "L1-S030"
+  ],
+  "confirmed_by": [
+   "S-08"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-08-5",
+  "target": "S-08",
+  "target_name": "胃阴不足证",
+  "primary": [
+   "胃中嘈杂",
+   "胃脘灼热疼痛"
+  ],
+  "secondary": [
+   "食后饱胀",
+   "口干舌燥"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S009",
+   "L1-S016"
+  ],
+  "confirmed_by": [
+   "S-08"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-10-1",
+  "target": "S-10",
+  "target_name": "胆火上逆证",
+  "primary": [
+   "烧心",
+   "口苦咽干"
+  ],
+  "secondary": [
+   "胸背痛",
+   "嗳气或反食"
+  ],
+  "atoms": [
+   "L1-S010",
+   "L1-S016",
+   "L1-S017",
+   "L1-S032",
+   "L1-S046"
+  ],
+  "confirmed_by": [
+   "S-10"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-10-2",
+  "target": "S-10",
+  "target_name": "胆火上逆证",
+  "primary": [
+   "烧心",
+   "口苦咽干"
+  ],
+  "secondary": [
+   "易饥",
+   "嗳气或反食"
+  ],
+  "atoms": [
+   "L1-S010",
+   "L1-S016",
+   "L1-S017",
+   "L1-S032",
+   "L1-S042"
+  ],
+  "confirmed_by": [
+   "S-10"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-10-3",
+  "target": "S-10",
+  "target_name": "胆火上逆证",
+  "primary": [
+   "口苦咽干",
+   "烧心"
+  ],
+  "secondary": [
+   "胸背痛",
+   "心烦失眠"
+  ],
+  "atoms": [
+   "L1-S016",
+   "L1-S017",
+   "L1-S019",
+   "L1-S032",
+   "L1-S045",
+   "L1-S046"
+  ],
+  "confirmed_by": [
+   "S-10"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-10-4",
+  "target": "S-10",
+  "target_name": "胆火上逆证",
+  "primary": [
+   "口苦咽干",
+   "烧心"
+  ],
+  "secondary": [
+   "胸背痛",
+   "嗳气或反食"
+  ],
+  "atoms": [
+   "L1-S010",
+   "L1-S016",
+   "L1-S017",
+   "L1-S032",
+   "L1-S046"
+  ],
+  "confirmed_by": [
+   "S-10"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-10-5",
+  "target": "S-10",
+  "target_name": "胆火上逆证",
+  "primary": [
+   "烧心",
+   "口苦咽干"
+  ],
+  "secondary": [
+   "心烦失眠",
+   "胸背痛"
+  ],
+  "atoms": [
+   "L1-S016",
+   "L1-S017",
+   "L1-S019",
+   "L1-S032",
+   "L1-S045",
+   "L1-S046"
+  ],
+  "confirmed_by": [
+   "S-10"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-11-1",
+  "target": "S-11",
+  "target_name": "气郁痰阻证",
+  "primary": [
+   "胸膺不适",
+   "咽喉不适如有痰梗"
+  ],
+  "secondary": [
+   "半夜呛咳",
+   "嗳气或反流"
+  ],
+  "atoms": [
+   "L1-S010",
+   "L1-S036",
+   "L1-S037",
+   "L1-S040"
+  ],
+  "confirmed_by": [
+   "S-11"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-11-2",
+  "target": "S-11",
+  "target_name": "气郁痰阻证",
+  "primary": [
+   "胸膺不适",
+   "咽喉不适如有痰梗"
+  ],
+  "secondary": [
+   "声音嘶哑",
+   "嗳气或反流"
+  ],
+  "atoms": [
+   "L1-S010",
+   "L1-S036",
+   "L1-S037",
+   "L1-S039"
+  ],
+  "confirmed_by": [
+   "S-11"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-11-3",
+  "target": "S-11",
+  "target_name": "气郁痰阻证",
+  "primary": [
+   "胸膺不适",
+   "咽喉不适如有痰梗"
+  ],
+  "secondary": [
+   "吞咽困难",
+   "声音嘶哑"
+  ],
+  "atoms": [
+   "L1-S036",
+   "L1-S037",
+   "L1-S038",
+   "L1-S039"
+  ],
+  "confirmed_by": [
+   "S-11"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-11-4",
+  "target": "S-11",
+  "target_name": "气郁痰阻证",
+  "primary": [
+   "咽喉不适如有痰梗",
+   "胸膺不适"
+  ],
+  "secondary": [
+   "半夜呛咳",
+   "吞咽困难"
+  ],
+  "atoms": [
+   "L1-S036",
+   "L1-S037",
+   "L1-S038",
+   "L1-S040"
+  ],
+  "confirmed_by": [
+   "S-11"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-11-5",
+  "target": "S-11",
+  "target_name": "气郁痰阻证",
+  "primary": [
+   "咽喉不适如有痰梗",
+   "胸膺不适"
+  ],
+  "secondary": [
+   "嗳气或反流",
+   "声音嘶哑"
+  ],
+  "atoms": [
+   "L1-S010",
+   "L1-S036",
+   "L1-S037",
+   "L1-S039"
+  ],
+  "confirmed_by": [
+   "S-11"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-12-1",
+  "target": "S-12",
+  "target_name": "胸阳不振证",
+  "primary": [
+   "胸骨后梗阻感",
+   "胸骨后疼痛不适"
+  ],
+  "secondary": [
+   "胃脘隐痛",
+   "怕冷"
+  ],
+  "atoms": [
+   "L1-S004",
+   "L1-S034",
+   "L1-S035",
+   "L1-S044"
+  ],
+  "confirmed_by": [
+   "S-12"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-12-2",
+  "target": "S-12",
+  "target_name": "胸阳不振证",
+  "primary": [
+   "胸骨后疼痛不适",
+   "胸骨后梗阻感"
+  ],
+  "secondary": [
+   "气向上冲逆",
+   "大便干结或不畅"
+  ],
+  "atoms": [
+   "L1-S026",
+   "L1-S034",
+   "L1-S035",
+   "L1-S043"
+  ],
+  "confirmed_by": [
+   "S-12"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-12-3",
+  "target": "S-12",
+  "target_name": "胸阳不振证",
+  "primary": [
+   "胸骨后疼痛不适",
+   "胸骨后梗阻感"
+  ],
+  "secondary": [
+   "腹部胀满不适",
+   "胃脘隐痛"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S004",
+   "L1-S034",
+   "L1-S035"
+  ],
+  "confirmed_by": [
+   "S-12"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-12-4",
+  "target": "S-12",
+  "target_name": "胸阳不振证",
+  "primary": [
+   "胸骨后疼痛不适",
+   "胸骨后梗阻感"
+  ],
+  "secondary": [
+   "大便干结或不畅",
+   "胃脘隐痛"
+  ],
+  "atoms": [
+   "L1-S004",
+   "L1-S026",
+   "L1-S034",
+   "L1-S035"
+  ],
+  "confirmed_by": [
+   "S-12"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-12-5",
+  "target": "S-12",
+  "target_name": "胸阳不振证",
+  "primary": [
+   "胸骨后疼痛不适",
+   "胸骨后梗阻感"
+  ],
+  "secondary": [
+   "大便干结或不畅",
+   "腹部胀满不适"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S026",
+   "L1-S034",
+   "L1-S035"
+  ],
+  "confirmed_by": [
+   "S-12"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-13-1",
+  "target": "S-13",
+  "target_name": "中虚气逆证",
+  "primary": [
+   "嗳气或反流",
+   "反酸或泛吐清水"
+  ],
+  "secondary": [
+   "食欲不振",
+   "胃脘隐痛"
+  ],
+  "atoms": [
+   "L1-S004",
+   "L1-S008",
+   "L1-S010",
+   "L1-S013",
+   "L1-S025"
+  ],
+  "confirmed_by": [
+   "S-13"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-13-2",
+  "target": "S-13",
+  "target_name": "中虚气逆证",
+  "primary": [
+   "反酸或泛吐清水",
+   "嗳气或反流"
+  ],
+  "secondary": [
+   "胃痞胀满",
+   "大便溏薄"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S010",
+   "L1-S013",
+   "L1-S014",
+   "L1-S025"
+  ],
+  "confirmed_by": [
+   "S-13"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-13-3",
+  "target": "S-13",
+  "target_name": "中虚气逆证",
+  "primary": [
+   "嗳气或反流",
+   "反酸或泛吐清水"
+  ],
+  "secondary": [
+   "胃脘隐痛",
+   "神疲乏力"
+  ],
+  "atoms": [
+   "L1-S004",
+   "L1-S010",
+   "L1-S013",
+   "L1-S022",
+   "L1-S025"
+  ],
+  "confirmed_by": [
+   "S-13"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-13-4",
+  "target": "S-13",
+  "target_name": "中虚气逆证",
+  "primary": [
+   "嗳气或反流",
+   "反酸或泛吐清水"
+  ],
+  "secondary": [
+   "神疲乏力",
+   "胃痞胀满"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S010",
+   "L1-S013",
+   "L1-S022",
+   "L1-S025"
+  ],
+  "confirmed_by": [
+   "S-13"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-13-5",
+  "target": "S-13",
+  "target_name": "中虚气逆证",
+  "primary": [
+   "嗳气或反流",
+   "反酸或泛吐清水"
+  ],
+  "secondary": [
+   "胃脘隐痛",
+   "胃痞胀满"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S004",
+   "L1-S010",
+   "L1-S013",
+   "L1-S025"
+  ],
+  "confirmed_by": [
+   "S-13"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-14-1",
+  "target": "S-14",
+  "target_name": "脾虚湿热证",
+  "primary": [
+   "餐后反酸",
+   "饱胀"
+  ],
+  "secondary": [
+   "不欲饮食",
+   "身倦乏力"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S008",
+   "L1-S022",
+   "L1-S025"
+  ],
+  "confirmed_by": [
+   "S-14"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-14-2",
+  "target": "S-14",
+  "target_name": "脾虚湿热证",
+  "primary": [
+   "饱胀",
+   "餐后反酸"
+  ],
+  "secondary": [
+   "胃脘灼痛",
+   "胸闷不舒"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S025",
+   "L1-S037"
+  ],
+  "confirmed_by": [
+   "S-14"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-14-3",
+  "target": "S-14",
+  "target_name": "脾虚湿热证",
+  "primary": [
+   "饱胀",
+   "餐后反酸"
+  ],
+  "secondary": [
+   "胃脘灼痛",
+   "大便溏滞"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S003",
+   "L1-S014",
+   "L1-S025"
+  ],
+  "confirmed_by": [
+   "S-14"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-14-4",
+  "target": "S-14",
+  "target_name": "脾虚湿热证",
+  "primary": [
+   "餐后反酸",
+   "饱胀"
+  ],
+  "secondary": [
+   "身倦乏力",
+   "不欲饮食"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S008",
+   "L1-S022",
+   "L1-S025"
+  ],
+  "confirmed_by": [
+   "S-14"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-14-5",
+  "target": "S-14",
+  "target_name": "脾虚湿热证",
+  "primary": [
+   "餐后反酸",
+   "饱胀"
+  ],
+  "secondary": [
+   "身倦乏力",
+   "不欲饮食"
+  ],
+  "atoms": [
+   "L1-S001",
+   "L1-S002",
+   "L1-S008",
+   "L1-S022",
+   "L1-S025"
+  ],
+  "confirmed_by": [
+   "S-14"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-15-1",
+  "target": "S-15",
+  "target_name": "肝郁脾虚证",
+  "primary": [
+   "发作与情绪变化有关",
+   "腹痛即泻，泻后痛减"
+  ],
+  "secondary": [
+   "身倦乏力",
+   "胸胁胀闷"
+  ],
+  "atoms": [
+   "L1-S007",
+   "L1-S021",
+   "L1-S022",
+   "L1-S047",
+   "L1-S050",
+   "L1-S057"
+  ],
+  "confirmed_by": [
+   "S-15"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-15-2",
+  "target": "S-15",
+  "target_name": "肝郁脾虚证",
+  "primary": [
+   "腹痛即泻，泻后痛减",
+   "发作与情绪变化有关"
+  ],
+  "secondary": [
+   "身倦乏力",
+   "胸胁胀闷"
+  ],
+  "atoms": [
+   "L1-S007",
+   "L1-S021",
+   "L1-S022",
+   "L1-S047",
+   "L1-S050",
+   "L1-S057"
+  ],
+  "confirmed_by": [
+   "S-15"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-15-3",
+  "target": "S-15",
+  "target_name": "肝郁脾虚证",
+  "primary": [
+   "腹痛即泻，泻后痛减",
+   "发作与情绪变化有关"
+  ],
+  "secondary": [
+   "嗳气食少",
+   "胸胁胀闷"
+  ],
+  "atoms": [
+   "L1-S007",
+   "L1-S008",
+   "L1-S010",
+   "L1-S021",
+   "L1-S047",
+   "L1-S050",
+   "L1-S057"
+  ],
+  "confirmed_by": [
+   "S-15"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-15-4",
+  "target": "S-15",
+  "target_name": "肝郁脾虚证",
+  "primary": [
+   "发作与情绪变化有关",
+   "腹痛即泻，泻后痛减"
+  ],
+  "secondary": [
+   "胸胁胀闷",
+   "嗳气食少"
+  ],
+  "atoms": [
+   "L1-S007",
+   "L1-S008",
+   "L1-S010",
+   "L1-S021",
+   "L1-S047",
+   "L1-S050",
+   "L1-S057"
+  ],
+  "confirmed_by": [
+   "S-15"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-15-5",
+  "target": "S-15",
+  "target_name": "肝郁脾虚证",
+  "primary": [
+   "发作与情绪变化有关",
+   "腹痛即泻，泻后痛减"
+  ],
+  "secondary": [
+   "胸胁胀闷",
+   "嗳气食少"
+  ],
+  "atoms": [
+   "L1-S007",
+   "L1-S008",
+   "L1-S010",
+   "L1-S021",
+   "L1-S047",
+   "L1-S050",
+   "L1-S057"
+  ],
+  "confirmed_by": [
+   "S-15"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-16-1",
+  "target": "S-16",
+  "target_name": "脾虚湿盛证",
+  "primary": [
+   "餐后大便溏泻",
+   "腹痛肠鸣"
+  ],
+  "secondary": [
+   "劳累或受凉后发作或加重",
+   "神疲倦怠"
+  ],
+  "atoms": [
+   "L1-S006",
+   "L1-S014",
+   "L1-S022",
+   "L1-S024",
+   "L1-S029",
+   "L1-S050"
+  ],
+  "confirmed_by": [
+   "S-16"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-16-2",
+  "target": "S-16",
+  "target_name": "脾虚湿盛证",
+  "primary": [
+   "餐后大便溏泻",
+   "腹痛肠鸣"
+  ],
+  "secondary": [
+   "劳累或受凉后发作或加重",
+   "神疲倦怠"
+  ],
+  "atoms": [
+   "L1-S006",
+   "L1-S014",
+   "L1-S022",
+   "L1-S024",
+   "L1-S029",
+   "L1-S050"
+  ],
+  "confirmed_by": [
+   "S-16"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-16-3",
+  "target": "S-16",
+  "target_name": "脾虚湿盛证",
+  "primary": [
+   "腹痛肠鸣",
+   "餐后大便溏泻"
+  ],
+  "secondary": [
+   "神疲倦怠",
+   "劳累或受凉后发作或加重"
+  ],
+  "atoms": [
+   "L1-S006",
+   "L1-S014",
+   "L1-S022",
+   "L1-S024",
+   "L1-S029",
+   "L1-S050"
+  ],
+  "confirmed_by": [
+   "S-16"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-16-4",
+  "target": "S-16",
+  "target_name": "脾虚湿盛证",
+  "primary": [
+   "餐后大便溏泻",
+   "腹痛肠鸣"
+  ],
+  "secondary": [
+   "劳累或受凉后发作或加重",
+   "神疲倦怠"
+  ],
+  "atoms": [
+   "L1-S006",
+   "L1-S014",
+   "L1-S022",
+   "L1-S024",
+   "L1-S029",
+   "L1-S050"
+  ],
+  "confirmed_by": [
+   "S-16"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-16-5",
+  "target": "S-16",
+  "target_name": "脾虚湿盛证",
+  "primary": [
+   "餐后大便溏泻",
+   "腹痛肠鸣"
+  ],
+  "secondary": [
+   "劳累或受凉后发作或加重",
+   "神疲倦怠"
+  ],
+  "atoms": [
+   "L1-S006",
+   "L1-S014",
+   "L1-S022",
+   "L1-S024",
+   "L1-S029",
+   "L1-S050"
+  ],
+  "confirmed_by": [
+   "S-16"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-17-1",
+  "target": "S-17",
+  "target_name": "脾肾阳虚证（泄泻型）",
+  "primary": [
+   "腹部冷痛，得温痛减",
+   "黎明前脐腹作痛，肠鸣即泻"
+  ],
+  "secondary": [
+   "大便或有不消化食物",
+   "形寒肢冷"
+  ],
+  "atoms": [
+   "L1-S005",
+   "L1-S023",
+   "L1-S024",
+   "L1-S044",
+   "L1-S048",
+   "L1-S050",
+   "L1-S051",
+   "L1-S067"
+  ],
+  "confirmed_by": [
+   "S-17"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-17-2",
+  "target": "S-17",
+  "target_name": "脾肾阳虚证（泄泻型）",
+  "primary": [
+   "黎明前脐腹作痛，肠鸣即泻",
+   "腹部冷痛，得温痛减"
+  ],
+  "secondary": [
+   "大便或有不消化食物",
+   "形寒肢冷"
+  ],
+  "atoms": [
+   "L1-S005",
+   "L1-S023",
+   "L1-S024",
+   "L1-S044",
+   "L1-S048",
+   "L1-S050",
+   "L1-S051",
+   "L1-S067"
+  ],
+  "confirmed_by": [
+   "S-17"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-17-3",
+  "target": "S-17",
+  "target_name": "脾肾阳虚证（泄泻型）",
+  "primary": [
+   "腹部冷痛，得温痛减",
+   "黎明前脐腹作痛，肠鸣即泻"
+  ],
+  "secondary": [
+   "腰膝酸软",
+   "大便或有不消化食物"
+  ],
+  "atoms": [
+   "L1-S005",
+   "L1-S024",
+   "L1-S048",
+   "L1-S050",
+   "L1-S051",
+   "L1-S052",
+   "L1-S067"
+  ],
+  "confirmed_by": [
+   "S-17"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-17-4",
+  "target": "S-17",
+  "target_name": "脾肾阳虚证（泄泻型）",
+  "primary": [
+   "黎明前脐腹作痛，肠鸣即泻",
+   "腹部冷痛，得温痛减"
+  ],
+  "secondary": [
+   "大便或有不消化食物",
+   "形寒肢冷"
+  ],
+  "atoms": [
+   "L1-S005",
+   "L1-S023",
+   "L1-S024",
+   "L1-S044",
+   "L1-S048",
+   "L1-S050",
+   "L1-S051",
+   "L1-S067"
+  ],
+  "confirmed_by": [
+   "S-17"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-17-5",
+  "target": "S-17",
+  "target_name": "脾肾阳虚证（泄泻型）",
+  "primary": [
+   "黎明前脐腹作痛，肠鸣即泻",
+   "腹部冷痛，得温痛减"
+  ],
+  "secondary": [
+   "腰膝酸软",
+   "形寒肢冷"
+  ],
+  "atoms": [
+   "L1-S005",
+   "L1-S023",
+   "L1-S024",
+   "L1-S044",
+   "L1-S048",
+   "L1-S050",
+   "L1-S051",
+   "L1-S052"
+  ],
+  "confirmed_by": [
+   "S-17"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-19-1",
+  "target": "S-19",
+  "target_name": "肝郁气滞证",
+  "primary": [
+   "胸胁痞满胀痛",
+   "大便干结，或不甚干结，欲便而不得出"
+  ],
+  "secondary": [
+   "肠鸣矢气",
+   "情绪不畅时症状明显"
+  ],
+  "atoms": [
+   "L1-S007",
+   "L1-S021",
+   "L1-S024",
+   "L1-S026",
+   "L1-S037",
+   "L1-S049"
+  ],
+  "confirmed_by": [
+   "S-19"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-19-2",
+  "target": "S-19",
+  "target_name": "肝郁气滞证",
+  "primary": [
+   "胸胁痞满胀痛",
+   "大便干结，或不甚干结，欲便而不得出"
+  ],
+  "secondary": [
+   "肠鸣矢气",
+   "嗳气频作"
+  ],
+  "atoms": [
+   "L1-S007",
+   "L1-S010",
+   "L1-S024",
+   "L1-S026",
+   "L1-S037",
+   "L1-S049"
+  ],
+  "confirmed_by": [
+   "S-19"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-19-3",
+  "target": "S-19",
+  "target_name": "肝郁气滞证",
+  "primary": [
+   "大便干结，或不甚干结，欲便而不得出",
+   "胸胁痞满胀痛"
+  ],
+  "secondary": [
+   "嗳气频作",
+   "情绪不畅时症状明显"
+  ],
+  "atoms": [
+   "L1-S007",
+   "L1-S010",
+   "L1-S021",
+   "L1-S026",
+   "L1-S037",
+   "L1-S049"
+  ],
+  "confirmed_by": [
+   "S-19"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-19-4",
+  "target": "S-19",
+  "target_name": "肝郁气滞证",
+  "primary": [
+   "大便干结，或不甚干结，欲便而不得出",
+   "胸胁痞满胀痛"
+  ],
+  "secondary": [
+   "嗳气频作",
+   "情绪不畅时症状明显"
+  ],
+  "atoms": [
+   "L1-S007",
+   "L1-S010",
+   "L1-S021",
+   "L1-S026",
+   "L1-S037",
+   "L1-S049"
+  ],
+  "confirmed_by": [
+   "S-19"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-19-5",
+  "target": "S-19",
+  "target_name": "肝郁气滞证",
+  "primary": [
+   "胸胁痞满胀痛",
+   "大便干结，或不甚干结，欲便而不得出"
+  ],
+  "secondary": [
+   "情绪不畅时症状明显",
+   "嗳气频作"
+  ],
+  "atoms": [
+   "L1-S007",
+   "L1-S010",
+   "L1-S021",
+   "L1-S026",
+   "L1-S037",
+   "L1-S049"
+  ],
+  "confirmed_by": [
+   "S-19"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-20-1",
+  "target": "S-20",
+  "target_name": "大肠燥热证",
+  "primary": [
+   "大便干结，数日一行",
+   "腹胀腹痛，按之明显"
+  ],
+  "secondary": [
+   "面红心烦",
+   "小便短赤"
+  ],
+  "atoms": [
+   "L1-S015",
+   "L1-S019",
+   "L1-S026",
+   "L1-S050",
+   "L1-S068"
+  ],
+  "confirmed_by": [
+   "S-20"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-20-2",
+  "target": "S-20",
+  "target_name": "大肠燥热证",
+  "primary": [
+   "腹胀腹痛，按之明显",
+   "大便干结，数日一行"
+  ],
+  "secondary": [
+   "口干口臭",
+   "小便短赤"
+  ],
+  "atoms": [
+   "L1-S015",
+   "L1-S016",
+   "L1-S026",
+   "L1-S027",
+   "L1-S050",
+   "L1-S068"
+  ],
+  "confirmed_by": [
+   "S-20"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-20-3",
+  "target": "S-20",
+  "target_name": "大肠燥热证",
+  "primary": [
+   "腹胀腹痛，按之明显",
+   "大便干结，数日一行"
+  ],
+  "secondary": [
+   "小便短赤",
+   "口干口臭"
+  ],
+  "atoms": [
+   "L1-S015",
+   "L1-S016",
+   "L1-S026",
+   "L1-S027",
+   "L1-S050",
+   "L1-S068"
+  ],
+  "confirmed_by": [
+   "S-20"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-20-4",
+  "target": "S-20",
+  "target_name": "大肠燥热证",
+  "primary": [
+   "腹胀腹痛，按之明显",
+   "大便干结，数日一行"
+  ],
+  "secondary": [
+   "口干口臭",
+   "小便短赤"
+  ],
+  "atoms": [
+   "L1-S015",
+   "L1-S016",
+   "L1-S026",
+   "L1-S027",
+   "L1-S050",
+   "L1-S068"
+  ],
+  "confirmed_by": [
+   "S-20"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-20-5",
+  "target": "S-20",
+  "target_name": "大肠燥热证",
+  "primary": [
+   "腹胀腹痛，按之明显",
+   "大便干结，数日一行"
+  ],
+  "secondary": [
+   "小便短赤",
+   "口干口臭"
+  ],
+  "atoms": [
+   "L1-S015",
+   "L1-S016",
+   "L1-S026",
+   "L1-S027",
+   "L1-S050",
+   "L1-S068"
+  ],
+  "confirmed_by": [
+   "S-20"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-21-1",
+  "target": "S-21",
+  "target_name": "阴虚肠燥证",
+  "primary": [
+   "大便硬结难下，如羊屎状",
+   "少腹疼痛或按之胀痛"
+  ],
+  "secondary": [
+   "口干",
+   "潮热盗汗"
+  ],
+  "atoms": [
+   "L1-S016",
+   "L1-S026",
+   "L1-S050",
+   "L1-S063",
+   "L1-S066",
+   "L1-S068"
+  ],
+  "confirmed_by": [
+   "S-21"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-21-2",
+  "target": "S-21",
+  "target_name": "阴虚肠燥证",
+  "primary": [
+   "大便硬结难下，如羊屎状",
+   "少腹疼痛或按之胀痛"
+  ],
+  "secondary": [
+   "潮热盗汗",
+   "形体消瘦"
+  ],
+  "atoms": [
+   "L1-S026",
+   "L1-S050",
+   "L1-S063",
+   "L1-S064",
+   "L1-S066",
+   "L1-S068"
+  ],
+  "confirmed_by": [
+   "S-21"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-21-3",
+  "target": "S-21",
+  "target_name": "阴虚肠燥证",
+  "primary": [
+   "少腹疼痛或按之胀痛",
+   "大便硬结难下，如羊屎状"
+  ],
+  "secondary": [
+   "潮热盗汗",
+   "形体消瘦"
+  ],
+  "atoms": [
+   "L1-S026",
+   "L1-S050",
+   "L1-S063",
+   "L1-S064",
+   "L1-S066",
+   "L1-S068"
+  ],
+  "confirmed_by": [
+   "S-21"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-21-4",
+  "target": "S-21",
+  "target_name": "阴虚肠燥证",
+  "primary": [
+   "少腹疼痛或按之胀痛",
+   "大便硬结难下，如羊屎状"
+  ],
+  "secondary": [
+   "口干",
+   "形体消瘦"
+  ],
+  "atoms": [
+   "L1-S016",
+   "L1-S026",
+   "L1-S050",
+   "L1-S064",
+   "L1-S066",
+   "L1-S068"
+  ],
+  "confirmed_by": [
+   "S-21"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-21-5",
+  "target": "S-21",
+  "target_name": "阴虚肠燥证",
+  "primary": [
+   "大便硬结难下，如羊屎状",
+   "少腹疼痛或按之胀痛"
+  ],
+  "secondary": [
+   "潮热盗汗",
+   "形体消瘦"
+  ],
+  "atoms": [
+   "L1-S026",
+   "L1-S050",
+   "L1-S063",
+   "L1-S064",
+   "L1-S066",
+   "L1-S068"
+  ],
+  "confirmed_by": [
+   "S-21"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-22-1",
+  "target": "S-22",
+  "target_name": "脾肾阳虚证（便秘型）",
+  "primary": [
+   "腹中冷痛，得热则减",
+   "大便干或不干，排出困难"
+  ],
+  "secondary": [
+   "面色㿠白",
+   "小便清长或不利"
+  ],
+  "atoms": [
+   "L1-S005",
+   "L1-S026",
+   "L1-S049",
+   "L1-S051",
+   "L1-S053",
+   "L1-S065"
+  ],
+  "confirmed_by": [
+   "S-22"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-22-2",
+  "target": "S-22",
+  "target_name": "脾肾阳虚证（便秘型）",
+  "primary": [
+   "大便干或不干，排出困难",
+   "腹中冷痛，得热则减"
+  ],
+  "secondary": [
+   "四肢不温",
+   "面色㿠白"
+  ],
+  "atoms": [
+   "L1-S005",
+   "L1-S023",
+   "L1-S026",
+   "L1-S049",
+   "L1-S051",
+   "L1-S065"
+  ],
+  "confirmed_by": [
+   "S-22"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-22-3",
+  "target": "S-22",
+  "target_name": "脾肾阳虚证（便秘型）",
+  "primary": [
+   "大便干或不干，排出困难",
+   "腹中冷痛，得热则减"
+  ],
+  "secondary": [
+   "小便清长或不利",
+   "面色㿠白"
+  ],
+  "atoms": [
+   "L1-S005",
+   "L1-S026",
+   "L1-S049",
+   "L1-S051",
+   "L1-S053",
+   "L1-S065"
+  ],
+  "confirmed_by": [
+   "S-22"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-22-4",
+  "target": "S-22",
+  "target_name": "脾肾阳虚证（便秘型）",
+  "primary": [
+   "腹中冷痛，得热则减",
+   "大便干或不干，排出困难"
+  ],
+  "secondary": [
+   "小便清长或不利",
+   "面色㿠白"
+  ],
+  "atoms": [
+   "L1-S005",
+   "L1-S026",
+   "L1-S049",
+   "L1-S051",
+   "L1-S053",
+   "L1-S065"
+  ],
+  "confirmed_by": [
+   "S-22"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-22-5",
+  "target": "S-22",
+  "target_name": "脾肾阳虚证（便秘型）",
+  "primary": [
+   "腹中冷痛，得热则减",
+   "大便干或不干，排出困难"
+  ],
+  "secondary": [
+   "面色㿠白",
+   "四肢不温"
+  ],
+  "atoms": [
+   "L1-S005",
+   "L1-S023",
+   "L1-S026",
+   "L1-S049",
+   "L1-S051",
+   "L1-S065"
+  ],
+  "confirmed_by": [
+   "S-22"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-23-1",
+  "target": "S-23",
+  "target_name": "肺脾气虚证",
+  "primary": [
+   "大便干或不干，虽有便意，但排便困难",
+   "用力努挣则汗出短气"
+  ],
+  "secondary": [
+   "便后乏力",
+   "肢倦懒言"
+  ],
+  "atoms": [
+   "L1-S022",
+   "L1-S026",
+   "L1-S049",
+   "L1-S056",
+   "L1-S069"
+  ],
+  "confirmed_by": [
+   "S-23"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-23-2",
+  "target": "S-23",
+  "target_name": "肺脾气虚证",
+  "primary": [
+   "大便干或不干，虽有便意，但排便困难",
+   "用力努挣则汗出短气"
+  ],
+  "secondary": [
+   "肢倦懒言",
+   "便后乏力"
+  ],
+  "atoms": [
+   "L1-S022",
+   "L1-S026",
+   "L1-S049",
+   "L1-S056",
+   "L1-S069"
+  ],
+  "confirmed_by": [
+   "S-23"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-23-3",
+  "target": "S-23",
+  "target_name": "肺脾气虚证",
+  "primary": [
+   "用力努挣则汗出短气",
+   "大便干或不干，虽有便意，但排便困难"
+  ],
+  "secondary": [
+   "肢倦懒言",
+   "面白神疲"
+  ],
+  "atoms": [
+   "L1-S022",
+   "L1-S026",
+   "L1-S049",
+   "L1-S056",
+   "L1-S065",
+   "L1-S069"
+  ],
+  "confirmed_by": [
+   "S-23"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-23-4",
+  "target": "S-23",
+  "target_name": "肺脾气虚证",
+  "primary": [
+   "用力努挣则汗出短气",
+   "大便干或不干，虽有便意，但排便困难"
+  ],
+  "secondary": [
+   "肢倦懒言",
+   "面白神疲"
+  ],
+  "atoms": [
+   "L1-S022",
+   "L1-S026",
+   "L1-S049",
+   "L1-S056",
+   "L1-S065",
+   "L1-S069"
+  ],
+  "confirmed_by": [
+   "S-23"
+  ],
+  "ambiguous": false
+ },
+ {
+  "id": "S-23-5",
+  "target": "S-23",
+  "target_name": "肺脾气虚证",
+  "primary": [
+   "用力努挣则汗出短气",
+   "大便干或不干，虽有便意，但排便困难"
+  ],
+  "secondary": [
+   "肢倦懒言",
+   "便后乏力"
+  ],
+  "atoms": [
+   "L1-S022",
+   "L1-S026",
+   "L1-S049",
+   "L1-S056",
+   "L1-S069"
+  ],
+  "confirmed_by": [
+   "S-23"
+  ],
+  "ambiguous": false
+ }
+]
