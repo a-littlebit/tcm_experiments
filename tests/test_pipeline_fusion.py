@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from agent.fusion import FusionOutcome
-from agent.models import FormulaVerdict, ReasoningAudit
+from agent.models import ConfirmHint, FormulaVerdict, ReasoningAudit
 from agent.pipeline import run
 from agent.store import load_knowledge
 
@@ -226,3 +226,62 @@ class CapAfterSafetyTest(unittest.TestCase):
         names = [r.formula.name for r in res.semantic_formulas]
         self.assertEqual(len(names), MAX_SEMANTIC_ADD)
         self.assertEqual(names, [f"良方{i}" for i in range(MAX_SEMANTIC_ADD)])
+
+
+class ConfirmHintTest(unittest.TestCase):
+    """weakest 追问是软提示：只新增确认问题，不拦截出方。"""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        from agent.normalize import normalize
+
+        cls.kb = load_knowledge()
+        cls.hits = normalize(text=TEXT, kb=cls.kb)
+        cls.first = cls.hits[0].name
+
+    def _run(self, audit):
+        base = run(text=TEXT, kb=self.kb)
+        rows = [{"name": "理中汤", "function": "温中祛寒", "source": "",
+                 "composition": ["人参", "干姜", "白术"], "usage": "", "sem": 0.9}]
+
+        def fake_judge(text, hits, top, cands, kb, cfg=None):
+            return FusionOutcome(audit=audit, verdicts=[])
+
+        with patch("agent.pipeline.recall", lambda *a, **k: (rows, "ok:1")),              patch("agent.pipeline.judge", fake_judge),              patch("agent.pipeline.advise", lambda *a, **k: []):
+            got = run(text=TEXT, kb=self.kb, fusion=True)
+        return base, got
+
+    def test_nonempty_weakest_generates_one_hint(self) -> None:
+        base, got = self._run(ReasoningAudit(verdict="valid", weakest=self.first))
+        self.assertEqual(len(got.confirm_hints), 1)
+        hint = got.confirm_hints[0]
+        self.assertIsInstance(hint, ConfirmHint)
+        self.assertEqual(hint.atom, self.first)
+        self.assertIn("请再确认一下", hint.question)
+        self.assertIn(hint.question, got.followup)
+
+    def test_does_not_block_or_change_formulas(self) -> None:
+        base, got = self._run(ReasoningAudit(verdict="valid", weakest=self.first))
+        self.assertFalse(got.insufficient)
+        self.assertEqual(
+            [(r.formula.name, r.safety.action) for r in got.recommendations],
+            [(r.formula.name, r.safety.action) for r in base.recommendations],
+        )
+        self.assertEqual(got.semantic_formulas, [])
+
+    def test_empty_weakest_generates_nothing(self) -> None:
+        _, got = self._run(ReasoningAudit(verdict="valid", weakest=""))
+        self.assertEqual(got.confirm_hints, [])
+        self.assertEqual(got.followup, [])
+
+    def test_unknown_weakest_is_ignored(self) -> None:
+        _, got = self._run(ReasoningAudit(verdict="weak", weakest="编造的症状"))
+        self.assertEqual(got.confirm_hints, [])
+
+    def test_invalid_verdict_puts_confirmation_first(self) -> None:
+        """证据冲突时，针对性确认必须排在通用追问之前，且不重复出现。"""
+        _, got = self._run(ReasoningAudit(verdict="invalid", weakest=self.first))
+        self.assertTrue(got.insufficient)
+        self.assertEqual(len(got.confirm_hints), 1)
+        self.assertEqual(got.followup[0], got.confirm_hints[0].question)
+        self.assertEqual(got.followup.count(got.confirm_hints[0].question), 1)

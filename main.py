@@ -171,6 +171,11 @@ def main(argv: list[str] | None = None) -> int:
             "health_advice": [
                 {"text": a.text, "basis": a.basis} for a in result.health_advice
             ],
+            "confirm_hints": [
+                {"atom": h.atom, "question": h.question,
+                 "confidence": h.confidence, "match": h.match}
+                for h in result.confirm_hints
+            ],
             "fusion_status": result.fusion_status,
             "trace": result.trace,
             "degraded": result.advice.degraded if result.advice else [],

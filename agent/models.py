@@ -134,6 +134,24 @@ class HealthAdvice:
     basis: str = ""
 
 
+@dataclass(frozen=True)
+class ConfirmHint:
+    """一条待患者确认的证据，来自判定层的 `weakest`。
+
+    这是**软提示**：不拦截出方、不改 `recommendations`、不动 `insufficient`，
+    只把"某条上游识别结果可能被误判"显式化。`question` 同时追加到
+    `followup`，供多轮会话直接读取。
+
+    `confidence` / `match` 记录的是上游命中的方式分级（不是临床确凿度），
+    只用于医生端标注，不参与任何判定。
+    """
+
+    atom: str
+    question: str
+    confidence: float = 0.0
+    match: str = ""
+
+
 @dataclass
 class FormulaCandidate:
     name: str
@@ -251,6 +269,8 @@ class DiagnosisResult:
     fusion_status: str = ""
     # 证型相关的健康建议（已过治法锚定与药名检查）。为空时 compose 回退模板条款。
     health_advice: list[HealthAdvice] = field(default_factory=list)
+    # 判定层 weakest 指向的待确认证据。软提示，不影响出方。
+    confirm_hints: list[ConfirmHint] = field(default_factory=list)
 
     @property
     def confirmed(self) -> list[SyndromeCandidate]:

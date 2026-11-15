@@ -10,7 +10,7 @@ from __future__ import annotations
 import unittest
 
 from agent.compose import compose
-from agent.models import (DiagnosisResult, FormulaCandidate,
+from agent.models import (ConfirmHint, DiagnosisResult, FormulaCandidate,
                           FormulaRecommendation, HealthAdvice, SafetyReport,
                           SyndromeCandidate)
 from agent.store import load_knowledge
@@ -102,3 +102,37 @@ class ClinicianSemanticTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ConfirmHintRenderTest(unittest.TestCase):
+    def _with_hint(self) -> DiagnosisResult:
+        r = _result()
+        r.confirm_hints = [ConfirmHint(
+            atom="胃脘隐痛", question="请再确认一下：你说的「胃里隐隐地疼」是确实存在的吗？",
+            confidence=0.85, match="llm")]
+        return r
+
+    def test_patient_sees_confirmation_block(self) -> None:
+        text = compose(self._with_hint(), KB).patient_text
+        self.assertIn("【建议确认】", text)
+        self.assertIn("请再确认一下", text)
+        self.assertIn("结论可能需要调整", text)
+
+    def test_patient_still_sees_no_formula_names(self) -> None:
+        r = self._with_hint()
+        r.semantic_formulas = [FormulaRecommendation(
+            formula=FormulaCandidate(name="干姜粥", source_kind="ancient"),
+            safety=SafetyReport(action="ok"), is_backup=True)]
+        self.assertNotIn("干姜粥", compose(r, KB).patient_text)
+
+    def test_clinician_sees_confidence_annotation(self) -> None:
+        text = compose(self._with_hint(), KB).clinician_text
+        self.assertIn("【待确认证据", text)
+        self.assertIn("0.85", text)
+        self.assertIn("llm", text)
+        self.assertIn("不是临床确凿度", text)
+
+    def test_no_block_when_no_hint(self) -> None:
+        doc = compose(_result(), KB)
+        self.assertNotIn("【建议确认】", doc.patient_text)
+        self.assertNotIn("【待确认证据", doc.clinician_text)

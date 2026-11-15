@@ -413,3 +413,21 @@ S2 的 weakest 命中从 0.700 掉到 0.111：新措辞下它只指「明显矛�
 成本约 511K token / 7 分钟（并发 4）。omni-flash 有 4 次非 JSON 响应。
 231 项测试全过、55 例 51/51、C 组 20/20。
 历史数字统一标注为「kimi-k3 / lex 口径 / 旧 system」，不可跨配置比较。
+
+---
+
+## 第十二批：weakest 追问落地（2026-11-16）
+
+按软提示方案实现，零误杀：`ConfirmHint` 契约 + `DiagnosisResult.confirm_hints`；
+`_confirm_hint()` 用 SymptomHit.raw 生成口语化确认问题；
+出方路径患者端独立【建议确认】块、invalid 路径确认问题排在【还需要了解】首位；
+医生端【待确认证据】标注上游置信度（注明是命中方式分级不是临床确凿度）；
+JSON 增 confirm_hints；问题同时进 followup 供多轮读取。
+
+真实端到端：干净例 weakest 空 → 无追问正常出方；明显矛盾例
+invalid / weakest=喜温喜按 → 首条追问「请再确认一下：你说的
+「捂着热乎乎的能好些」是确实存在的吗？」，不出方、医生端有待确认块。
+
+240 项测试全过、55 例 51/51、eval_all 全部达标、C 组 20/20。
+边界：多轮模拟器 item_atoms 不认这条问法（D 组默认 fusion=False 不受影响）；
+weakest 只指明显矛盾不指隐蔽误差；软提示不改任何出方决策。

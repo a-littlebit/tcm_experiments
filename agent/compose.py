@@ -145,6 +145,14 @@ def patient_intro(result: DiagnosisResult) -> str:
     lines.append("【判断依据】")
     lines.append(f"你提到的：{_hit_summary(result)}")
 
+    if result.confirm_hints:
+        # weakest 追问是软提示：出方照常，只是把"某条证据待确认"告诉患者。
+        lines.append("")
+        lines.append("【建议确认】")
+        for h in result.confirm_hints:
+            lines.append(f"· {h.question}")
+        lines.append("这一条如果与实际情况不符，请告诉医师，结论可能需要调整。")
+
     if result.composites:
         lines.append("")
         lines.append("【兼证提示】")
@@ -314,6 +322,15 @@ def clinician_body(result: DiagnosisResult, kb: Knowledge) -> str:
                          if c.syndrome_id == v.syndrome_hint), v.syndrome_hint)
             lines.append(f"  · {name}（{v.syndrome_hint_tier}）"
                          f"← 由《{v.name}》的方向推得，判据已复核")
+
+    if result.confirm_hints:
+        lines.append("")
+        lines.append("【待确认证据（判定层 weakest）】")
+        for h in result.confirm_hints:
+            lines.append(f"  · {h.atom}｜上游置信度 {h.confidence:.2f}"
+                         f"（{h.match or '—'}）｜{h.question}")
+        lines.append("  注：置信度是命中方式分级，不是临床确凿度；"
+                     "本块不拦截出方，仅供复核。")
     return "\n".join(lines)
 
 

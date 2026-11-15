@@ -12,6 +12,7 @@ from .diagnose import detect_composite, diagnose
 from .fusion import adjudicate_hint, advise, judge
 from .models import (
     AblationConfig,
+    ConfirmHint,
     DiagnosisResult,
     FormulaCandidate,
     FormulaRecommendation,
@@ -409,6 +410,30 @@ def run(
     return result
 
 
+def _confirm_hint(audit, hits) -> ConfirmHint | None:
+    """把判定层的 weakest 变成一条患者能看懂的确认追问。
+
+    只在 weakest 指向本次真实命中的原子时生成（校验层已保证，这里再查一次）。
+    优先用 `raw`（原文片段）措辞，避免患者端冒出「胃脘隐痛」这类术语；
+    raw 缺失或过长时退回原子名。
+    """
+    if audit is None or not audit.weakest:
+        return None
+    for h in hits:
+        name = getattr(h, "name", h if isinstance(h, str) else "")
+        if name != audit.weakest:
+            continue
+        raw = (getattr(h, "raw", "") or "").strip()
+        cue = raw if 2 <= len(raw) <= 20 else name
+        return ConfirmHint(
+            atom=name,
+            question=f"请再确认一下：你说的「{cue}」是确实存在的吗？",
+            confidence=float(getattr(h, "confidence", 0.0)),
+            match=getattr(h, "match", ""),
+        )
+    return None
+
+
 def _run_fusion(result: DiagnosisResult, text: str, hits, top, active: set[str],
                 profile, kb: Knowledge, llm_cfg, mode: str) -> None:
     """步骤 6：语义召回 → 判定 → 建议。
@@ -438,10 +463,24 @@ def _run_fusion(result: DiagnosisResult, text: str, hits, top, active: set[str],
     result.audit = outcome.audit
     result.fusion_status = f"{status}/judged"
 
+    # weakest 现在是稀有且有判别力的信号（干净组空率 0.944、明显矛盾命中
+    # 0.944，见规格 §23.2），适合做软提示：只新增一条确认追问，
+    # 不拦截出方、不改 recommendations、不动 insufficient。
+    hint = _confirm_hint(outcome.audit, hits)
+    if hint is not None:
+        result.confirm_hints.append(hint)
+        result.trace.append(
+            f"待确认证据：{hint.atom}（{hint.match or '—'} {hint.confidence:.2f}）"
+            f"→ 生成 1 条确认追问"
+        )
+
     if outcome.audit.verdict == "invalid":
         result.insufficient = True
         result.followup = _followup(
             [c for c in result.candidates if c.tier != "excluded"], kb)
+        if hint is not None:
+            # 证据冲突时最该先问的就是这条；排在通用追问之前
+            result.followup.insert(0, hint.question)
         result.recommendations = []
         result.trace.append(
             f"判定为 invalid（最不可靠证据：{outcome.audit.weakest or '未指明'}），"
@@ -453,6 +492,11 @@ def _run_fusion(result: DiagnosisResult, text: str, hits, top, active: set[str],
             f"判定为 weak（最不可靠证据：{outcome.audit.weakest or '未指明'}），"
             f"保留出方，语义方仅取 match"
         )
+
+    if hint is not None:
+        # 出方路径：确认问题进 followup 供多轮会话读取，
+        # 患者端另由 compose 渲染独立的【建议确认】块。
+        result.followup.append(hint.question)
 
     by_name = {r["name"]: r for r in judged_rows}
     existing = {r.formula.name for r in result.recommendations}
