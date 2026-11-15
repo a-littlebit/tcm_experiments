@@ -204,6 +204,8 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=1,
                     help="并发调用数；>1 时本地 usage.json 计数可能偏低，不影响结果")
     ap.add_argument("--skip-p2", action="store_true", help="只跑 P0/P1")
+    ap.add_argument("--variants", default="P0,P1",
+                    help="只跑指定形态，逗号分隔（如 P1 只跑待审计形态，省额度）")
     args = ap.parse_args()
 
     from concurrent.futures import ThreadPoolExecutor
@@ -234,13 +236,15 @@ def main() -> None:
         # 同源校验：实验里的 P1 必须与生产 _judge_prompt 逐字一致
         assert p1 == _judge_prompt(r["text"], hits, top, cands, kb),             "P1 与生产 prompt 不一致，请同步 agent/fusion.py 与 eval/verdict_probe.py"
         ok = top.syndrome_id == r["expected"]["syndrome"]
-        prompts = {
-            "P0": {"C": base, "I1": inject_syndrome(base, kb),
-                   "I2": inject_symptom(base)},
-            "P1": {"C": p1, "I1": inject_syndrome(p1, kb),
-                   "I2": inject_symptom(p1)},
-        }
-        if not args.skip_p2:
+        want = {v.strip().upper() for v in args.variants.split(",") if v.strip()}
+        prompts: dict[str, dict] = {}
+        if "P0" in want:
+            prompts["P0"] = {"C": base, "I1": inject_syndrome(base, kb),
+                             "I2": inject_symptom(base)}
+        if "P1" in want:
+            prompts["P1"] = {"C": p1, "I1": inject_syndrome(p1, kb),
+                             "I2": inject_symptom(p1)}
+        if "P2" in want and not args.skip_p2:
             p2 = drop_hits(p1)
             prompts["P2"] = {"C": p2, "I1": inject_syndrome(p2, kb)}
         for tag, conds in prompts.items():
