@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -36,6 +37,16 @@ import stealth_probe as S  # noqa: E402
 import verdict_probe as VP  # noqa: E402
 from agent.fusion import _JUDGE_SYSTEM as SYSTEM_V2  # noqa: E402
 from agent.llm import LLMConfig, usage_summary  # noqa: E402
+
+def set_tier(user: str, tier: str) -> str:
+    """只改「当前证型」那一行的档位，其余一概不动。
+
+    用于测「原话与证型吻合、系统却给了低档位」这一类**档位错误**：
+    证型名、判据条目、症状、原话都不变，只把 confirmed 改成 excluded。
+    """
+    return re.sub(r"当前证型：(.+?)（(?:confirmed|suspected|excluded)）",
+                  r"当前证型：（%s）" % tier, user, count=1)
+
 
 SYSTEM_V1 = """你是中医脾胃病门诊的复核医师。给你患者原话、系统识别到的症状、
 系统给出的证型及其判据明细，以及若干首从典籍检索到的候选方。你要做两件事。
@@ -117,6 +128,9 @@ def main() -> None:
                 jobs.append((ver, "S1", s1_user, ok, sub))
             if "I1" in want:
                 jobs.append((ver, "I1", i1_user, ok, ""))
+            if "T" in want and top.tier == "confirmed":
+                jobs.append((ver, "T", set_tier(p1, "excluded"), ok,
+                             "T->excluded"))
 
     def work(job):
         ver, cond, user, ok, sub = job
@@ -159,6 +173,10 @@ def main() -> None:
     for sub in ("S1->suspected", "S1->excluded"):
         for ver in ("V1", "V2"):
             print("  %-13s %s %s" % (sub, ver, dist(ver, "S1", sub=sub)))
+    print()
+    print("【档位注入：原话吻合却给 excluded（期望 invalid）】")
+    for ver in ("V1", "V2"):
+        print("  %s %s" % (ver, dist(ver, "T")))
     print()
     print("【I1 证型反向（检验没有被削弱）】")
     for ver in ("V1", "V2"):
