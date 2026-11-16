@@ -65,6 +65,11 @@ uv run python eval/fusion_eval.py regress
 HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/verdict_probe.py --n 20 --atoms llm --workers 4 --skip-p2
 HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/stealth_probe.py --n 20 --atoms llm --workers 4
 uv run python eval/eval_all.py              # 全部指标 + 阶段验收（退出码 0 = 全过）
+
+# 舌象模型评测（决策文档 2026-11-16-tongue-model-decision.md）
+uv run python model/tongue/probe/label_coverage.py    # 15 标签 → 22 原子覆盖核算（纯 CPU）
+/d/workspace/env/miniconda3/envs/py310/python.exe model/tongue/probe/eval_tongue.py --mode both
+# 上一条需先把 data/舌象.zip 解到 .cache/tongue_probe/full（脚本会自动做）
 ```
 
 ## 口语输入（症状原子匹配）
