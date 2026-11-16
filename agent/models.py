@@ -124,6 +124,10 @@ class FormulaVerdict:
     basis: str = ""
     syndrome_hint: str = ""
     syndrome_hint_tier: str = ""
+    # basis 是否引用了证型治法里的动作词（而非功效段原文）。
+    # 由 validate_judge 填写，供精选排序使用：引治法的依据比抄原文更硬。
+    # 放在末尾：adjudicate_hint 用位置参数构造本类型，插在中间会错位。
+    basis_from_treatment: bool = False
 
 
 @dataclass(frozen=True)

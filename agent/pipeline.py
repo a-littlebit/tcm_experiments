@@ -526,7 +526,12 @@ def _run_fusion(result: DiagnosisResult, text: str, hits, top, active: set[str],
     eligible = [v for v in outcome.verdicts
                 if v.relevance == "match" and v.name in by_name
                 and v.name not in existing]
-    eligible.sort(key=lambda v: -float(by_name[v.name].get("sem", 0.0)))
+    # 依据更硬的（basis 引治法动作词）优先，语义分只用来破平。
+    # 旧版只按 sem 排序，等于把"抄了一句功效原文当依据"和"引用治法"视为等价。
+    eligible.sort(key=lambda v: (
+        -int(bool(v.basis_from_treatment)),  # True→-1 排在前面（默认升序）
+        -float(by_name[v.name].get("sem", 0.0)),
+    ))
     if len(eligible) > MAX_SEMANTIC_ADD:
         result.trace.append(
             f"语义方候选 {len(eligible)} 首判为 match，最多输出 {MAX_SEMANTIC_ADD} 首"

@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from .llm import LLMConfig, LLMError, chat
 from .models import FormulaVerdict, HealthAdvice, ReasoningAudit
@@ -105,9 +105,10 @@ def validate_judge(raw, candidates: list[dict], top, kb: Knowledge,
         if relevance not in RELEVANCE:
             continue
         basis = str(item.get("basis", "") or "").strip()
+        from_treatment = any(a in basis for a in actions) if basis else False
         if relevance != "unrelated":
             ok = bool(basis) and (
-                any(a in basis for a in actions)
+                from_treatment
                 or basis in (cand.get("function") or "")
             )
             if not ok:
@@ -116,7 +117,8 @@ def validate_judge(raw, candidates: list[dict], top, kb: Knowledge,
         if hint not in syndrome_ids:
             hint = ""
         verdicts.append(FormulaVerdict(name=cand.get("name", ""), relevance=relevance,
-                                       basis=basis, syndrome_hint=hint))
+                                       basis=basis, basis_from_treatment=from_treatment,
+                                       syndrome_hint=hint))
     return FusionOutcome(audit=audit, verdicts=verdicts)
 
 
@@ -246,7 +248,7 @@ def adjudicate_hint(v: FormulaVerdict, hits, kb: Knowledge) -> FormulaVerdict:
     if not v.syndrome_hint:
         return v
     if not hits:
-        return FormulaVerdict(v.name, v.relevance, v.basis, "", "")
+        return replace(v, syndrome_hint="", syndrome_hint_tier="")
     from .diagnose import diagnose  # noqa: PLC0415  避免循环导入
 
     tier = ""
@@ -255,8 +257,8 @@ def adjudicate_hint(v: FormulaVerdict, hits, kb: Knowledge) -> FormulaVerdict:
             tier = c.tier
             break
     if tier in ("confirmed", "suspected"):
-        return FormulaVerdict(v.name, v.relevance, v.basis, v.syndrome_hint, tier)
-    return FormulaVerdict(v.name, v.relevance, v.basis, "", "")
+        return replace(v, syndrome_hint_tier=tier)
+    return replace(v, syndrome_hint="", syndrome_hint_tier="")
 
 
 _ADVISE_SYSTEM = """你是中医脾胃病门诊的健康宣教员。根据给出的证型与治法，写 3–5 条

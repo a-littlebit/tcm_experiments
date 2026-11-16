@@ -335,6 +335,22 @@ class AdviseTest(unittest.TestCase):
                {"text": "三餐定时，别饿一顿饱一顿", "basis": "健脾和胃"}]
         self.assertEqual(len(validate_advice(raw, self.top, self.kb)), 3)
 
+    def test_basis_from_treatment_flag(self) -> None:
+        """basis 引治法 → True；只抄功效原文 → False（供精选排序用）。"""
+        from agent.fusion import FusionOutcome, validate_judge
+
+        raw = {"reasoning": {"verdict": "valid", "weakest": ""},
+               "formulas": [
+                   {"i": 1, "relevance": "match", "basis": "温中散寒"},
+                   {"i": 2, "relevance": "match", "basis": "脾胃虚寒证的常用方"},
+               ]}
+        cands = [{"name": "理中汤", "function": "温中祛寒，补气健脾"},
+                 {"name": "他方", "function": "脾胃虚寒证的常用方"}]
+        out = validate_judge(raw, cands, self.top, self.kb, set())
+        self.assertIsInstance(out, FusionOutcome)
+        self.assertTrue(out.verdicts[0].basis_from_treatment)
+        self.assertFalse(out.verdicts[1].basis_from_treatment)
+
     def test_drops_advice_with_foreign_basis(self) -> None:
         """引用别的证型的治法（清热化湿）→ 整条丢弃。"""
         from agent.fusion import validate_advice

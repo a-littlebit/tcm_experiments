@@ -639,3 +639,20 @@ system 第 6 条要求妊娠/哺乳避活血峻下、老人避剧烈运动与骤
 hint 闭集不给清单、单次判定无置信度。
 
 建议顺序：改排序键 → 收紧 basis → 增量筛选（均纯工程），prompt 加数量约束需先验证。
+
+---
+
+## 第二十三批：精选排序改为依据来源优先（2026-11-16）
+
+落地 §36.4 第 1 条。FormulaVerdict 加 basis_from_treatment（末尾字段），
+validate_judge 顺手算；adjudicate_hint 改用 dataclasses.replace 保留字段；
+排序键 (-int(basis_from_treatment), -sem)，依据引治法的优先，sem 只破平。
+
+252 项测试全过、55 例 51/51。端到端：老蔻丸 sem 0.800 高于急痛煎 0.794，
+但因依据不是治法词排在后面，改动生效。
+
+踩坑两条：①dataclass 中间插字段破坏 adjudicate_hint 的位置参数构造，
+既有 hint 测试立刻挂；②sort 默认升序，True 会排后面，必须取负号。
+
+暴露问题：理中汤 basis 是整段功效原文但含治法词，仍被标 from_treatment=True，
+"抄原文抄到治法词"与"精准引用治法"不可区分——留给下一档讨论。

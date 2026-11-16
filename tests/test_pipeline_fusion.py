@@ -326,3 +326,31 @@ class AdviceDecoupledTest(unittest.TestCase):
         with patch("agent.pipeline.advise", lambda *a, **k: self.fake):
             res = run(text=TEXT, kb=self.kb)
         self.assertEqual(res.health_advice, [])
+
+
+class SemanticRankTest(unittest.TestCase):
+    """精选排序：依据来自治法的优先于抄功效原文，sem 只用于破平。"""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.kb = load_knowledge()
+
+    def test_treatment_basis_beats_higher_sem(self) -> None:
+        rows = [
+            {"name": "引治法方", "function": "温中祛寒", "source": "",
+             "composition": ["人参", "干姜"], "usage": "", "sem": 0.50},
+            {"name": "抄原文方", "function": "温中祛寒，补气健脾", "source": "",
+             "composition": ["白术", "茯苓"], "usage": "", "sem": 0.99},
+        ]
+        verdicts = [
+            FormulaVerdict(name="引治法方", relevance="match",
+                           basis="温中散寒", basis_from_treatment=True),
+            FormulaVerdict(name="抄原文方", relevance="match",
+                           basis="温中祛寒，补气健脾", basis_from_treatment=False),
+        ]
+        with patch("agent.pipeline.recall", lambda *a, **k: (rows, "ok:2")),              patch("agent.pipeline.judge",
+                   lambda *a, **k: FusionOutcome(
+                       audit=ReasoningAudit(verdict="valid"), verdicts=verdicts)),              patch("agent.pipeline.advise", lambda *a, **k: []):
+            res = run(text=TEXT, kb=self.kb, fusion=True)
+        self.assertEqual([f.formula.name for f in res.semantic_formulas][:2],
+                         ["引治法方", "抄原文方"])

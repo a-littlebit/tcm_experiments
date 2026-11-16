@@ -2049,3 +2049,57 @@ eligible.sort(key=lambda v: -float(by_name[v.name].get("sem", 0.0)))
    但**需先验证**它不会把真该给的方也挤掉（可复用 §30 的注入有效性检查思路）。
 
 前三条都是纯工程，不动 prompt，风险低。
+
+---
+
+## 37. 精选排序改为「依据来源优先」（2026-11-16）
+
+落地 §36.4 第 1 条。
+
+### 37.1 改动
+
+- `FormulaVerdict` 新增 `basis_from_treatment: bool`，由 `validate_judge` 在
+  校验 basis 时顺手计算：`any(a in basis for a in actions)`。
+  **字段必须放在 dataclass 末尾**——`adjudicate_hint` 用位置参数构造本类型，
+  插在中间会让 hint / tier 错位（实测踩到，见 37.3）。
+- `adjudicate_hint` 改用 `dataclasses.replace()` 重建，保留所有字段
+  （否则 `basis_from_treatment` 会在裁定后丢失，排序等于没改）。
+- 精选排序键：
+
+```python
+eligible.sort(key=lambda v: (
+    -int(bool(v.basis_from_treatment)),   # True→-1 排前（默认升序）
+    -float(by_name[v.name].get("sem", 0.0)),  # sem 只用于破平
+))
+```
+
+### 37.2 验证
+
+- 新测试锁住"依据引治法、sem 更低者排在前"。
+- 252 项测试全过、55 例 51/51。
+- 真实端到端（虚寒例）落地顺序：
+
+| 序 | 方 | sem | basis |
+|---|---|---|---|
+| 1 | 理中汤 | 0.813 | 温中祛寒，补气健脾，治脾胃虚寒证 |
+| 2 | 急痛煎 | 0.794 | 理气暖胃，散寒止痛 |
+| 3 | 老蔻丸 | 0.800 | 温寒顺气 |
+
+老蔻丸语义分高于急痛煎但排在后面——改动确实生效，不再唯 sem 论。
+
+### 37.3 两个踩坑（记下来避免重犯）
+
+1. **给 dataclass 中间插字段会破坏位置参数调用**。第一次把
+   `basis_from_treatment` 插在 `basis` 与 `syndrome_hint` 之间，
+   `adjudicate_hint` 的 `FormulaVerdict(v.name, v.relevance, v.basis,
+   v.syndrome_hint, tier)` 全部错位，既有测试 `test_supported_hint_gets_tier`
+   立刻挂掉。新字段一律加在末尾，或全面改用关键字参数。
+2. **排序方向**：Python `sort` 默认升序，`True(1)` 会排在 `False(0)` 后面。
+   写成 `bool(...)` 得到的是"抄原文优先"，必须取负号。
+
+### 37.4 顺带暴露的一个问题（留给 §38 讨论）
+
+理中汤的 basis 是**整段功效原文**「温中祛寒，补气健脾，治脾胃虚寒证」，
+但因为它含有治法词「温中祛寒」，`basis_from_treatment` 仍为 True。
+也就是说"抄原文但恰好抄到治法词"和"精准引用治法动作词"在当前标记下不可区分。
+这正好是"要不要加一档更高标准"要处理的事。
