@@ -6,7 +6,8 @@ import unittest
 from unittest.mock import patch
 
 from agent.fusion import FusionOutcome
-from agent.models import ConfirmHint, FormulaVerdict, ReasoningAudit
+from agent.models import (ConfirmHint, FormulaVerdict, HealthAdvice,
+                          ReasoningAudit)
 from agent.pipeline import run
 from agent.store import load_knowledge
 
@@ -285,3 +286,43 @@ class ConfirmHintTest(unittest.TestCase):
         self.assertEqual(len(got.confirm_hints), 1)
         self.assertEqual(got.followup[0], got.confirm_hints[0].question)
         self.assertEqual(got.followup.count(got.confirm_hints[0].question), 1)
+
+
+class AdviceDecoupledTest(unittest.TestCase):
+    """健康建议与 fusion 解耦：只依赖 top，由 llm_advice 独立控制。"""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.kb = load_knowledge()
+        cls.fake = [HealthAdvice(text="少吃生冷，水果放常温", basis="温中散寒")]
+
+    def test_runs_without_fusion(self) -> None:
+        with patch("agent.pipeline.advise", lambda *a, **k: self.fake):
+            res = run(text=TEXT, kb=self.kb, llm_advice=True)
+        self.assertEqual(len(res.health_advice), 1)
+        self.assertEqual(res.fusion_status, "")
+
+    def test_fusion_no_longer_implies_advice(self) -> None:
+        rows = [{"name": "理中汤", "function": "温中祛寒", "source": "",
+                 "composition": ["人参", "干姜", "白术"], "usage": "", "sem": 0.9}]
+
+        def fake_judge(text, hits, top, cands, kb, cfg=None):
+            return FusionOutcome(audit=ReasoningAudit(verdict="valid"), verdicts=[])
+
+        with patch("agent.pipeline.recall", lambda *a, **k: (rows, "ok:1")),              patch("agent.pipeline.judge", fake_judge),              patch("agent.pipeline.advise", lambda *a, **k: self.fake):
+            res = run(text=TEXT, kb=self.kb, fusion=True)
+        self.assertEqual(res.health_advice, [])
+
+    def test_still_runs_when_insufficient(self) -> None:
+        """证据不足转追问时 top 仍在，建议不该跟着消失（补 §16.5 缺口）。"""
+        with patch("agent.pipeline.advise", lambda *a, **k: self.fake):
+            res = run(text="胃里胀，吃不下", kb=self.kb,
+                      min_confirmed_atoms=99, llm_advice=True)
+        self.assertTrue(res.insufficient)
+        self.assertIsNotNone(res.top)
+        self.assertEqual(len(res.health_advice), 1)
+
+    def test_off_by_default(self) -> None:
+        with patch("agent.pipeline.advise", lambda *a, **k: self.fake):
+            res = run(text=TEXT, kb=self.kb)
+        self.assertEqual(res.health_advice, [])

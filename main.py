@@ -50,7 +50,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--fusion", action="store_true",
         help="启用典籍语义召回 + 最终融合仲裁（需 DASHSCOPE_API_KEY 与已构建的 "
-             ".cache/ancient_func_emb.npy；任一缺失自动保守回退）",
+             ".cache/ancient_func_emb.npy；任一缺失自动保守回退）。"
+             "只影响「候选方与判定」，不含健康建议——后者用 --llm-advice",
+    )
+    ap.add_argument(
+        "--llm-advice", action="store_true",
+        help="用 LLM 生成证型相关健康建议（独立于 --fusion；"
+             "证据不足转追问时也会生成。失败自动回退模板条款）",
     )
     ap.add_argument("--json", action="store_true", help="输出 JSON")
     ap.add_argument("--trace", action="store_true", help="显示推理轨迹")
@@ -109,6 +115,7 @@ def main(argv: list[str] | None = None) -> int:
         llm_atoms=args.llm_atoms,
         atom_table=args.atom_table,
         fusion=args.fusion,
+        llm_advice=args.llm_advice,
         rewrite_targets=("patient", "clinician") if args.llm_all else ("patient",),
     )
 
