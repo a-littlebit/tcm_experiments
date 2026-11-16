@@ -272,7 +272,7 @@ def run(
     # 放在闸门之前：证据不足转追问时 top 往往仍在（suspected），
     # 这类患者最需要生活调理，不该因为"不出方"就拿不到建议。
     if llm_advice and top is not None:
-        _run_advice(result, top, hits, kb, llm_cfg)
+        _run_advice(result, top, hits, kb, llm_cfg, profile)
     if top is None:
         # 没有任何证型达到 suspected 时，仍然要能给出追问。
         # 追问只需要"往哪个方向问"，不需要"已经能定哪个证"——
@@ -439,13 +439,14 @@ def _confirm_hint(audit, hits) -> ConfirmHint | None:
     return None
 
 
-def _run_advice(result: DiagnosisResult, top, hits, kb, llm_cfg) -> None:
+def _run_advice(result: DiagnosisResult, top, hits, kb, llm_cfg,
+                profile=None) -> None:
     """生成证型相关的健康建议。
 
     与 fusion 解耦（规格 §33）：只依赖 top（证型 + 治法）与 hits，
     不依赖语义召回或判定结论。所以判定失败、证据不足转追问时也能生成。
     """
-    advice = advise(top, hits, kb, llm_cfg)
+    advice = advise(top, hits, kb, llm_cfg, profile=profile)
     if advice:
         result.health_advice = advice
         result.trace.append(f"健康建议：生成 {len(advice)} 条（已过治法锚定校验）")

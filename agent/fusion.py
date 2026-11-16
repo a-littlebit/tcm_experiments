@@ -267,6 +267,10 @@ _ADVISE_SYSTEM = """你是中医脾胃病门诊的健康宣教员。根据给出
 3. 每条 10–60 字，具体可执行，不要写"注意饮食"这类空话。
 4. 不说"可以治愈""一定有效"，不用证型名以外的诊断术语。
 5. 不要出现与治法方向相反的建议（如治法为温中散寒时，不要建议清热、吃寒凉之物）。
+6. 若给出「患者情况」，必须据此调整，不能照抄通用建议：
+   妊娠/哺乳期避开活血、峻下、大温大补与长时间禁食；老年人避免剧烈运动、
+   过度节食与骤然改变作息；糖尿病者限制高糖水果与精制主食；有基础病时选更保守的选项。
+   与人群冲突的那一条要直接换掉，而不是加一句"酌情"。
 
 只输出 JSON 数组，不要解释、不要代码块围栏：
 [{"text":"少吃生冷，水果放常温再吃","basis":"温中散寒"}]"""
@@ -305,8 +309,35 @@ def validate_advice(raw, top, kb: Knowledge) -> list:
     return out if len(out) >= ADVICE_MIN else []
 
 
-def advise(top, hits, kb: Knowledge, cfg=None) -> list:
-    """生成健康建议。任何失败返回空列表，调用方回退到模板条款。"""
+def profile_line(profile) -> str:
+    """把 PatientProfile 渲染成一行人群特征。无信息时返回空串。"""
+    if profile is None:
+        return ""
+    parts: list[str] = []
+    age = getattr(profile, "age", None)
+    if age:
+        parts.append(f"{age} 岁")
+    sex = getattr(profile, "sex", "unknown")
+    if sex in ("male", "female"):
+        parts.append("男性" if sex == "male" else "女性")
+    if getattr(profile, "pregnant", False):
+        parts.append("妊娠期")
+    if getattr(profile, "lactating", False):
+        parts.append("哺乳期")
+    if getattr(profile, "menstruating", False):
+        parts.append("月经期")
+    conds = list(getattr(profile, "conditions", None) or [])
+    if conds:
+        parts.append("基础病：" + "、".join(conds))
+    return "；".join(parts)
+
+
+def advise(top, hits, kb: Knowledge, cfg=None, profile=None) -> list:
+    """生成健康建议。任何失败返回空列表，调用方回退到模板条款。
+
+    `profile` 只影响措辞（妊娠/哺乳/高龄/基础病），**不放宽安全校验**：
+    人群禁忌靠提示词约束，药名与治法锚定的硬校验一条不少。
+    """
     if not cfg:
         cfg = LLMConfig(temperature=0.4)
     if not cfg.available() or top is None:
@@ -316,8 +347,9 @@ def advise(top, hits, kb: Knowledge, cfg=None) -> list:
     if not syn:
         return []
     symptoms = "、".join(getattr(h, "name", str(h)) for h in hits[:6]) or "（未记录）"
+    people = profile_line(profile) or "未提供"
     user = (f"证型：{syn['name']}\n治法：{syn['treatment_principle']}\n"
-            f"主要症状：{symptoms}\n\n只输出 JSON 数组。")
+            f"主要症状：{symptoms}\n患者情况：{people}\n\n只输出 JSON 数组。")
     try:
         raw = chat([{"role": "system", "content": _ADVISE_SYSTEM},
                     {"role": "user", "content": user}], cfg)

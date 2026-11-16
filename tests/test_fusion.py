@@ -280,6 +280,53 @@ class AdviseTest(unittest.TestCase):
         cls.kb = load_knowledge()
         cls.top = FakeTop()
 
+    def test_profile_line_renders_demographics(self) -> None:
+        from agent.fusion import profile_line
+        from agent.models import PatientProfile
+
+        line = profile_line(PatientProfile(
+            age=32, sex="female", pregnant=True, conditions=["糖尿病"]))
+        for token in ("32 岁", "女性", "妊娠期", "糖尿病"):
+            self.assertIn(token, line)
+        self.assertEqual(profile_line(None), "")
+
+    def test_advise_puts_profile_into_prompt(self) -> None:
+        """profile 必须进 prompt，否则"个性化"只是口号。"""
+        from unittest.mock import patch
+
+        from agent.fusion import advise
+        from agent.llm import LLMConfig
+        from agent.models import PatientProfile
+
+        captured = {}
+
+        def fake_chat(messages, cfg=None):
+            captured["user"] = messages[1]["content"]
+            return "[]"
+
+        with patch("agent.fusion.chat", fake_chat):
+            advise(self.top, [], self.kb, LLMConfig(model="m", temperature=0.0),
+                   profile=PatientProfile(age=72, sex="male"))
+        self.assertIn("患者情况：", captured["user"])
+        self.assertIn("72 岁", captured["user"])
+        self.assertIn("男性", captured["user"])
+
+    def test_no_profile_falls_back_to_placeholder(self) -> None:
+        from unittest.mock import patch
+
+        from agent.fusion import advise
+        from agent.llm import LLMConfig
+
+        captured = {}
+
+        def fake_chat(messages, cfg=None):
+            captured["user"] = messages[1]["content"]
+            return "[]"
+
+        with patch("agent.fusion.chat", fake_chat):
+            advise(self.top, [], self.kb, LLMConfig(model="m", temperature=0.0))
+        self.assertIn("患者情况：未提供", captured["user"])
+
     def test_keeps_advice_with_valid_basis(self) -> None:
         from agent.fusion import validate_advice
 
