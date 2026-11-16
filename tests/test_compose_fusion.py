@@ -136,3 +136,29 @@ class ConfirmHintRenderTest(unittest.TestCase):
         doc = compose(_result(), KB)
         self.assertNotIn("【建议确认】", doc.patient_text)
         self.assertNotIn("【待确认证据", doc.clinician_text)
+
+
+class AdviceSafetyNoteTest(unittest.TestCase):
+    """医生端要让医师看到建议，并明确它没做人群安全校验。"""
+
+    def _with_advice(self) -> DiagnosisResult:
+        r = _result()
+        r.health_advice = [HealthAdvice(text="少吃生冷，水果放常温", basis="温中散寒")]
+        return r
+
+    def test_clinician_sees_advice_and_boundary(self) -> None:
+        text = compose(self._with_advice(), KB).clinician_text
+        self.assertIn("【生活调理（患者端同步）】", text)
+        self.assertIn("少吃生冷", text)
+        self.assertIn("未按妊娠、哺乳、基础病等人群因素做安全校验", text)
+        self.assertIn("请医师自行把关", text)
+
+    def test_no_block_without_advice(self) -> None:
+        text = compose(_result(), KB).clinician_text
+        self.assertNotIn("【生活调理（患者端同步）】", text)
+        self.assertNotIn("人群因素做安全校验", text)
+
+    def test_patient_side_has_no_checklist_language(self) -> None:
+        """这段是给医师看的，患者端不该出现"安全校验"这类内部措辞。"""
+        text = compose(self._with_advice(), KB).patient_text
+        self.assertNotIn("安全校验", text)

@@ -331,6 +331,16 @@ def clinician_body(result: DiagnosisResult, kb: Knowledge) -> str:
                          f"（{h.match or '—'}）｜{h.question}")
         lines.append("  注：置信度是命中方式分级，不是临床确凿度；"
                      "本块不拦截出方，仅供复核。")
+
+    if result.health_advice:
+        # 让医师看到患者端实际收到的内容，并明确它的校验边界：
+        # 只过了药名与治法方向，人群（妊娠/哺乳/基础病）没有程序化校验。
+        lines.append("")
+        lines.append("【生活调理（患者端同步）】")
+        for i, item in enumerate(result.health_advice, 1):
+            lines.append(f"  {i}. {item.text}（{item.basis}）")
+        lines.append("  注：本组建议由模型按证型治法生成，仅做过药名与治法方向校验，"
+                     "未按妊娠、哺乳、基础病等人群因素做安全校验，请医师自行把关。")
     return "\n".join(lines)
 
 
