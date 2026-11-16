@@ -120,7 +120,7 @@ class FormulaVerdict:
     """
 
     name: str
-    relevance: Literal["match", "opposite", "unrelated"]
+    relevance: Literal["strong_match", "match", "opposite", "unrelated"]
     basis: str = ""
     syndrome_hint: str = ""
     syndrome_hint_tier: str = ""

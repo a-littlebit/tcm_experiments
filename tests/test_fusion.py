@@ -351,6 +351,26 @@ class AdviseTest(unittest.TestCase):
         self.assertTrue(out.verdicts[0].basis_from_treatment)
         self.assertFalse(out.verdicts[1].basis_from_treatment)
 
+    def test_strong_match_requires_function_quote(self) -> None:
+        """最高档的 basis 必须是功效段原文；只写治法词应降为 match。"""
+        from agent.fusion import validate_judge
+
+        raw = {"reasoning": {"verdict": "valid", "weakest": ""},
+               "formulas": [
+                   {"i": 1, "relevance": "strong_match",
+                    "basis": "温中散寒"},
+                   {"i": 2, "relevance": "strong_match",
+                    "basis": "温中祛寒，补气健脾"},
+                   {"i": 3, "relevance": "strong_match",
+                    "basis": "温中祛寒证……呕吐腹痛……四肢不温"},
+               ]}
+        cands = [{"name": "理中汤", "function": "温中祛寒，补气健脾"},
+                 {"name": "他方", "function": "温中祛寒，补气健脾"},
+                 {"name": "三方", "function": "温中祛寒证，呕吐腹痛，四肢不温"}]
+        out = validate_judge(raw, cands, self.top, self.kb, set())
+        self.assertEqual([v.relevance for v in out.verdicts],
+                         ["match", "strong_match", "strong_match"])
+
     def test_drops_advice_with_foreign_basis(self) -> None:
         """引用别的证型的治法（清热化湿）→ 整条丢弃。"""
         from agent.fusion import validate_advice

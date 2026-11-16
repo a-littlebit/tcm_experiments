@@ -138,6 +138,37 @@ class ConfirmHintRenderTest(unittest.TestCase):
         self.assertNotIn("【待确认证据", doc.clinician_text)
 
 
+class SemanticGradeRenderTest(unittest.TestCase):
+    """医生端要能区分「高度吻合」与「方向一致」。"""
+
+    def test_strong_match_shows_grade(self) -> None:
+        from agent.models import FormulaVerdict
+
+        r = _result()
+        r.semantic_formulas = [FormulaRecommendation(
+            formula=FormulaCandidate(name="理中汤", source_kind="ancient",
+                                     rank_reason=["语义召回 0.82", "依据 温中散寒"]),
+            safety=SafetyReport(action="ok"), is_backup=True)]
+        r.verdicts = [FormulaVerdict(name="理中汤", relevance="strong_match",
+                                     basis="温中散寒")]
+        text = compose(r, KB).clinician_text
+        self.assertIn("高度吻合", text)
+
+    def test_plain_match_shows_direction_only(self) -> None:
+        from agent.models import FormulaVerdict
+
+        r = _result()
+        r.semantic_formulas = [FormulaRecommendation(
+            formula=FormulaCandidate(name="理中汤", source_kind="ancient"),
+            safety=SafetyReport(action="ok"), is_backup=True)]
+        r.verdicts = [FormulaVerdict(name="理中汤", relevance="match",
+                                     basis="温中散寒")]
+        lines = compose(r, KB).clinician_text.splitlines()
+        line = next(l for l in lines if l.strip().startswith("· 理中汤"))
+        self.assertIn("方向一致", line)
+        self.assertNotIn("高度吻合", line)
+
+
 class AdviceSafetyNoteTest(unittest.TestCase):
     """医生端要让医师看到建议，并明确它没做人群安全校验。"""
 

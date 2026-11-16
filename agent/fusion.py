@@ -25,7 +25,7 @@ from .rerank import TREATMENT_VOCAB
 from .store import Knowledge
 
 VERDICTS = {"valid", "weak", "invalid"}
-RELEVANCE = {"match", "opposite", "unrelated"}
+RELEVANCE = {"strong_match", "match", "opposite", "unrelated"}
 
 
 @dataclass
@@ -106,11 +106,19 @@ def validate_judge(raw, candidates: list[dict], top, kb: Knowledge,
             continue
         basis = str(item.get("basis", "") or "").strip()
         from_treatment = any(a in basis for a in actions) if basis else False
-        if relevance != "unrelated":
-            ok = bool(basis) and (
-                from_treatment
-                or basis in (cand.get("function") or "")
-            )
+        from_function = bool(basis) and basis in (cand.get("function") or "")
+        if relevance == "strong_match":
+            # 最高档必须给出具体证据：basis 得引用功效段原文，不能只写治法词。
+            # 模型常用「……」把几段原文串起来（如「治脾胃虚寒证……呕吐腹痛」），
+            # 所以按标点拆片后逐段核对，至少两段命中才算"具体对应"。
+            fn = cand.get("function") or ""
+            parts = [p.strip() for p in
+                     re.split(r"[…。、，,；;]+", basis) if len(p.strip()) >= 2]
+            from_function = len(parts) >= 2 and sum(1 for p in parts if p in fn) >= 2
+            if not from_function:
+                relevance = "match"
+        elif relevance != "unrelated":
+            ok = bool(basis) and (from_treatment or from_function)
             if not ok:
                 relevance = "unrelated"
         hint = str(item.get("hint", "") or "").strip()
@@ -153,12 +161,20 @@ excluded（认为不符合）。
    只能从已识别症状里选，不要编造。
    证据链完整、没有可疑项时务必留空字符串，不要为了填满字段随便挑一条。
 
-二、判断每首候选方与本证型的方向：
-   - match：方向一致（如虚寒证 → 温中散寒类）
+二、判断每首候选方与本证型的方向，分四档（由高到低）：
+   - strong_match：方向一致，**且**该方功效段里有明确对应患者原话所述症状
+     的表述——你能说出"原话里的哪个症状"对应"功效段里的哪句话"。
+     注意：只是措辞相近、语气相似（如"老是""隐隐"）不算；
+     必须是实际症状或体征的对应。
+   - match：方向一致（如虚寒证 → 温中散寒类），但原话里的具体症状在
+     该方功效段里找不到明确对应，只是治法方向对。
    - opposite：方向相反（寒热相反、虚实相反、升降相反、补泻相反）
    - unrelated：方向不冲突，但主治别的病（如治咽喉肿痛）
-   必须给 basis：要么引用本证型治法里的一个动作词（如「温中散寒」），
-   要么引用该方功效段里的原文片段。两者都不占就不要给这条。
+
+   basis 的硬要求：
+   - strong_match 的 basis **必须引用该方功效段里那条具体原文片段**，
+     不能只写治法动作词；写不出具体片段就不要给 strong_match。
+   - match / opposite / unrelated 的 basis 仍是二选一：治法动作词或功效段原文。
    若某首方让你怀疑"真正的证型可能不是给出的这个"，可在 hint 里填证型编号
    （形如 S-05），没有就留空。
 

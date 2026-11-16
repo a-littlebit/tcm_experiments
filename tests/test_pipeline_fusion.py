@@ -329,28 +329,59 @@ class AdviceDecoupledTest(unittest.TestCase):
 
 
 class SemanticRankTest(unittest.TestCase):
-    """精选排序：依据来自治法的优先于抄功效原文，sem 只用于破平。"""
+    """精选排序：match 程度 > basis 质量 > sem。"""
 
     @classmethod
     def setUpClass(cls) -> None:
         cls.kb = load_knowledge()
 
-    def test_treatment_basis_beats_higher_sem(self) -> None:
+    def _run(self, rows, verdicts):
+        with patch("agent.pipeline.recall", lambda *a, **k: (rows, "ok:%d" % len(rows))),              patch("agent.pipeline.judge",
+                   lambda *a, **k: FusionOutcome(
+                       audit=ReasoningAudit(verdict="valid"), verdicts=verdicts)),              patch("agent.pipeline.advise", lambda *a, **k: []):
+            return run(text=TEXT, kb=self.kb, fusion=True)
+
+    def test_strong_beats_match_even_with_lower_sem(self) -> None:
+        rows = [
+            {"name": "弱吻合方", "function": "温中祛寒", "source": "",
+             "composition": ["人参", "干姜"], "usage": "", "sem": 0.50},
+            {"name": "强吻合方", "function": "温中散寒，治胃脘冷痛喜温", "source": "",
+             "composition": ["白术", "茯苓"], "usage": "", "sem": 0.99},
+        ]
+        verdicts = [
+            FormulaVerdict(name="弱吻合方", relevance="match",
+                           basis="温中", basis_from_treatment=True),
+            FormulaVerdict(name="强吻合方", relevance="strong_match",
+                           basis="温中散寒，治胃脘冷痛喜温", basis_from_treatment=False),
+        ]
+        res = self._run(rows, verdicts)
+        self.assertEqual([f.formula.name for f in res.semantic_formulas][:2],
+                         ["强吻合方", "弱吻合方"])
+
+    def test_function_basis_beats_treatment_basis_same_degree(self) -> None:
+        """同为 match 时，引功效段原文（具体对应）优先于只引治法词。"""
         rows = [
             {"name": "引治法方", "function": "温中祛寒", "source": "",
-             "composition": ["人参", "干姜"], "usage": "", "sem": 0.50},
-            {"name": "抄原文方", "function": "温中祛寒，补气健脾", "source": "",
-             "composition": ["白术", "茯苓"], "usage": "", "sem": 0.99},
+             "composition": ["人参", "干姜"], "usage": "", "sem": 0.99},
+            {"name": "引原文方", "function": "温中祛寒，补气健脾", "source": "",
+             "composition": ["白术", "茯苓"], "usage": "", "sem": 0.50},
         ]
         verdicts = [
             FormulaVerdict(name="引治法方", relevance="match",
                            basis="温中散寒", basis_from_treatment=True),
-            FormulaVerdict(name="抄原文方", relevance="match",
+            FormulaVerdict(name="引原文方", relevance="match",
                            basis="温中祛寒，补气健脾", basis_from_treatment=False),
         ]
-        with patch("agent.pipeline.recall", lambda *a, **k: (rows, "ok:2")),              patch("agent.pipeline.judge",
-                   lambda *a, **k: FusionOutcome(
-                       audit=ReasoningAudit(verdict="valid"), verdicts=verdicts)),              patch("agent.pipeline.advise", lambda *a, **k: []):
-            res = run(text=TEXT, kb=self.kb, fusion=True)
+        res = self._run(rows, verdicts)
         self.assertEqual([f.formula.name for f in res.semantic_formulas][:2],
-                         ["引治法方", "抄原文方"])
+                         ["引原文方", "引治法方"])
+
+    def test_no_fill_to_limit(self) -> None:
+        """正向候选只有 1 首时只输出 1 首，不为凑满 3 首拉低标准。"""
+        rows = [{"name": "独苗方", "function": "温中散寒，治胃脘冷痛", "source": "",
+                 "composition": ["人参", "干姜"], "usage": "", "sem": 0.60}]
+        verdicts = [FormulaVerdict(name="独苗方", relevance="strong_match",
+                                   basis="温中散寒，治胃脘冷痛",
+                                   basis_from_treatment=False)]
+        res = self._run(rows, verdicts)
+        self.assertEqual(len(res.semantic_formulas), 1)

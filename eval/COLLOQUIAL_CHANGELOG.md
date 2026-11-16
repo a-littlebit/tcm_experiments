@@ -656,3 +656,22 @@ validate_judge 顺手算；adjudicate_hint 改用 dataclasses.replace 保留字�
 
 暴露问题：理中汤 basis 是整段功效原文但含治法词，仍被标 from_treatment=True，
 "抄原文抄到治法词"与"精准引用治法"不可区分——留给下一档讨论。
+
+---
+
+## 第二十四批：四档 relevance（strong_match）落地（2026-11-16）
+
+按用户定调：方在精而不在多（不设下限、不凑满上限）；破平顺序
+match程度 > basis > sem。
+
+改动：models Literal + fusion.RELEVANCE + 四档 system；validate_judge 要求
+strong_match 的 basis 至少两段命中功效段原文；pipeline eligible 收
+strong_match+match，排序键 (程度, basis质量, -sem)；医生端标高度吻合/方向一致。
+
+落地时抓到坑：强校验要求 basis 整段匹配，但模型用「……」串接多段原文，
+4 首 strong 被降到 1 首 → 改拆片核对（至少两段命中）恢复。
+教训：prompt 要求"引用原文片段"时，校验器必须接受片段串接形式。
+
+257 项测试全过、55 例 51/51。端到端：虚寒例落地 3 首全 strong_match
+（理中汤/正元丹/附子理中圆），矛盾例 invalid 且 0 语义方。
+局限：单模型 30 条；17% 空窗已被用户接受；两段命中阈值未消融。

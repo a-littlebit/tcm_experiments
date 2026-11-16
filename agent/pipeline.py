@@ -522,19 +522,29 @@ def _run_fusion(result: DiagnosisResult, text: str, hits, top, active: set[str],
     existing = {r.formula.name for r in result.recommendations}
     result.verdicts.extend(adjudicate_hint(v, hits, kb) for v in outcome.verdicts)
 
-    # 只取 match 且未在映射路径出现过的，按语义分降序，最多 MAX_SEMANTIC_ADD 首
+    # 只取正向判定、且未在映射路径出现过的方。
+    # 不设下限：正向候选不足 3 首就少输出几首，不为凑满上限放宽纳入标准
+    # （用户定调：方在精而不在多）。strong_match 与 match 都算正向，
+    # 由下面的排序决定谁先落地。
     eligible = [v for v in outcome.verdicts
-                if v.relevance == "match" and v.name in by_name
+                if v.relevance in ("strong_match", "match") and v.name in by_name
                 and v.name not in existing]
-    # 依据更硬的（basis 引治法动作词）优先，语义分只用来破平。
-    # 旧版只按 sem 排序，等于把"抄了一句功效原文当依据"和"引用治法"视为等价。
-    eligible.sort(key=lambda v: (
-        -int(bool(v.basis_from_treatment)),  # True→-1 排在前面（默认升序）
-        -float(by_name[v.name].get("sem", 0.0)),
-    ))
+    # 破平顺序：match 程度 > basis 质量 > sem。
+    #   match 程度：strong_match > match
+    #   basis 质量：引用功效段原文（具体症状对应）> 只引治法动作词
+    #   sem 只作最后破平 —— 实测 sem 对"是否吻合症状"不是有效判据
+    #   （系统推荐方 sem 中位 0.681 排在 59 名之后，却可能是正确方）。
+
+    def _rank(v):
+        degree = 0 if v.relevance == "strong_match" else 1
+        basis_quality = 0 if (v.basis and not v.basis_from_treatment) else 1
+        return (degree, basis_quality,
+                -float(by_name[v.name].get("sem", 0.0)))
+
+    eligible.sort(key=_rank)
     if len(eligible) > MAX_SEMANTIC_ADD:
         result.trace.append(
-            f"语义方候选 {len(eligible)} 首判为 match，最多输出 {MAX_SEMANTIC_ADD} 首"
+            f"语义方候选 {len(eligible)} 首判为正向，最多输出 {MAX_SEMANTIC_ADD} 首"
         )
     # 上限按"成功落地"计数：被安全校验拦掉的方不占名额，否则会出现
     # "取前 3、2 首被拦、最后只剩 1 首"的空转。

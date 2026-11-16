@@ -303,8 +303,13 @@ def clinician_body(result: DiagnosisResult, kb: Knowledge) -> str:
             f = rec.formula
             basis = next((x.replace("依据 ", "") for x in f.rank_reason
                           if x.startswith("依据 ")), "")
-            lines.append(f"  · {f.name}｜{f.local_source or '未标注'}｜依据 {basis or '—'}")
-        lines.append("  注：本块未经证型映射验证，仅供医师复核。")
+            grade = "高度吻合" if any(
+                v.relevance == "strong_match" and v.name == f.name
+                for v in result.verdicts) else "方向一致"
+            lines.append(f"  · {f.name}｜{grade}｜{f.local_source or '未标注'}"
+                         f"｜依据 {basis or '—'}")
+        lines.append("  注：本块未经证型映射验证，仅供医师复核；"
+                     "「高度吻合」表示原话症状与功效段有具体对应。")
 
     opposite = [v for v in result.verdicts if v.relevance == "opposite"]
     if opposite:
