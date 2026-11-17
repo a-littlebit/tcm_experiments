@@ -2917,8 +2917,8 @@
           "term": "舌苔薄"
         }
       ],
-      "recognition_cap": 0.5,
-      "cap_basis": "双分辨率模型（224+384）实测：cap=0.5。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 0.0 为旧 15 标签模型时代的估计。"
+      "recognition_cap": 1.0,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=1.0。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 0.5 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T017",
@@ -2952,8 +2952,8 @@
           "term": "舌苔白厚"
         }
       ],
-      "recognition_cap": 0.5,
-      "cap_basis": "双分辨率模型（224+384）实测：cap=0.5。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 1.0 为旧 15 标签模型时代的估计。"
+      "recognition_cap": 1.0,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=1.0。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 0.5 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T018",

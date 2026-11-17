@@ -315,7 +315,7 @@ normalize   diagnose     retrieve/rerank    safety     compose
 裂纹/瘀点取平均。输出 `{atom_id, confidence}` 后走与 `--tongue` 相同的通路。
 
 - **权重位置**：默认 `<仓库上级>/tongue-train/out`，用 `TCM_TONGUE_DIR` 覆盖。
-  需要 `v5_nophone/model.pt`、`v8_384/model.pt`、`dual_caps.json`。
+  需要 `v5_nophone/model.pt`（224 槽）、`v17_tdx/model.pt`（384 槽）、`dual_caps.json`。
 - **解释器**：主仓 uv 环境没有 torch，模块会自动找带 torch 的解释器
   （`TCM_TORCH_PYTHON` 可指定）；找不到就打印原因并降级——不影响纯文本辨证。
 - **默认不输出舌形**：实测在"标注上完全没有舌形"的图上，按 0.5 阈值有

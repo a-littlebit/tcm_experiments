@@ -86,7 +86,7 @@ def model_dir() -> Path:
 def available() -> tuple[bool, str]:
     """返回 (可用?, 原因)。不可用时不抛异常，让调用方决定降级。"""
     d = model_dir()
-    need = [d / "v5_nophone" / "model.pt", d / "v16_phone" / "model.pt",
+    need = [d / "v5_nophone" / "model.pt", d / "v17_tdx" / "model.pt",
             d / "dual_caps.json"]
     missing = [str(p) for p in need if not p.exists()]
     if missing:
@@ -244,7 +244,7 @@ def predict(image_path: str, threshold: float = 0.5,
 
     d = model_dir()
     m224, s224, device = _load(str(d / "v5_nophone"))
-    m384, s384, _ = _load(str(d / "v16_phone"))
+    m384, s384, _ = _load(str(d / "v17_tdx"))
 
 
     img = Image.open(image_path).convert("RGB")
