@@ -23,7 +23,7 @@
   "source_hashes": {
     ".cache/corpus.jsonl": "57e1724e8d924a58",
     "knowledge/herb_properties.json": "210de127e80c8be1",
-    "knowledge/l1_symptoms.json": "fb4ecb84fdbd26c2",
+    "knowledge/l1_symptoms.json": "129685739e6653ec",
     "knowledge/safety_rules.json": "16a78b501fac7978",
     "knowledge/syndrome_function_map.json": "b9e75acb0357e940",
     "knowledge/syndromes.json": "f53e2869b411c01f"

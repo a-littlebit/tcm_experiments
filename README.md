@@ -27,6 +27,12 @@ uv run python etl/build_l1.py
 uv run --with openpyxl python etl/build_herbs.py
 uv run python etl/build_corpus.py
 
+# 1b. 用舌象模型的实测结果覆写 recognition_cap（cap 表来自训练项目）
+uv run python etl/derive_caps.py --write
+# 改了知识层后要同步派生数据，否则图谱/古籍索引的哈希校验会失败：
+uv run python -c "from graph.export_snapshot import export; from pathlib import Path; export(Path('graph/snapshot'))"
+/d/workspace/env/miniconda3/envs/py310/python.exe etl/build_ancient_index.py   # 需 GPU
+
 # 2. 校验 + 测试
 uv run python etl/validate_knowledge.py     # 交叉校验，应 ERR 0
 uv run python etl/smoke_test.py             # 复现设计文档的演算示例
@@ -36,6 +42,9 @@ uv run python -m unittest discover -s tests -t .
 uv run python main.py "最近吃不下饭，肚子胀，大便不成形，没力气" --trace
 uv run python main.py "胃胀，两胁胀，爱叹气，心烦，生气后加重" --pregnant
 uv run python main.py --click L1-S008,L1-S014 --tongue L1-T002 --pulse L1-P001 --json
+# 舌象照片直接进（双分辨率模型 224+384，自动降级到子进程跑 torch）
+uv run python main.py "胃脘隐痛，喜温喜按，大便溏" --tongue-image 舌头.jpg
+uv run python main.py "胃脘隐痛，喜温喜按，大便溏" --tongue-image 舌头.jpg --tongue-shape
 
 # 4. LLM（可选，默认关闭）
 export DASHSCOPE_API_KEY=sk-xxx          # DashScope 免费额度
@@ -298,3 +307,21 @@ normalize   diagnose     retrieve/rerank    safety     compose
 ## 免责
 
 本系统为辅助决策工具，输出仅供健康参考，不构成医学诊断或处方。用药须由执业中医师辨证后开具。
+
+### 舌象输入（双分辨率模型）
+
+`--tongue-image` 把照片直接送进流程：`agent/tongue_infer.py` 加载两个 ResNet50
+（224 与 384），按头取用——四轴取概率平均（腻否用 224）、齿痕/瘀斑用 384、
+裂纹/瘀点取平均。输出 `{atom_id, confidence}` 后走与 `--tongue` 相同的通路。
+
+- **权重位置**：默认 `<仓库上级>/tongue-train/out`，用 `TCM_TONGUE_DIR` 覆盖。
+  需要 `v5_nophone/model.pt`、`v8_384/model.pt`、`dual_caps.json`。
+- **解释器**：主仓 uv 环境没有 torch，模块会自动找带 torch 的解释器
+  （`TCM_TORCH_PYTHON` 可指定）；找不到就打印原因并降级——不影响纯文本辨证。
+- **默认不输出舌形**：齿痕/裂纹等跨源易过检（实测能给 0.99 假阳性），
+  要舌形需显式 `--tongue-shape`。
+- **cap 取交集**：模型 cap 与知识层 cap 都为正值才输出，避免把知识层判为
+  "不可及"的原子送进打分（分母为 0 会污染 t_ratio）。
+
+实测单张延迟 22 ms（含解码与预处理），显存 0.25 GB；详见
+`docs/superpowers/specs/2026-11-16-tongue-model-decision.md` §18。

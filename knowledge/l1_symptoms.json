@@ -2474,8 +2474,8 @@
       ],
       "l2_ids": [],
       "l2_matches": [],
-      "recognition_cap": 0.0,
-      "cap_basis": "当前 15 标签模型无此项（仅 1 张「正常」样本），不可识别；百度舌象集可提供 1,270 张，重训后可升至 1.0。"
+      "recognition_cap": 0.5,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=0.5。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 0.0 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T002",
@@ -2511,8 +2511,8 @@
       "sub_labels": [
         "舌淡白"
       ],
-      "recognition_cap": 1.0,
-      "cap_basis": "模型以「舌淡白」标注，经队友确认等同于舌淡，全权重计入。"
+      "recognition_cap": 0.5,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=0.5。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 1.0 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T003",
@@ -2537,8 +2537,8 @@
           "term": "舌红"
         }
       ],
-      "recognition_cap": 1.0,
-      "cap_basis": "模型可从「舌红苔黄厚腻」「舌红苔厚腻」展开获得。"
+      "recognition_cap": 0.5,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=0.5。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 1.0 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T004",
@@ -2605,8 +2605,8 @@
         }
       ],
       "note": "模型原始标签名「紫舌苔」命名有误，实为舌质紫。",
-      "recognition_cap": 0.0,
-      "cap_basis": "模型标签「紫舌苔」经确认实指舌质紫，但该项与其余标签批次互斥且仅 280 张，暂按 0 计，待重训后评估。"
+      "recognition_cap": 0.5,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=0.5。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 0.0 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T006",
@@ -2631,8 +2631,8 @@
           "term": "舌赤"
         }
       ],
-      "recognition_cap": 0.5,
-      "cap_basis": "在六类公开集来源中为「舌红」的派生标签（共现 100%），与舌红共线；在原子批次中为独立标注。综合按弱可及计。"
+      "recognition_cap": 0.0,
+      "cap_basis": "当前双分辨率模型无对应输出头，cap=0。由 etl/derive_caps.py 覆写。"
     },
     {
       "id": "L1-T007",
@@ -2652,8 +2652,8 @@
       "l2_ids": [],
       "l2_matches": [],
       "note": "L2 完全缺失此项，检索扩展需依赖 BM25 文本匹配。",
-      "recognition_cap": 1.0,
-      "cap_basis": "模型有独立标签，2,202 张（38.2%）。"
+      "recognition_cap": 0.5,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=0.5。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 1.0 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T008",
@@ -2678,8 +2678,8 @@
           "term": "裂纹舌"
         }
       ],
-      "recognition_cap": 1.0,
-      "cap_basis": "模型有独立标签，3,174 张（55.1%）。"
+      "recognition_cap": 0.5,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=0.5。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 1.0 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T009",
@@ -2704,8 +2704,8 @@
         }
       ],
       "note": "L2 只有「瘀斑」（片状），无「瘀点」（点状）。二者在中医舌诊中分列，不互为等价。",
-      "recognition_cap": 1.0,
-      "cap_basis": "模型有独立标签，1,807 张（31.4%）。"
+      "recognition_cap": 0.5,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=0.5。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 1.0 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T010",
@@ -2736,8 +2736,8 @@
           "term": "舌赤瘀斑"
         }
       ],
-      "recognition_cap": 1.0,
-      "cap_basis": "模型有独立标签，360 张（6.2%）。"
+      "recognition_cap": 0.0,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=0.0。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 1.0 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T011",
@@ -2789,8 +2789,8 @@
           "term": "舌黄中夹现黑点"
         }
       ],
-      "recognition_cap": 0.0,
-      "cap_basis": "当前模型仅在文件名括号中出现 10 张。"
+      "recognition_cap": 0.5,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=0.5。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 0.0 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T013",
@@ -2817,8 +2817,8 @@
           "term": "舌苔白"
         }
       ],
-      "recognition_cap": 0.5,
-      "cap_basis": "模型仅以「舌白苔厚腻」携带苔白信息，且必与厚、腻同时出现；单独的「苔白而薄」不可识别，故按弱可及计。"
+      "recognition_cap": 1.0,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=1.0。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 0.5 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T014",
@@ -2846,8 +2846,8 @@
           "term": "舌苔黄"
         }
       ],
-      "recognition_cap": 1.0,
-      "cap_basis": "模型有独立标签「苔黄」614 张，为 15 个标签中唯一可直接命中 L2 的项。"
+      "recognition_cap": 0.5,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=0.5。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 1.0 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T015",
@@ -2887,8 +2887,8 @@
         }
       ],
       "note": "GB/T 40665.1-2021 将灰苔与黑苔分列，当前模型与百度集均合并为一项。",
-      "recognition_cap": 1.0,
-      "cap_basis": "模型有独立标签「黑舌苔」336 张；但该批为单标签分类批，跨批次投票不可比。"
+      "recognition_cap": 0.5,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=0.5。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 1.0 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T016",
@@ -2917,8 +2917,8 @@
           "term": "舌苔薄"
         }
       ],
-      "recognition_cap": 0.0,
-      "cap_basis": "当前 15 标签模型全套无「薄」类，完全不可识别；百度舌象集提供 765 张，重训后应升至 1.0。"
+      "recognition_cap": 0.5,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=0.5。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 0.0 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T017",
@@ -2952,8 +2952,8 @@
           "term": "舌苔白厚"
         }
       ],
-      "recognition_cap": 1.0,
-      "cap_basis": "模型有独立标签「苔厚」3,929 张（68.2%），为最高频项。"
+      "recognition_cap": 0.5,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=0.5。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 1.0 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T018",
@@ -3004,8 +3004,8 @@
         }
       ],
       "note": "cap 取 1.0 指「可从复合标签展开得到」，但适用条件受限，详见 cap_note。",
-      "recognition_cap": 1.0,
-      "cap_basis": "模型仅以复合标签携带（舌红苔黄厚腻/舌红苔厚腻/舌白苔厚腻），无独立「腻」标签，故只能在与厚苔同时出现时可及，单独「腻而不厚」不可识别。"
+      "recognition_cap": 0.5,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=0.5。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 1.0 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T019",
@@ -3023,8 +3023,8 @@
       ],
       "l2_ids": [],
       "l2_matches": [],
-      "recognition_cap": 0.0,
-      "cap_basis": "当前 15 标签模型无此项；百度集有 160 张（文件名括注）。"
+      "recognition_cap": 0.5,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=0.5。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 0.0 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T020",
@@ -3099,8 +3099,8 @@
       ],
       "l2_ids": [],
       "l2_matches": [],
-      "recognition_cap": 1.0,
-      "cap_basis": "模型有独立标签「地图舌苔」64 张，但为单标签批，跨批次不可比。"
+      "recognition_cap": 0.0,
+      "cap_basis": "当前双分辨率模型无对应输出头，cap=0。由 etl/derive_caps.py 覆写。"
     },
     {
       "id": "L1-P001",

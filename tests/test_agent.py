@@ -94,9 +94,13 @@ class TestDiagnose(unittest.TestCase):
         self.assertGreater(target.t_ratio, 0.0)
 
     def test_multimodal_bonus(self):
-        """舌象与脉象同时来自多模态时应有排序加成。"""
+        """多模态有 +0.10 排序加成，但 cap<1 的舌象项本身会打折。
+
+        旧断言「同一证据仅换来源、差值恰 0.10」成立的前提是 cap=1.0。
+        cap 改由模型实测派生后（舌淡 0.5），同一份证据从点选变模型会降低
+        t_ratio，净差值必然小于 0.10——两条都断言，避免以后被掩盖。
+        """
         base = ["L1-S008", "L1-S022", "L1-S014", "L1-S001"]
-        # 两组携带完全相同的证据，仅来源不同，差异应恰为 +0.10
         clicks = diagnose(
             hits(*base, "L1-T002", "L1-P001", "L1-P002", source="click"), KB
         )
@@ -106,10 +110,19 @@ class TestDiagnose(unittest.TestCase):
             + hits("L1-P001", "L1-P002", source="pulse"),
             KB,
         )
-        self.assertGreater(by_id(mm, "S-02").score, by_id(clicks, "S-02").score)
-        self.assertAlmostEqual(
-            by_id(mm, "S-02").score - by_id(clicks, "S-02").score, 0.10, places=2
-        )
+        s_click, s_mm = by_id(clicks, "S-02"), by_id(mm, "S-02")
+        self.assertLess(s_mm.t_ratio, s_click.t_ratio)      # cap 起作用
+        self.assertGreater(s_mm.score, s_click.score)       # 加成仍存在
+        self.assertLess(s_mm.score - s_click.score, 0.10)   # 但被 cap 折损
+
+    def test_cap_applies_only_to_modality(self):
+        """cap 只对多模态来源打折；自述/点选的证据按 1.0 计。"""
+        base = ["L1-S008", "L1-S022", "L1-S014", "L1-S001"]
+        click = by_id(diagnose(hits(*base, "L1-T002", source="click"), KB), "S-02")
+        tongue = by_id(
+            diagnose(hits(*base) + hits("L1-T002", source="tongue"), KB), "S-02")
+        self.assertLess(tongue.t_ratio, click.t_ratio)
+        self.assertGreater(KB.recognition_cap("L1-T002"), 0.0)
 
     def test_tiers_precede_scores(self):
         """排序必须先按档位，再按得分：confirmed 恒在 suspected 之前。"""

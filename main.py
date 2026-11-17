@@ -29,6 +29,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("text", nargs="?", default="", help="患者症状的口语描述")
     ap.add_argument("--click", help="点选的 L1 症状 id，逗号分隔")
     ap.add_argument("--tongue", help="舌象模型输出的 L1 id，逗号分隔")
+    ap.add_argument("--tongue-image",
+                    help="舌象照片路径：自动跑双分辨率模型（224+384），"
+                         "与 --tongue 手动给的 id 合并")
+    ap.add_argument("--tongue-shape", action="store_true",
+                    help="舌象推理同时输出舌形原子（齿痕/裂纹等）。"
+                         "默认关闭：舌形跨源易过检（实测会给 0.99 假阳性）")
     ap.add_argument("--pulse", help="脉象仪输出的 L1 id，逗号分隔")
     ap.add_argument("--pregnant", action="store_true", help="妊娠状态")
     ap.add_argument("--lactating", action="store_true", help="哺乳期")
@@ -92,8 +98,25 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  × {x}")
         return 0
 
+    tongue_hits: dict[str, float] = {a: 0.85 for a in _split(args.tongue)}
+    if args.tongue_image:
+        try:
+            from agent.tongue_infer import infer_any
+
+            for h in infer_any(args.tongue_image, with_shape=args.tongue_shape):
+                # 同一原子取更高置信度
+                tongue_hits[h["atom_id"]] = max(
+                    tongue_hits.get(h["atom_id"], 0.0), float(h["confidence"]))
+            print(f"[舌象] 识别到 {len(tongue_hits)} 项："
+                  + "、".join(f"{a}({c:.2f})" for a, c in tongue_hits.items()),
+                  file=sys.stderr)
+        except Exception as e:                     # 降级：不影响文本辨证
+            print(f"[舌象] 图片识别不可用（{type(e).__name__}: {e}），"
+                  f"本次判定不含舌象证据", file=sys.stderr)
+
     modality = [
-        *({"atom_id": a, "source": "tongue", "confidence": 0.85} for a in _split(args.tongue)),
+        *({"atom_id": a, "source": "tongue", "confidence": c}
+          for a, c in tongue_hits.items()),
         *({"atom_id": a, "source": "pulse", "confidence": 0.85} for a in _split(args.pulse)),
     ]
 

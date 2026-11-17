@@ -1,0 +1,386 @@
+# -*- coding: utf-8 -*-
+"""舌象推理：双分辨率模型（224 + 384）接入。
+
+为什么不把训练代码搬进来：训练在独立项目 `D:/workspace/tongue-train`，
+主仓只需要「图片 → 原子」这一步。这里只保留推理必需的部分（网络结构、
+预处理、按头取用规则），权重与 cap 表通过路径引用，不复制进仓库。
+
+用法
+----
+    from agent.tongue_infer import available, predict_atoms
+    if available():
+        hits = predict_atoms("a.jpg")          # [{atom_id, name, confidence}]
+
+模型与 cap 的位置
+----------------
+默认 `<repo>/../tongue-train/out`，可用环境变量 `TCM_TONGUE_DIR` 覆盖。
+该目录下需有 `v5_nophone/model.pt`、`v8_384/model.pt`、`dual_caps.json`。
+
+设计要点
+--------
+1. 两个模型按头取用（与 `tongue-train/src/predict_dual.py` 一致）：
+   四轴取平均（腻否用 224）、齿痕/瘀斑用 384、裂纹/瘀点取平均。
+2. 只解码一次：先做 384 张量，224 由它下采样得到。
+3. 只输出 cap > 0 的原子——cap 来自实测指标，未达标的不输出，
+   避免给下游塞 0.99 的假证据。
+4. torch/PIL 惰性导入：没有 torch 的环境（只跑文本辨证）不受影响。
+"""
+from __future__ import annotations
+
+import os
+from functools import lru_cache
+from pathlib import Path
+
+# ---- 与训练端保持一致的标签顺序（顺序即 head 输出维度）----
+AXES: dict[str, list[str]] = {
+    "color": ["L1-T001", "L1-T002", "L1-T003", "L1-T004", "L1-T005"],
+    "coat_color": ["L1-T013", "L1-T014", "L1-T015"],
+    "thickness": ["L1-T016", "L1-T017"],
+    "greasy": ["L1-T018", "L1-T998"],       # T998 = 非腻，阴性占位
+}
+BINARIES = ["L1-T007", "L1-T019", "L1-T008", "L1-T009",
+            "L1-T010", "L1-T011", "L1-T012", "L1-T020"]
+
+ATOM_NAME = {
+    "L1-T001": "舌淡红", "L1-T002": "舌淡", "L1-T003": "舌红", "L1-T004": "舌绛",
+    "L1-T005": "舌青紫", "L1-T006": "舌尖边红", "L1-T007": "齿痕",
+    "L1-T008": "舌裂纹", "L1-T009": "瘀点", "L1-T010": "瘀斑",
+    "L1-T011": "胖大舌", "L1-T012": "点刺", "L1-T013": "苔白", "L1-T014": "苔黄",
+    "L1-T015": "苔灰黑", "L1-T016": "苔薄", "L1-T017": "苔厚", "L1-T018": "苔腻",
+    "L1-T019": "苔剥落", "L1-T020": "苔滑",
+    "L1-T998": "非腻",
+}
+
+# 每个头用哪个模型："avg" 平均、"384" 仅高分辨率、"224" 仅低分辨率
+AXIS_SOURCE = {"color": "avg", "coat_color": "avg",
+               "thickness": "avg", "greasy": "224"}
+BIN_SOURCE = {"L1-T007": "384", "L1-T010": "384",
+              "L1-T008": "avg", "L1-T009": "avg"}
+DEFAULT_BIN = "384"
+
+_MEAN = (0.485, 0.456, 0.406)
+_STD = (0.229, 0.224, 0.225)
+
+
+def model_dir() -> Path:
+    env = os.environ.get("TCM_TONGUE_DIR")
+    if env:
+        return Path(env)
+    here = Path(__file__).resolve()
+    # 训练项目与主仓平级：D:/workspace/tongue-train/out
+    for up in (3, 2):
+        cand = here.parents[up] / "tongue-train" / "out"
+        if cand.exists():
+            return cand
+    return here.parents[3] / "tongue-train" / "out"
+
+
+def available() -> tuple[bool, str]:
+    """返回 (可用?, 原因)。不可用时不抛异常，让调用方决定降级。"""
+    d = model_dir()
+    need = [d / "v5_nophone" / "model.pt", d / "v8_384" / "model.pt",
+            d / "dual_caps.json"]
+    missing = [str(p) for p in need if not p.exists()]
+    if missing:
+        return False, f"缺少模型文件：{missing[0]}（可用 TCM_TONGUE_DIR 指定目录）"
+    try:
+        import torch  # noqa: F401
+        from PIL import Image  # noqa: F401
+        from torchvision import models  # noqa: F401
+    except Exception as e:                                  # pragma: no cover
+        return False, f"缺少依赖：{type(e).__name__}: {e}"
+    return True, ""
+
+
+def _build_net():
+    """与训练端 `tongue-train/src/model.py::TongueNet` 结构一致。
+
+    这里不加载 ImageNet 预训练权重：推理时会被 checkpoint 全量覆盖，
+    用 `weights=None` 可以离线构建，避免首次调用去下载 98 MB。
+    """
+    from torch import nn
+    from torchvision import models
+
+    class Net(nn.Module):
+        def __init__(self) -> None:
+            super().__init__()
+            bb = models.resnet50(weights=None)
+            self.stem = nn.Sequential(bb.conv1, bb.bn1, bb.relu, bb.maxpool)
+            self.layer1, self.layer2 = bb.layer1, bb.layer2
+            self.layer3, self.layer4 = bb.layer3, bb.layer4
+            self.pool = nn.AdaptiveAvgPool2d(1)
+            self.drop = nn.Dropout(0.2)
+            self.axis_heads = nn.ModuleDict(
+                {k: nn.Linear(2048, len(v)) for k, v in AXES.items()})
+            self.bin_heads = nn.ModuleDict({a: nn.Linear(2048, 1) for a in BINARIES})
+
+        def forward(self, x):
+            h = self.stem(x)
+            h = self.layer1(h)
+            h = self.layer2(h)
+            h = self.layer3(h)
+            h = self.layer4(h)
+            g = self.drop(self.pool(h).flatten(1))
+            out = {f"axis:{k}": v(g) for k, v in self.axis_heads.items()}
+            out.update({f"bin:{k}": v(g).squeeze(1) for k, v in self.bin_heads.items()})
+            return out
+
+    return Net()
+
+
+@lru_cache(maxsize=2)
+def _load(directory: str) -> tuple:
+    import torch
+
+    d = Path(directory)
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    ck = torch.load(d / "model.pt", map_location=device)
+    net = _build_net().to(device)
+    net.load_state_dict(ck["state_dict"])
+    net.eval()
+    for p in net.parameters():
+        p.requires_grad_(False)
+    size = int((ck.get("cfg") or {}).get("size", 224))
+    return net, size, device
+
+
+@lru_cache(maxsize=1)
+def _model_caps() -> dict[str, float]:
+    """模型实测 cap。优先模型目录，其次训练项目里受版本管理的那份。"""
+    import json
+
+    d = model_dir()
+    for p in (d / "dual_caps.json",
+              d.parent / "configs" / "dual_caps.json"):
+        if p.exists():
+            return json.loads(p.read_text(encoding="utf-8")).get("caps", {})
+    return {}
+
+
+@lru_cache(maxsize=1)
+def _kb_caps() -> dict[str, float]:
+    """知识层记录的 cap —— 打分时真正生效的那一份。"""
+    try:
+        from agent.store import load_knowledge
+
+        kb = load_knowledge()
+        return {a: kb.recognition_cap(a) for a in kb.symptoms}
+    except Exception:
+        return {}
+
+
+def _usable(atom: str) -> bool:
+    """两侧都得认为可用才输出。
+
+    模型 cap 与知识层 cap 是两套：前者来自实测，后者决定打分权重。
+    只按模型 cap 过滤会把知识层判为「不可及」（cap=0）的原子送进打分，
+    分母为 0 会污染 t_ratio；只按知识层过滤又会丢掉模型新获得的项。
+    取交集最安全，两套对齐后（跑 etl/derive_caps.py）自然放开。
+    """
+    mc = _model_caps()
+    kc = _kb_caps()
+    if mc and mc.get(atom, 0.0) <= 0:
+        return False
+    if kc and kc.get(atom, 0.0) <= 0:
+        return False
+    return True
+
+
+def _to_tensor(img, size: int, device: str):
+    import torch
+    from torchvision import transforms
+
+    t = transforms.functional.to_tensor(
+        transforms.functional.resize(img, [size, size]))
+    return t[None].to(device)
+
+
+def _normalize(x):
+    import torch
+
+    mean = torch.tensor(_MEAN, device=x.device).view(1, 3, 1, 1)
+    std = torch.tensor(_STD, device=x.device).view(1, 3, 1, 1)
+    return (x - mean) / std
+
+
+def predict(image_path: str, threshold: float = 0.5,
+            with_shape: bool = True) -> dict:
+    """单图推理。
+
+    返回 {"atoms": [...], "probs": {...}, "sizes": (224, 384)}
+    atoms 里只含 cap > 0 且过阈值的原子，可直接喂给
+    `normalize.from_modalities()`。
+    """
+    import torch
+    from PIL import Image
+
+    ok, why = available()
+    if not ok:
+        raise RuntimeError(why)
+
+    d = model_dir()
+    m224, s224, device = _load(str(d / "v5_nophone"))
+    m384, s384, _ = _load(str(d / "v8_384"))
+
+
+    img = Image.open(image_path).convert("RGB")
+    big = max(s224, s384)
+    x_big_raw = _to_tensor(img, big, device)
+    x_big = _normalize(x_big_raw)
+    x_small = _normalize(torch.nn.functional.interpolate(
+        x_big_raw.float(), size=(s224, s224), mode="bilinear", antialias=True))
+
+    with torch.no_grad():
+        o224 = m224(x_small if s224 <= big else x_big)
+        o384 = m384(x_big if s384 >= s224 else x_small)
+
+    atoms: list[dict] = []
+    probs: dict[str, dict] = {}
+    for ax, ids in AXES.items():
+        p224 = torch.softmax(o224[f"axis:{ax}"][0], 0).cpu()
+        p384 = torch.softmax(o384[f"axis:{ax}"][0], 0).cpu()
+        src = AXIS_SOURCE.get(ax, "avg")
+        p = p224 if src == "224" else (p384 if src == "384" else (p224 + p384) / 2)
+        probs[ax] = {ATOM_NAME[a]: round(float(p[i]), 4) for i, a in enumerate(ids)}
+        idx = int(p.argmax())
+        atom, conf = ids[idx], float(p[idx])
+        if ax == "greasy":
+            # 轴是「腻 / 非腻」，只有腻才产出原子
+            if idx == 0 and conf >= threshold and _usable(atom):
+                atoms.append({"atom_id": atom, "name": ATOM_NAME[atom],
+                              "confidence": round(conf, 4)})
+            continue
+        if conf >= threshold and _usable(atom):
+            atoms.append({"atom_id": atom, "name": ATOM_NAME[atom],
+                          "confidence": round(conf, 4)})
+
+    if with_shape:
+        for a in BINARIES:
+            v224 = float(torch.sigmoid(o224[f"bin:{a}"][0]))
+            v384 = float(torch.sigmoid(o384[f"bin:{a}"][0]))
+            src = BIN_SOURCE.get(a, DEFAULT_BIN)
+            v = v224 if src == "224" else (v384 if src == "384" else (v224 + v384) / 2)
+            if not _usable(a):
+                probs[ATOM_NAME[a]] = None
+                continue
+            probs[ATOM_NAME[a]] = round(v, 4)
+            if v >= threshold:
+                atoms.append({"atom_id": a, "name": ATOM_NAME[a],
+                              "confidence": round(v, 4)})
+
+    return {"atoms": atoms, "probs": probs, "sizes": (s224, s384)}
+
+
+def predict_atoms(image_path: str, threshold: float = 0.5,
+                  with_shape: bool = True) -> list[dict]:
+    """只要原子列表，格式与 `main.py --tongue` 一致（不含 source）。"""
+    return predict(image_path, threshold, with_shape)["atoms"]
+
+
+# --------------------------------------------------------------------------
+# 跨解释器调用
+# --------------------------------------------------------------------------
+# 主仓跑在 uv 环境里（没装 torch），而推理需要 torch。两条路：
+#   1) 当前解释器能 import torch（例如在 py310 下直接跑）→ 直接调用
+#   2) 否则起一个带 torch 的子进程跑本文件，读回 JSON
+# 这样主仓不用为了一个可选功能背上 2.5 GB 的 torch 依赖。
+
+def _candidates() -> list[str]:
+    out = []
+    env = os.environ.get("TCM_TORCH_PYTHON")
+    if env:
+        out.append(env)
+    out += [
+        r"D:/workspace/env/miniconda3/envs/py310/python.exe",
+        "python",
+    ]
+    return out
+
+
+def _has_torch(py: str) -> bool:
+    import subprocess
+    try:
+        r = subprocess.run([py, "-c", "import torch, torchvision"],
+                           capture_output=True, timeout=90)
+        return r.returncode == 0
+    except Exception:
+        return False
+
+
+@lru_cache(maxsize=1)
+def torch_python() -> str | None:
+    """找一个能 import torch 的解释器。"""
+    for py in _candidates():
+        if Path(py).exists() and _has_torch(py):
+            return py
+        if py == "python" and _has_torch("python"):
+            return "python"
+    return None
+
+
+def predict_atoms_subprocess(image_path: str, threshold: float = 0.5,
+                             with_shape: bool = True) -> list[dict]:
+    """在带 torch 的解释器里跑推理，读回原子列表。"""
+    import json
+    import subprocess
+    import sys
+
+    py = torch_python()
+    if not py:
+        raise RuntimeError(
+            "找不到带 torch 的解释器：请设置 TCM_TONGUE_DIR 指向模型目录，"
+            "并用环境变量 TCM_TORCH_PYTHON 指定 python")
+    cmd = [py, str(Path(__file__).resolve()), image_path,
+           "--threshold", str(threshold)]
+    if with_shape:
+        cmd.append("--with-shape")
+    r = subprocess.run(cmd, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", timeout=300)
+    if r.returncode != 0:
+        raise RuntimeError(f"舌象推理失败：{(r.stderr or r.stdout)[-400:]}")
+    line = [l for l in r.stdout.splitlines() if l.strip().startswith("[")]
+    if not line:
+        raise RuntimeError(f"舌象推理无输出：{r.stdout[-300:]}")
+    return json.loads(line[-1])
+
+
+def infer_any(image_path: str, threshold: float = 0.5,
+              with_shape: bool = True) -> list[dict]:
+    """优先本进程跑，不行就跨解释器。"""
+    ok, _ = available()
+    if ok:
+        return predict_atoms(image_path, threshold, with_shape)
+    return predict_atoms_subprocess(image_path, threshold, with_shape)
+
+
+def _cli() -> int:
+    import argparse
+    import json
+    import sys
+
+    ap = argparse.ArgumentParser(description="舌象推理（双分辨率）")
+    ap.add_argument("image")
+    ap.add_argument("--threshold", type=float, default=0.5)
+    ap.add_argument("--with-shape", action="store_true",
+                    help="同时输出舌形原子（齿痕/裂纹等）。默认关闭："
+                         "舌形跨源易过检，实测在百度集图上会给出 0.99 假阳性")
+    ap.add_argument("--detail", action="store_true", help="打印各轴概率")
+    args = ap.parse_args()
+
+    res = predict(args.image, args.threshold, args.with_shape)
+    print(json.dumps(res["atoms"], ensure_ascii=False))
+    if args.detail:
+        for k, v in res["probs"].items():
+            if isinstance(v, dict):
+                print(f"{k}: " + "  ".join(f"{n} {p:.3f}" for n, p in v.items()),
+                      file=sys.stderr)
+            elif v is None:
+                print(f"{k}: （未训练，不输出）", file=sys.stderr)
+            else:
+                print(f"{k}: {v:.3f}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    import sys as _sys
+    _sys.exit(_cli())
