@@ -2846,8 +2846,8 @@
           "term": "舌苔黄"
         }
       ],
-      "recognition_cap": 0.5,
-      "cap_basis": "双分辨率模型（224+384）实测：cap=0.5。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 1.0 为旧 15 标签模型时代的估计。"
+      "recognition_cap": 1.0,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=1.0。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 0.5 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T015",
@@ -2887,8 +2887,8 @@
         }
       ],
       "note": "GB/T 40665.1-2021 将灰苔与黑苔分列，当前模型与百度集均合并为一项。",
-      "recognition_cap": 0.5,
-      "cap_basis": "双分辨率模型（224+384）实测：cap=0.5。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 1.0 为旧 15 标签模型时代的估计。"
+      "recognition_cap": 1.0,
+      "cap_basis": "双分辨率模型（224+384）实测：cap=1.0。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 0.5 为旧 15 标签模型时代的估计。"
     },
     {
       "id": "L1-T016",

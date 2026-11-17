@@ -63,6 +63,9 @@ DEFAULT_BIN = "384"
 # 手机批 83.2%→32.7%，阈值 0.5→0.9 换来这组改善，召回相应下降。
 SHAPE_THRESHOLD = float(os.environ.get("TCM_TONGUE_SHAPE_THR", "0.9"))
 
+# 每个舌形原子单独的标定阈值（模型分数饱和，统一阈值不可用）
+SHAPE_THR_FILE = "shape_thresholds.json"
+
 _MEAN = (0.485, 0.456, 0.406)
 _STD = (0.229, 0.224, 0.225)
 
@@ -83,7 +86,7 @@ def model_dir() -> Path:
 def available() -> tuple[bool, str]:
     """返回 (可用?, 原因)。不可用时不抛异常，让调用方决定降级。"""
     d = model_dir()
-    need = [d / "v5_nophone" / "model.pt", d / "v8_384" / "model.pt",
+    need = [d / "v5_nophone" / "model.pt", d / "v16_phone" / "model.pt",
             d / "dual_caps.json"]
     missing = [str(p) for p in need if not p.exists()]
     if missing:
@@ -163,6 +166,22 @@ def _model_caps() -> dict[str, float]:
 
 
 @lru_cache(maxsize=1)
+def _shape_thresholds() -> dict[str, float]:
+    """读标定阈值；没有就退回统一的 SHAPE_THRESHOLD。"""
+    import json
+
+    d = model_dir()
+    for p in (d / SHAPE_THR_FILE, d.parent / "configs" / SHAPE_THR_FILE):
+        if p.exists():
+            try:
+                return {k: float(v) for k, v in
+                        json.loads(p.read_text(encoding="utf-8"))["thresholds"].items()}
+            except Exception:
+                return {}
+    return {}
+
+
+@lru_cache(maxsize=1)
 def _kb_caps() -> dict[str, float]:
     """知识层记录的 cap —— 打分时真正生效的那一份。"""
     try:
@@ -225,7 +244,7 @@ def predict(image_path: str, threshold: float = 0.5,
 
     d = model_dir()
     m224, s224, device = _load(str(d / "v5_nophone"))
-    m384, s384, _ = _load(str(d / "v8_384"))
+    m384, s384, _ = _load(str(d / "v16_phone"))
 
 
     img = Image.open(image_path).convert("RGB")
@@ -269,7 +288,8 @@ def predict(image_path: str, threshold: float = 0.5,
                 probs[ATOM_NAME[a]] = None
                 continue
             probs[ATOM_NAME[a]] = round(v, 4)
-            if v >= max(threshold, SHAPE_THRESHOLD):
+            thr_a = _shape_thresholds().get(a, SHAPE_THRESHOLD)
+            if v >= max(threshold, thr_a):
                 atoms.append({"atom_id": a, "name": ATOM_NAME[a],
                               "confidence": round(v, 4)})
 
