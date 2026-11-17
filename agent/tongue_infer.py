@@ -346,11 +346,13 @@ def predict_atoms_subprocess(image_path: str, threshold: float = 0.5,
 
 def infer_any(image_path: str, threshold: float = 0.5,
               with_shape: bool = True) -> list[dict]:
-    """优先本进程跑，不行就跨解释器。"""
-    ok, _ = available()
+    """优先本进程跑；只有「缺 torch」才值得跨解释器，缺权重则直接报清楚。"""
+    ok, why = available()
     if ok:
         return predict_atoms(image_path, threshold, with_shape)
-    return predict_atoms_subprocess(image_path, threshold, with_shape)
+    if "缺少依赖" in why or "torch" in why.lower():
+        return predict_atoms_subprocess(image_path, threshold, with_shape)
+    raise RuntimeError(why)
 
 
 def _cli() -> int:
