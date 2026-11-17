@@ -310,9 +310,12 @@ normalize   diagnose     retrieve/rerank    safety     compose
 
 ### 舌象输入（双分辨率模型）
 
-`--tongue-image` 把照片直接送进流程：`agent/tongue_infer.py` 加载两个 ResNet50
-（224 与 384），按头取用——四轴取概率平均（腻否用 224）、齿痕/瘀斑用 384、
-裂纹/瘀点取平均。输出 `{atom_id, confidence}` 后走与 `--tongue` 相同的通路。
+`--tongue-image` 把照片直接送进流程：`agent/tongue_infer.py` 加载两个 ResNet50。
+**主模型是 384 那个（v17），除苔腻外所有头都用它**；苔腻用 224 模型
+（v17 在这一轴上掉 8 个点，配对检验 p=.0011）。
+
+2026-11-18 取消了原先的"按头平均"：同数据下 224 与 384 基本持平，
+平均只会被弱模型拖累（每个舌形头低 9–17 pp）。详见决策文档 §27。
 
 - **权重位置**：默认 `<仓库上级>/tongue-train/out`，用 `TCM_TONGUE_DIR` 覆盖。
   需要 `v5_nophone/model.pt`（224 槽）、`v17_tdx/model.pt`（384 槽）、`dual_caps.json`。
