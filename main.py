@@ -101,15 +101,24 @@ def main(argv: list[str] | None = None) -> int:
     tongue_hits: dict[str, float] = {a: 0.85 for a in _split(args.tongue)}
     if args.tongue_image:
         try:
-            from agent.tongue_infer import infer_any
+            from agent.tongue_infer import infer_any_full, summarize
 
-            for h in infer_any(args.tongue_image, with_shape=args.tongue_shape):
+            res = infer_any_full(args.tongue_image, with_shape=args.tongue_shape)
+            for h in res.get("atoms", []):
                 # 同一原子取更高置信度
                 tongue_hits[h["atom_id"]] = max(
                     tongue_hits.get(h["atom_id"], 0.0), float(h["confidence"]))
             print(f"[舌象] 识别到 {len(tongue_hits)} 项："
                   + "、".join(f"{a}({c:.2f})" for a, c in tongue_hits.items()),
                   file=sys.stderr)
+            # 把「看了没有」和「没看」分开说，别让缺省被读成阴性
+            st = summarize(res.get("status") or {})
+            if st["absent"]:
+                print(f"[舌象] 已评估、未见：{'、'.join(st['absent'])}",
+                      file=sys.stderr)
+            if st["not_assessed"]:
+                print(f"[舌象] 未评估：{'、'.join(st['not_assessed'])}"
+                      f"（模型无此项或未开启舌形）", file=sys.stderr)
         except Exception as e:                     # 降级：不影响文本辨证
             print(f"[舌象] 图片识别不可用（{type(e).__name__}: {e}），"
                   f"本次判定不含舌象证据", file=sys.stderr)

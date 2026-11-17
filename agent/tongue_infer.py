@@ -48,8 +48,28 @@ ATOM_NAME = {
     "L1-T011": "胖大舌", "L1-T012": "点刺", "L1-T013": "苔白", "L1-T014": "苔黄",
     "L1-T015": "苔灰黑", "L1-T016": "苔薄", "L1-T017": "苔厚", "L1-T018": "苔腻",
     "L1-T019": "苔剥落", "L1-T020": "苔滑",
+    "L1-T021": "苔燥", "L1-T022": "地图舌",
     "L1-T998": "非腻",
 }
+
+# 三态：present 检出 / absent 评估过但未见 / not_assessed 未评估
+PRESENT, ABSENT, NOT_ASSESSED = "present", "absent", "not_assessed"
+
+# 全部舌象原子（含没有输出头的三项，它们恒为 not_assessed）
+TONGUE_ATOMS: list[str] = (
+    [a for ids in AXES.values() for a in ids if a != "L1-T998"]
+    + list(BINARIES)
+    + ["L1-T006", "L1-T021", "L1-T022"]
+)
+
+
+def summarize(status: dict[str, str]) -> dict[str, list[str]]:
+    """把三态整理成可打印的中文名列表。"""
+    out: dict[str, list[str]] = {PRESENT: [], ABSENT: [], NOT_ASSESSED: []}
+    for atom, st in status.items():
+        out[st].append(ATOM_NAME.get(atom, atom))
+    return out
+
 
 # 每个头用哪个模型："avg" 平均、"384" 仅高分辨率、"224" 仅低分辨率
 AXIS_SOURCE = {"color": "avg", "coat_color": "avg",
@@ -231,9 +251,12 @@ def predict(image_path: str, threshold: float = 0.5,
             with_shape: bool = True) -> dict:
     """单图推理。
 
-    返回 {"atoms": [...], "probs": {...}, "sizes": (224, 384)}
-    atoms 里只含 cap > 0 且过阈值的原子，可直接喂给
-    `normalize.from_modalities()`。
+    返回 {"atoms": [...], "status": {atom: present|absent|not_assessed},
+          "probs": {...}, "sizes": (224, 384)}
+
+    atoms 只含"检出"的原子，可直接喂给 `normalize.from_modalities()`；
+    status 覆盖全部 22 个舌象原子，区分「看了一下，没有」与「根本没评估」。
+    not_assessed 的来源有三种：模型无该输出头、cap=0、或本次未开启舌形。
     """
     import torch
     from PIL import Image
@@ -260,6 +283,9 @@ def predict(image_path: str, threshold: float = 0.5,
 
     atoms: list[dict] = []
     probs: dict[str, dict] = {}
+    # 先全部记为未评估，再逐个覆盖——保证三态互斥且不遗漏
+    status: dict[str, str] = {a: NOT_ASSESSED for a in TONGUE_ATOMS}
+
     for ax, ids in AXES.items():
         p224 = torch.softmax(o224[f"axis:{ax}"][0], 0).cpu()
         p384 = torch.softmax(o384[f"axis:{ax}"][0], 0).cpu()
@@ -268,32 +294,48 @@ def predict(image_path: str, threshold: float = 0.5,
         probs[ax] = {ATOM_NAME[a]: round(float(p[i]), 4) for i, a in enumerate(ids)}
         idx = int(p.argmax())
         atom, conf = ids[idx], float(p[idx])
+
         if ax == "greasy":
-            # 轴是「腻 / 非腻」，只有腻才产出原子
-            if idx == 0 and conf >= threshold and _usable(atom):
-                atoms.append({"atom_id": atom, "name": ATOM_NAME[atom],
-                              "confidence": round(conf, 4)})
+            # 轴是「腻 / 非腻」；非腻即"评估过、未见腻"
+            target = ids[0]
+            if _usable(target):
+                seen = idx == 0 and conf >= threshold
+                status[target] = PRESENT if seen else ABSENT
+                if seen:
+                    atoms.append({"atom_id": target, "name": ATOM_NAME[target],
+                                  "confidence": round(conf, 4)})
             continue
-        if conf >= threshold and _usable(atom):
-            atoms.append({"atom_id": atom, "name": ATOM_NAME[atom],
-                          "confidence": round(conf, 4)})
+
+        # 互斥轴：argmax 为检出（且过阈值），同轴其余类为"评估过、未见"
+        for i, cand in enumerate(ids):
+            if not _usable(cand):
+                continue
+            if i == idx and conf >= threshold:
+                status[cand] = PRESENT
+                atoms.append({"atom_id": cand, "name": ATOM_NAME[cand],
+                              "confidence": round(conf, 4)})
+            else:
+                status[cand] = ABSENT
 
     if with_shape:
         for a in BINARIES:
+            if not _usable(a):
+                continue                      # 无输出头/cap=0 → 保持未评估
             v224 = float(torch.sigmoid(o224[f"bin:{a}"][0]))
             v384 = float(torch.sigmoid(o384[f"bin:{a}"][0]))
             src = BIN_SOURCE.get(a, DEFAULT_BIN)
             v = v224 if src == "224" else (v384 if src == "384" else (v224 + v384) / 2)
-            if not _usable(a):
-                probs[ATOM_NAME[a]] = None
-                continue
             probs[ATOM_NAME[a]] = round(v, 4)
             thr_a = _shape_thresholds().get(a, SHAPE_THRESHOLD)
             if v >= max(threshold, thr_a):
+                status[a] = PRESENT
                 atoms.append({"atom_id": a, "name": ATOM_NAME[a],
                               "confidence": round(v, 4)})
+            else:
+                status[a] = ABSENT
 
-    return {"atoms": atoms, "probs": probs, "sizes": (s224, s384)}
+    return {"atoms": atoms, "status": status, "probs": probs,
+            "sizes": (s224, s384)}
 
 
 def predict_atoms(image_path: str, threshold: float = 0.5,
@@ -344,8 +386,12 @@ def torch_python() -> str | None:
 
 
 def predict_atoms_subprocess(image_path: str, threshold: float = 0.5,
-                             with_shape: bool = True) -> list[dict]:
-    """在带 torch 的解释器里跑推理，读回原子列表。"""
+                             with_shape: bool = True,
+                             full: bool = False) -> dict | list[dict]:
+    """在带 torch 的解释器里跑推理，读回结果。
+
+    full=True 时返回 {"atoms", "status"}；否则只返回原子列表。
+    """
     import json
     import subprocess
     import sys
@@ -359,10 +405,17 @@ def predict_atoms_subprocess(image_path: str, threshold: float = 0.5,
            "--threshold", str(threshold)]
     if with_shape:
         cmd.append("--with-shape")
+    if full:
+        cmd.append("--full")
     r = subprocess.run(cmd, capture_output=True, text=True,
                        encoding="utf-8", errors="replace", timeout=300)
     if r.returncode != 0:
         raise RuntimeError(f"舌象推理失败：{(r.stderr or r.stdout)[-400:]}")
+    if full:
+        line = [l for l in r.stdout.splitlines() if l.strip().startswith('{"atoms"')]
+        if not line:
+            raise RuntimeError(f"舌象推理无输出：{r.stdout[-300:]}")
+        return json.loads(line[-1])
     line = [l for l in r.stdout.splitlines() if l.strip().startswith("[")]
     if not line:
         raise RuntimeError(f"舌象推理无输出：{r.stdout[-300:]}")
@@ -380,6 +433,18 @@ def infer_any(image_path: str, threshold: float = 0.5,
     raise RuntimeError(why)
 
 
+def infer_any_full(image_path: str, threshold: float = 0.5,
+                   with_shape: bool = True) -> dict:
+    """与 infer_any 相同，但保留三态信息。"""
+    ok, why = available()
+    if ok:
+        return predict(image_path, threshold, with_shape)
+    if "缺少依赖" in why or "torch" in why.lower():
+        return predict_atoms_subprocess(image_path, threshold, with_shape,
+                                        full=True)  # type: ignore[return-value]
+    raise RuntimeError(why)
+
+
 def _cli() -> int:
     import argparse
     import json
@@ -390,6 +455,8 @@ def _cli() -> int:
     ap.add_argument("--threshold", type=float, default=0.5)
     ap.add_argument("--shape-threshold", type=float,
                     default=SHAPE_THRESHOLD)
+    ap.add_argument("--full", action="store_true",
+                    help="输出 {atoms,status} 而不是仅原子列表")
     ap.add_argument("--with-shape", action="store_true",
                     help="同时输出舌形原子（齿痕/裂纹等）。默认关闭："
                          "舌形跨源易过检，实测在百度集图上会给出 0.99 假阳性")
@@ -397,7 +464,11 @@ def _cli() -> int:
     args = ap.parse_args()
 
     res = predict(args.image, args.threshold, args.with_shape)
-    print(json.dumps(res["atoms"], ensure_ascii=False))
+    if args.full:
+        print(json.dumps({"atoms": res["atoms"], "status": res["status"]},
+                         ensure_ascii=False))
+    else:
+        print(json.dumps(res["atoms"], ensure_ascii=False))
     if args.detail:
         for k, v in res["probs"].items():
             if isinstance(v, dict):

@@ -110,3 +110,58 @@ class TestInference(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTriState(unittest.TestCase):
+    """三态输出：present / absent / not_assessed 必须互斥且完整。"""
+
+    @classmethod
+    def setUpClass(cls):
+        ok, why = available()
+        if not ok:
+            raise unittest.SkipTest(f"推理不可用：{why}")
+        from agent.tongue_infer import predict
+
+        imgs = sorted(SAMPLE_DIR.rglob("*.jpg")) if SAMPLE_DIR.exists() else []
+        if not imgs:
+            raise unittest.SkipTest("没有样例图片")
+        cls.res = predict(str(imgs[0]))
+        cls.res_no_shape = predict(str(imgs[0]), with_shape=False)
+
+    def test_covers_all_tongue_atoms(self):
+        from agent.tongue_infer import TONGUE_ATOMS
+
+        st = self.res["status"]
+        self.assertEqual(set(st), set(TONGUE_ATOMS))
+        self.assertEqual(len(TONGUE_ATOMS), 22)
+
+    def test_values_are_three_states(self):
+        from agent.tongue_infer import ABSENT, NOT_ASSESSED, PRESENT
+
+        self.assertTrue(set(self.res["status"].values())
+                        <= {PRESENT, ABSENT, NOT_ASSESSED})
+
+    def test_present_matches_atom_list(self):
+        from agent.tongue_infer import PRESENT
+
+        present = {a for a, v in self.res["status"].items() if v == PRESENT}
+        self.assertEqual(present, {a["atom_id"] for a in self.res["atoms"]})
+
+    def test_no_head_atoms_are_not_assessed(self):
+        """舌尖边红/苔燥/地图舌 没有输出头，永远是未评估，不能报成阴性。"""
+        from agent.tongue_infer import NOT_ASSESSED
+
+        for atom in ("L1-T006", "L1-T021", "L1-T022"):
+            self.assertEqual(self.res["status"][atom], NOT_ASSESSED)
+
+    def test_shape_off_means_not_assessed(self):
+        """没开舌形时，舌形原子必须是未评估，而不是阴性。"""
+        from agent.tongue_infer import BINARIES, NOT_ASSESSED
+
+        for atom in BINARIES:
+            self.assertEqual(self.res_no_shape["status"][atom], NOT_ASSESSED)
+
+    def test_cap_zero_atoms_not_present(self):
+        """cap=0 的原子不能出现在检出列表里。"""
+        for a in self.res["atoms"]:
+            self.assertGreater(KB.recognition_cap(a["atom_id"]), 0.0)

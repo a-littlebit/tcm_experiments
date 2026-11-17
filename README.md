@@ -325,6 +325,10 @@ normalize   diagnose     retrieve/rerank    safety     compose
   仍会被判出"苔剥落 0.985"。详见决策文档 §20/§21。
 - **cap 取交集**：模型 cap 与知识层 cap 都为正值才输出，避免把知识层判为
   "不可及"的原子送进打分（分母为 0 会污染 t_ratio）。
+- **三态输出**：每个舌象原子返回 `present`（检出）/ `absent`（评估过、未见）/
+  `not_assessed`（未评估）。后两种在打分上是等价的（缺失原子不贡献命中），
+  但**报告里必须分开写**——把"没测"写成"阴性"在临床语境下是错的。
+  `not_assessed` 的三种来源：模型无该输出头、cap=0、本次未开启舌形。
 
 实测单张延迟 22 ms（含解码与预处理），显存 0.25 GB；详见
 `docs/superpowers/specs/2026-11-16-tongue-model-decision.md` §18。
