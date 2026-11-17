@@ -58,6 +58,11 @@ BIN_SOURCE = {"L1-T007": "384", "L1-T010": "384",
               "L1-T008": "avg", "L1-T009": "avg"}
 DEFAULT_BIN = "384"
 
+# 舌形头比四轴更容易过检，单独用更高的阈值。
+# 实测（全阴性图「至少冒一个假舌形」的比例）：TMC 32.7%→8.8%、
+# 手机批 83.2%→32.7%，阈值 0.5→0.9 换来这组改善，召回相应下降。
+SHAPE_THRESHOLD = float(os.environ.get("TCM_TONGUE_SHAPE_THR", "0.9"))
+
 _MEAN = (0.485, 0.456, 0.406)
 _STD = (0.229, 0.224, 0.225)
 
@@ -264,7 +269,7 @@ def predict(image_path: str, threshold: float = 0.5,
                 probs[ATOM_NAME[a]] = None
                 continue
             probs[ATOM_NAME[a]] = round(v, 4)
-            if v >= threshold:
+            if v >= max(threshold, SHAPE_THRESHOLD):
                 atoms.append({"atom_id": a, "name": ATOM_NAME[a],
                               "confidence": round(v, 4)})
 
@@ -363,6 +368,8 @@ def _cli() -> int:
     ap = argparse.ArgumentParser(description="舌象推理（双分辨率）")
     ap.add_argument("image")
     ap.add_argument("--threshold", type=float, default=0.5)
+    ap.add_argument("--shape-threshold", type=float,
+                    default=SHAPE_THRESHOLD)
     ap.add_argument("--with-shape", action="store_true",
                     help="同时输出舌形原子（齿痕/裂纹等）。默认关闭："
                          "舌形跨源易过检，实测在百度集图上会给出 0.99 假阳性")

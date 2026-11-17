@@ -318,8 +318,10 @@ normalize   diagnose     retrieve/rerank    safety     compose
   需要 `v5_nophone/model.pt`、`v8_384/model.pt`、`dual_caps.json`。
 - **解释器**：主仓 uv 环境没有 torch，模块会自动找带 torch 的解释器
   （`TCM_TORCH_PYTHON` 可指定）；找不到就打印原因并降级——不影响纯文本辨证。
-- **默认不输出舌形**：齿痕/裂纹等跨源易过检（实测能给 0.99 假阳性），
-  要舌形需显式 `--tongue-shape`。
+- **默认不输出舌形**：实测在"标注上完全没有舌形"的图上，按 0.5 阈值有
+  TMC 32.7% / 手机批 83.2% 的概率冒出至少一个假舌形（详见决策文档 §20）。
+  要舌形需显式 `--tongue-shape`，且舌形阈值独立为 0.9
+  （`TCM_TONGUE_SHAPE_THR` 可覆盖），此时假阳性降到 8.8% / 32.7%，召回降到 20–39%。
 - **cap 取交集**：模型 cap 与知识层 cap 都为正值才输出，避免把知识层判为
   "不可及"的原子送进打分（分母为 0 会污染 t_ratio）。
 
