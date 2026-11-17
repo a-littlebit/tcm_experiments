@@ -78,13 +78,7 @@ def build_pool():
 
 
 def main() -> None:
-    torch.manual_seed(0)
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    ck = torch.load(CKPT, map_location=device)
-    net = TongueNet().to(device)
-    net.load_state_dict(ck["state_dict"])
-    net.eval()
-    size = int((ck.get("cfg") or {}).get("size", 224))
+    from agent.tongue_infer import infer_any_full
 
     pools = build_pool()
     # 预计算每张图的阳性原子集
@@ -120,46 +114,17 @@ def main() -> None:
 
     print("最优匹配的距离分布：", dict(sorted(dist_hist.items())))
 
-    # 一次批量跑完所有被选中的图
-    uniq = {}
-    for r in records:
-        uniq.setdefault(r["image"], None)
-    rows = []
-    for img in uniq:
-        # 用 path 反查 Sample
-        for name, pool in pools.items():
-            for s in pool:
-                if s.path == img:
-                    rows.append(s)
-                    break
-    dl = DataLoader(TongueDataset(rows, False, size, preload=True),
-                    batch_size=32, shuffle=False)
-    if len(dl.dataset) != len(uniq):
-        print(f"[警告] 反查丢了样本：{len(dl.dataset)}/{len(uniq)}")
-    probs = []
-    with torch.no_grad():
-        for x, _ in dl:
-            o = net(x.to(device))
-            batch = []
-            for i in range(x.shape[0]):
-                ax = {a: int(o[f"axis:{a}"][i].argmax()) for a in AXES}
-                bn = {a: float(torch.sigmoid(o[f"bin:{a}"][i])) for a in BINARIES}
-                batch.append((ax, bn))
-            probs += batch
+    # 用真实部署路径推理（双模型 + 逐头阈值 + 三态过滤），
+    # 这样 B 臂看到的就是线上会输出的东西
+    uniq = sorted({r["image"] for r in records})
     pred_by_img = {}
-    for (ax, bn), img in zip(probs, [s.path for s in dl.dataset.samples]):
-        atoms = []
-        for a, idx in ax.items():
-            aid = AXES[a][idx]
-            if aid == "L1-T998":      # 非腻是占位，不是原子
-                continue
-            atoms.append({"atom_id": aid, "source": "tongue",
-                          "confidence": 0.99})
-        for a, v in bn.items():
-            if v >= 0.5:
-                atoms.append({"atom_id": a, "source": "tongue",
-                              "confidence": round(v, 4)})
-        pred_by_img[img] = atoms
+    for i, img in enumerate(uniq, 1):
+        res = infer_any_full(img, with_shape=True)
+        pred_by_img[img] = [{"atom_id": a["atom_id"],
+                             "confidence": a["confidence"]}
+                            for a in res["atoms"]]
+        if i % 40 == 0:
+            print(f"  推理 {i}/{len(uniq)}", flush=True)
 
     with OUT.open("w", encoding="utf-8") as f:
         for r in records:
