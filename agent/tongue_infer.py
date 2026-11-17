@@ -71,11 +71,13 @@ def summarize(status: dict[str, str]) -> dict[str, list[str]]:
     return out
 
 
-# 每个头用哪个模型："avg" 平均、"384" 仅高分辨率、"224" 仅低分辨率
-AXIS_SOURCE = {"color": "avg", "coat_color": "avg",
-               "thickness": "avg", "greasy": "224"}
-BIN_SOURCE = {"L1-T007": "384", "L1-T010": "384",
-              "L1-T008": "avg", "L1-T009": "avg"}
+# 每个头用哪个模型。2026-11-18 复核后取消所有平均：
+# 同数据下 224 与 384 基本持平（齿痕 50% vs 56%、瘀斑 40% vs 32%），
+# 平均只会用弱模型的分数拖累强模型（实测每个头都下降 9-17 pp）。
+# 现在只有「腻否」还依赖 224 模型——它在 384 上掉 8 个点（配对检验 p=.0011）。
+AXIS_SOURCE = {"color": "384", "coat_color": "384",
+               "thickness": "384", "greasy": "224"}
+BIN_SOURCE = {}          # 舌形一律用 384 模型
 DEFAULT_BIN = "384"
 
 # 舌形头比四轴更容易过检，单独用更高的阈值。
