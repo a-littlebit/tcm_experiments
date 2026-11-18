@@ -1,0 +1,51 @@
+{"syndrome": "S-01", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡白舌黄苔\\淡白舌黄苔厚苔腻苔\\3333.jpg", "pool": "baidu", "atoms": ["L1-T002", "L1-T014", "L1-T017", "L1-T018"]}
+{"syndrome": "S-01", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡白舌黄苔\\淡白舌黄苔薄苔腻苔\\67（齿痕）.jpg", "pool": "baidu", "atoms": ["L1-T002", "L1-T007", "L1-T014", "L1-T016", "L1-T018"]}
+{"syndrome": "S-01", "image": "D:\\workspace\\tongue-train\\data\\tonguedx\\TongueDx2\\release\\origin\\test\\99_1.jpg", "pool": "tonguedx", "atoms": ["L1-T002", "L1-T008", "L1-T010", "L1-T014", "L1-T017"]}
+{"syndrome": "S-01", "image": "D:\\workspace\\tongue-train\\data\\tonguedx\\TongueDx2\\release\\origin\\test\\352_1.jpg", "pool": "tonguedx", "atoms": ["L1-T002", "L1-T007", "L1-T008", "L1-T014", "L1-T017"]}
+{"syndrome": "S-01", "image": "D:\\workspace\\tongue-train\\data\\tonguedx\\TongueDx2\\release\\origin\\test\\873_1.jpg", "pool": "tonguedx", "atoms": ["L1-T002", "L1-T008", "L1-T012", "L1-T014", "L1-T017"]}
+{"syndrome": "S-01", "image": "D:\\workspace\\tongue-train\\data\\tonguedx\\TongueDx2\\release\\origin\\test\\978_1.jpg", "pool": "tonguedx", "atoms": ["L1-T002", "L1-T012", "L1-T014", "L1-T017"]}
+{"syndrome": "S-01", "image": "D:\\workspace\\tongue-train\\data\\tonguedx\\TongueDx2\\release\\origin\\test\\1179_1.jpg", "pool": "tonguedx", "atoms": ["L1-T002", "L1-T008", "L1-T012", "L1-T014", "L1-T017"]}
+{"syndrome": "S-01", "image": "D:\\workspace\\tongue-train\\data\\tonguedx\\TongueDx2\\release\\origin\\test\\1582_1.jpg", "pool": "tonguedx", "atoms": ["L1-T002", "L1-T012", "L1-T014", "L1-T017"]}
+{"syndrome": "S-02", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡白舌白苔\\淡白舌白苔薄苔非腻苔\\1588.jpg", "pool": "baidu", "atoms": ["L1-T002", "L1-T013", "L1-T016"]}
+{"syndrome": "S-02", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡白舌白苔\\淡白舌白苔厚苔腻苔\\1868（舌尖红 点刺）.jpg", "pool": "baidu", "atoms": ["L1-T002", "L1-T012", "L1-T013", "L1-T017", "L1-T018"]}
+{"syndrome": "S-02", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡白舌白苔\\淡白舌白苔厚苔腻苔\\1135（齿痕）.jpg", "pool": "baidu", "atoms": ["L1-T002", "L1-T007", "L1-T013", "L1-T017", "L1-T018"]}
+{"syndrome": "S-02", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡白舌白苔\\淡白舌白苔薄苔非腻苔\\2480.jpg", "pool": "baidu", "atoms": ["L1-T002", "L1-T013", "L1-T016"]}
+{"syndrome": "S-02", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡白舌白苔\\淡白舌白苔厚苔腻苔\\2380（齿痕）.jpg", "pool": "baidu", "atoms": ["L1-T002", "L1-T007", "L1-T013", "L1-T017", "L1-T018"]}
+{"syndrome": "S-02", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡白舌白苔\\淡白舌白苔薄苔非腻苔\\1974（舌根厚腻）.jpg", "pool": "baidu", "atoms": ["L1-T002", "L1-T013", "L1-T016"]}
+{"syndrome": "S-02", "image": "D:\\workspace\\tongue-train\\data\\tonguedx\\TongueDx2\\release\\origin\\test\\1_1.jpg", "pool": "tonguedx", "atoms": ["L1-T002", "L1-T013", "L1-T017"]}
+{"syndrome": "S-02", "image": "D:\\workspace\\tongue-train\\data\\tonguedx\\TongueDx2\\release\\origin\\test\\14_1.jpg", "pool": "tonguedx", "atoms": ["L1-T002", "L1-T008", "L1-T012", "L1-T013", "L1-T017"]}
+{"syndrome": "S-02", "image": "D:\\workspace\\tongue-train\\data\\tonguedx\\TongueDx2\\release\\origin\\test\\47_1.jpg", "pool": "tonguedx", "atoms": ["L1-T002", "L1-T007", "L1-T008", "L1-T013", "L1-T017"]}
+{"syndrome": "S-02", "image": "D:\\workspace\\tongue-train\\data\\tonguedx\\TongueDx2\\release\\origin\\test\\101_1.jpg", "pool": "tonguedx", "atoms": ["L1-T002", "L1-T008", "L1-T010", "L1-T013", "L1-T017"]}
+{"syndrome": "S-02", "image": "D:\\workspace\\tongue-train\\data\\tonguedx\\TongueDx2\\release\\origin\\test\\102_1.jpg", "pool": "tonguedx", "atoms": ["L1-T002", "L1-T008", "L1-T010", "L1-T013", "L1-T017"]}
+{"syndrome": "S-02", "image": "D:\\workspace\\tongue-train\\data\\tonguedx\\TongueDx2\\release\\origin\\test\\111_1.jpg", "pool": "tonguedx", "atoms": ["L1-T002", "L1-T007", "L1-T008", "L1-T012", "L1-T013", "L1-T017"]}
+{"syndrome": "S-03", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡红舌白苔\\淡红舌白苔薄苔非腻苔\\488.jpg", "pool": "baidu", "atoms": ["L1-T001", "L1-T013", "L1-T016"]}
+{"syndrome": "S-03", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡红舌白苔\\淡红舌白苔薄苔腻苔\\190（齿痕）.jpg", "pool": "baidu", "atoms": ["L1-T001", "L1-T007", "L1-T013", "L1-T016", "L1-T018"]}
+{"syndrome": "S-03", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡红舌白苔\\淡红舌白苔厚苔腻苔\\2988.jpg", "pool": "baidu", "atoms": ["L1-T001", "L1-T013", "L1-T017", "L1-T018"]}
+{"syndrome": "S-03", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡红舌白苔\\淡红舌白苔厚苔腻苔\\3615（齿痕）.jpg", "pool": "baidu", "atoms": ["L1-T001", "L1-T007", "L1-T013", "L1-T017", "L1-T018"]}
+{"syndrome": "S-03", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡红舌白苔\\淡红舌白苔薄苔腻苔\\4213.jpg", "pool": "baidu", "atoms": ["L1-T001", "L1-T013", "L1-T016", "L1-T018"]}
+{"syndrome": "S-03", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡红舌白苔\\淡红舌白苔薄苔非腻苔\\60.jpg", "pool": "baidu", "atoms": ["L1-T001", "L1-T013", "L1-T016"]}
+{"syndrome": "S-03", "image": "D:\\workspace\\tongue-train\\data\\tmc\\shezhen_datasets1\\shezhen datasets\\shezhenv3-coco\\shezhenv3-coco\\train\\images\\A (1458).jpg", "pool": "tmc", "atoms": ["L1-T001", "L1-T013"]}
+{"syndrome": "S-04", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\红舌黄苔\\红舌黄苔厚苔腻苔\\1223（齿痕）.jpg", "pool": "baidu", "atoms": ["L1-T003", "L1-T007", "L1-T014", "L1-T017", "L1-T018"]}
+{"syndrome": "S-04", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\红舌黄苔\\红舌黄苔厚苔腻苔\\3127（剥苔）.jpg", "pool": "baidu", "atoms": ["L1-T003", "L1-T014", "L1-T017", "L1-T018", "L1-T019"]}
+{"syndrome": "S-04", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\红舌黄苔\\红舌黄苔厚苔腻苔\\2027.jpg", "pool": "baidu", "atoms": ["L1-T003", "L1-T014", "L1-T017", "L1-T018"]}
+{"syndrome": "S-04", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\红舌黄苔\\红舌黄苔厚苔腻苔\\3097.jpg", "pool": "baidu", "atoms": ["L1-T003", "L1-T014", "L1-T017", "L1-T018"]}
+{"syndrome": "S-04", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\红舌黄苔\\红舌黄苔厚苔腻苔\\3930（齿痕）.jpg", "pool": "baidu", "atoms": ["L1-T003", "L1-T007", "L1-T014", "L1-T017", "L1-T018"]}
+{"syndrome": "S-04", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\红舌黄苔\\红舌黄苔厚苔腻苔\\3263.jpg", "pool": "baidu", "atoms": ["L1-T003", "L1-T014", "L1-T017", "L1-T018"]}
+{"syndrome": "S-04", "image": "D:\\workspace\\tongue-train\\data\\tmc\\shezhen_datasets1\\shezhen datasets\\shezhenv3-coco\\shezhenv3-coco\\train\\images\\C (583).jpg", "pool": "tmc", "atoms": ["L1-T003", "L1-T014"]}
+{"syndrome": "S-04", "image": "D:\\workspace\\tongue-train\\data\\tmc\\shezhen_datasets1\\shezhen datasets\\shezhenv3-coco\\shezhenv3-coco\\train\\images\\C (153).jpg", "pool": "tmc", "atoms": ["L1-T003", "L1-T012", "L1-T014"]}
+{"syndrome": "S-04", "image": "D:\\workspace\\tongue-train\\data\\tmc\\shezhen_datasets1\\shezhen datasets\\shezhenv3-coco\\shezhenv3-coco\\train\\images\\D (373).jpg", "pool": "tmc", "atoms": ["L1-T003", "L1-T008", "L1-T014"]}
+{"syndrome": "S-04", "image": "D:\\workspace\\tongue-train\\data\\tmc\\shezhen_datasets1\\shezhen datasets\\shezhenv3-coco\\shezhenv3-coco\\train\\images\\C (318).jpg", "pool": "tmc", "atoms": ["L1-T003", "L1-T012", "L1-T014"]}
+{"syndrome": "S-04", "image": "D:\\workspace\\tongue-train\\data\\tmc\\shezhen_datasets1\\shezhen datasets\\shezhenv3-coco\\shezhenv3-coco\\train\\images\\C (54).jpg", "pool": "tmc", "atoms": ["L1-T003", "L1-T014"]}
+{"syndrome": "S-04", "image": "D:\\workspace\\tongue-train\\data\\tmc\\shezhen_datasets1\\shezhen datasets\\shezhenv3-coco\\shezhenv3-coco\\train\\images\\B (427).jpg", "pool": "tmc", "atoms": ["L1-T003", "L1-T012", "L1-T014"]}
+{"syndrome": "S-05", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡白舌白苔\\淡白舌白苔薄苔非腻苔\\2680（点刺 舌根腻）.jpg", "pool": "baidu", "atoms": ["L1-T002", "L1-T012", "L1-T013", "L1-T016"]}
+{"syndrome": "S-05", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡白舌白苔\\淡白舌白苔薄苔非腻苔\\512.jpg", "pool": "baidu", "atoms": ["L1-T002", "L1-T013", "L1-T016"]}
+{"syndrome": "S-05", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡白舌白苔\\淡白舌白苔厚苔腻苔\\4216.jpg", "pool": "baidu", "atoms": ["L1-T002", "L1-T013", "L1-T017", "L1-T018"]}
+{"syndrome": "S-05", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡白舌白苔\\淡白舌白苔薄苔非腻苔\\481.jpg", "pool": "baidu", "atoms": ["L1-T002", "L1-T013", "L1-T016"]}
+{"syndrome": "S-05", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡白舌白苔\\淡白舌白苔厚苔腻苔\\919（齿痕）.jpg", "pool": "baidu", "atoms": ["L1-T002", "L1-T007", "L1-T013", "L1-T017", "L1-T018"]}
+{"syndrome": "S-05", "image": "D:\\workspace\\src\\tcm\\.cache\\tongue_probe\\full\\舌象\\淡白舌白苔\\淡白舌白苔厚苔非腻苔\\1528.jpg", "pool": "baidu", "atoms": ["L1-T002", "L1-T013", "L1-T017"]}
+{"syndrome": "S-05", "image": "D:\\workspace\\tongue-train\\data\\tonguedx\\TongueDx2\\release\\origin\\test\\145_1.jpg", "pool": "tonguedx", "atoms": ["L1-T002", "L1-T007", "L1-T012", "L1-T013", "L1-T017"]}
+{"syndrome": "S-05", "image": "D:\\workspace\\tongue-train\\data\\tonguedx\\TongueDx2\\release\\origin\\test\\198_1.jpg", "pool": "tonguedx", "atoms": ["L1-T002", "L1-T008", "L1-T012", "L1-T013", "L1-T017"]}
+{"syndrome": "S-05", "image": "D:\\workspace\\tongue-train\\data\\tonguedx\\TongueDx2\\release\\origin\\test\\226_1.jpg", "pool": "tonguedx", "atoms": ["L1-T002", "L1-T008", "L1-T012", "L1-T013", "L1-T017"]}
+{"syndrome": "S-05", "image": "D:\\workspace\\tongue-train\\data\\tonguedx\\TongueDx2\\release\\origin\\test\\289_1.jpg", "pool": "tonguedx", "atoms": ["L1-T002", "L1-T008", "L1-T012", "L1-T013", "L1-T017"]}
+{"syndrome": "S-05", "image": "D:\\workspace\\tongue-train\\data\\tonguedx\\TongueDx2\\release\\origin\\test\\510_1.jpg", "pool": "tonguedx", "atoms": ["L1-T002", "L1-T008", "L1-T010", "L1-T013", "L1-T017"]}
+{"syndrome": "S-05", "image": "D:\\workspace\\tongue-train\\data\\tonguedx\\TongueDx2\\release\\origin\\test\\575_1.jpg", "pool": "tonguedx", "atoms": ["L1-T002", "L1-T007", "L1-T008", "L1-T013", "L1-T017"]}

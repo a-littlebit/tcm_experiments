@@ -25,8 +25,16 @@ sys.path.insert(0, str(ROOT))
 from agent.models import AblationConfig  # noqa: E402
 from eval.run_eval import eval_case, load_cases  # noqa: E402
 
-PAIRS = ROOT / "eval" / "e2e_pairs.jsonl"
-OUT_MD = ROOT / "eval" / "e2e_report.md"
+import argparse
+
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--pairs", default="eval/e2e_pairs.jsonl")
+_ap.add_argument("--cases", default="eval/cases.jsonl")
+_ap.add_argument("--out", default="eval/e2e_report.md")
+_ARGS = _ap.parse_args()
+
+PAIRS = ROOT / _ARGS.pairs
+OUT_MD = ROOT / _ARGS.out
 
 
 def run_arm(case: dict, atoms: list[dict] | None) -> dict:
@@ -42,7 +50,13 @@ def run_arm(case: dict, atoms: list[dict] | None) -> dict:
 
 
 def main() -> None:
-    cases = {c["id"]: c for c in load_cases() if c.get("modality")}
+    src = ROOT / _ARGS.cases
+    cases = {}
+    for line in src.open(encoding="utf-8"):
+        if line.strip():
+            c = json.loads(line)
+            if c.get("modality"):
+                cases[c["id"]] = c
     pairs = [json.loads(l) for l in PAIRS.open(encoding="utf-8") if l.strip()]
     print(f"case {len(cases)} 个，配图记录 {len(pairs)} 条")
 
