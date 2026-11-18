@@ -106,6 +106,16 @@ def main(argv: list[str] | None = None) -> int:
             from agent.tongue_infer import infer_any_full, summarize
 
             res = infer_any_full(args.tongue_image, with_shape=args.tongue_shape)
+            q = res.get("quality") or {}
+            if res.get("rejected"):
+                # 图不合格就明确拒绝，不硬猜——这是最容易被现场击穿的地方
+                why = "；".join(i["message"] for i in q.get("issues", []))
+                print(f"[舌象] 照片质量不合格，未做识别：{why}", file=sys.stderr)
+                print(f"[舌象] 本次判定不含舌象证据", file=sys.stderr)
+            elif q.get("level") == "warn":
+                why = "；".join(i["message"] for i in q.get("issues", []))
+                print(f"[舌象] 注意：{why}（结果可能不准，可让医生核对）",
+                      file=sys.stderr)
             for h in res.get("atoms", []):
                 # 同一原子取更高置信度
                 tongue_hits[h["atom_id"]] = max(

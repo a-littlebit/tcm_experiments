@@ -14,7 +14,7 @@
 模型与 cap 的位置
 ----------------
 默认 `<repo>/../tongue-train/out`，可用环境变量 `TCM_TONGUE_DIR` 覆盖。
-该目录下需有 `v5_nophone/model.pt`（苔腻）、`v17_tdx/model.pt`（其余头）、
+该目录下需有 `v17_tdx/model.pt`（四轴）、`v24_shape_only/model.pt`（舌形）、
 `dual_caps.json`；舌形阈值可选 `shape_thresholds.json`。
 
 设计要点
@@ -29,9 +29,17 @@
 """
 from __future__ import annotations
 
+import sys
+
 import os
 from functools import lru_cache
 from pathlib import Path
+
+# 子进程桥以 `python <repo>/agent/tongue_infer.py` 启动时，sys.path[0] 是 agent/，
+# `from agent import ...` 会失败（cap 交集、质量门控都栽过）。这里统一补上仓库根。
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
 
 # ---- 与训练端保持一致的标签顺序（顺序即 head 输出维度）----
 AXES: dict[str, list[str]] = {
@@ -77,8 +85,14 @@ def summarize(status: dict[str, str]) -> dict[str, list[str]]:
 # 同数据下 224 与 384 基本持平（齿痕 50% vs 56%、瘀斑 40% vs 32%），
 # 平均只会用弱模型的分数拖累强模型（实测每个头都下降 9-17 pp）。
 # 现在只有「腻否」还依赖 224 模型——它在 384 上掉 8 个点（配对检验 p=.0011）。
+# 2026-11-18：苔腻也改走 384（v17），不再单开 224 模型。
+# v5 的腻否只在百度 283 张上验证过，证据强度不足以支撑一个独立模型。
 AXIS_SOURCE = {"color": "384", "coat_color": "384",
-               "thickness": "384", "greasy": "224"}
+               "thickness": "384", "greasy": "384"}
+
+# 逐轴阈值。默认 0.5 对 v17 的腻否偏宽松（FPR 25%），
+# 按 10% FPR 重新标定：recall 42%、acc .774（0.5 时 .717）。
+AXIS_THR = {"greasy": 0.876}
 BIN_SOURCE = {}          # 舌形一律用下面这个专用模型
 DEFAULT_BIN = "shape"
 # 舌形单独训一个模型（只回传 8 个舌形头的损失），比多任务版显著更好：
@@ -115,8 +129,8 @@ def model_dir() -> Path:
 def available() -> tuple[bool, str]:
     """返回 (可用?, 原因)。不可用时不抛异常，让调用方决定降级。"""
     d = model_dir()
-    need = [d / "v5_nophone" / "model.pt", d / "v17_tdx" / "model.pt",
-            d / "dual_caps.json", d / SHAPE_MODEL / "model.pt"]
+    need = [d / "v17_tdx" / "model.pt", d / "dual_caps.json",
+            d / SHAPE_MODEL / "model.pt"]
     missing = [str(p) for p in need if not p.exists()]
     if missing:
         return False, f"缺少模型文件：{missing[0]}（可用 TCM_TONGUE_DIR 指定目录）"
@@ -268,16 +282,32 @@ def _normalize(x):
 
 def predict(image_path: str, threshold: float = 0.5,
             with_shape: bool = True,
-            shape_threshold: float | None = None) -> dict:
+            shape_threshold: float | None = None,
+            check_quality: bool = True) -> dict:
     """单图推理。
 
     返回 {"atoms": [...], "status": {atom: present|absent|not_assessed},
-          "probs": {...}, "sizes": (224, 384)}
+          "probs": {...}, "sizes": (224, 384), "quality": {...}}
+
+    先做质量门控：明显不合格的图（太小 / 找不到舌体 / 严重失焦）直接返回
+    空结果 + 原因，不硬猜；轻微问题（偏色 / 偏暗 / 略糊）照常识别，
+    但把告警带给调用方，由医生决定信不信。
 
     atoms 只含"检出"的原子，可直接喂给 `normalize.from_modalities()`；
     status 覆盖全部 22 个舌象原子，区分「看了一下，没有」与「根本没评估」。
     not_assessed 的来源有三种：模型无该输出头、cap=0、或本次未开启舌形。
     """
+    q = None
+    if check_quality:
+        from agent import tongue_quality
+
+        q = tongue_quality.check(image_path)
+        if not q.ok:
+            return {"atoms": [], "status": {a: NOT_ASSESSED for a in TONGUE_ATOMS},
+                    "probs": {}, "sizes": (), "rejected": True,
+                    "quality": {"level": q.level, "score": q.score,
+                                "issues": q.issues, "metrics": q.metrics}}
+
     import torch
     from PIL import Image
 
@@ -286,29 +316,24 @@ def predict(image_path: str, threshold: float = 0.5,
         raise RuntimeError(why)
 
     d = model_dir()
-    m224, s224, device = _load(str(d / "v5_nophone"))
-    m384, s384, _ = _load(str(d / "v17_tdx"))
+    m384, s384, device = _load(str(d / "v17_tdx"))
     m_shape, s_shape = m384, s384
     if with_shape and DEFAULT_BIN == "shape":
-        m_shape, s_shape, _ = _load(str(d / SHAPE_MODEL))
-
+        m_shape, s_shape = _load(str(d / SHAPE_MODEL))[:2]
 
     img = Image.open(image_path).convert("RGB")
-    big = max(s224, s384)
-    x_big_raw = _to_tensor(img, big, device)
+    x_big_raw = _to_tensor(img, s384, device)
     x_big = _normalize(x_big_raw)
-    x_small = _normalize(torch.nn.functional.interpolate(
-        x_big_raw.float(), size=(s224, s224), mode="bilinear", antialias=True))
 
     x_shape = x_big
-    if s_shape != big:
+    if s_shape != s384:
         x_shape = _normalize(torch.nn.functional.interpolate(
             x_big_raw.float(), size=(s_shape, s_shape), mode="bilinear",
             antialias=True))
 
     with torch.no_grad():
-        o224 = m224(x_small if s224 <= big else x_big)
-        o384 = m384(x_big if s384 >= s224 else x_small)
+        o384 = m384(x_big)
+        o224 = o384                      # 224 模型已下线（苔腻也走 384）
         o_shape = o384 if m_shape is m384 else m_shape(x_shape)
 
     atoms: list[dict] = []
@@ -329,7 +354,7 @@ def predict(image_path: str, threshold: float = 0.5,
             # 轴是「腻 / 非腻」；非腻即"评估过、未见腻"
             target = ids[0]
             if _usable(target):
-                seen = idx == 0 and conf >= threshold
+                seen = idx == 0 and conf >= AXIS_THR.get("greasy", threshold)
                 status[target] = PRESENT if seen else ABSENT
                 if seen:
                     atoms.append({"atom_id": target, "name": ATOM_NAME[target],
@@ -371,7 +396,10 @@ def predict(image_path: str, threshold: float = 0.5,
                 status[a] = ABSENT
 
     return {"atoms": atoms, "status": status, "probs": probs,
-            "sizes": (s224, s384)}
+            "sizes": (s384, s_shape), "rejected": False,
+            "quality": None if q is None else {
+                "level": q.level, "score": q.score,
+                "issues": q.issues, "metrics": q.metrics}}
 
 
 def predict_atoms(image_path: str, threshold: float = 0.5,
@@ -503,7 +531,9 @@ def _cli() -> int:
     res = predict(args.image, args.threshold, args.with_shape,
                   args.shape_threshold)
     if args.full:
-        print(json.dumps({"atoms": res["atoms"], "status": res["status"]},
+        print(json.dumps({"atoms": res["atoms"], "status": res["status"],
+                          "rejected": res.get("rejected", False),
+                          "quality": res.get("quality")},
                          ensure_ascii=False))
     else:
         print(json.dumps(res["atoms"], ensure_ascii=False))
