@@ -240,7 +240,9 @@ def diagnose(hits: list[SymptomHit], kb: Knowledge,
             notes.append("舌象与脉象证据均来自多模态，排序加分 +0.10")
 
         missing_for_confirm: list[str] = []
-        if tier == "suspected":
+        # 不只是 suspected 才给追问建议：excluded（连候选都进不去）更需要对症提问，
+        # 否则用户只知道"判不出来"，不知道该补什么。
+        if tier != "confirmed":
             miss_p = [e.text for e in primary_items if not e.satisfied]
             miss_s = [e.text for e in secondary_items if not e.satisfied]
             if m < min_p:

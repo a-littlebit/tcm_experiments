@@ -145,3 +145,34 @@ class CompositeTest(unittest.TestCase):
         text = self.res.advice.clinician_text
         self.assertIn("【兼证】", text)
         self.assertIn("得分持平", text)
+
+
+class ExcludedFollowupTest(unittest.TestCase):
+    """excluded 也必须给追问建议。
+
+    以前只在 suspected 时生成 missing_for_confirm，导致"连候选都进不去"的
+    病例反倒没有任何提示——而 CLI 追问正是靠这个字段决定问什么。
+    """
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.kb = load_knowledge()
+
+    def test_excluded_gives_followup(self) -> None:
+        # 只有一条痞满：主症 1、次症 0 → excluded
+        cand = max(diagnose(self._one_hit(), self.kb), key=lambda c: c.score)
+        self.assertEqual(cand.tier, "excluded")
+        self.assertTrue(cand.missing_for_confirm,
+                        "excluded 档也应给出缺哪几项，否则无法追问")
+
+    def test_excluded_followup_names_missing_atoms(self) -> None:
+        cand = max(diagnose(self._one_hit(), self.kb), key=lambda c: c.score)
+        unmet = [e for e in cand.evidence
+                 if e.kind in ("primary", "secondary") and not e.satisfied]
+        # 追问用的原子名要能对上未满足的判据项，否则回灌会变成未知 id
+        self.assertTrue(any(e.missing for e in unmet))
+
+    def _one_hit(self):
+        name = "胃脘痞满"
+        return [SymptomHit(atom_id=self.kb.name_index[name], name=name,
+                           source="text", confidence=1.0, match="exact")]

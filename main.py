@@ -28,6 +28,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="中医脾胃专病辅助诊疗 Agent")
     ap.add_argument("text", nargs="?", default="", help="患者症状的口语描述")
     ap.add_argument("--click", help="点选的 L1 症状 id，逗号分隔")
+    ap.add_argument("--interactive", action="store_true",
+                    help="判不出或仅疑似时，在控制台逐条追问缺失判据并重新判定")
     ap.add_argument("--tongue", help="舌象模型输出的 L1 id，逗号分隔")
     ap.add_argument("--tongue-image",
                     help="舌象照片路径：自动跑双分辨率模型（224+384），"
@@ -136,20 +138,78 @@ def main(argv: list[str] | None = None) -> int:
         conditions=list(args.condition),
     )
 
-    result = run(
-        text=args.text,
-        clicked=_split(args.click),
-        modality=modality or None,
-        profile=profile,
-        top_k_ancient=max(1, args.ancient_k),
-        backend=args.backend,
-        use_llm=args.llm or args.llm_all,
-        llm_atoms=args.llm_atoms,
-        atom_table=args.atom_table,
-        fusion=args.fusion,
-        llm_advice=args.llm_advice,
-        rewrite_targets=("patient", "clinician") if args.llm_all else ("patient",),
-    )
+    def _diagnose(clicked_ids):
+        return run(
+            text=args.text,
+            clicked=clicked_ids,
+            modality=modality or None,
+            profile=profile,
+            top_k_ancient=max(1, args.ancient_k),
+            backend=args.backend,
+            use_llm=args.llm or args.llm_all,
+            llm_atoms=args.llm_atoms,
+            atom_table=args.atom_table,
+            fusion=args.fusion,
+            llm_advice=args.llm_advice,
+            rewrite_targets=("patient", "clinician") if args.llm_all else ("patient",),
+        )
+
+    clicked = _split(args.click)
+    result = _diagnose(clicked)
+
+    # 控制台追问：判不出或只是疑似时，按"最接近的证型缺哪几项"逐条问，
+    # 回答为正的补进 clicked 再判一次。这不是新能力，只是把已经算出来的
+    # missing_for_confirm / 证据项接回输入端。
+    if args.interactive:
+        from agent.store import load_knowledge
+
+        _by_name = {v.get("name"): k for k, v in load_knowledge().symptoms.items()}
+        for rnd in range(3):
+            if result.halted:
+                break
+            top = result.top
+            if top is not None and top.tier == "confirmed":
+                break
+            target = top or (max(result.candidates, key=lambda c: c.score)
+                             if result.candidates else None)
+            if target is None:
+                break
+            asks = [e for e in target.evidence
+                    if e.kind in ("primary", "secondary")
+                    and not e.satisfied and e.missing][:3]
+            if not asks:
+                break
+            print()
+            print(f"[追问 {rnd + 1}] 目前最接近：{target.name}"
+                  f"（{target.tier}，得分 {target.score:.2f}）")
+            added: list[str] = []
+            stop_ask = False
+            for i, e in enumerate(asks, 1):
+                try:
+                    ans = input(f"  {i}. 是否有「{e.text}」？（y/n，回车跳过，q 退出）")
+                except EOFError:
+                    # 管道输入耗尽（非交互场景）时不要中断整个程序，
+                    # 按"不再回答"处理，照常输出结论。
+                    ans = "q"
+                ans = ans.strip().lower()
+                if ans == "q":
+                    print("（停止追问，按当前信息出结论）")
+                    stop_ask = True
+                    break
+                if ans in ("y", "yes", "是", "有"):
+                    # e.missing 存的是症状名称，要换成 L1 id 才能回灌
+                    added += [_by_name[n] for n in e.missing if n in _by_name]
+            if not added:
+                print("  未补充新症状，按当前信息出结论。")
+                break
+            # 即使用户中途停止，已经答"有"的那几条也要用上再出结论
+            print(f"  补充 {len(added)} 项症状，重新判定……")
+            clicked = clicked + added
+            result = _diagnose(clicked)
+            if stop_ask:
+                break
+        else:
+            print("\n（追问已达 3 轮上限）")
 
     if args.json:
         payload = {

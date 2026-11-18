@@ -43,7 +43,7 @@ uv run python main.py "最近吃不下饭，肚子胀，大便不成形，没力
 uv run python main.py "胃胀，两胁胀，爱叹气，心烦，生气后加重" --pregnant
 uv run python main.py --click L1-S008,L1-S014 --tongue L1-T002 --pulse L1-P001 --json
 # 舌象照片直接进（双分辨率模型 224+384，自动降级到子进程跑 torch）
-uv run python main.py "胃脘隐痛，喜温喜按，大便溏" --tongue-image 舌头.jpg
+uv run python main.py "胃脘隐痛，喜温喜按，大便溏" --interactive 舌头.jpg
 uv run python main.py "胃脘隐痛，喜温喜按，大便溏" --tongue-image 舌头.jpg --tongue-shape
 
 # 4. LLM（可选，默认关闭）
@@ -309,6 +309,10 @@ normalize   diagnose     retrieve/rerank    safety     compose
 本系统为辅助决策工具，输出仅供健康参考，不构成医学诊断或处方。用药须由执业中医师辨证后开具。
 
 ### 舌象输入（双分辨率模型）
+
+判不出或只到"疑似"时，加 `--interactive` 会在控制台逐条问缺失的判据
+（如「是否有『口干或口苦』？」），把回答补进点选症状后重新判定，最多 3 轮。
+不指定该开关时行为不变，仍是单轮出结果。
 
 `--tongue-image` 把照片直接送进流程：`agent/tongue_infer.py` 加载两个 ResNet50。
 **主模型是 384 那个（v17），除苔腻外所有头都用它**；苔腻用 224 模型
