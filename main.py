@@ -37,6 +37,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--tongue-shape", action="store_true",
                     help="舌象推理同时输出舌形原子（齿痕/裂纹等）。"
                          "默认关闭：舌形跨源易过检（实测会给 0.99 假阳性）")
+    ap.add_argument("--tongue-fix",
+                    help="医生对舌象识别的逐项修正，如 \"L1-T018:absent,L1-T007:present\"")
+    ap.add_argument("--reviewer", default="医生", help="修正人（写进审计日志）")
+    ap.add_argument("--review-log", default=".cache/tongue_reviews.jsonl",
+                    help="修正审计日志路径（追加写）")
     ap.add_argument("--pulse", help="脉象仪输出的 L1 id，逗号分隔")
     ap.add_argument("--pregnant", action="store_true", help="妊娠状态")
     ap.add_argument("--lactating", action="store_true", help="哺乳期")
@@ -101,11 +106,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     tongue_hits: dict[str, float] = {a: 0.85 for a in _split(args.tongue)}
-    if args.tongue_image:
+    review = None
+    if args.tongue_image or args.tongue_fix:
         try:
-            from agent.tongue_infer import infer_any_full, summarize
+            from agent.tongue_infer import ATOM_NAME, infer_any_full, summarize
+            from agent.tongue_review import ABSENT, PRESENT, apply, parse_fixes
 
-            res = infer_any_full(args.tongue_image, with_shape=args.tongue_shape)
+            res = (infer_any_full(args.tongue_image, with_shape=args.tongue_shape)
+                   if args.tongue_image else {"atoms": [], "status": {}})
             q = res.get("quality") or {}
             if res.get("rejected"):
                 # 图不合格就明确拒绝，不硬猜——这是最容易被现场击穿的地方
@@ -116,15 +124,36 @@ def main(argv: list[str] | None = None) -> int:
                 why = "；".join(i["message"] for i in q.get("issues", []))
                 print(f"[舌象] 注意：{why}（结果可能不准，可让医生核对）",
                       file=sys.stderr)
-            for h in res.get("atoms", []):
-                # 同一原子取更高置信度
-                tongue_hits[h["atom_id"]] = max(
-                    tongue_hits.get(h["atom_id"], 0.0), float(h["confidence"]))
+            # 证据层：模型状态 + 医生修正 → 最终状态（原始输出不覆盖）
+            model_status = dict(res.get("status") or {})
+            fixes = parse_fixes(args.tongue_fix) if args.tongue_fix else {}
+            review = apply(model_status, fixes, args.reviewer)
+
+            from agent.tongue_review import merge_modality
+
+            tongue_hits = {m["atom_id"]: m["confidence"]
+                           for m in merge_modality(res.get("atoms", []), [], review)}
+
             print(f"[舌象] 识别到 {len(tongue_hits)} 项："
                   + "、".join(f"{a}({c:.2f})" for a, c in tongue_hits.items()),
                   file=sys.stderr)
+            if review.changed:
+                detail = "、".join(
+                    f"{ATOM_NAME.get(e.atom_id, e.atom_id)}→"
+                    f"{'有' if e.after == PRESENT else ('无' if e.after == ABSENT else '未评估')}"
+                    for e in review.edits)
+                print(f"[舌象] {args.reviewer}修正 {len(review.edits)} 项：{detail}",
+                      file=sys.stderr)
+                try:
+                    log = __import__("pathlib").Path(args.review_log)
+                    log.parent.mkdir(parents=True, exist_ok=True)
+                    import json as _json
+                    with log.open("a", encoding="utf-8") as fh:
+                        fh.write(_json.dumps(review.as_dict(), ensure_ascii=False) + "\n")
+                except Exception as e:                 # 日志失败不影响判定
+                    print(f"[舌象] 审计日志写入失败（{type(e).__name__}）", file=sys.stderr)
             # 把「看了没有」和「没看」分开说，别让缺省被读成阴性
-            st = summarize(res.get("status") or {})
+            st = summarize(review.status)
             if st["absent"]:
                 print(f"[舌象] 已评估、未见：{'、'.join(st['absent'])}",
                       file=sys.stderr)
@@ -230,6 +259,7 @@ def main(argv: list[str] | None = None) -> int:
                  "confidence": h.confidence, "raw": h.raw}
                 for h in result.hits
             ],
+            "tongue_review": review.as_dict() if review else None,
             "candidates": [
                 {"id": c.syndrome_id, "name": c.name, "tier": c.tier,
                  "score": c.score, "m": c.m, "s": c.s, "t_ratio": c.t_ratio,
