@@ -43,6 +43,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--review-log", default=".cache/tongue_reviews.jsonl",
                     help="修正审计日志路径（追加写）")
     ap.add_argument("--pulse", help="脉象仪输出的 L1 id，逗号分隔")
+    ap.add_argument("--pulse-report",
+                    help="脉象仪报告里的脉名，逗号分隔，如 \"弦,沉细\"；"
+                         "「平」按正常处理，复合脉自动拆成多原子")
+    ap.add_argument("--pulse-raw", help="设备原始报告（左右手寸关尺等），仅留档不参与判定")
     ap.add_argument("--pregnant", action="store_true", help="妊娠状态")
     ap.add_argument("--lactating", action="store_true", help="哺乳期")
     ap.add_argument("--age", type=int, help="年龄")
@@ -164,10 +168,29 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[舌象] 图片识别不可用（{type(e).__name__}: {e}），"
                   f"本次判定不含舌象证据", file=sys.stderr)
 
+    pulse_ids = list(_split(args.pulse))
+    pulse_map = None
+    if args.pulse_report:
+        from agent.pulse_map import map_labels
+
+        pulse_map = map_labels(args.pulse_report)
+        pulse_ids += [a for a in pulse_map.atoms if a not in pulse_ids]
+        detail = "、".join(f"{k}→{'/'.join(v) or '正常'}"
+                           for k, v in pulse_map.used.items())
+        print(f"[脉象] 报告解析：{detail or '（空）'}", file=sys.stderr)
+        if pulse_map.normal:
+            print("[脉象] 设备报「平」——按正常脉处理，不加入任何脉象原子",
+                  file=sys.stderr)
+        if pulse_map.unmapped:
+            print(f"[脉象] 未能映射的名称：{'、'.join(pulse_map.unmapped)}"
+                  f"（已忽略，请确认是否需要在词表中补充）", file=sys.stderr)
+        if args.pulse_raw:
+            print(f"[脉象] 原始报告已留档：{args.pulse_raw}", file=sys.stderr)
+
     modality = [
         *({"atom_id": a, "source": "tongue", "confidence": c}
           for a, c in tongue_hits.items()),
-        *({"atom_id": a, "source": "pulse", "confidence": 0.85} for a in _split(args.pulse)),
+        *({"atom_id": a, "source": "pulse", "confidence": 0.85} for a in pulse_ids),
     ]
 
     profile = PatientProfile(
@@ -260,6 +283,8 @@ def main(argv: list[str] | None = None) -> int:
                 for h in result.hits
             ],
             "tongue_review": review.as_dict() if review else None,
+            "pulse_map": (pulse_map.as_dict() if pulse_map else None),
+            "pulse_raw": args.pulse_raw,
             "candidates": [
                 {"id": c.syndrome_id, "name": c.name, "tier": c.tier,
                  "score": c.score, "m": c.m, "s": c.s, "t_ratio": c.t_ratio,

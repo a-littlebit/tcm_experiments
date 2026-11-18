@@ -3221,6 +3221,128 @@
       ],
       "recognition_cap": 1.0,
       "cap_basis": "同上，待脉象模块评估确认。"
+    },
+    {
+      "id": "L1-P005",
+      "name": "脉沉",
+      "axis": "脉象",
+      "category": "脉位",
+      "definition": "轻取不应，重按始得。",
+      "colloquial": [
+        "脉沉",
+        "脉沉细",
+        "脉沉弦",
+        "脉沉滑"
+      ],
+      "l2_expansions": [
+        "脉沉"
+      ],
+      "l2_ids": [],
+      "l2_matches": [],
+      "recognition_cap": 1.0,
+      "cap_basis": "脉判据为单脉，可由脉象仪直接映射，故 cap=1.0；该原子暂未被任何证型判据引用，仅用于承接设备报告与文本归一化。",
+      "note": "主里证。"
+    },
+    {
+      "id": "L1-P006",
+      "name": "脉数",
+      "axis": "脉象",
+      "category": "至数",
+      "definition": "脉来急促，一息五至以上。",
+      "colloquial": [
+        "脉数",
+        "脉滑数",
+        "脉弦数",
+        "脉细数"
+      ],
+      "l2_expansions": [
+        "脉数"
+      ],
+      "l2_ids": [],
+      "l2_matches": [],
+      "recognition_cap": 1.0,
+      "cap_basis": "脉判据为单脉，可由脉象仪直接映射，故 cap=1.0；该原子暂未被任何证型判据引用，仅用于承接设备报告与文本归一化。",
+      "note": "主热证；亦见于虚阳外越。"
+    },
+    {
+      "id": "L1-P007",
+      "name": "脉迟",
+      "axis": "脉象",
+      "category": "至数",
+      "definition": "脉来迟缓，一息不足四至。",
+      "colloquial": [
+        "脉迟",
+        "脉沉迟",
+        "脉迟细"
+      ],
+      "l2_expansions": [
+        "脉迟"
+      ],
+      "l2_ids": [],
+      "l2_matches": [],
+      "recognition_cap": 1.0,
+      "cap_basis": "脉判据为单脉，可由脉象仪直接映射，故 cap=1.0；该原子暂未被任何证型判据引用，仅用于承接设备报告与文本归一化。",
+      "note": "主寒证；亦见于邪热结聚。"
+    },
+    {
+      "id": "L1-P008",
+      "name": "脉浮",
+      "axis": "脉象",
+      "category": "脉位",
+      "definition": "轻取即得，重按稍减而不空。",
+      "colloquial": [
+        "脉浮",
+        "脉浮紧",
+        "脉浮数"
+      ],
+      "l2_expansions": [
+        "脉浮"
+      ],
+      "l2_ids": [],
+      "l2_matches": [],
+      "recognition_cap": 1.0,
+      "cap_basis": "脉判据为单脉，可由脉象仪直接映射，故 cap=1.0；该原子暂未被任何证型判据引用，仅用于承接设备报告与文本归一化。",
+      "note": "主表证；亦见于虚阳浮越。"
+    },
+    {
+      "id": "L1-P009",
+      "name": "脉实",
+      "axis": "脉象",
+      "category": "脉势",
+      "definition": "三部脉举按均有力。",
+      "colloquial": [
+        "脉实",
+        "脉沉实",
+        "脉滑实"
+      ],
+      "l2_expansions": [
+        "脉实"
+      ],
+      "l2_ids": [],
+      "l2_matches": [],
+      "recognition_cap": 1.0,
+      "cap_basis": "脉判据为单脉，可由脉象仪直接映射，故 cap=1.0；该原子暂未被任何证型判据引用，仅用于承接设备报告与文本归一化。",
+      "note": "主实证。"
+    },
+    {
+      "id": "L1-P010",
+      "name": "脉软",
+      "axis": "脉象",
+      "category": "脉势",
+      "definition": "脉来柔细而软，浮取明显。",
+      "colloquial": [
+        "脉软",
+        "脉濡软",
+        "脉虚软"
+      ],
+      "l2_expansions": [
+        "脉软"
+      ],
+      "l2_ids": [],
+      "l2_matches": [],
+      "recognition_cap": 1.0,
+      "cap_basis": "脉判据为单脉，可由脉象仪直接映射，故 cap=1.0；该原子暂未被任何证型判据引用，仅用于承接设备报告与文本归一化。",
+      "note": "主虚证、湿证。"
     }
   ]
 }

@@ -325,7 +325,13 @@ normalize   diagnose     retrieve/rerank    safety     compose
 uv run python main.py "脘腹痞闷，食欲不振" --tongue-image 舌.jpg --tongue-shape   --tongue-fix "L1-T018:absent,L1-T004:present" --reviewer 张医生
 ```
 
-`--tongue-fix` 支持 present / absent / not_assessed 三态，原始模型输出保留在
+脉象仪报告可以直接喂进来（「平」按正常处理，复合脉自动拆开）：
+
+```bash
+uv run python main.py "胃脘隐痛" --pulse-report "弦,沉细" --pulse-raw "左寸浮取..."
+```
+
+`--pulse-fix` 无；舌象修正用 `--tongue-fix`，支持 present / absent / not_assessed 三态，原始模型输出保留在
 `tongue_review.model_status`，每次修正追加写入审计日志。详见决策文档 §37。
 
 先过质量门控：太小 / 找不到舌体 / 严重失焦直接拒绝并说明原因；偏暗偏色
