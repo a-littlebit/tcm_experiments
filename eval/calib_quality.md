@@ -1,8 +1,8 @@
 # 质量门控阈值标定
 
 - 真实舌象 **400** 张（百度集随机抽样，种子 0）
-- 判定分布：ok 325 / warn 65 / reject 10
-- 触发原因：{'color_cast': 22, 'tongue_small': 23, 'off_center': 25, 'bright': 3, 'blur_soft': 1, 'overexposed': 9, 'no_tongue': 3, 'too_small': 7}
+- 判定分布：ok 316 / warn 81 / reject 3
+- 触发原因：{'low_res': 23, 'color_cast': 22, 'tongue_small': 23, 'off_center': 25, 'bright': 3, 'blur_soft': 1, 'overexposed': 9, 'no_tongue': 3}
 
 ## 真实舌象指标分位
 
@@ -19,9 +19,9 @@
 |---|---|---|---|
 | blur2 | 3 | 33 | 4 |
 | blur4 | 1 | 2 | 37 |
-| dark | 28 | 11 | 1 |
-| bright | 4 | 36 | 0 |
-| tiny | 0 | 0 | 40 |
-| small_tongue | 11 | 27 | 2 |
+| dark | 25 | 14 | 1 |
+| bright | 3 | 37 | 0 |
+| tiny | 0 | 40 | 0 |
+| small_tongue | 9 | 29 | 2 |
 | no_tongue | 1 | 3 | 36 |
 | warm | 5 | 35 | 0 |

@@ -26,7 +26,8 @@ import numpy as np
 #   高斯模糊 σ=0/1/2/3/4 → 四轴准确率 .773/.771/.731/.676/.615
 #   对应清晰度中位数 56.5 / 9.2 / 2.9 / 2.0 / 1.8
 # 即 σ≥2（掉 4pp 起）才该拦，σ=1（无影响）不必报。见 eval/calib_quality.md。
-MIN_SIDE = 200          # 短边下限，再小放大也没有信息
+MIN_SIDE = 150          # 短边硬下限：再小放大也没有信息
+MIN_SIDE_WARN = 260     # 低于此提示"分辨率偏低"（不影响判定，只提示）
 AREA_REJECT = 0.012      # 舌体连通域占画面比例下限（真实舌象 p1≈0，宁松勿误杀）
 AREA_WARN = 0.08        # 低于此提醒"舌体偏小/距离偏远"
 LAP_REJECT = 2.5        # ≈σ≥2.5，四轴准确率已掉 6pp 以上
@@ -120,6 +121,8 @@ def check(path: str | Path) -> Quality:
 
     if min(w0, h0) < MIN_SIDE:
         add("too_small", f"图片太小（{w0}×{h0}，短边需 ≥{MIN_SIDE}），请重拍", "reject")
+    elif min(w0, h0) < MIN_SIDE_WARN:
+        add("low_res", f"分辨率偏低（{w0}×{h0}），细节可能不足", "warn")
     if area < AREA_REJECT:
         add("no_tongue", f"未找到舌体（最大舌色区域仅占 {area:.0%}），"
                          f"请正对光、张口伸舌拍摄", "reject")
