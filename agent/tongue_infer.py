@@ -14,12 +14,14 @@
 模型与 cap 的位置
 ----------------
 默认 `<repo>/../tongue-train/out`，可用环境变量 `TCM_TONGUE_DIR` 覆盖。
-该目录下需有 `v5_nophone/model.pt`、`v8_384/model.pt`、`dual_caps.json`。
+该目录下需有 `v5_nophone/model.pt`（苔腻）、`v17_tdx/model.pt`（其余头）、
+`dual_caps.json`；舌形阈值可选 `shape_thresholds.json`。
 
 设计要点
 --------
-1. 两个模型按头取用（与 `tongue-train/src/predict_dual.py` 一致）：
-   四轴取平均（腻否用 224）、齿痕/瘀斑用 384、裂纹/瘀点取平均。
+1. 两个模型按头取用：**除苔腻走 224 外，四轴与全部舌形都走 384（v17）**。
+   2026-11-18 取消了原先的"按头平均"——同数据下 224 与 384 持平，
+   平均只会被弱模型拖累（每个舌形头低 9–17 pp）。见决策文档 §27.1。
 2. 只解码一次：先做 384 张量，224 由它下采样得到。
 3. 只输出 cap > 0 的原子——cap 来自实测指标，未达标的不输出，
    避免给下游塞 0.99 的假证据。
@@ -205,7 +207,17 @@ def _shape_thresholds() -> dict[str, float]:
 
 @lru_cache(maxsize=1)
 def _kb_caps() -> dict[str, float]:
-    """知识层记录的 cap —— 打分时真正生效的那一份。"""
+    """知识层记录的 cap —— 打分时真正生效的那一份。
+
+    子进程桥以 `python <repo>/agent/tongue_infer.py` 启动时，sys.path[0] 是
+    `agent/` 目录，`import agent.store` 会失败，交集判据被静默跳过。
+    这里显式把仓库根加进去。
+    """
+    import sys
+
+    root = str(Path(__file__).resolve().parents[1])
+    if root not in sys.path:
+        sys.path.insert(0, root)
     try:
         from agent.store import load_knowledge
 
@@ -250,7 +262,8 @@ def _normalize(x):
 
 
 def predict(image_path: str, threshold: float = 0.5,
-            with_shape: bool = True) -> dict:
+            with_shape: bool = True,
+            shape_threshold: float | None = None) -> dict:
     """单图推理。
 
     返回 {"atoms": [...], "status": {atom: present|absent|not_assessed},
@@ -328,8 +341,13 @@ def predict(image_path: str, threshold: float = 0.5,
             src = BIN_SOURCE.get(a, DEFAULT_BIN)
             v = v224 if src == "224" else (v384 if src == "384" else (v224 + v384) / 2)
             probs[ATOM_NAME[a]] = round(v, 4)
-            thr_a = _shape_thresholds().get(a, SHAPE_THRESHOLD)
-            if v >= max(threshold, thr_a):
+            # 有逐原子标定值就用它；没有才退回统一阈值。
+            # 早期写成 max(threshold, thr_a) 把 0.025/0.088/0.147/0.330 这
+            # 四个标定值硬抬到 0.5，"5% FPR" 对它们不成立——已修正。
+            thr_a = _shape_thresholds().get(a)
+            if thr_a is None:
+                thr_a = max(threshold, SHAPE_THRESHOLD)
+            if v >= thr_a:
                 status[a] = PRESENT
                 atoms.append({"atom_id": a, "name": ATOM_NAME[a],
                               "confidence": round(v, 4)})
@@ -341,9 +359,10 @@ def predict(image_path: str, threshold: float = 0.5,
 
 
 def predict_atoms(image_path: str, threshold: float = 0.5,
-                  with_shape: bool = True) -> list[dict]:
+                  with_shape: bool = True,
+                  shape_threshold: float | None = None) -> list[dict]:
     """只要原子列表，格式与 `main.py --tongue` 一致（不含 source）。"""
-    return predict(image_path, threshold, with_shape)["atoms"]
+    return predict(image_path, threshold, with_shape, shape_threshold)["atoms"]
 
 
 # --------------------------------------------------------------------------
@@ -465,7 +484,8 @@ def _cli() -> int:
     ap.add_argument("--detail", action="store_true", help="打印各轴概率")
     args = ap.parse_args()
 
-    res = predict(args.image, args.threshold, args.with_shape)
+    res = predict(args.image, args.threshold, args.with_shape,
+                  args.shape_threshold)
     if args.full:
         print(json.dumps({"atoms": res["atoms"], "status": res["status"]},
                          ensure_ascii=False))
