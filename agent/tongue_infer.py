@@ -79,8 +79,13 @@ def summarize(status: dict[str, str]) -> dict[str, list[str]]:
 # 现在只有「腻否」还依赖 224 模型——它在 384 上掉 8 个点（配对检验 p=.0011）。
 AXIS_SOURCE = {"color": "384", "coat_color": "384",
                "thickness": "384", "greasy": "224"}
-BIN_SOURCE = {}          # 舌形一律用 384 模型
-DEFAULT_BIN = "384"
+BIN_SOURCE = {}          # 舌形一律用下面这个专用模型
+DEFAULT_BIN = "shape"
+# 舌形单独训一个模型（只回传 8 个舌形头的损失），比多任务版显著更好：
+# 手机留出集 AUROC 裂纹 .883→.901、瘀斑 .768→.820（配对 bootstrap 均显著）；
+# 匹配 5% FPR 后召回 瘀斑 33→40%、胖大 72→85%、剥苔 93→98%。
+# 四轴仍用多任务 v17——拆开训反而略降（不显著，p=.24~1.0）。
+SHAPE_MODEL = "v24_shape_only"
 
 # 舌形头比四轴更容易过检，单独用更高的阈值。
 # 实测（全阴性图「至少冒一个假舌形」的比例）：TMC 32.7%→8.8%、
@@ -111,7 +116,7 @@ def available() -> tuple[bool, str]:
     """返回 (可用?, 原因)。不可用时不抛异常，让调用方决定降级。"""
     d = model_dir()
     need = [d / "v5_nophone" / "model.pt", d / "v17_tdx" / "model.pt",
-            d / "dual_caps.json"]
+            d / "dual_caps.json", d / SHAPE_MODEL / "model.pt"]
     missing = [str(p) for p in need if not p.exists()]
     if missing:
         return False, f"缺少模型文件：{missing[0]}（可用 TCM_TONGUE_DIR 指定目录）"
@@ -283,6 +288,9 @@ def predict(image_path: str, threshold: float = 0.5,
     d = model_dir()
     m224, s224, device = _load(str(d / "v5_nophone"))
     m384, s384, _ = _load(str(d / "v17_tdx"))
+    m_shape, s_shape = m384, s384
+    if with_shape and DEFAULT_BIN == "shape":
+        m_shape, s_shape, _ = _load(str(d / SHAPE_MODEL))
 
 
     img = Image.open(image_path).convert("RGB")
@@ -292,9 +300,16 @@ def predict(image_path: str, threshold: float = 0.5,
     x_small = _normalize(torch.nn.functional.interpolate(
         x_big_raw.float(), size=(s224, s224), mode="bilinear", antialias=True))
 
+    x_shape = x_big
+    if s_shape != big:
+        x_shape = _normalize(torch.nn.functional.interpolate(
+            x_big_raw.float(), size=(s_shape, s_shape), mode="bilinear",
+            antialias=True))
+
     with torch.no_grad():
         o224 = m224(x_small if s224 <= big else x_big)
         o384 = m384(x_big if s384 >= s224 else x_small)
+        o_shape = o384 if m_shape is m384 else m_shape(x_shape)
 
     atoms: list[dict] = []
     probs: dict[str, dict] = {}
@@ -337,9 +352,10 @@ def predict(image_path: str, threshold: float = 0.5,
             if not _usable(a):
                 continue                      # 无输出头/cap=0 → 保持未评估
             v224 = float(torch.sigmoid(o224[f"bin:{a}"][0]))
-            v384 = float(torch.sigmoid(o384[f"bin:{a}"][0]))
+            v384 = float(torch.sigmoid(o_shape[f"bin:{a}"][0]))
             src = BIN_SOURCE.get(a, DEFAULT_BIN)
-            v = v224 if src == "224" else (v384 if src == "384" else (v224 + v384) / 2)
+            v = v224 if src == "224" else (v384 if src in ("384", "shape")
+                                           else (v224 + v384) / 2)
             probs[ATOM_NAME[a]] = round(v, 4)
             # 有逐原子标定值就用它；没有才退回统一阈值。
             # 早期写成 max(threshold, thr_a) 把 0.025/0.088/0.147/0.330 这
