@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, r"D:/workspace/tongue-train/src")
+sys.path.insert(0, r"D:/workspace/src/tongue-train/src")
 
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
@@ -35,8 +35,8 @@ from schema import AXES, BINARIES  # noqa: E402
 from train import Cfg, split  # noqa: E402
 
 T4 = Path(r"D:/workspace/src/tcm/model/tongue")
-SPLIT = Path(r"D:/workspace/tongue-train/configs/phone_split.json")
-CKPT = Path(r"D:/workspace/tongue-train/out/v17_tdx/model.pt")
+SPLIT = Path(r"D:/workspace/src/tongue-train/configs/phone_split.json")
+CKPT = Path(r"D:/workspace/src/tongue-train/out/v17_tdx/model.pt")
 OUT = ROOT / "eval" / "e2e_pairs.jsonl"
 K_PER_CASE = 5
 

@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, r"D:/workspace/tongue-train/src")
+sys.path.insert(0, r"D:/workspace/src/tongue-train/src")
 
 from data import (build_samples, from_tonguedx, from_train4,  # noqa: E402
                   tonguedx_test_ids)
@@ -27,7 +27,7 @@ from train import Cfg, split  # noqa: E402
 
 OUT = ROOT / "eval" / "e2e_seeds.jsonl"
 T4 = Path(r"D:/workspace/src/tcm/model/tongue")
-SPLIT = Path(r"D:/workspace/tongue-train/configs/phone_split.json")
+SPLIT = Path(r"D:/workspace/src/tongue-train/configs/phone_split.json")
 PER_SYNDROME = 12
 
 # 5 个 FD 证型的舌象硬判据（来自 knowledge/syndromes.json）
