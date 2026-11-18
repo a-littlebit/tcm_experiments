@@ -26,8 +26,8 @@ class TestSnapshot(unittest.TestCase):
         self.assertEqual(m["counts"]["source"],
                          len({d["source"] for d in corpus}))
         self.assertEqual(m["counts"]["herb"], 707)
-        # 101 = 原 95 + 2026-11-18 新增的 6 个脉象原子（P005–P010，承接脉象仪）
-        self.assertEqual(m["counts"]["atom"], 101)
+        # 102 = 原 95 + 新增 7 个脉象原子（P005–P011，承接脉象仪与指南原文）
+        self.assertEqual(m["counts"]["atom"], 102)
         self.assertEqual(m["counts"]["syndrome"], 23)
         idx = json.loads((ROOT / ".cache" / "ancient_index.json").read_text(
             encoding="utf-8"))
@@ -90,7 +90,7 @@ class TestSnapshot(unittest.TestCase):
                 r = json.loads(line)
                 meta[r["key"]] = json.loads(r["payload"])
         self.assertEqual(set(meta), {"l1", "syndromes", "safety", "herbs", "function_map"})
-        self.assertEqual(len(meta["l1"]["symptoms"]), 101)
+        self.assertEqual(len(meta["l1"]["symptoms"]), 102)
         self.assertEqual(len(meta["syndromes"]["syndromes"]), 23)
         self.assertNotIn("name_resolution", meta["herbs"])
 

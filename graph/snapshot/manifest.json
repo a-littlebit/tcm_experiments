@@ -2,7 +2,7 @@
   "counts": {
     "alias_count": 13516,
     "antagonizes": 35,
-    "atom": 101,
+    "atom": 102,
     "candidates": 1387,
     "contains": 92462,
     "contains_unresolved": 52572,
@@ -23,9 +23,9 @@
   "source_hashes": {
     ".cache/corpus.jsonl": "57e1724e8d924a58",
     "knowledge/herb_properties.json": "210de127e80c8be1",
-    "knowledge/l1_symptoms.json": "406d3b429660c09f",
+    "knowledge/l1_symptoms.json": "5da9f9dadde5019e",
     "knowledge/safety_rules.json": "16a78b501fac7978",
     "knowledge/syndrome_function_map.json": "b9e75acb0357e940",
-    "knowledge/syndromes.json": "f53e2869b411c01f"
+    "knowledge/syndromes.json": "62de274e470c1281"
   }
 }

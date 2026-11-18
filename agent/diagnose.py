@@ -93,7 +93,11 @@ def _eval_tongue_pulse(
             continue
 
         present = [a for a in atoms if a in by_atom]
-        satisfied = len(present) == len(atoms)
+        # match 字段此前只声明未实现，一律按"全部命中"判定。
+        # 后果：「舌淡或红」这种析取项永远不可能满足（S-14 的舌色项就是如此），
+        # 「脉细或数」也会被当成必须同时有细和数。这里按 spec 实现。
+        match = str(spec.get("match") or "all").lower()
+        satisfied = bool(present) if match == "any" else len(present) == len(atoms)
 
         if spec.get("optional") and not present:
             # 可选特征缺失不计分也不扣分，仅在医生端留一行说明
