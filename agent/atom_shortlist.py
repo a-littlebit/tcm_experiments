@@ -17,6 +17,10 @@
 | 整句字面 | 0.861 | 与语义失败的地方不同，并集后显著提升 |
 | 三路并集 + 修饰常驻 | **0.988** | 平均 27.9 个 |
 
+2026-11-22：字面通路由「2-gram + Dice」改为「段内 2-gram + BM25」，k 由 10 降到 8。
+在 240 条独立集上 R@10 75.6%→81.4%、R@3 50.1%→54.9%，并集召回不变（394/397）。
+分词 + BM25 反而更差（74.1~75.1%），故不引入 jieba。见 `eval/lexical_bm25_compare.py`。
+
 - **分句语义**按子句各取 top5：`心里一烦` 与 `胃那块就堵` 关心的是不同原子。
 - **修饰原子常驻**：`symptom_patterns.json` 里那 11 个（情志/遇冷/餐后/泻后痛减/喜温喜按…）
   是隐喻最容易触发、又最容易被语义召回漏掉的一类，数量少、代价低，全部常驻。
@@ -31,6 +35,8 @@
 from __future__ import annotations
 
 import json
+import math
+from collections import Counter
 from pathlib import Path
 
 from .store import KNOWLEDGE, Knowledge
@@ -38,12 +44,12 @@ from .store import KNOWLEDGE, Knowledge
 MODEL_NAME = "BAAI/bge-small-zh-v1.5"
 # 分句语义：每个分句取几个
 K_CLAUSE = 5
-# 整句语义 / 整句字面：各取几个
+# 整句语义：取几个
 K_SENT = 10
-# 字面通路的相似度下限。实测：加 0.10 的下限会让清单从 27.9 缩到 22.9、
-# 召回从 0.988 掉到 0.955 —— 因为低分原子同样可能是正确答案，只是措辞完全不重合。
-# 这一路本来就是「广撒网」通道，用 k 控制规模，不用阈值控制。
-LEX_FLOOR = 0.0
+# 字面通路：取几个。2026-11-22 由 10 降到 8 —— 换成 BM25 后 R@8 已达 77.6%，
+# 高于原 2-gram+Dice 的 R@10（75.6%），并集召回不变（394/397），
+# 相当于每个 prompt 少两个候选。见 eval/lexical_bm25_compare.py。
+K_LEX = 8
 
 _PATTERNS = KNOWLEDGE / "symptom_patterns.json"
 
@@ -127,7 +133,79 @@ def _bigrams(text: str | list[str]) -> set[str]:
     return out
 
 
+def _char_terms(parts: list[str]) -> list[str]:
+    """段内 2-gram 的**词项序列**（保留重复，供 BM25 统计词频）。
+
+    与 `_bigrams` 的区别是后者返回 set：Dice 只关心「有没有」，
+    BM25 还需要「出现几次」与文档长度归一。
+    """
+    out: list[str] = []
+    for p in parts:
+        for seg in _segments(p):
+            out += [seg[i:i + 2] for i in range(len(seg) - 1)]
+    return out
+
+
+class _BM25:
+    """语料只有 69 篇的极简 BM25（k1=1.5, b=0.75）。
+
+    为什么用字符 2-gram 当词项、而不是 jieba 分词：
+    实测 240 条独立集上 R@10 —— 分词 BM25 74.1~75.1%、字符 BM25 **81.4%**、
+    原 2-gram+Dice 75.6%。中文短句里分词错误会直接毁掉召回，字粒度更稳；
+    BM25 相对 Dice 的增益来自 IDF 与长度归一，不需要额外依赖。
+    """
+
+    def __init__(self, docs: list[list[str]]) -> None:
+        self.docs = [Counter(d) for d in docs]
+        self.N = len(docs)
+        self.dl = [sum(c.values()) or 1 for c in self.docs]
+        self.avgdl = sum(self.dl) / max(1, self.N)
+        df: Counter[str] = Counter()
+        for c in self.docs:
+            df.update(c.keys())
+        self.df = df
+        self.k1, self.b = 1.5, 0.75
+
+    def score(self, i: int, q: list[str]) -> float:
+        c, dl, s = self.docs[i], self.dl[i], 0.0
+        for t in q:
+            f = c.get(t, 0)
+            if not f:
+                continue
+            idf = math.log((self.N - self.df[t] + 0.5) / (self.df[t] + 0.5) + 1.0)
+            s += idf * f * (self.k1 + 1) / (
+                f + self.k1 * (1 - self.b + self.b * dl / self.avgdl))
+        return s
+
+
+_LEX_INDEX: dict[tuple[str, ...], tuple[list[str], _BM25]] = {}
+
+
+def _lex_index(kb: Knowledge) -> tuple[list[str], _BM25]:
+    atoms = _atoms(kb)
+    key = tuple(s["name"] for s in atoms)
+    if key not in _LEX_INDEX:
+        docs = [_char_terms(_lex_parts(s)) for s in atoms]
+        _LEX_INDEX[key] = (key, _BM25(docs))
+    return _LEX_INDEX[key]
+
+
+def lex_rank(text: str, kb: Knowledge, k: int = K_LEX) -> list[str]:
+    """字面通路：段内字符 2-gram + BM25，返回前 k 个原子名。
+
+    查询无 2-gram（全是单字）时返回空——让语义通路兜底，
+    而不是在「所有分数都是 0」时随便取前 k 个。
+    """
+    q = _char_terms([text])
+    if not q:
+        return []
+    names, bm = _lex_index(kb)
+    scored = sorted(((bm.score(i, q), n) for i, n in enumerate(names)), reverse=True)
+    return [n for _, n in scored[:k]]
+
+
 def _dice(a: set[str], b: set[str]) -> float:
+    """历史对照用（Dice 版字面通路）。生产已改用 BM25，见 `lex_rank`。"""
     if not a or not b:
         return 0.0
     return 2 * len(a & b) / (len(a) + len(b))
@@ -202,15 +280,8 @@ def build(text: str, kb: Knowledge, encoder=None) -> list[str] | None:
     v = _as_lists(enc.encode([text], normalize_embeddings=True))[0]
     picked |= set(_top_k(names, mat, v, K_SENT))
 
-    # 整句字面（字符 2-gram）
-    q = _bigrams(text)
-    scored = []
-    for s in _atoms(kb):
-        score = _dice(q, _bigrams(_lex_parts(s)))
-        if score >= LEX_FLOOR:
-            scored.append((score, s["name"]))
-    scored.sort(reverse=True)
-    picked |= {n for _, n in scored[:K_SENT]}
+    # 整句字面（段内字符 2-gram + BM25）
+    picked |= set(lex_rank(text, kb))
 
     return sorted(picked, key=lambda n: order[n])
 

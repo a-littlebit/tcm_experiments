@@ -50,14 +50,7 @@ def path_sets(text: str, kb) -> dict[str, set[str]]:
     v = SL._as_lists(enc.encode([text], normalize_embeddings=True))[0]
     out["整句语义"] = to_ids(SL._top_k(names, mat, v, SL.K_SENT))
 
-    q = SL._bigrams(text)
-    scored = []
-    for s in SL._atoms(kb):
-        score = SL._dice(q, SL._bigrams(SL._lex_parts(s)))
-        if score >= SL.LEX_FLOOR:
-            scored.append((score, s["name"]))
-    scored.sort(reverse=True)
-    out["整句字面"] = to_ids([n for _, n in scored[:SL.K_SENT]])
+    out["整句字面"] = to_ids(SL.lex_rank(text, kb))
 
     out["修饰常驻"] = set(SL._modifier_names(kb)) & {s["name"] for s in SL._atoms(kb)}
     out["修饰常驻"] = {order[n] for n in out["修饰常驻"] if n in order}

@@ -154,3 +154,27 @@ class LexicalBigramTest(unittest.TestCase):
                             "colloquial": ["胃里堵得慌"]})
         self.assertEqual(parts[0], "胃脘痞满")
         self.assertIn("胃里堵得慌", parts)
+
+
+class LexicalRankTest(unittest.TestCase):
+    """字面通路（段内 2-gram + BM25）不依赖编码器，可直接测排序。"""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.kb = load_knowledge()
+
+    def test_colloquial_phrase_hits_its_atom(self) -> None:
+        from agent.atom_shortlist import lex_rank
+
+        self.assertEqual(lex_rank("胃里堵得慌", self.kb, k=1), ["胃脘痞满"])
+
+    def test_single_char_segments_leave_nothing_for_lexical(self) -> None:
+        from agent.atom_shortlist import lex_rank
+
+        # 一字一空格的输入不产生 2-gram，交给语义通路兜底
+        self.assertEqual(lex_rank("胃 脘 痞 满", self.kb), [])
+
+    def test_k_limits_the_list(self) -> None:
+        from agent.atom_shortlist import lex_rank
+
+        self.assertEqual(len(lex_rank("胃里堵得慌，吃一点就胀", self.kb, k=5)), 5)
