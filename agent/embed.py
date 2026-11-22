@@ -10,9 +10,24 @@
 
 from __future__ import annotations
 
+import os
+from pathlib import Path
+
 MODEL_NAME = "BAAI/bge-small-zh-v1.5"
 
 _ENC = None
+
+
+def _cached_snapshot() -> bool:
+    """本地 HF 缓存里是否已有该模型。
+
+    有就强制 `local_files_only=True`。否则 `SentenceTransformer(MODEL_NAME)`
+    会先连 HuggingFace 校验版本——网络慢或被墙时**不报错、直接挂住**
+    （实测离线加载 9s，联网 60s 仍未返回）。`Eval/channel_attribution` 就是
+    因为这个白等了十几分钟。与 `etl/build_ancient_index.py` 那次卡死同源。
+    """
+    hub = Path(os.getenv("HF_HOME") or (Path.home() / ".cache" / "huggingface")) / "hub"
+    return (hub / ("models--" + MODEL_NAME.replace("/", "--"))).exists()
 
 
 def encoder():
@@ -21,7 +36,8 @@ def encoder():
     if _ENC is None:
         from sentence_transformers import SentenceTransformer  # noqa: PLC0415
 
-        _ENC = SentenceTransformer(MODEL_NAME, device="cpu")
+        _ENC = SentenceTransformer(MODEL_NAME, device="cpu",
+                                   local_files_only=_cached_snapshot())
     return _ENC
 
 
