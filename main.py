@@ -59,6 +59,10 @@ def main(argv: list[str] | None = None) -> int:
         help="用 LLM 做症状识别（无 key 自动回退词法）",
     )
     ap.add_argument(
+        "--llm-model",
+        help="覆盖 LLM 模型名（默认 qwen3.8-flash；额度用尽时可换 kimi-k3.1-pro / qwen4-max）",
+    )
+    ap.add_argument(
         "--atom-table",
         default="shortlist",
         choices=["shortlist", "full"],
@@ -200,6 +204,13 @@ def main(argv: list[str] | None = None) -> int:
         conditions=list(args.condition),
     )
 
+    # 只在该开关显式给出时构造，未给则沿用各模块的默认模型。
+    llm_cfg = None
+    if args.llm_model:
+        from agent.llm import LLMConfig
+
+        llm_cfg = LLMConfig(model=args.llm_model)
+
     def _diagnose(clicked_ids):
         return run(
             text=args.text,
@@ -210,6 +221,7 @@ def main(argv: list[str] | None = None) -> int:
             backend=args.backend,
             use_llm=args.llm or args.llm_all,
             llm_atoms=args.llm_atoms,
+            llm_cfg=llm_cfg,
             atom_table=args.atom_table,
             fusion=args.fusion,
             llm_advice=args.llm_advice,

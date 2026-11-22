@@ -52,6 +52,7 @@ uv run python main.py "最近吃不下饭，肚子胀" --llm        # 只改患�
 uv run python main.py "最近吃不下饭，肚子胀" --llm-all    # 两端都改（token 约 5 倍）
 uv run python main.py "吃完就鼓包，胸口火辣辣" --llm-atoms  # LLM 识别症状（约 600 token/次）
 uv run python main.py "吃完就鼓包" --llm-atoms --atom-table full  # 高精度档（69 个原子）
+uv run python main.py "吃完就鼓包" --llm-atoms --llm-model kimi-k3.1-pro  # 换模型（额度按模型算）
 # 注：短清单要加载 bge 句向量（torch）。uv 环境没有 torch 会自动回退全表（更贵但可用）；
 #     要走到「短清单 → LLM 精排」这条便宜路径，用 py310 解释器跑上面的命令。
 uv run python main.py "胃隐隐地疼，一吃凉的就加重" --llm-atoms --fusion  # 典籍语义召回 + 融合仲裁
