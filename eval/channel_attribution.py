@@ -53,7 +53,7 @@ def path_sets(text: str, kb) -> dict[str, set[str]]:
     q = SL._bigrams(text)
     scored = []
     for s in SL._atoms(kb):
-        score = SL._dice(q, SL._bigrams(SL._lex_descriptor(s)))
+        score = SL._dice(q, SL._bigrams(SL._lex_parts(s)))
         if score >= SL.LEX_FLOOR:
             scored.append((score, s["name"]))
     scored.sort(reverse=True)

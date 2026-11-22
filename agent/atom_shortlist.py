@@ -79,20 +79,52 @@ def _sem_descriptor(atom: dict) -> str:
     return f"{atom['name']}。{atom.get('definition') or ''}"
 
 
-def _lex_descriptor(atom: dict) -> str:
-    """字面通路用的描述：名称重复三次抬高权重，再拼定义与口语说法。
+def _lex_parts(atom: dict) -> list[str]:
+    """字面通路用的描述，按来源分段：名称、定义、口语说法各自独立。
 
-    字面通路恰恰需要口语词 —— 它负责的是「原词出现」这一类精确召回。
+    这里**不再把名称重复三次**：`_bigrams` 返回 set，重复的词对会被集合抹掉，
+    「重复抬高权重」从未生效；唯一效果是制造跨段边界的噪声词对
+    （`胃脘痞满 胃脘痞满` 会产出「满胃」这种谁都不会输入的组合）。
+    真要做权重，应该在打分处做（分别算 Dice 再加权），而不是在这里堆字符串。
     """
-    return " ".join(
-        [atom["name"]] * 3
-        + [atom.get("definition") or ""]
-        + list(atom.get("colloquial") or [])
-    )
+    return [atom["name"], atom.get("definition") or "",
+            *list(atom.get("colloquial") or [])]
 
 
-def _bigrams(s: str) -> set[str]:
-    return {s[i:i + 2] for i in range(len(s) - 1)} if len(s) >= 2 else {s}
+# 切分符：标点与空白。2-gram 只在段内取，跨段不产生词对——
+# 「胃 脘」里的「胃脘」是用户可能输入的，但「脘 痞」这种由拼接产生的词对
+# 只会抬高分母、压低所有候选的分数，对排序没有任何信息量。
+_SEPS = frozenset("，,。；;、！？!?\n\t 　（）()【】[]“”\"'：:")
+
+
+def _segments(text: str) -> list[str]:
+    out: list[str] = []
+    buf: list[str] = []
+    for ch in text:
+        if ch in _SEPS:
+            if buf:
+                out.append("".join(buf))
+                buf = []
+        else:
+            buf.append(ch)
+    if buf:
+        out.append("".join(buf))
+    return out
+
+
+def _bigrams(text: str | list[str]) -> set[str]:
+    """段内字符 2-gram 的并集；单字段不产生 gram。
+
+    接受 str 或分段列表。分段之间不做拼接：`["舌淡", "舌质淡白"]`
+    只产出「舌淡/舌质/质淡/淡白」，不会拼出跨段的「淡舌」。
+    """
+    parts = [text] if isinstance(text, str) else list(text)
+    out: set[str] = set()
+    for p in parts:
+        for seg in _segments(p):
+            if len(seg) >= 2:
+                out |= {seg[i:i + 2] for i in range(len(seg) - 1)}
+    return out
 
 
 def _dice(a: set[str], b: set[str]) -> float:
@@ -174,7 +206,7 @@ def build(text: str, kb: Knowledge, encoder=None) -> list[str] | None:
     q = _bigrams(text)
     scored = []
     for s in _atoms(kb):
-        score = _dice(q, _bigrams(_lex_descriptor(s)))
+        score = _dice(q, _bigrams(_lex_parts(s)))
         if score >= LEX_FLOOR:
             scored.append((score, s["name"]))
     scored.sort(reverse=True)

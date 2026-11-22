@@ -111,3 +111,46 @@ class ShortlistTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LexicalBigramTest(unittest.TestCase):
+    """字面通路的 2-gram 只在段内取。
+
+    两个曾经的坑：
+    1. 描述用空格拼成整串再切 gram，跨段会产出「满胃」这类噪声词对；
+       用户输入里带空格时同理（「胃 脘」会多出带空格的 gram）。
+    2. 名称重复三次想「抬权重」，但 `_bigrams` 返回 set —— 重复被集合抹掉，
+       真正生效的只有跨段噪声。
+    """
+
+    def test_space_does_not_create_cross_segment_grams(self) -> None:
+        from agent.atom_shortlist import _bigrams
+
+        self.assertEqual(_bigrams("胃脘 痞满"), {"胃脘", "痞满"})
+        self.assertEqual(_bigrams("胃脘，痞满"), {"胃脘", "痞满"})
+
+    def test_user_spaces_do_not_change_the_grams(self) -> None:
+        from agent.atom_shortlist import _bigrams
+
+        self.assertEqual(_bigrams("胃脘痞满，口苦"), _bigrams("胃脘痞满 口苦"))
+        self.assertEqual(_bigrams("胃 脘 痞 满"), set())      # 单字段不成 gram
+
+    def test_repeating_name_is_a_noop(self) -> None:
+        from agent.atom_shortlist import _bigrams
+
+        self.assertEqual(_bigrams(["胃脘痞满"] * 3), _bigrams(["胃脘痞满"]))
+
+    def test_parts_are_not_joined(self) -> None:
+        from agent.atom_shortlist import _bigrams
+
+        b = _bigrams(["舌淡", "舌质淡白"])
+        self.assertIn("舌淡", b)
+        self.assertNotIn("淡舌", b)                           # 跨段词对
+
+    def test_descriptor_parts_cover_name_definition_colloquial(self) -> None:
+        from agent.atom_shortlist import _lex_parts
+
+        parts = _lex_parts({"name": "胃脘痞满", "definition": "胃部痞塞胀满",
+                            "colloquial": ["胃里堵得慌"]})
+        self.assertEqual(parts[0], "胃脘痞满")
+        self.assertIn("胃里堵得慌", parts)
