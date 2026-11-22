@@ -2736,8 +2736,8 @@
           "term": "舌赤瘀斑"
         }
       ],
-      "recognition_cap": 0.0,
-      "cap_basis": "双分辨率模型（224+384）实测：cap=0.0。由 etl/derive_caps.py 依据 dual_caps.json 覆写；原值 1.0 为旧 15 标签模型时代的估计。"
+      "recognition_cap": 0.5,
+      "cap_basis": "v24 单任务舌形实测（train4phone 留出 n=1661，162 正/1499 负）：阈值 .128 @5% FPR 时召回 .40、AUROC .820。正例偏少、recall 40%，按弱证据计 cap=0.5。2026-11-22 由 0 上调（此前 cap 表沿用旧值，运行时被当作未评估）。"
     },
     {
       "id": "L1-T011",
@@ -2763,8 +2763,8 @@
           "term": "舌肿胀"
         }
       ],
-      "recognition_cap": 0.0,
-      "cap_basis": "当前模型仅在文件名括号中出现 2 张，不足以支撑识别。"
+      "recognition_cap": 0.5,
+      "cap_basis": "v24 单任务舌形实测（TMC test n=553，34 正/519 负）：阈值 .209 时召回 .91、FPR .09、AUROC .970。AUROC 高但正例仅 34，按弱证据计 cap=0.5。2026-11-22 由 0 上调。"
     },
     {
       "id": "L1-T012",
@@ -3049,8 +3049,8 @@
           "term": "舌苔白滑"
         }
       ],
-      "recognition_cap": 0.0,
-      "cap_basis": "当前模型无此项；百度集仅 4 张标「苔润」，不足。"
+      "recognition_cap": 0.5,
+      "cap_basis": "v24 单任务舌形实测（TMC test n=553，12 正/541 负）：阈值 .059 时召回 .83、FPR .06、AUROC .961。正例仅 12，按弱证据计 cap=0.5。2026-11-22 由 0 上调。"
     },
     {
       "id": "L1-T021",
