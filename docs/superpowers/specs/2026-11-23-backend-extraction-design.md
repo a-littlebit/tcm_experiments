@@ -38,7 +38,7 @@
 
 **目标**
 
-- 新环境从零到可推理 ≤ 10 分钟：解包 → `bootstrap`（导图 + 建向量 + 校验）
+- 新环境从零到可推理 ≤ 10 分钟：拷入发布包 → `bootstrap`（导图 + 建向量 + 校验）
 - 运行期零知识文件读取：结构、词表、判据全部来自 Neo4j
 - 推理步骤可独立调用，为 LangChain tools 留边界
 - 55 例 gold 复现原型指标：Top-1 51/51、档位 51/52、配对 2/2
@@ -69,7 +69,7 @@ tcm_backend/
 │   │   ├── service.py             按目标步骤推进（唯一入口）
 │   │   └── cli.py                 调试入口 + bootstrap
 │   ├── etl/                       import_graph / build_vectors / verify
-│   ├── bundle/                    发布包（约 13MB，随仓库提交，开箱即用）
+│   ├── bundle/                    发布包挂载点（.gitignore，不入库）
 │   ├── tests/
 │   └── docs/                      架构、离线部署、取舍
 └── tongue/                        # 独立 git，复用 py310
@@ -80,32 +80,88 @@ tcm_backend/
     └── tests/
 ```
 
-## 4. 离线：发布包 → 三步构建
+## 4. 离线：发布包格式 → 三步构建
 
-### 4.1 发布包（原型侧产出）
+发布包**不进任何仓库**（两边 `.gitignore` 掉 `bundle/`）。原型负责随时产出，新项目只负责消费。
+包格式是两边唯一的版本化契约，改动必须升 `schema_version`。
 
-原型新增 `etl/export_bundle.py`，输出带版本的知识包：
+### 4.1 目录结构
 
-| 文件 | 体积 | 内容 |
-|---|---|---|
-| `knowledge/*.json` | 1.3MB | 已处理知识（含 expansions / patterns） |
-| `corpus.jsonl` | 8.9MB | 已清洗语料 |
-| `ancient_index.json` | 2.6MB | 已构建检索索引 |
-| `manifest.json` | KB | bundle_version、schema_version、源哈希、条数 |
-
-原型仍是数据处理的唯一责任方：`build_l1 / build_herbs / build_corpus / build_ancient_index` 全部留在原型，且保持可复现。
-
-### 4.2 新项目三步
-
-```bash
-uv run python -m tcm_inference.cli bootstrap --bundle ./bundle
-# 等价于
-uv run python -m etl.import_graph --bundle ./bundle     # 知识 → Neo4j
-uv run python -m etl.build_vectors --bundle ./bundle    # 语料 → ONNX 向量 + manifest
-uv run python -m etl.verify --bundle ./bundle           # 计数/哈希/样例查询
+```
+bundle/
+├── manifest.json
+├── knowledge/
+│   ├── l1_symptoms.json              # 原子表（含 expansion / pattern 定义位）
+│   ├── syndromes.json                # 证型、判据、指南方
+│   ├── herb_properties.json          # 药材属性、别名、禁忌
+│   ├── safety_rules.json             # 十八反/十九畏/妊娠等
+│   ├── colloquial_expansions.json    # 口语扩词（运行期必需）
+│   ├── symptom_patterns.json         # 16 条修饰正则（运行期必需）
+│   ├── syndrome_function_map.json    # 证型→功效/锚点
+│   └── treatment_lexemes.json        # 治法词表（语义召回扩写）
+├── corpus/
+│   └── corpus.jsonl                  # 已清洗语料（约 8.9MB）
+└── index/
+    └── ancient_index.json            # 已构建检索索引（约 2.6MB）
 ```
 
-`bootstrap` 幂等：重复执行先对比 `bundle_version` 与图中版本，一致则跳过导图，只重建缺失的向量产物。
+`corpus_variant_corrections.json`、`pending/` 等只在原型 ETL 使用，不进包。
+
+### 4.2 manifest.json（契约本体）
+
+```json
+{
+  "schema_version": "tcm_bundle.v1",
+  "bundle_version": "2026.11.23.1",
+  "created_at": "2026-11-23T15:40:00+08:00",
+  "producer": {"project": "tcm", "commit": "1b1665b", "python": "3.13"},
+  "counts": {"atoms": 102, "syndromes": 23, "formulas": 20989, "corpus_docs": 20989},
+  "recommended_embedding": {"model": "BAAI/bge-small-zh-v1.5", "dim": 512, "normalize": true},
+  "files": [
+    {"path": "knowledge/l1_symptoms.json", "bytes": 84992, "sha256": "…"},
+    {"path": "corpus/corpus.jsonl", "bytes": 9318400, "sha256": "…"}
+  ]
+}
+```
+
+约束：
+
+- `schema_version` 只接受 `tcm_bundle.v1`，其他版本直接拒绝（不猜兼容）
+- `bundle_version` 用 `YYYY.MM.DD.N`，只增不改；同一版本内容变了必须换版本号
+- `files` 必须覆盖**包内每个文件**，`sha256` 与 `bytes` 都要对；缺一个即视为包损坏
+- 导图时把 `bundle_version` 写进 `TCM_Meta`，`bootstrap` 靠它判断是否需要重导
+
+### 4.3 原型侧：随时产出
+
+原型新增 `etl/export_bundle.py`：
+
+```bash
+uv run python etl/export_bundle.py --out dist/bundle-2026.11.23.1
+```
+
+规则：
+
+1. **先校验再打包**：检查 `ancient_index.json` 的版本戳与当前 knowledge/corpus 哈希一致，
+   不一致就报错并提示先重跑 `build_ancient_index.py`，不导出“半新半旧”的包
+2. 原子写入：先写临时目录，`manifest.json` 最后写，成功后 rename
+3. 输出摘要：文件数、总大小、各 count、bundle_version
+4. 不含时间戳以外的随机内容，同样的输入产出同样的哈希（`created_at` 除外）
+
+打包耗时目标 <30 秒（只是拷贝 + 哈希，不重算）。
+
+### 4.4 新项目侧：三步构建
+
+```bash
+export TCM_BUNDLE_DIR=/srv/bundles/2026.11.23.1
+uv run python -m tcm_inference.cli bootstrap
+# 等价于
+uv run python -m etl.import_graph      # 包 → Neo4j（校验 manifest、写 bundle_version）
+uv run python -m etl.build_vectors     # 语料 → ONNX 向量 + vectors/manifest.json
+uv run python -m etl.verify            # 计数/哈希/样例查询
+```
+
+`bootstrap` 幂等：图中 `bundle_version` 与包一致则跳过导图；向量 manifest 已存在且语料哈希一致
+则跳过编码。包缺失或校验失败时，报错信息直接给出原型侧的导出命令，不进入半初始化状态。
 
 ## 5. 图谱：让“只读图谱”成立
 
@@ -312,5 +368,5 @@ payload 不含 `source`：证据来源（模型/仪器/医生）由调用方传�
 | Neo4j 在 2G 上 OOM | 按第 10 节逐级降 heap；必要时向量 float16 |
 | ONNX 与 torch 向量有偏差 | ONNX 在原型/tongue 环境导出（那里有 torch），inference 只加载；抽样比对余弦 ≥0.999，否则改用云端 embedding |
 | DashScope 工具调用不支持结构化输出 | 退回 JSON mode + 白名单校验（已设计） |
-| 发布包与图版本漂移 | manifest 版本戳 + bootstrap 幂等检查 |
+| 发布包与图版本漂移 | manifest 全文件 sha256 + 图中 bundle_version + bootstrap 幂等检查 |
 | 短清单语义路在 CPU 上延迟 | 实测 bge-small 单句几十毫秒；超阈值则合并分句编码 |
