@@ -40,3 +40,37 @@ def test_tampered_file_is_detected(tmp_path):
     from etl.export_bundle import validate
     with pytest.raises(ValueError, match="sha256"):
         validate(out)
+
+
+def test_extra_file_is_rejected(tmp_path):
+    src, out = tmp_path/"src", tmp_path/"out"
+    _fake_tree(src)
+    export(src, out)
+    (out/"knowledge"/"junk.json").write_text("{}", encoding="utf-8")
+    from etl.export_bundle import validate
+    with pytest.raises(ValueError, match="未覆盖"):
+        validate(out)
+
+
+def test_stale_index_is_rejected(tmp_path):
+    """herb_properties 变了但索引没重跑，必须拒绝打包。"""
+    src, out = tmp_path/"src", tmp_path/"out"
+    _fake_tree(src)
+
+    def sha16(rel: str) -> str:
+        return hashlib.sha256((src/rel).read_bytes()).hexdigest()[:16]
+
+    stamps = {key: sha16(rel) for key, rel in {
+        "l1_symptoms": "knowledge/l1_symptoms.json",
+        "syndromes": "knowledge/syndromes.json",
+        "herb_properties": "knowledge/herb_properties.json",
+        "syndrome_function_map": "knowledge/syndrome_function_map.json",
+        "corpus": "corpus/corpus.jsonl",
+    }.items()}
+    (src/"index"/"ancient_index.json").write_text(
+        json.dumps({"syndromes": {}, "source_hashes": stamps}), encoding="utf-8")
+
+    export(src, out)                       # 版本一致，可以打包
+    (src/"knowledge"/"herb_properties.json").write_text('{"changed":1}', encoding="utf-8")
+    with pytest.raises(SystemExit, match="herb_properties"):
+        export(src, out)
