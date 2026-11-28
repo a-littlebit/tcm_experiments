@@ -18,36 +18,46 @@
 counts 与 producer 一致，只有 `bundle_version` / `created_at` 不同。
 `validate()` 通过。
 
-## 3. `.cache` 能不能重建：不能，至少现在不能
+## 3. `.cache` 能不能重建：能，且字节一致（已实测）
 
-`.gitignore` 写「可重建」，实测结论是**功能可重建、字节不可复现**：
+`.gitignore` 写「可重建」，2026-11-29 实测确认**成立**：
 
-| 产物 | 确定性 | 依据 |
+| 产物 | 确定性 | 证据 |
 |---|---|---|
-| `.cache/corpus.jsonl` | **确定** | 由 `data/prescriptions.json` 纯文本清洗而来；与 bundle 内副本 sha256 相同（`57e1724e…`） |
-| `.cache/ancient_index.json` | **不确定** | 需要 bge-small 对 20,989 条语料做嵌入，取 `scores.sem` 后排 top-100 |
+| `.cache/corpus.jsonl` | 确定 | 由 `data/prescriptions.json` 纯文本清洗而来；与 bundle 内副本 sha256 相同（`57e1724e…`） |
+| `.cache/ancient_index.json` | **确定** | 重建产物 sha256 `d8aa54b25a9cba28`，与 `bundle-2026.11.23.1` 内副本**逐字节相同**；23/23 证型候选顺序一致，top-15 无差异 |
 
-索引不确定的三层原因：
-
-1. **本机缺依赖**：`.venv`（py3.13）没有 numpy/torch；`D:/workspace/env/Python/Python311`
-   的 torch 是 `2.6.0+cpu`，且没装 `sentence-transformers`。
-   → 当前环境直接跑 `etl/build_ancient_index.py` 会 `ModuleNotFoundError`。
-2. **原产物是 GPU 算的**（脚本默认 `--device cuda`）。换 CPU 重算，同一份语料的
-   `scores.sem` 会有浮点级差异，足以改变 top-100 的边界排序。
-3. `source_hashes` 只校验**输入**，不保证**输出**。哈希对上只说明知识没变，
-   不说明重算一次会得到同一份 JSON。
-
-**处置：不要重建，直接用已知good的索引。**
+### 重建方式（唯一可用的 GPU 环境）
 
 ```bash
-# 从既有包里回填（这就是本次恢复做的）
-cp dist/bundle-2026.11.23.1/index/ancient_index.json .cache/ancient_index.json
-cp dist/bundle-2026.11.23.1/corpus/corpus.jsonl      .cache/corpus.jsonl
-python etl/export_bundle.py --out dist/bundle-<version> --version <version>
+cd tcm_experiments
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+  D:/workspace/env/miniconda3/envs/py310/python.exe etl/build_ancient_index.py
+# 18 秒（RTX 4060），输出 .cache/ancient_index.json
 ```
 
-`export_bundle.py` 里有 `_stale_reason`，会拿索引的 5 个 `source_hashes` 与当前
-knowledge 比对；不一致就拒绝打包。所以「知识改了但索引没重建」不会静默产出错包。
+| 项 | 值 |
+|---|---|
+| 解释器 | `D:/workspace/env/miniconda3/envs/py310/python.exe`（**本机唯一带 GPU torch 的环境**） |
+| torch | 2.10.0+cu128，CUDA 可用 |
+| sentence-transformers | 5.6.0 |
+| 模型 | `BAAI/bge-small-zh-v1.5`，已在 HF 缓存（92M） |
+| 必须加的两个开关 | `HF_HUB_OFFLINE=1` / `TRANSFORMERS_OFFLINE=1`——否则 `SentenceTransformer` 联网校验会因 SSL 证书失败直接抛错 |
+
+### 两个环境陷阱（都踩到了）
+
+1. **项目自带 `.venv`（py3.13）跑不了**：没有 numpy / torch。
+2. **`D:/workspace/env/Python/Python311` 也不行**：torch 是 `2.6.0+**cpu**`，且没装
+   sentence-transformers。CPU 重算等于换了一条浮点路径，不能用来验证可复现性。
+
+### 结论的边界
+
+- 已验证：**同机、同环境、同 GPU** 重跑，字节一致。
+- 未验证：换显卡 / 换驱动 / 换 torch 或 ST 版本。理论上 `scores.sem` 的浮点差异会改变
+  top-100 的边界排序，所以跨环境重建后应当**重跑 `export_bundle` 并用 `validate` 对账**，
+  不要假定一致。
+- `source_hashes` 只校验**输入**（5 个源文件的哈希），不保证输出；它防的是「知识改了
+  索引没重建」，不是「重建结果必相同」。
 
 ## 4. 与 `37b305c` 的一处不同
 
@@ -61,8 +71,8 @@ knowledge 比对；不一致就拒绝打包。所以「知识改了但索引没�
 | 文件 | 用途 |
 |---|---|
 | `corpus.jsonl` | 正式产物，勿删 |
-| `ancient_index.json` | **已回填为 23 证型版**，勿删 |
-| `ancient_index.ref23.json` | 同上，备份 |
+| `ancient_index.json` | **GPU 重建产物，与 bundle 内副本字节一致**，勿删 |
+| `ancient_index.ref23.json` | 同一份的备份 |
 | `ancient_index.26gb.json` | 26 证型版（国标分支用），初赛不用 |
 | `fit_index.json` | 典籍强标注索引，国标分支用，初赛不用 |
 
