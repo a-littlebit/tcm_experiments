@@ -6,7 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 # 包内路径 → 原型仓库内的实际路径。
-# 语料与索引在原型里位于 .cache/，包内归到 corpus/ 与 index/，便于消费方定位。
+# 语料在原型里位于 .cache/，包内归到 corpus/。
+# 不再包含 index/ancient_index.json：证型级粗排先验已废弃，古籍改走在线向量召回。
 SOURCES = {
     "knowledge/l1_symptoms.json": "knowledge/l1_symptoms.json",
     "knowledge/syndromes.json": "knowledge/syndromes.json",
@@ -17,7 +18,6 @@ SOURCES = {
     "knowledge/syndrome_function_map.json": "knowledge/syndrome_function_map.json",
     "knowledge/treatment_lexemes.json": "knowledge/treatment_lexemes.json",
     "corpus/corpus.jsonl": ".cache/corpus.jsonl",
-    "index/ancient_index.json": ".cache/ancient_index.json",
 }
 REQUIRED = list(SOURCES)
 SCHEMA = "tcm_bundle.v1"
@@ -39,23 +39,8 @@ STAMP_FILES = {
 }
 
 
-def _stale_reason(root: Path) -> str | None:
-    """索引版本戳必须与当前知识/语料一致，否则拒绝打包。"""
-    idx = json.loads((root/".cache"/"ancient_index.json").read_text(encoding="utf-8"))
-    stamps = idx.get("source_hashes") or {}
-    for key, rel in STAMP_FILES.items():
-        want = stamps.get(key)
-        got = _sha(root/rel)[:16]
-        if want and want != got:
-            return (f"{rel} 与索引版本戳不一致（索引 {want} / 当前 {got}），"
-                    f"请重跑 etl/build_ancient_index.py")
-    return None
-
 def export(root: Path, out: Path, version: str | None = None) -> dict:
     root, out = Path(root), Path(out)
-    reason = _stale_reason(root)
-    if reason:
-        raise SystemExit(reason)
     missing = [src for src in SOURCES.values() if not (root/src).exists()]
     if missing:
         raise SystemExit(f"缺少文件：{missing}")
