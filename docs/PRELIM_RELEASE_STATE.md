@@ -18,6 +18,22 @@
 counts 与 producer 一致，只有 `bundle_version` / `created_at` 不同。
 `validate()` 通过。
 
+## 2b. 2026-11-29 晚：发布包去掉 ancient_index（10 → 9 文件）
+
+`dist/bundle-2026.11.29.3`：**9 个文件**（8 份 knowledge + `corpus/corpus.jsonl`）。
+9 个文件与 `2026.11.23.1` 的对应文件 sha256 完全相同，只是少了 `index/ancient_index.json`。
+
+配套改动（`tcm_backend/inference`，commit `4700845`）：
+
+| 项 | 变化 |
+|---|---|
+| 古籍映射方 | 废弃。`mapped` 恒空，只剩在线向量召回 |
+| 语料位置 | `bootstrap` 复制到 `artifacts/formulas.jsonl`，在线只读产物目录 |
+| 向量同源校验 | 改用 `corpus_sha256`；版本号变化不再让向量失效 |
+
+所以现在 `export_bundle.py` 的 `SOURCES` 里没有 index，`_stale_reason`（索引版本戳校验）
+也一并删除——没有索引要校验了。
+
 ## 3. `.cache` 能不能重建：能，且字节一致（已实测）
 
 `.gitignore` 写「可重建」，2026-11-29 实测确认**成立**：
