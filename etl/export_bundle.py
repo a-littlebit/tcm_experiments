@@ -5,13 +5,21 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REQUIRED = [
-    "knowledge/l1_symptoms.json", "knowledge/syndromes.json",
-    "knowledge/herb_properties.json", "knowledge/safety_rules.json",
-    "knowledge/colloquial_expansions.json", "knowledge/symptom_patterns.json",
-    "knowledge/syndrome_function_map.json", "knowledge/treatment_lexemes.json",
-    "corpus/corpus.jsonl", "index/ancient_index.json",
-]
+# 包内路径 → 原型仓库内的实际路径。
+# 语料与索引在原型里位于 .cache/，包内归到 corpus/ 与 index/，便于消费方定位。
+SOURCES = {
+    "knowledge/l1_symptoms.json": "knowledge/l1_symptoms.json",
+    "knowledge/syndromes.json": "knowledge/syndromes.json",
+    "knowledge/herb_properties.json": "knowledge/herb_properties.json",
+    "knowledge/safety_rules.json": "knowledge/safety_rules.json",
+    "knowledge/colloquial_expansions.json": "knowledge/colloquial_expansions.json",
+    "knowledge/symptom_patterns.json": "knowledge/symptom_patterns.json",
+    "knowledge/syndrome_function_map.json": "knowledge/syndrome_function_map.json",
+    "knowledge/treatment_lexemes.json": "knowledge/treatment_lexemes.json",
+    "corpus/corpus.jsonl": ".cache/corpus.jsonl",
+    "index/ancient_index.json": ".cache/ancient_index.json",
+}
+REQUIRED = list(SOURCES)
 SCHEMA = "tcm_bundle.v1"
 
 def _sha(p: Path) -> str:
@@ -27,13 +35,13 @@ STAMP_FILES = {
     "syndromes": "knowledge/syndromes.json",
     "herb_properties": "knowledge/herb_properties.json",
     "syndrome_function_map": "knowledge/syndrome_function_map.json",
-    "corpus": "corpus/corpus.jsonl",
+    "corpus": ".cache/corpus.jsonl",
 }
 
 
 def _stale_reason(root: Path) -> str | None:
     """索引版本戳必须与当前知识/语料一致，否则拒绝打包。"""
-    idx = json.loads((root/"index"/"ancient_index.json").read_text(encoding="utf-8"))
+    idx = json.loads((root/".cache"/"ancient_index.json").read_text(encoding="utf-8"))
     stamps = idx.get("source_hashes") or {}
     for key, rel in STAMP_FILES.items():
         want = stamps.get(key)
@@ -48,17 +56,17 @@ def export(root: Path, out: Path, version: str | None = None) -> dict:
     reason = _stale_reason(root)
     if reason:
         raise SystemExit(reason)
-    missing = [r for r in REQUIRED if not (root/r).exists()]
+    missing = [src for src in SOURCES.values() if not (root/src).exists()]
     if missing:
         raise SystemExit(f"缺少文件：{missing}")
     tmp = out.parent / (out.name + ".tmp")
     if tmp.exists():
         shutil.rmtree(tmp)
     files = []
-    for rel in REQUIRED:
+    for rel, src in SOURCES.items():
         dst = tmp/rel
         dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(root/rel, dst)
+        shutil.copy2(root/src, dst)
         files.append({"path": rel, "bytes": dst.stat().st_size, "sha256": _sha(dst)})
     manifest = {
         "schema_version": SCHEMA,
@@ -96,6 +104,7 @@ def validate(bundle: Path) -> dict:
     return m
 
 def _counts(root: Path) -> dict:
+    """root 是**包目录**（不是原型目录），所以用包内路径。"""
     l1 = json.loads((root/"knowledge"/"l1_symptoms.json").read_text(encoding="utf-8"))
     syn = json.loads((root/"knowledge"/"syndromes.json").read_text(encoding="utf-8"))
     corpus = sum(1 for _ in (root/"corpus"/"corpus.jsonl").open(encoding="utf-8"))
