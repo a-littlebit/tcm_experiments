@@ -100,7 +100,7 @@ glm / 千帆的 prefix cache 全部失效。
 |---|---|
 | `text/shortlist.py` 的 `_clauses` 分句语义 | 检索侧启发式，输入已由模型分好词，基本不触发；保留以免动召回基线 |
 | `llm/atoms.py`（`select_atoms`） | 原被 `normalize` 调用，现已无调用者 |
-| `repo.pattern_list()`（L4 正则） | 原唯一消费方是 matcher，现已无人读 `symptom_patterns.json` |
+| `repo.pattern_list()`（L4 正则） | matcher 删了，但 `shortlist._modifier_names` 仍用它取「修饰原子常驻」——**该文件仍活**，不能删 |
 | `resolve_atom` 走 `term_index` 的 0.95 口语兜底 | 见 A8，含多指风险 |
 
 ---
@@ -262,10 +262,28 @@ README 写的是「中成药推荐（数据已备，输出层关闭）」，说�
 | 2 | `add_symptoms` 的 `name` 不匹配 → `ToolError("unknown_atom")`，`allowed_next` 引导先 `recall_atoms` |
 | 3 | 库外表述改走独立工具（见 **A13**），不再靠「解析失败」隐式落库 |
 | 4 | 报错文案**不做**「你是不是想写 X」的模糊提示——那等于把刚删的宽容换个地方塞回来 |
-| 5 | 删 `term_index` 全链：它是这一步的唯一消费方（`grep term_index()` 只有 evidence.py:60），连带 `build_term_index`、L2 别名 0.8、口语 0.95 一起退场 |
+| 5 | 删 `term_index` 全链：唯一消费方就是这里（`grep term_index()` 只有 evidence.py:60），连带 `build_term_index` 退场 |
 
 **代价**：Agent 写错就多一轮，比静默落库外更费 token；换来「错得看得见」。
 可在 trace 里观测 `unknown_atom` 错误率与修正所需的 tool call 数。
+
+**纠正一处**（2026-11-29 复核）：笼统说「口语 0.95 一起退场」是错的。`colloquial` 有两个用途——
+
+| 用途 | 位置 | 删 term_index 后 |
+|---|---|---|
+| 词 → 原子的精确映射（0.95） | `repository.build_term_index` | 死 |
+| BM25 词面扩展 | `shortlist._lex_parts`（`*list(atom["colloquial"])`） | **仍活** |
+
+所以 L1 原子里的 `colloquial` 字段**必须保留**；`symptom_patterns.json` 同理仍活
+（`shortlist._modifier_names`）。真正变死的只有独立的 `colloquial_expansions.json`——
+它只被 `build_term_index` 读（`memory.py:114`、`neo4j_repo.py:158`）。
+
+**A8 待定 2 项**：
+
+1. `colloquial_expansions.json` 是否随之出包（bundle 9 → 8 文件）？会牵动
+   `export_bundle.SOURCES`、`bundle.REQUIRED` 与前端 catalog。
+2. `remove_symptom` 现在把 `args.atom_id` 同时当 id 和 name 解析，是否同样只认精确名？
+   建议同规则，但错误码要不要复用 `unknown_atom` 需确认。
 
 ### A9 知识层口径三处不同步　`已消失`（2026-11-29）
 
@@ -369,6 +387,15 @@ Agent 路径还有一层：追问文案由模型自己组织，`render_context` 
 若坚持「只红旗 + 留档」，这行要断；若保留，工具描述应写成「不参与辨证，会作为古籍相似推荐
 的参考文本」。二者选一，不要含糊。
 
+> **注意联动**：A14 会把 `llm/fusion.py` 整个退役，`atom_quotes` 届时只服务判定，也就一起删。
+> 所以若 A14 先做，这一条自动消失，无需单独决策。
+
+**A13 待定 3 项**：
+
+1. 工具名与参数（暂定 `record_other_mention(text)`）、是否需要 `source` 字段；
+2. 是否需要「删除已记录的库外表述」（目前只增不减）；
+3. 前端展示位置：证据页签内单列，还是独立区块。
+
 ### A14 典籍链路要拆成「检索」与「选择」两步　`未修`　方案已定
 
 **现状的四个问题**（2026-11-29 复核）：
@@ -427,6 +454,13 @@ Agent 路径还有一层：追问文案由模型自己组织，`render_context` 
 **要接受的代价**：去掉 LLM 判定后古籍是**纯语义相似**，会出现明显不相关的方；
 模型判断成为唯一质量闸门。系统不再为"这些方为什么合适"负责——答辩口径也要相应改为
 「相似推荐，非专业判断」。
+
+**A14 待定 3 项**：
+
+1. `search_ancient` 返回条数：现在 `_ancient_view` 取前 8，改字段后是否仍 8？
+2. `searched_names` 存在 `InferenceState` 还是 `AncientEvidence` 上？
+3. fusion 退役后 `atom_quotes()` 是否整体删除（它只服务判定）——建议删，
+   并同步 A13 的第 1 个待定点。
 
 ## B. 旧原型（`tcm_experiments`）
 
