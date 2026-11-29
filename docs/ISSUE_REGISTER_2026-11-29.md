@@ -1,0 +1,468 @@
+# 问题登记册（截至 2026-11-29 01:30）
+
+> 用途：把「正式比赛项目」和「旧原型」两边的已确认问题集中到一处，避免再靠回忆。
+> 每条都带证据（文件:行 / commit / 对话时间戳），可直接复核。
+>
+> 状态图例：`未修` / `已修` / `待定`（需要决策）/ `不修`（明确接受）
+>
+> 相关文件：`docs/INFERENCE_PROJECT_SYNC_BACKLOG.md`（正式项目同步待办，2026-11-26）、
+> `docs/LIMITATIONS_AND_ROADMAP.md`（方法固有局限）、`docs/MEETING_BRIEF_2026-11-22.md`（答辩口径）、
+> **`../tcm_backend/inference/docs/agent-feedback-2026-11-24.md`（Agent 自评 12 条，独立视角）**
+
+---
+
+## A. 正式比赛项目（`tcm_backend/inference`）
+
+### A1 线上流程依赖离线建库产物 bundle　`部分已修`　架构级
+
+**现象**：`tcm_api/container.py:52` 生产装配 `AncientRetriever(load_bundle(core.bundle_dir), ...)`。
+知识走 Neo4j（正确），古籍走 bundle（错误）。设计意图是 bundle 只作 `bootstrap` 的输入。
+
+**证据**：`bundle.REQUIRED` 共 10 个文件，线上真正读的只有 3 个——
+`manifest.json`、`index/ancient_index.json`、`corpus/corpus.jsonl`；
+其余 7 个 knowledge 文件只在离线导入时使用，但 `load_bundle()` 会校验全部 10 个，
+所以运行时对整包是硬依赖。
+
+**牵连**：`artifacts/vectors.manifest.json` 只有 `bundle_version / corpus_sha256 / model / dim /
+count / dtype / normalize`，**没有 formula_id 映射**。语义路靠「向量行序 ↔ corpus 行序」对应，
+因此不去掉这个对应关系，`corpus.jsonl` 就删不掉。
+
+**2026-11-29 已做**（backend `4700845`）：
+
+1. **废弃 `index/ancient_index.json`**——证型级粗排先验阈值未校准（S-09 抽检 95/100 被标
+   强映射），与指南指方重复，且是最难自查的一块。发布包 10 → 9 文件，古籍只剩语义召回。
+2. **语料移出在线读取路径**——`bootstrap` 把 `corpus.jsonl` 发布成 `artifacts/formulas.jsonl`，
+   在线只读产物目录；发布包退化为纯离线输入。
+3. 向量同源校验改以 `corpus_sha256` 为准，重新打包不再让向量失效。
+
+**仍剩两步**：
+
+| 步骤 | 说明 |
+|---|---|
+| 去 `load_bundle()` | `container.py:52` 仍为 `AncientRetriever` 构造传 bundle；现在只需要 `artifact_dir` 与版本号来源（图里的 `TCM_Meta`） |
+| Neo4j 只留指方 | `etl/snapshot.py:110` 仍把 corpus 里 20,989 首全建成 `TCM_Formula` 节点；只导指方后图显著变小，语义命中详情从 `formulas.jsonl` 取 |
+
+> 更远一步的方向（知识层存 SQLite、支持在线编辑）见 **§G**。
+
+---
+
+### A2 诊断状态注入位置不利于前缀缓存　`已修`（`f3a3655`）
+
+**现象**：`src/tcm_agent/graph.py` 的 `agent_node` 组装 prompt：
+
+```python
+prompt = [SystemMessage(SYSTEM_PROMPT),
+          SystemMessage(render_context(state["inference"], deps))]
+reply = call_model(model, prompt + list(state["messages"]), ...)
+```
+
+**已满足的部分**：`render_context` 是**每次模型调用前**重算的，不是在启动一轮时算一次
+（`session._payload()` 只追加 `HumanMessage`，不注入上下文）。
+
+**未满足的部分**：它排在第 2 位，每次调用都变，于是从第 2 个 token 起前缀分叉，
+glm / 千帆的 prefix cache 全部失效。
+
+**处置**：已移到 `state["messages"]` 之后，并加测试 `test_context_sits_at_tail_for_prefix_cache`
+锁住新契约（首条角色提示、末条快照、全程只有两条 system）。
+**未验证**：提供方是否接受末尾的 system 消息（OpenAI 兼容端点通常允许，需真机试一次）。
+
+---
+
+### A3 病历主诉直接取第一句话　`已修`（`f3a3655`）
+
+**现象**：`src/tcm_agent/tools/emr.py:152` → `chief_complaint=_first_user_text(state)[:60]`，
+`_first_user_text`（同文件 :45）取第一条 `human` 消息。
+
+**实测后果**：第一句是「你好」，生成的病历主诉就是「你好」。
+
+**备注**：`generate_emr` 是**确定性拼装、不调模型**的工具，所以它没有能力概括主诉。
+
+**处置**：`chief_complaint` 已做成工具参数；留空时三级回退
+（首句须像主诉 → 否则用前两个原子名拼接），寒暄词表挡「你好」这类。
+
+---
+
+### A4 四层词面匹配（含否定检测）已删除　`已修`（`5605d00`）
+
+**处置（2026-11-29）**：删除 `src/tcm_inference/text/matcher.py`（四层匹配 / 否定窗口 / 分句符）
+与 `src/tcm_inference/steps/normalize.py`。
+
+连带改动：
+
+- `submit_text` 只留痕、不再抽原子——文本到原子的映射归 Agent（`recall_atoms` + `add_symptoms`）；
+- 55 例的文本抽取结果**离线冻结**进 `tests/fixtures/gold_cases.jsonl` 的 `atoms` 字段，
+  `run_case` 直接读原子而不是解析文本；验收复测 **top1 51/51、tier 51/52**，与原基线完全一致；
+- 召回工具改为按空格/逗号切关键词（分词交给模型），逐词召回取并集。
+
+**仍未接线（不是遗漏，是留待决赛）**：
+
+| 残留 | 说明 |
+|---|---|
+| `text/shortlist.py` 的 `_clauses` 分句语义 | 检索侧启发式，输入已由模型分好词，基本不触发；保留以免动召回基线 |
+| `llm/atoms.py`（`select_atoms`） | 原被 `normalize` 调用，现已无调用者 |
+| `repo.pattern_list()`（L4 正则） | 原唯一消费方是 matcher，现已无人读 `symptom_patterns.json` |
+| `resolve_atom` 走 `term_index` 的 0.95 口语兜底 | 见 A8，含多指风险 |
+
+---
+
+### A5 缺 `exclude` 工具，证据四态不闭合　`未修`　纯增量
+
+**现象**：`tcm_agent/tools/` 只有 `add_symptoms` 与 `remove_symptom`。
+`remove` 的语义是「撤回自己录错的」（`status=removed_by_agent`），**不是否认**。
+
+**影响**：`excluded` 状态只能由医生点选或仪器写入，agent 无法表达「患者明确否认」，
+判据的排除分支用不上。
+
+**处置**：新增 `exclude_symptom(names[], reason)`。纯增量、不改现有路径，风险低。
+
+---
+
+### A6 新标注对线上零影响　`未修`　最要紧的一条
+
+**现象**：`src/tcm_inference/retrieval/ancient.py` 的 `_mapped()` 直接遍历
+`block["candidates"][:MAPPED_LIMIT]`（15 条），**不看 `strong`、不看档位**。
+`strong` 字段读入后从未使用。
+
+**结论**：原型侧的 265 条标注（首推 31 / 可用 234）在比赛项目里完全没有生效；
+线上拿的是粗筛排名。
+
+**另一处小错**：同文件 docstring 写「取前 12 条」，常量是 15。
+
+**处置**：改为「首推 → 可用」排序并透出 `fit_tier`。注意数据现实：17/26 证型首推为 0，
+**首推不能当硬门槛**，只能当排序权重。
+
+---
+
+### A7 证据级别最高的推荐被关闭　`待定`　产品级损失
+
+**现象**：`knowledge/syndromes.json` 45 条指方里有 **11 条 `enabled: false`**：
+
+| 证型 | 方剂 | 证据级别 | 推荐强度 |
+|---|---|---|---|
+| S-03 肝胃不和 | 气滞胃痛颗粒 | **Ⅰ级** | 强推荐 |
+| S-03 肝胃不和 | 荜铃胃痛颗粒 | **Ⅰ级** | 强推荐 |
+| S-03 肝胃不和 | 枳实总黄酮片 | **Ⅰ级** | 强推荐 |
+| S-02 脾虚气滞 | 枳术宽中胶囊 | Ⅱ级 | 强推荐 |
+| S-02 脾虚气滞 | 香砂六君丸 | 专家共识 | 强推荐 |
+| S-05 脾胃虚寒 | 参苓白术颗粒 | Ⅱ级 | 弱推荐 |
+| S-05 脾胃虚寒 | 附子理中丸 | 专家共识 | 弱推荐 |
+| S-03 肝胃不和 | 达立通颗粒 | Ⅲ级 | 弱推荐 |
+| S-05 | 黄芪建中汤合理中汤 / 黄芪建中汤 | — | — |
+| S-06 肝胃郁热 | 化肝煎合左金丸 | — | — |
+
+**前 8 条是中成药，其中 3 条 Ⅰ 级是整个知识库证据级别最高的推荐**（其余方剂最高 Ⅲ 级）；
+后 3 条无证据级别，是合方。
+
+**真实原因**（不是立场排斥）：安全校验完全依赖逐味组成——
+`agent/safety.py:270` 的十八反 / 十九畏 / 毒性检查都要 `_composition_canon(formula)`，
+中成药没有组成数据就跑不了，只能关闭。
+README 写的是「中成药推荐（数据已备，输出层关闭）」，说明数据是刻意备好的。
+
+**处置**：需要决策——是补中成药组成（工作量大、也不一定有权威来源），
+还是接受「安全规则覆盖不到的方不给」并把这个理由写进答辩口径。
+**初赛前不动。**
+
+---
+
+### A8 `resolve_atom` 在多指词上静默兜底　`未修`　低概率高迷惑
+
+**现象**：`src/tcm_agent/tools/evidence.py:52-61`
+
+```python
+bucket = repo.term_index().get(term)
+if bucket:
+    return bucket[0][0]   # 同词按置信度降序，取最高
+```
+
+`term_index` 现有 **26 个合法多指词**（显式登记制，`tests/test_l2_mount.py` 守着）：
+`苔黄厚腻 → 苔色黄 + 苔厚 + 苔腻`、`形寒肢冷 → 畏寒 + 手足不温`、`脉弦细滑 → 弦 + 细 + 滑`。
+
+**影响**：模型若写一个多指词，会被静默解析成权重最高的那个原子，
+**不报错、不提示**，落库后就变成一条错误的证据。
+
+**处置**：至少把 `len(bucket) > 1` 的情况记进 trace；更好的做法是不走 term_index 兜底，
+解析不出就落「库外表述」（可观测）。
+
+---
+
+### A9 知识层口径三处不同步　`未修`
+
+| 层 | 实际 |
+|---|---|
+| `knowledge/syndromes.json`（原型） | **26 证型 / 112 原子** |
+| 正式项目 bundle `2026.11.23.1` | **23 证型 / 102 原子**，`producer.commit=37b305c`（11-23） |
+| 文档与能力声明 | 仍写 23：`docs/offline.md:13`、`src/tcm_inference/domain/pulse_map.py:12` |
+
+**根因**：国标数据补完后没有重导 bundle。派生链是
+`build_l1 → derive_caps --write → export_snapshot → build_ancient_index → import_to_neo4j`。
+
+**处置**：重导一次 bundle + 同步文案。注意 `derive_caps` 会覆盖手写的 `cap_basis`，
+重建后要恢复其中的实测依据（`n=` / `AUROC` / `召回` 字样）。
+
+---
+
+### A10 `strong` 字段与档位在索引层被压扁　`已修`
+
+`build_ancient_index.py` 曾把「首推 ∪ 可用」压成单个 `strong: true`，
+`fit_tier` 在索引和图边上都丢失。
+11-26 重写为 `etl/build_fit_index.py`，`TCM_MATCHES` 边只留 5 个字段：
+`syndrome_id / formula_id / fit_tier / why / confirmed_by`。
+删掉 `rank / sem / lex / comp / auth / evidence / total / reasons / strong` 与边上的方剂属性。
+
+**但正式项目侧的 `snapshot.py` 仍在读旧字段** → 见 `INFERENCE_PROJECT_SYNC_BACKLOG.md` §3。
+
+---
+
+## B. 旧原型（`tcm_experiments`）
+
+### B1 国标补数据的三处不一致　`部分已修`
+
+时间线：11-25 一串提交
+（`cfcbf0a` 设计 → `61a3e0e` 10 个原子 → `a63170e` 四证补判据 → `f8cb709` 三新证型
+→ `c8b5b10` anchors → `2f10246` 修 L2 挂载 → `8825dcd` dose 归一）。
+
+| # | 不一致 | 状态 |
+|---|---|---|
+| ① | **补完知识层没重导 bundle** → 26/112 vs 23/102（同 A9） | 未修 |
+| ② | **三个新证型的典籍初筛用了另一套逻辑**，与 11-14 那套（top100 三路融合 + 230 条三值标注 + anchors）不同口径，标注结果不可比 | 未修（讨论后决定重做标注） |
+| ③ | **L2 挂载错判**：初稿判「6 项拒绝挂载」，实际只有 3 项对（`畏寒肢冷→恶寒`、`五心烦热→发热`、`懊憹→烦躁`）；`渴不多饮`(L2 1307) 和 `嗳腐`(L2 4581) 有独立条目应挂载，`渴喜冷饮` 根本不在 L2。后果：`口渴`(1083) 一度被 `L1-S016/S070/S078` 三个原子同时挂载 | 已修（`2f10246`）+ 守护测试（`9a25303`） |
+
+**另两处已修的小问题**：条款号归属（编号标在条目前而非后，`52bb6fb`）；
+指方剂量字段归一为 `dose` 对象（`8825dcd`）。
+
+**可回滚点**：国标提交在 `master` 上，前一个是 `cfcbf0a~1`。**不建议整体回滚**——
+会连 `2f10246` 的 L2 修复、`9a25303` 的守护测试、`8825dcd` 的 dose 一起丢掉。
+该做的是重导 bundle，不是退回。
+
+---
+
+### B2 改了标注方式但没改建索引脚本　`已修`
+
+**现象**：标注产出 `syndrome_formula_fit.json`（首推 31 / 可用 234），
+但 `build_ancient_index.py` 只做了 `strong = 方名 in (首推 ∪ 可用)`，
+档位在索引和图边上全部丢失。S-01 首推 1 条、可用 25 条 → 索引里 26 条 `strong: true`，看不出差别。
+
+**处置**：`build_fit_index.py` + 图边改 5 字段（同 A10）。
+
+---
+
+### B3 强映射门槛曾失效　`已修`
+
+**实测**：S-09 胃络瘀阻证 95 条强映射，占它 100 个候选的 **95%**。
+`evidence ≥ 0.10` 对活血类方太容易达标，门槛几乎不筛东西。
+
+**处置**：收紧为「命中判据项 ≥ 2 且至少 1 项主症」（`c7e865c`），
+且判读与分档分离：agent 只判客观维度，档位由 `etl/derive_fit_tiers.py` 推导。
+
+---
+
+### B4 典籍先验映射本身不可靠　`待定`　用户已倾向去掉
+
+**现象与证据**：
+- 全量 780 条（26 证 × top30）由 6 个 agent 并行判读，
+  **跨 agent 口径有波动**（同一 S-01：单 agent 判 3 条首推，并行只判 1 条）；
+- `confirmed_by` 全为 null，是待专业人员复核的初稿，不是人工标注；
+- 结果是 首推 31 / 可用 234 / 不标 442 / 无关 72 / 信息不足 1。
+
+**规则疏漏**：v2 标注标准丢了 11-14 原有条款「无关：…或现代中成药」，
+而 `anchors` 豁免全部清洗关卡 → 265 条强适配里有 **10 条《中国药典》出处，其中 2 条是首推**
+（S-06 左金丸、S-17 四神丸）。补规则重标会让 **S-24 变成 0 条标注方**。
+
+**用户判断（2026-11-29）**：这类映射需要专业中医知识，靠「程序粗筛 + agent 标注」不合适。
+**建议去掉典籍先验，只保留指南推荐方剂**；典籍改为线上由 agent `search_ancient` 检索，
+定位是「相似推荐」而非专业诊断建议。
+
+**处置**：`待定`。若采纳，`syndrome_formula_fit.json` 与 `TCM_MATCHES` 的标注边整体退役，
+A6 的「首推优先排序」也一并失效——两件事必须一起定。
+
+---
+
+### B5 实验残留清单　`不修`（保留作实验证据）
+
+分支现状：`tcm_experiments` 只有 `master` 与 `feat/formula-fit-labels` 两个分支，
+`tcm_backend` 三个子仓库都是单分支（`inference:main` / `client:master` / `tongue:main`）。
+**没有可辨别的「遗弃分支」**，实验残留都在代码开关与脚本里：
+
+| 残留 | 说明 |
+|---|---|
+| 舌象模型 v5 / v17 / v24 三档 + `dual_caps.json` 阈值 | 苔腻阈值 `.876` 是拍定值；v5 给 .99 的图 v17 给 .56 |
+| `--tongue-fix` 与 `--tongue` 同时用会互相覆盖 | 11-22 记录的遗留项，未修 |
+| `eval/` 下 30+ 脚本与 jsonl | 历史归因用（`channel_attribution` / `ancient_relevance_round*` / `cases_*`） |
+| `agent/rerank.py` + BM25 路径 | 与静态索引并存，默认走 json 后端 |
+| 根目录误创建文件 `--filename=constitution_result.png` | 可直接删 |
+
+**判别「哪些实验有效」的准绳**：以正式项目（`tcm_backend/inference`）实际采用的路径为准，
+其余只作方法论记录。
+
+---
+
+### B6 需要区分「有效结论」与「废弃路径」
+
+| 结论 | 状态 |
+|---|---|
+| 短清单（语义 + BM25 三路并集）+ LLM 精筛 优于纯词法 | **有效**（正式项目采用，独立集 F1 .816 vs 词法+LLM .777） |
+| 四层词面匹配 + 否定检测 | **已放弃**（11-27 明确），仅存于批量/CLI 路径 |
+| 55 例 top-1 51/51、裕度 .192 | **有效**，但测的是词表命中率，不是临床准确率 |
+| 多模态只在排序与易混证型区分上有价值（去多模态 → 配对判别 0/2） | **有效** |
+| 原子合并组不可省（去痞满/胀满合并 → 档位 40/52） | **有效** |
+| 典籍先验映射 | **存疑**，见 B4 |
+| 中成药输出 | **关闭**，见 A7 |
+
+---
+
+## C. 已修但高频复发的坑
+
+| 坑 | 后果 | 已固化的防线 |
+|---|---|---|
+| 原子只改 `knowledge/l1_symptoms.json`，没进 `etl/build_l1.py` 的 L1 定义表 | 脉象原子曾整体丢失 | plan 关键约束第 1 条 |
+| 派生数据不按序重建 | 哈希校验失败 / 数据不同步 | plan 关键约束第 2 条 |
+| `derive_caps` 覆盖手写 `cap_basis` | 实测依据（`n=`/`AUROC`）丢失 | plan 关键约束第 3 条 |
+| 状态字段声明成 `object` | pydantic 序列化成 dict，`isinstance` 全失效 | 11-24 已改具体类型 |
+| `payload.update(initial_state(...))` 覆盖本轮 messages | 用户那句话整轮丢失 | 11-24 已修，顺序写进 docstring |
+| `tools_node` 回写白名单漏字段 | 工具白跑 | 11-24 加 `emr` 时踩过 |
+| `.env` 残留 JWT 密钥 | `test_missing_jwt_secret_is_rejected` 失败 | 跑全量前 `mv .env .env.bak` |
+| FastAPI 查询参数与服务层不同名 | 静默忽略 | 必须 `Query(alias=...)` |
+| Neo4j 4.2.1 同 session 连续自动提交 | `InvalidBookmark` | 每条语句独立 session |
+| HF 联网校验静默挂住 | 离线 9s / 联网 >60s | `local_files_only=_cached_snapshot()` |
+
+---
+
+## D. 证据索引
+
+| 主题 | 定位 |
+|---|---|
+| 国标设计 | `docs/superpowers/specs/2026-11-25-gb-syndrome-criteria-design.md` |
+| 国标实施计划 | `docs/plans/2026-11-25-gb-syndrome-criteria.md` |
+| 典籍标注设计 | `docs/superpowers/specs/2026-11-26-formula-fit-annotation-design.md` |
+| 正式项目待办 | `docs/INFERENCE_PROJECT_SYNC_BACKLOG.md`（9 项） |
+| 方法固有局限 | `docs/LIMITATIONS_AND_ROADMAP.md` |
+| 答辩口径 | `docs/MEETING_BRIEF_2026-11-22.md` |
+| **Agent 自评 12 条** | `../tcm_backend/inference/docs/agent-feedback-2026-11-24.md` |
+| 对话出处 | 11-26 00:19 / 00:43 / 00:51 / 02:34 / 02:40 / 02:57 / 03:04；11-27 20:xx（词面路径放弃） |
+
+另有一份独立的「Agent 自评」留档，来自 2026-11-24 首个跑通会话（患者「小豆包」）：
+`tcm_backend/inference/docs/agent-feedback-2026-11-24.md`。
+12 条建议里有 4 条与本登记册重合（主诉 #1=A3、阴性症状 #4=A5、召回质量 #5=A9、原子粒度 #9=B1），
+另 8 条是工具与提示词层面的独立意见（`other_mentions` 不透明、追问缺通俗问法、
+`get_session_state` 缺失、relevance 空字段、医生端/患者端张力等）。
+
+关键 commit：`cfcbf0a` `61a3e0e` `a63170e` `f8cb709` `c8b5b10` `2f10246` `9a25303` `8825dcd`
+（国标与数据修正）、`c7e865c` `8b9403b` `f72a28a`（标注与索引重写）。
+
+---
+
+## E. 处置建议
+
+### 初赛前（48 小时内，只做低风险）
+
+1. **A3 主诉改 agent 填** —— `已修`（`f3a3655`）
+2. **A2 `render_context` 挪末尾** —— `已修`（`f3a3655`）
+3. **A4 删四层词面匹配** —— `已修`（`5605d00`）
+4. **A5 补 `exclude_symptom`** —— 未做，需动证据状态与判据打分，风险偏高
+
+### 决赛前（按序）
+
+1. A9 重导 bundle + 同步文案（否则新数据永远到不了线上）
+2. A6 线上按 `fit_tier` 排序（否则标注白做）
+3. A1 去 bundle 依赖（含 manifest 加 formula_id）
+4. A8 `resolve_atom` 去掉静默兜底
+5. A4 清理四层词面路径（需同步重跑 55 例基线）
+6. B4 决定典籍先验的去留
+
+### 明确不做
+
+- 回滚国标提交（会丢 L2 修复与 dose 归一）
+- 初赛前改召回算法 / 提示词（改坏没时间回滚）
+- 为 780 条典籍标注做人工复核（需专业中医知识，比赛定位不要求）
+
+---
+
+## F. 工作约定（2026-11-29 定）
+
+1. **不在正式项目里做实验。** `tcm_backend` 的测试只检查**逻辑正确**——阶段门控、写入语义、
+   错误信封、安全拦截——**不对比指标**（不跑 top1 / AUROC / 召回率）。
+2. 要做效果对比，把原实现照搬到 `tcm_experiments` 里跑，结论再回正式项目落地。
+3. 正式项目只接受结论，不接受「先试试看」的算法改动。
+4. 代码不替模型做自然语言判断：不分句、不识别否定、不拼 query。
+
+---
+
+## G. 决赛候选：知识层存储与在线编辑
+
+> 提出于 2026-11-29。**初赛不做**，仅记录方向与前提，避免决赛前重新推导。
+
+### G1 事实：图现在没被当图用
+
+`Neo4jRepository` 里只有 **2 条 Cypher**，且都是全表取：
+
+```python
+META_QUERY = "MATCH (m:TCM_Meta) RETURN m.key AS key, m.payload AS payload"
+# 另一条：MATCH (h:TCM_Herb) RETURN ...
+```
+
+启动时把 8 份 JSON blob 全读进内存（`self._meta`），之后 `syndromes()` / `herbs()` /
+`safety()` 全部从内存返回，**一次图查询都不发，没有一条多跳**。
+
+所以「上 Neo4j」在当前实现里等于「用图数据库当 KV」。几十个证型 + 单跳查询，关系库足够。
+`KnowledgeRepository` 是 18 方法的 Protocol，已有 `InMemoryRepository` / `Neo4jRepository`
+两个实现——加 `SqliteRepository` 属接口内替换，不动业务代码。
+
+### G2 为什么要换（不只是可编辑）
+
+**数据量没有上限。** 国标 GB/T 16751.2-2021 共 **2060 个证候**，现在只收录 23 个。
+一旦允许用户按病种扩范围，就是 90 倍量级：判据项从 ~160 条涨到上万条、原子从 102 涨到上千。
+
+在这个量级下：
+
+| 手段 | 撑不撑得住 |
+|---|---|
+| 8 个 JSON blob 全量进内存 | 内存与加载时间线性膨胀，每进程一份 |
+| 无索引的编辑（改一条要重写整份文件） | 并发编辑必然互相覆盖 |
+| 没有事务 | 改到一半失败 = 数据损坏 |
+
+SQLite 一次解决三件：**部分加载（按证型/原子查询）+ 行级编辑 + 事务**。这才是换存储的真实理由，
+「可编辑」只是它带来的能力之一。
+
+### G3 目标不是换存储，是可编辑闭环
+
+真正的缺口有四件，换存储只解决其中半件：
+
+| 缺什么 | 现状 |
+|---|---|
+| 编辑接口 | 没有，只能改 `knowledge/*.json` 再重导 |
+| 写入校验 | 只有离线 `etl/validate_knowledge.py`，在线不跑 |
+| 版本与快照 | `knowledge_version` 字段有，但只记录、没用于隔离 |
+| 权限与审计 | 无。谁改了什么、能不能回滚都是空白 |
+
+### G4 已明确的两个前提
+
+**① `atom_id` 唯一且不变。** 这样证据引用不会断，改原子名/释义/挂载不影响历史证据的指向。
+（用户 2026-11-29 指出，采纳。）
+
+**② 版本号 + 会话冻结。** 判据文本、门槛、打分权重可改，但**改了会让旧会话的 `diagnosis`
+语义变化**。必须：会话绑定 `knowledge_version`；知识变更只对新会话生效；旧会话要么冻结，
+要么显式「按新版本重新辨证」。`InferenceState.knowledge_version` 已有，缺的是隔离逻辑。
+
+### G5 还需要定的
+
+1. **在线校验**：写入前跑同一套规则（门槛可达性、原子存在性、条款号完整、禁忌药名可解析）。
+   新图谱踩过「门槛高于判据项数 → 证型永不 confirmed」，这种错在线改没人拦。
+2. **安全规则分级**：禁忌/毒性**放宽**必须受限（直接是医疗风险），**加严**可自由；至少留 diff 与回滚。
+3. **保留「从 bundle 导入」**：SQLite 是 bundle 的运行期投影，不是替代品。否则数据来源变成
+   「某天某人手工改过库」，离线不可复现、出包与评测都失去基准。
+4. **古籍向量仍走文件**（`vectors.npy` 41MB），不进 SQLite；除非将来换 sqlite-vec，但无必要。
+
+### G6 建议顺序
+
+1. `SqliteRepository`（18 方法，接口已定）——行为等价重构，可先用现有测试回归
+2. `knowledge_version` 表 + 每次修改存快照
+3. 编辑接口 + 复用离线校验
+4. 审计与回滚
+5. 最后才是「专家可改」的界面
+
+也可以先进 3–5（在现有 blob 上跑通编辑闭环），再换存储——产品逻辑先验证，重构放后面。
+
+### G7 顺带收益：镜像
+
+少一个服务、少一份 heap/pagecache 配额，启动从「等 Neo4j 就绪」变成毫秒级。
+对 2C2G 与「上传-改-再上传」的循环都是实打实的。
