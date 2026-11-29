@@ -461,12 +461,11 @@
   },
   "symptom_taboo": {
     "source": "data/taboo.json",
-    "note": "原文件 24 条，此处做了三项处理：① 异体字与错字归一（见 name_normalization）；② 为每条标注 trigger_type，区分症状、证型、人口学状态、既往史；③ 能对应到 L1 的补 l1_ids，无法对应的保留关键词匹配。",
+    "note": "原文件 24 条，此处做了四项处理：① 异体字与错字归一（见 name_normalization）；② 触发口径原子化：只认已录入原子、证型 id 与患者档案，不再匹配对话原文；③ 能对应到 L1 的补 l1_ids；④ 库内没有对应原子/证型的概念降为 profile 触发，补原子留待后续数据层改动。",
     "trigger_types": {
-      "symptom": "由 L1 症状触发",
-      "syndrome": "由证型或病机判断触发",
-      "demographic": "由人口学字段触发（妊娠、哺乳、月经）",
-      "history": "由既往史字段触发"
+      "symptom": "由已录入的 L1 症状原子触发（l1_ids）",
+      "syndrome": "由当前证型 id 触发（syndrome_ids）",
+      "profile": "由患者档案触发（既往史/过敏史文本 + 妊娠/哺乳/经期布尔位）"
     },
     "rules": [
       {
@@ -481,7 +480,7 @@
           "风寒",
           "发热"
         ],
-        "trigger_type": "symptom",
+        "trigger_type": "profile",
         "l1_ids": [],
         "herbs": [
           "麻黄根",
@@ -508,7 +507,7 @@
           "实证",
           "实热"
         ],
-        "trigger_type": "syndrome",
+        "trigger_type": "profile",
         "l1_ids": [],
         "herbs": [
           "人参"
@@ -523,7 +522,7 @@
         "normalized": [
           "胃病"
         ],
-        "trigger_type": "history",
+        "trigger_type": "profile",
         "l1_ids": [],
         "herbs": [
           "远志",
@@ -590,7 +589,7 @@
         "normalized": [
           "皮肤过敏"
         ],
-        "trigger_type": "history",
+        "trigger_type": "profile",
         "l1_ids": [],
         "herbs": [
           "白芥子"
@@ -605,7 +604,7 @@
         "normalized": [
           "脾虚水肿"
         ],
-        "trigger_type": "syndrome",
+        "trigger_type": "profile",
         "l1_ids": [],
         "herbs": [
           "商陆",
@@ -727,7 +726,7 @@
         "normalized": [
           "妊娠"
         ],
-        "trigger_type": "demographic",
+        "trigger_type": "profile",
         "l1_ids": [],
         "herbs": [
           "代赭石",
@@ -776,7 +775,7 @@
         "normalized": [
           "体质虚弱"
         ],
-        "trigger_type": "syndrome",
+        "trigger_type": "profile",
         "l1_ids": [],
         "herbs": [
           "守宫",
@@ -803,7 +802,7 @@
         "normalized": [
           "高血压"
         ],
-        "trigger_type": "history",
+        "trigger_type": "profile",
         "l1_ids": [],
         "herbs": [
           "麻黄",
@@ -819,7 +818,7 @@
         "normalized": [
           "冠心病"
         ],
-        "trigger_type": "history",
+        "trigger_type": "profile",
         "l1_ids": [],
         "herbs": [
           "麻黄"
@@ -836,6 +835,10 @@
         ],
         "trigger_type": "syndrome",
         "l1_ids": [],
+        "syndrome_ids": [
+          "S-07",
+          "S-23"
+        ],
         "herbs": [
           "莱菔子",
           "青皮"
@@ -850,7 +853,7 @@
         "normalized": [
           "血虚"
         ],
-        "trigger_type": "syndrome",
+        "trigger_type": "profile",
         "l1_ids": [],
         "herbs": [
           "全蝎",
@@ -868,7 +871,7 @@
         "normalized": [
           "哺乳期"
         ],
-        "trigger_type": "demographic",
+        "trigger_type": "profile",
         "l1_ids": [],
         "herbs": [
           "麦芽",
@@ -887,7 +890,7 @@
           "肝病",
           "肾病"
         ],
-        "trigger_type": "history",
+        "trigger_type": "profile",
         "l1_ids": [],
         "herbs": [
           "大风子",
@@ -905,7 +908,7 @@
         "normalized": [
           "青光眼"
         ],
-        "trigger_type": "history",
+        "trigger_type": "profile",
         "l1_ids": [],
         "herbs": [
           "青葙子",
@@ -922,7 +925,7 @@
         "normalized": [
           "月经期"
         ],
-        "trigger_type": "demographic",
+        "trigger_type": "profile",
         "l1_ids": [],
         "herbs": [
           "大黄",
@@ -940,7 +943,7 @@
         "normalized": [
           "月经过多"
         ],
-        "trigger_type": "symptom",
+        "trigger_type": "profile",
         "l1_ids": [],
         "herbs": [
           "牛膝",
@@ -960,7 +963,7 @@
         "normalized": [
           "出血"
         ],
-        "trigger_type": "symptom",
+        "trigger_type": "profile",
         "l1_ids": [],
         "herbs": [
           "皂荚",
@@ -984,7 +987,9 @@
           "盗汗"
         ],
         "trigger_type": "symptom",
-        "l1_ids": [],
+        "l1_ids": [
+          "L1-S063"
+        ],
         "herbs": [
           "麻黄"
         ],
@@ -998,7 +1003,7 @@
         "normalized": [
           "自汗"
         ],
-        "trigger_type": "symptom",
+        "trigger_type": "profile",
         "l1_ids": [],
         "herbs": [
           "麻黄",
