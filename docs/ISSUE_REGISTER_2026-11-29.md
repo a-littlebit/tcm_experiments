@@ -356,6 +356,65 @@ Agent 路径还有一层：追问文案由模型自己组织，`render_context` 
 若坚持「只红旗 + 留档」，这行要断；若保留，工具描述应写成「不参与辨证，会作为古籍相似推荐
 的参考文本」。二者选一，不要含糊。
 
+### A14 典籍链路要拆成「检索」与「选择」两步　`未修`　方案已定
+
+**现状的四个问题**（2026-11-29 复核）：
+
+| # | 问题 | 证据 |
+|---|---|---|
+| 1 | `recommend_formulas` 一次干四件事：出指方、安全校验、检索古籍、LLM 判定 | `tools/formula.py:102-108` |
+| 2 | 检索输入是 `state.text`——**单轮原型的遗留**，多轮累积的全文；长对话里 embedding 被稀释 | `steps/ancient.py:51` `text = state.text if query_text is None else query_text` |
+| 3 | 单独的 LLM 判定既没减少污染，又不复用主对话缓存，每次出方白跑一次调用 | `llm/fusion.py` 独立 prompt |
+| 4 | `search_ancient` 绑在 `FORMULATED` 阶段，出方早已完成，**帮不上选方** | `state.py` `STAGE_TOOLS` |
+
+**决策**：
+
+| 工具 | 职责 | 阶段 |
+|---|---|---|
+| `recommend_formulas` | **只出指方 + 安全校验**，不再自动跑古籍；返回里附一句「如需典籍参考可调 `search_ancient`」 | `diagnosed` |
+| `search_ancient(query)` | **只做相似检索**，去掉 LLM 判定；返回候选清单 | `diagnosed`（从 `formulated` 挪上来） |
+| `recommend_ancient(names[], note)` | 记录模型选中的方 → 落 state → 前端展示 + 返回详情 | `diagnosed` / `formulated` |
+
+`state.text` 作为检索输入的遗留就此消失：检索 query 改由 agent 自己写，天然短、干净、不累积——
+与「分词交给模型」是同一条原则。
+
+**`recommend_ancient` 的三个约束**：
+
+1. **防幻觉**：`names` 必须来自**本会话** `search_ancient` 返回过的全部结果（累积集合，
+   不是只最近一次）。不在其中 → `unknown_candidate` + `allowed_next: ["search_ancient"]`。
+   累积而非"最近一次"，是为了允许模型分批检索后再统一选择。
+2. **幂等覆盖**：重复调用 = 改主意，以最后一次为准，不累加。
+3. **上限 5 首**，并带 `note` 说明挑选理由。
+
+**字段命名要诚实**：语料只有 `name / function / composition_raw / usage / source / authority / variants`，
+**没有结构化剂量**。剂量埋在 `composition_raw` 里且格式混乱（「2两」「各30克」「1合」「少许」混用），
+`usage` 是煎服法。所以返回 `composition_raw` + `usage`，**不得命名为 `dose`**，
+并附提示「古籍原文，剂量未校订，不可直接照用」。
+
+**工具返回示例**：
+
+```json
+{"ok": true, "summary": "已选 2 首典籍参考",
+ "data": {"selected": [{"name": "…", "source": "…", "function": "…",
+                        "composition_raw": "…", "usage": "…"}]},
+ "note": "典籍方剂为按检索词相似召回的参考，不构成治疗建议；原文剂量未校订，不可直接照用。"}
+```
+
+**实现清单**：
+
+| # | 改动 | 仓库 |
+|---|---|---|
+| 1 | `recommend_formulas` 去掉 `run_ancient` 与 `ancient` 返回字段，附检索提示 | inference |
+| 2 | `search_ancient` 阶段挪到 `DIAGNOSED`，返回改 name/function/composition_raw/usage/source | inference |
+| 3 | 新增 `recommend_ancient`：校验 + 幂等写入 + 返回详情 | inference |
+| 4 | `InferenceState`/`AncientEvidence`：`verdicts` → `selected`；新增 `searched_names`（本会话累积） | inference |
+| 5 | 删 `llm/fusion.py`、`steps/ancient.py` 判定段、`quotes` 参数、`session.py` 的 `Verdict` 注册 | inference |
+| 6 | 前端加「典籍参考」区（与指方分区，标注「相似推荐，非治疗建议」） | tcm_frontend |
+
+**要接受的代价**：去掉 LLM 判定后古籍是**纯语义相似**，会出现明显不相关的方；
+模型判断成为唯一质量闸门。系统不再为"这些方为什么合适"负责——答辩口径也要相应改为
+「相似推荐，非专业判断」。
+
 ## B. 旧原型（`tcm_experiments`）
 
 ### B1 国标补数据的三处不一致　`部分已修`
