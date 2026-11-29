@@ -117,21 +117,43 @@ glm / 千帆的 prefix cache 全部失效。
 
 ---
 
-### A6 新标注对线上零影响　`未修`　最要紧的一条
+### A6 新标注没有承载物（原「对线上零影响」）　`待决策`　最要紧的一条
 
-**现象**：`src/tcm_inference/retrieval/ancient.py` 的 `_mapped()` 直接遍历
-`block["candidates"][:MAPPED_LIMIT]`（15 条），**不看 `strong`、不看档位**。
-`strong` 字段读入后从未使用。
+**2026-11-29 状态变化**：古籍离线索引废弃后，这条从「接了但没用」变成「**没有接的地方**」。
 
-**结论**：原型侧的 265 条标注（首推 31 / 可用 234）在比赛项目里完全没有生效；
-线上拿的是粗筛排名。
+标注资产是 `syndrome_formula_fit.json`（首推 31 / 可用 234）。它**从来没进过发布包**——
+`bundle` 的 8 份 knowledge 里没有这个文件。唯一的上线路径是：
 
-**另一处小错**：同文件 docstring 写「取前 12 条」，常量是 15。
+```
+syndrome_formula_fit.json
+  → .cache/fit_index.json（每条边 5 字段）
+  → build_ancient_index.py 压成单个 strong 布尔
+  → index/ancient_index.json 的 candidates
+  → snapshot.py 产出 TCM_MATCHES / TCM_CANDIDATE_FOR 边
+  → 线上 _mapped() 只取 candidates[:15]，读入 strong 却从不使用
+```
 
-**处置**：改为「首推 → 可用」排序并透出 `fit_tier`。注意数据现实：17/26 证型首推为 0，
-**首推不能当硬门槛**，只能当排序权重。
+每一环都在丢信息，最后一环干脆不读。现在 `index/ancient_index.json` 已废弃（A1），
+这条链**整条断掉**：`snapshot.build()` 对新包产出 `matches=0 / candidates=0`（已改，
+commit `76d0202`）。
 
----
+**所以问题不再是「修通接线」，而是「这个资产还要不要」。**
+
+两个选项：
+
+| 选项 | 说明 | 代价 |
+|---|---|---|
+| **退役** | 古籍定位为「相似推荐」，由语义召回 + LLM 判定承担；265 条标注归档不进线 | S-06/S-17 失去唯一首推；`eval/fit_full_review_sheet.md` 变成纯历史材料 |
+| **保留** | 重新设计承载方式：边上的 `fit_tier`（first_choice/usable）供展示「本证首推」；但不能当硬门槛（17/26 证型首推为 0） | 需要先把门槛标对（B3/B4 未决），且要有人复核 `confirmed_by` |
+
+倾向**退役**：标注是 agent 预标、未复核（B4），而它想解决的问题（推荐质量）现在由
+「语义召回 + LLM 判定」直接面对，少一层不可审计的先验反而更干净。
+
+原描述（保留作记录）：
+
+- `_mapped()` 直接遍历 `block["candidates"][:MAPPED_LIMIT]`（15 条），**不看 `strong`、不看档位**；
+  `strong` 字段读入后从未使用 → 265 条标注在比赛项目里完全没生效，线上拿的是粗筛排名。
+- 同文件 docstring 写「取前 12 条」，常量是 15。
 
 ### A7 证据级别最高的推荐被关闭　`待定`　产品级损失
 
