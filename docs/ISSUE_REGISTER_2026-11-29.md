@@ -105,17 +105,43 @@ glm / 千帆的 prefix cache 全部失效。
 
 ---
 
-### A5 缺 `exclude` 工具，证据四态不闭合　`未修`　纯增量
+### A5 缺「患者否认」通道　`未修`　方案已定，待与前端口径一起改
 
-**现象**：`tcm_agent/tools/` 只有 `add_symptoms` 与 `remove_symptom`。
-`remove` 的语义是「撤回自己录错的」（`status=removed_by_agent`），**不是否认**。
+**现象**：`EvidenceStatus` 只有 `active / removed_by_agent / removed_by_doctor`。
+`remove` 的语义是「撤回自己录错的」，**不是否认**。Agent 无法表达「患者明确说没有」。
 
-**影响**：`excluded` 状态只能由医生点选或仪器写入，agent 无法表达「患者明确否认」，
-判据的排除分支用不上。
+**后果（两个方向）**：
 
-**处置**：新增 `exclude_symptom(names[], reason)`。纯增量、不改现有路径，风险低。
+| 方向 | 表现 |
+|---|---|
+| 体验 | 患者说「别的倒没有」，下一轮仍可能被问同样的项；`asked` 只回溯一轮（见 A12） |
+| 临床 | 排除其他证型的依据没留痕，病历里说不出「为何不是脾胃湿热」（Agent 自评 #4） |
 
----
+**2026-11-29 定的方案：叫 `denied`，不叫 `excluded`。**
+
+理由：系统里 `excluded` 已经指**证型档位**（m/s 不够），再拿它表示「患者否认」必然混淆。
+而且本轮方案**只抑制追问，不参与判据**——名字必须诚实。
+
+三条边界：
+
+1. **不参与判据**：`status="denied_by_agent"`、`active=False`，`active_evidence()` 拿不到它，
+   打分/出方/古籍全不受影响。
+2. **留痕**：存 `raw`（患者原话「没有胃胀」）与 `reason`，审计可回溯。
+   这与库外表述（`L1-X-OTHER`）同类：**记录但不参与辨证**。
+3. **支持翻供**：否认后又说有，`add_symptoms` 按 key 覆盖 `denied` 即可（`with_evidence` 天然如此）。
+
+**实现清单（四步，都不碰打分）**：
+
+| 步骤 | 改动 | 仓库 |
+|---|---|---|
+| 状态 | `EvidenceStatus` 加 `denied_by_agent` | inference |
+| 工具 | `exclude_symptom(names[], reason)`，写 `source="agent"` | inference |
+| 追问过滤 | `_questions_from_candidates` 跳过 `matched_atoms` 全被 denied 的项 | inference |
+| 展示 | `render_context` 加「患者否认」行并注明**不参与辨证** | inference |
+| 面板 | 证据页签单列「患者否认」区（灰显），与库外表述同口径 | **tcm_frontend** |
+
+**为什么暂缓**：会牵动前端面板的证据分区与文案口径，要和前端一起改，避免口径分叉。
+「不参与辨证」这句话必须与库外表述用同一套表述。
 
 ### A6 典籍先验标注已退役　`已定（2026-11-29）`
 
@@ -247,6 +273,30 @@ if bucket:
 **但正式项目侧的 `snapshot.py` 仍在读旧字段** → 见 `INFERENCE_PROJECT_SYNC_BACKLOG.md` §3。
 
 ---
+
+### A12 追问只避连续两轮重复，跨轮会重问　`未修`
+
+**机制（三道）**：
+
+| 机制 | 实现 | 覆盖 |
+|---|---|---|
+| 已满足项自动消失 | `e.satisfied` 的项不进候选池 | 答过的不会再问 |
+| `asked` 集合 | `followup.run` 里 `asked_set.update(prev.questions)` | **只回溯一轮** |
+| 上限 5 条 | `MAX_QUESTIONS = 5` | 控制单轮长度 |
+
+**缺口**：`FollowupRequest` 只存**当前轮**的 `questions`（`domain/result.py:91`），没有累积历史。
+所以「问了但患者没回答」的项：第 1 轮问 → 第 2 轮被 `asked` 挡住 → 第 3 轮 `prev` 换成第 2 轮的
+清单，它又回到缺失池，**再问一遍**。
+
+Agent 路径还有一层：追问文案由模型自己组织，`render_context` 的 `_questions()` 只输出当前轮的
+问题，没有「历史问过什么」。模型只能靠 messages 记忆，长会话容易重问。
+
+**修法**：
+
+1. `InferenceState` 加累积字段（如 `asked_history: tuple[str, ...]`），`followup.run` 追加而非覆盖；
+2. `render_context` 输出「已问过（未答）」清单，让模型自己避开；
+3. A5 的 `denied` 落地后，「问过且被否认」的项从此不再问——两者互补，不能互相替代
+   （`denied` 只覆盖患者明确否认的那部分）。
 
 ## B. 旧原型（`tcm_experiments`）
 
