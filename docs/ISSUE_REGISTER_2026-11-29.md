@@ -399,6 +399,8 @@ Agent 路径还有一层：追问文案由模型自己组织，`render_context` 
 3. **不做「用户是否真的说过」的校验**。理由：那需要程序分析自然语言对话，agent 模式就失去意义了。
    这条同时是 §F 工作约定第 4 条的具体落地。
 4. 前端展示位置仍待定（证据页签内单列 vs 独立区块），随 A13 一起做时定。
+5. 前端标注为**「原文摘录」而不是「患者原话」**：不做"是否真说过"的校验，就意味着里面可能混进
+   agent 转述，措辞上不能让人误以为是逐字引用。
 
 ### A14 典籍链路要拆成「检索」与「选择」两步　`未修`　方案已定
 
@@ -466,6 +468,37 @@ Agent 路径还有一层：追问文案由模型自己组织，`render_context` 
    累积会丢；放 state 上不需要额外合并逻辑。
 3. **删 `atom_quotes()`**：fusion 退役后它只服务判定，一并删除；
    连带 A13 里「库外表述是否喂给古籍判定」的未定点自动消失。
+
+### A15 症状禁忌的触发有一半靠子串匹配　`未修`
+
+**现状**（`safety.py:214` `_triggered`）：
+
+```python
+blob = " ".join(profile.conditions) + " " + raw_text
+
+if ttype == "symptom":
+    if set(rule.get("l1_ids") or []) & active_atoms:
+        return True
+    return any(k in blob for k in rule["normalized"])   # ← 回落到子串匹配
+if ttype == "history":
+    return any(k in blob for k in rule["normalized"])
+```
+
+**规则里只有 4 条带 `l1_ids`**（TB-04/05/09/10），共 24 条。也就是说 `symptom` 9 条里多数、
+`history` 6 条全部、`syndrome` 6 条（用 `raw_symptoms` 找证型名），**实际靠字符串**。
+
+**为什么要单列**：`blob` 是「既往史 + `state.text` 全部原文」拼接。患者说「我没有麻黄过敏」与
+「我对麻黄过敏」在子串层面**完全一样**，都会触发 TB 规则。多轮对话里必然误报。
+
+**这与 §F 第 4 条（代码不替模型做自然语言判断）直接冲突**，而且比 matcher 更隐蔽：
+它只在出方时触发，出错了表现为「莫名降档」或「该拦没拦」。
+
+**修法（决赛）**：
+
+1. 把 20 条缺 `l1_ids` 的规则补成原子级触发；缺的原子先在知识层补；
+2. `history` / `demographic` 类本身无法原子化（「哺乳期」「胃病」），可保留子串，但**输入只取
+   既往史，不拼 `state.text`**——病史是结构化字段，不会混入患者的否定句；
+3. 命中结果写进审计（当前只进 `findings` 文本），便于回溯误报。
 
 ## B. 旧原型（`tcm_experiments`）
 
