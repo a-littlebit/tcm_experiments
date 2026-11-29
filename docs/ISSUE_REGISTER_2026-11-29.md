@@ -225,26 +225,47 @@ README 写的是「中成药推荐（数据已备，输出层关闭）」，说�
 
 ---
 
-### A8 `resolve_atom` 在多指词上静默兜底　`未修`　低概率高迷惑
+### A8 `resolve_atom` 的宽容兜底应删除　`未修`　方案已定
 
-**现象**：`src/tcm_agent/tools/evidence.py:52-61`
+**现状**（`tools/evidence.py:49`）三步解析：① 合法 id → ② 精确 name → ③ **`term_index` 兜底
+取 `bucket[0][0]`**。第三步是问题所在。
 
-```python
-bucket = repo.term_index().get(term)
-if bucket:
-    return bucket[0][0]   # 同词按置信度降序，取最高
+实测（23 证型包，`term_index` 808 词条，其中 **26 个多指词**）：
+
+```
+形寒肢冷 → L1-S023 手足不温(0.95) / L1-S044 畏寒(0.95)   ← 同权重，取桶里第一个
+苔黄厚腻 → 苔黄 / 苔厚 / 苔腻                             ← 三轴，只取其一
+口干     → L1-S016 两次                                  ← 同原子，无害
 ```
 
-`term_index` 现有 **26 个合法多指词**（显式登记制，`tests/test_l2_mount.py` 守着）：
-`苔黄厚腻 → 苔色黄 + 苔厚 + 苔腻`、`形寒肢冷 → 畏寒 + 手足不温`、`脉弦细滑 → 弦 + 细 + 滑`。
+修正一处旧描述：不是「取权重最高」，而是**同权重时取桶内第一项**，顺序由建索引时的插入顺序决定。
 
-**影响**：模型若写一个多指词，会被静默解析成权重最高的那个原子，
-**不报错、不提示**，落库后就变成一条错误的证据。
+**两种失败模式的可见度完全不同**：
 
-**处置**：至少把 `len(bucket) > 1` 的情况记进 trace；更好的做法是不走 term_index 兜底，
-解析不出就落「库外表述」（可观测）。
+| 情况 | 结果 | 可观测 |
+|---|---|---|
+| 写了库里没有的词 | 落库外表述 | 好：面板可见、审计可查 |
+| 写了多指词 | 只录一个原子，其余静默丢失 | **坏：无任何提示，看着完全正常** |
 
----
+后果示例：Agent 写「形寒肢冷」（国标原文用语），系统只录「手足不温」，「畏寒」丢了；
+若某证判据要的是「畏寒」，这一项就判不出来，而面板上显示的是一条看起来正确的证据。
+
+**决策（2026-11-29）**：**只认 id 与精确原子名**，其余一律报错。
+
+理由：`recall_atoms` 返回的是原子名，工具描述也要求逐字照抄，而原子名在两版里都唯一
+（102 个原子 102 个名，112 个原子 112 个名，零重名）。既然上游已经给了唯一标识，
+下游不该再猜。
+
+| # | 改动 |
+|---|---|
+| 1 | `resolve_atom` 删第三步兜底，只留 id → 精确 name |
+| 2 | `add_symptoms` 的 `name` 不匹配 → `ToolError("unknown_atom")`，`allowed_next` 引导先 `recall_atoms` |
+| 3 | 库外表述改走独立工具（见 **A13**），不再靠「解析失败」隐式落库 |
+| 4 | 报错文案**不做**「你是不是想写 X」的模糊提示——那等于把刚删的宽容换个地方塞回来 |
+| 5 | 删 `term_index` 全链：它是这一步的唯一消费方（`grep term_index()` 只有 evidence.py:60），连带 `build_term_index`、L2 别名 0.8、口语 0.95 一起退场 |
+
+**代价**：Agent 写错就多一轮，比静默落库外更费 token；换来「错得看得见」。
+可在 trace 里观测 `unknown_atom` 错误率与修正所需的 tool call 数。
 
 ### A9 知识层口径三处不同步　`未修`
 
@@ -297,6 +318,43 @@ Agent 路径还有一层：追问文案由模型自己组织，`render_context` 
 2. `render_context` 输出「已问过（未答）」清单，让模型自己避开；
 3. A5 的 `denied` 落地后，「问过且被否认」的项从此不再问——两者互补，不能互相替代
    （`denied` 只覆盖患者明确否认的那部分）。
+
+### A13 库外表述用伪原子承载，四处特判　`未修`　方案已定
+
+**现状**：`PSEUDO_ATOM_ID = "L1-X-OTHER"` **不在知识表里**（102 个原子没有它），
+却被当作 `evidence` 字典的 key，`Mention` 挂在它的 `mentions` 字段下。
+
+代价是每个消费方都要特判「这是不是假原子」：
+
+| 位置 | 特判 |
+|---|---|
+| `view.py:165` | `if atom_id == PSEUDO_ATOM_ID` 才去取 mentions |
+| `domain/state.py` | `active_ids()` 会包含这个不存在的 id |
+| 打分 / `symptom_hits` | 必须 `is_pseudo` 跳过，否则被当证据 |
+| `mention_texts()` | 单独一条读取路径 |
+
+**另一个事实**：后端**已经**把库外表述放进 API 快照了——
+`SessionView.other_mentions`（`view.py:98`）由 `from_state()` 填充。
+面板看不到是**前端没渲染**，不是后端缺字段。
+
+**决策（2026-11-29）**：拆掉伪原子。
+
+| # | 改动 | 仓库 |
+|---|---|---|
+| 1 | `InferenceState` 加 `other_mentions: tuple[Mention, ...]`，替代 `evidence["L1-X-OTHER"].mentions` | inference |
+| 2 | `mention_texts()` 改读新字段 | inference |
+| 3 | 删 `PSEUDO_ATOM_ID`、`Evidence.mentions`、`is_pseudo`，去掉四处特判 | inference |
+| 4 | 新工具 `record_other_mention(text)`：append + 按文本去重 | inference |
+| 5 | 工具描述：**只做红旗校验与留档，不参与辨证** | inference |
+| 6 | 证据页签渲染 `other_mentions`（后端已返回，加渲染即可） | tcm_frontend |
+
+**旧会话不做兼容**（2026-11-29 定）：`var/sessions.db` 里都是测试会话，关键结论已转述留档，
+可以直接丢弃。因此 `Evidence.mentions` 不需要保留 deprecated 字段。
+
+**一处语义要一并定**：`tools/formula.py:48` 的 `atom_quotes()` 把 `mention_texts()` 也拼进了
+古籍判定的输入——也就是说**库外表述目前会影响古籍推荐的 relevance/direction**。
+若坚持「只红旗 + 留档」，这行要断；若保留，工具描述应写成「不参与辨证，会作为古籍相似推荐
+的参考文本」。二者选一，不要含糊。
 
 ## B. 旧原型（`tcm_experiments`）
 
