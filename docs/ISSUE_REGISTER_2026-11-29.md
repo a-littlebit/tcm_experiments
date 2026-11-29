@@ -567,6 +567,45 @@ if len(raw) > resolved.max_upload_bytes:     # 15MB 上限在这之后才生效
 **关联行为（已定不改）**：会话到 `formulated` 之后上传舌象被拒 `409 stage_not_editable`。
 放行意味着「出方后补客观证据应重新辨证」，状态机要多一条失效路径，初赛前不值得。
 
+### A18 知识全量图化，`TCM_Meta` 只剩版本号　`已修`（2026-11-30）
+
+**起因**：三个可验证的问题，不是风格问题。
+
+1. `TCM_INCOMPATIBLE_WITH`(88) / `TCM_ANTAGONIZES`(7) 边**全仓无读者**，判定读的是
+   `safety` Meta 里的规则表——同一份十八反有两份真相。
+2. 建边时 `MATCH (h:TCM_Herb) WHERE h.name = ...` 匹配不到库外药名，**静默丢边**：
+   十八反应 118 实建 104（缺大戟/藜芦），十九畏应 35 实建 24。今天没出事只因为没人读边。
+3. 396KB 的 Meta 里 367KB 是节点数据的副本（herbs 272KB / syndromes 57KB / l1 38KB）。
+
+**做法**：按 `tcm_backend/inference/docs/superpowers/specs/2026-11-30-safety-graph-full-projection-design.md`
+一期做完。禁忌规则/红线/原子组投影成节点与边，妊娠分级与炮制成 `TCM_Herb` 属性；
+`l1`/`syndromes` 改由节点重建（嵌套字段在节点上是 JSON 文本，逐字段 `json.loads`）；
+仓储接口收敛为「数据形状」的 5 个方法，判定留在 Python（图取集合）。
+
+**验证**：
+
+- `MATCH (m:TCM_Meta) RETURN m.key` = `['bundle_version']`
+- `verify=ok`：`taboo_rules=24 red_flags=12 incompatible=88 antagonizes=9
+  forbids=148 unresolved_forbidden=27`
+- **双实现一致性测试** `tests/test_repo_parity.py`：17 个方剂 + 1 组辨证快照，
+  内存仓与图仓的 `SafetyReport` 逐字段相等。它抓出并修掉了两处真差异
+  （半夏被别名覆盖、库外名被内存仓自造边），没有改断言迁就实现。
+- 全量 **433 passed / 5 skipped**；端到端回归仍是
+  `脾胃虚寒（弱）证 → 附子理中汤`（备选四君子汤）。
+
+**残留风险（记档，未修）**：
+
+- 21 个库外写法 / 27 条「规则×药材」条目建不出 `TCM_FORBIDS` 边（藜芦、大戟、犀角、
+  生地、熟地等），这些禁药条目永远不会触发。`verify` 打印 `unresolved_forbidden=27`，
+  不进图也不假装支持。今日影响为零：方剂来源只有 23 个证型的指南方，117 味里
+  仅 3 味库外，其中只有五灵脂被规则引用（已补进药材表，十九畏 SW-09 恢复）。
+- 妊娠清单里 10 个药名无药材节点，图上 forbidden/caution 各只有 30 个（清单 40/35）。
+- `safety_rules.json` 的 `extended_pairs` 未投影到图（18 反/19 畏只投影 `pairs`）。
+- 同方含「甘草+炙甘草+甘遂」时，文案显示的药名可能与旧实现不同（`炙甘草+甘遂` vs
+  `甘草+甘遂`）；规则、级别、报告次数均不变。
+
+**副产物**：药材表重建时修好了它落后于证型表的旧问题，`contains` 边 92462 → 92654。
+
 ## B. 旧原型（`tcm_experiments`）
 
 ### B1 国标补数据的三处不一致　`部分已修`
