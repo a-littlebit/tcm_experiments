@@ -278,12 +278,14 @@ README 写的是「中成药推荐（数据已备，输出层关闭）」，说�
 （`shortlist._modifier_names`）。真正变死的只有独立的 `colloquial_expansions.json`——
 它只被 `build_term_index` 读（`memory.py:114`、`neo4j_repo.py:158`）。
 
-**A8 待定 2 项**：
+**A8 已定（2026-11-29）**：
 
-1. `colloquial_expansions.json` 是否随之出包（bundle 9 → 8 文件）？会牵动
-   `export_bundle.SOURCES`、`bundle.REQUIRED` 与前端 catalog。
-2. `remove_symptom` 现在把 `args.atom_id` 同时当 id 和 name 解析，是否同样只认精确名？
-   建议同规则，但错误码要不要复用 `unknown_atom` 需确认。
+1. `remove_symptom` **同样只认精确名**，报错复用 `unknown_atom` 错误码。
+2. `colloquial_expansions.json` **暂不处置**：删 `term_index` 后它没有消费方，但留在包里无害，
+   先不减少文件数（少改一处就少一处风险）。决赛若优化召回的 BM25 词面，可把这 270 条并入
+   `shortlist._lex_parts`。
+3. L1 原子的 `colloquial` 字段与 `symptom_patterns.json` **必须保留**（前者供 BM25 词面扩展，
+   后者供修饰原子常驻）。
 
 ### A9 知识层口径三处不同步　`已消失`（2026-11-29）
 
@@ -390,11 +392,13 @@ Agent 路径还有一层：追问文案由模型自己组织，`render_context` 
 > **注意联动**：A14 会把 `llm/fusion.py` 整个退役，`atom_quotes` 届时只服务判定，也就一起删。
 > 所以若 A14 先做，这一条自动消失，无需单独决策。
 
-**A13 待定 3 项**：
+**A13 已定（2026-11-29）**：
 
-1. 工具名与参数（暂定 `record_other_mention(text)`）、是否需要 `source` 字段；
-2. 是否需要「删除已记录的库外表述」（目前只增不减）；
-3. 前端展示位置：证据页签内单列，还是独立区块。
+1. `record_other_mention(text)` **返回 `mention_id`**；另配 `forget_other_mention(mention_id)` 支持删除。
+2. **不要 `source` 字段**——它记录的就是患者原本的描述。
+3. **不做「用户是否真的说过」的校验**。理由：那需要程序分析自然语言对话，agent 模式就失去意义了。
+   这条同时是 §F 工作约定第 4 条的具体落地。
+4. 前端展示位置仍待定（证据页签内单列 vs 独立区块），随 A13 一起做时定。
 
 ### A14 典籍链路要拆成「检索」与「选择」两步　`未修`　方案已定
 
@@ -455,12 +459,13 @@ Agent 路径还有一层：追问文案由模型自己组织，`render_context` 
 模型判断成为唯一质量闸门。系统不再为"这些方为什么合适"负责——答辩口径也要相应改为
 「相似推荐，非专业判断」。
 
-**A14 待定 3 项**：
+**A14 已定（2026-11-29）**：
 
-1. `search_ancient` 返回条数：现在 `_ancient_view` 取前 8，改字段后是否仍 8？
-2. `searched_names` 存在 `InferenceState` 还是 `AncientEvidence` 上？
-3. fusion 退役后 `atom_quotes()` 是否整体删除（它只服务判定）——建议删，
-   并同步 A13 的第 1 个待定点。
+1. `search_ancient` 加 `top_k` 参数（与 `recall_atoms` 一致），**默认 8**。
+2. `searched_names` 放 **`InferenceState`**（不放 `AncientEvidence`）：后者每次检索都被整体替换，
+   累积会丢；放 state 上不需要额外合并逻辑。
+3. **删 `atom_quotes()`**：fusion 退役后它只服务判定，一并删除；
+   连带 A13 里「库外表述是否喂给古籍判定」的未定点自动消失。
 
 ## B. 旧原型（`tcm_experiments`）
 
