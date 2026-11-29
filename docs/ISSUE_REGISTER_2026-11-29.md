@@ -281,9 +281,12 @@ README 写的是「中成药推荐（数据已备，输出层关闭）」，说�
 **A8 已定（2026-11-29）**：
 
 1. `remove_symptom` **同样只认精确名**，报错复用 `unknown_atom` 错误码。
-2. `colloquial_expansions.json` **暂不处置**：删 `term_index` 后它没有消费方，但留在包里无害，
-   先不减少文件数（少改一处就少一处风险）。决赛若优化召回的 BM25 词面，可把这 270 条并入
-   `shortlist._lex_parts`。
+2. `colloquial_expansions.json` **暂不处置**：删 `term_index` 后它没有消费方，但留在包里无害。
+   决赛若优化召回的 BM25 词面，可把这 270 条并入 `shortlist._lex_parts`。
+   同类死文件还有 `syndrome_function_map.json`（`function_map()` 零调用，`anchors`/`manifestations`/
+   `exclude` 在 `src/` 零读者）与 `treatment_lexemes.json`（零调用，只服务已废弃的索引）。
+   **三个加起来只有 36KB**，且都由 `tcm_experiments` 的脚本可从仓库重放，删了不影响可复现性——
+   但收益极小，不急于这一轮。
 3. L1 原子的 `colloquial` 字段与 `symptom_patterns.json` **必须保留**（前者供 BM25 词面扩展，
    后者供修饰原子常驻）。
 
@@ -380,6 +383,7 @@ Agent 路径还有一层：追问文案由模型自己组织，`render_context` 
 | 4 | 新工具 `record_other_mention(text)`：append + 按文本去重 | inference |
 | 5 | 工具描述：**只做红旗校验与留档，不参与辨证** | inference |
 | 6 | 证据页签渲染 `other_mentions`（后端已返回，加渲染即可） | tcm_frontend |
+| 7 | `docs/api.md` 同步（新增字段与工具返回） | inference |
 
 **旧会话不做兼容**（2026-11-29 定）：`var/sessions.db` 里都是测试会话，关键结论已转述留档，
 可以直接丢弃。因此 `Evidence.mentions` 不需要保留 deprecated 字段。
@@ -456,6 +460,7 @@ Agent 路径还有一层：追问文案由模型自己组织，`render_context` 
 | 4 | `InferenceState`/`AncientEvidence`：`verdicts` → `selected`；新增 `searched_names`（本会话累积） | inference |
 | 5 | 删 `llm/fusion.py`、`steps/ancient.py` 判定段、`quotes` 参数、`session.py` 的 `Verdict` 注册 | inference |
 | 6 | 前端加「典籍参考」区（与指方分区，标注「相似推荐，非治疗建议」） | tcm_frontend |
+| 7 | `docs/api.md` 同步（删 `verdicts`/`relevance`/`direction`，加 `selected`/`top_k`） | inference |
 
 **要接受的代价**：去掉 LLM 判定后古籍是**纯语义相似**，会出现明显不相关的方；
 模型判断成为唯一质量闸门。系统不再为"这些方为什么合适"负责——答辩口径也要相应改为
@@ -493,12 +498,23 @@ if ttype == "history":
 **这与 §F 第 4 条（代码不替模型做自然语言判断）直接冲突**，而且比 matcher 更隐蔽：
 它只在出方时触发，出错了表现为「莫名降档」或「该拦没拦」。
 
-**修法（决赛）**：
+**修法（2026-11-29 定）：只认「Agent 已录入的原子 + 结构化档案字段」，不再看任何文本。**
 
-1. 把 20 条缺 `l1_ids` 的规则补成原子级触发；缺的原子先在知识层补；
-2. `history` / `demographic` 类本身无法原子化（「哺乳期」「胃病」），可保留子串，但**输入只取
-   既往史，不拼 `state.text`**——病史是结构化字段，不会混入患者的否定句；
-3. 命中结果写进审计（当前只进 `findings` 文本），便于回溯误报。
+| 触发类型 | 条数 | 改法 |
+|---|---|---|
+| `symptom` | 9 | **只认 `active_atoms`**（即 `add_symptoms` 录进来的原子），删掉 `normalized` 子串回落 |
+| `syndrome` | 6 | **只认 `syndrome_id`**，删掉 `raw_symptoms` 对证型名的子串 |
+| `history` | 6 | **只读 `profile.past_history`** 这个结构化字段，**绝对不拼 `state.text`** |
+| `demographic` | 3 | 已经是档案字段判断（哺乳期/妊娠/月经期），保持不动 |
+
+这样整条链上没有一处读患者原文：文本 → 原子由 Agent 负责，禁忌只吃原子与档案。
+「我没有麻黄过敏」不会被任何子串命中，因为否定句里不会产出对应的阳性原子。
+
+**要补的工作**：20 条缺 `l1_ids` 的规则要补成原子级触发，缺的原子先在知识层补；
+`history` 类里若概念确实无法原子化（如「胃病」），就映射到 `past_history` 的关键字段，
+而不是回落到原文匹配。
+
+**顺带**：命中结果目前只拼进 `findings` 文本，建议同时写审计事件，便于回溯误报。
 
 ## B. 旧原型（`tcm_experiments`）
 
