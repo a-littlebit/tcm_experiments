@@ -516,6 +516,57 @@ if ttype == "history":
 
 **顺带**：命中结果目前只拼进 `findings` 文本，建议同时写审计事件，便于回溯误报。
 
+### A16 舌象链路的契约精度与两处小瑕疵　`记档，暂不改`
+
+**2026-11-29 评审结论：四项改动（A8/A13/A14/A15）不需要动舌象客户端或舌象服务一行代码。**
+
+耦合面实测：
+
+| 检查项 | 结果 |
+|---|---|
+| 通配反代 | 客户端 `/api/v1/{path:path}` 原样转发，新字段与新工具自动透传，客户端不认识 `SessionView` |
+| 舌象原子对齐 | 22 个原子，`taxonomy.ATOM_NAME` 与 bundle `l1_symptoms.json` **名称 100% 一致，双向无差集** |
+| 被删对象引用 | 两个仓库都不知 `ancient_index` / `state.v1` / 包内文件数 / 工具清单 |
+| 测试 | client 25 passed；tongue 5 passed / 6 skipped（权重与样例图依赖） |
+| 真机 | `/tongue/analyze` 1.6 秒返回 3 原子 → `/modality` 200 → 面板「舌象 3」 |
+
+三条瑕疵（都不影响当前运行）：
+
+**1. `/analyze` 的返回不是合法的 `tongue_atoms.v1`**
+
+`contracts/tongue_atoms.v1.json` 声明 `additionalProperties: false`，但客户端在契约字段外追加了 `image`：
+
+```python
+# client/src/tcm_client/app.py:113
+result = dict(payload)
+result["image"] = stored.as_payload()   # sha256 / width / height / captured_at
+```
+
+`TongueCapture.vue:134` 又把这个整体当 `payload` 提交给 `/modality`，于是**送到推理端的 payload 不合契约**。
+现在能跑是因为后端 `contracts._validate` 只校验必填字段、不拒绝多余字段，而且这份 `image`
+会被 `save_payload` 归档进 `raw_payload`（其实有用）。
+
+两个收口方向：契约里加可选 `image`；或前端提交前剥掉（会丢归档元数据）。
+风险只在「以后谁按 JSON Schema 验一次」——目前没有这样的调用方。
+
+**2. 上传先全量读进内存再判大小**
+
+```python
+raw = await file.read()                      # 先全读
+if len(raw) > resolved.max_upload_bytes:     # 15MB 上限在这之后才生效
+```
+
+本地客户端风险低；若将来开放浏览器直传，应改流式或先看 `content-length`。
+
+**3. 两处自我不一致**
+
+- `StoredImage.reused`（内容哈希去重是否命中）算了但 `as_payload()` 没带，死字段。
+- `LocalTongueEngine.available()` 在状态查询里 `os.environ.setdefault("TCM_TONGUE_DIR", ...)`，
+  一个 GET `/capabilities` 会改全局环境变量。
+
+**关联行为（已定不改）**：会话到 `formulated` 之后上传舌象被拒 `409 stage_not_editable`。
+放行意味着「出方后补客观证据应重新辨证」，状态机要多一条失效路径，初赛前不值得。
+
 ## B. 旧原型（`tcm_experiments`）
 
 ### B1 国标补数据的三处不一致　`部分已修`
