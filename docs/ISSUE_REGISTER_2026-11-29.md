@@ -267,21 +267,34 @@ README 写的是「中成药推荐（数据已备，输出层关闭）」，说�
 **代价**：Agent 写错就多一轮，比静默落库外更费 token；换来「错得看得见」。
 可在 trace 里观测 `unknown_atom` 错误率与修正所需的 tool call 数。
 
-### A9 知识层口径三处不同步　`未修`
+### A9 知识层口径三处不同步　`已消失`（2026-11-29）
+
+**原问题**（26 证型时期）：`knowledge/` 是 26 证 / 112 原子，正式项目 bundle 仍 23 证 / 102 原子
+（`2026.11.23.1`，`producer.commit=37b305c`），而文档与 `/catalog`、capabilities 都写 23。
+根因不是标注错，是国标数据补完后**没有重导 bundle**，派生链
+`build_l1 → derive_caps → export_snapshot → build_ancient_index → import_to_neo4j` 被跳过。
+
+**现状：不存在了。** 初赛改用 23 证型，`release/prelim` 停在 `37b305c`，三处自然一致：
 
 | 层 | 实际 |
 |---|---|
-| `knowledge/syndromes.json`（原型） | **26 证型 / 112 原子** |
-| 正式项目 bundle `2026.11.23.1` | **23 证型 / 102 原子**，`producer.commit=37b305c`（11-23） |
-| 文档与能力声明 | 仍写 23：`docs/offline.md:13`、`src/tcm_inference/domain/pulse_map.py:12` |
+| `knowledge/`（`release/prelim`） | 23 证型 / 102 原子 |
+| 发布包 `2026.11.29.3` | 23 / 102（9 文件） |
+| 文档与 `/catalog` / capabilities | 23 / 102 |
 
-**根因**：国标数据补完后没有重导 bundle。派生链是
-`build_l1 → derive_caps --write → export_snapshot → build_ancient_index → import_to_neo4j`。
+**国标数据仍在 `feat/formula-fit-labels`**，决赛若启用，这套同步要重做一遍：
+重导 bundle → 同步 `docs/offline.md` 与 `pulse_map.py` 的口径 → 核对前端 `/catalog`。
 
-**处置**：重导一次 bundle + 同步文案。注意 `derive_caps` 会覆盖手写的 `cap_basis`，
-重建后要恢复其中的实测依据（`n=` / `AUROC` / `召回` 字样）。
+**但今天引入了另一类不同步，已修**（backend commit `2188cf4`）。索引退场后有三处文档
+还在描述旧结构：
 
----
+| 位置 | 原文 | 已改为 |
+|---|---|---|
+| `docs/architecture.md:30` | 「古籍索引随包走，语义路只做补位」 | 索引已废弃，古籍只剩语义召回 |
+| `docs/offline.md` 包结构图 | 画着 `index/ancient_index.json`（2.6MB） | 改为 9 文件 + 语料发布到 artifacts |
+| `docs/offline.md` 导出规则 | 「先校验索引版本戳再打包」 | 不再校验（索引退场，该风险消失） |
+
+教训：删数据结构的改动必须连文档一起扫——`grep ancient_index docs/` 三十秒就能发现。
 
 ### A10 `strong` 字段与档位在索引层被压扁　`已修`
 
