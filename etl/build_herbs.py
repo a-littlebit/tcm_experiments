@@ -95,6 +95,13 @@ SUPPLEMENT = {
         "needs_review": True,
         "source": "人工补录（SymMap 未收录，非药典品种）",
     },
+    "五灵脂": {
+        "flavors": ["甘", "苦"], "nature": "温", "meridians": ["肝"],
+        "herb_class": "活血化瘀药",
+        "function": "活血止痛，化瘀止血。",
+        "needs_review": True,
+        "source": "人工补录（SymMap 未收录）",
+    },
 }
 
 
