@@ -117,7 +117,7 @@ glm / 千帆的 prefix cache 全部失效。
 
 ---
 
-### A6 新标注没有承载物（原「对线上零影响」）　`待决策`　最要紧的一条
+### A6 典籍先验标注已退役　`已定（2026-11-29）`
 
 **2026-11-29 状态变化**：古籍离线索引废弃后，这条从「接了但没用」变成「**没有接的地方**」。
 
@@ -137,17 +137,30 @@ syndrome_formula_fit.json
 这条链**整条断掉**：`snapshot.build()` 对新包产出 `matches=0 / candidates=0`（已改，
 commit `76d0202`）。
 
-**所以问题不再是「修通接线」，而是「这个资产还要不要」。**
+**结论：退役（2026-11-29 定）。** 古籍推荐全部走在线语义检索，不再需要证型级先验。
 
-两个选项：
+理由不只是「链路断了」，而是**先验本身与新定位冲突**：
 
-| 选项 | 说明 | 代价 |
-|---|---|---|
-| **退役** | 古籍定位为「相似推荐」，由语义召回 + LLM 判定承担；265 条标注归档不进线 | S-06/S-17 失去唯一首推；`eval/fit_full_review_sheet.md` 变成纯历史材料 |
-| **保留** | 重新设计承载方式：边上的 `fit_tier`（first_choice/usable）供展示「本证首推」；但不能当硬门槛（17/26 证型首推为 0） | 需要先把门槛标对（B3/B4 未决），且要有人复核 `confirmed_by` |
+- 古籍定位改为「按患者表述找相似方」，输入是患者原话/关键词，**连证型名都不参与检索**
+  （`retrieve()` 里 `del syndrome_name, formula_names, active_atoms`，只吃 `query_text`）；
+- 既然检索不看证型，任何「证型 → 方剂」的标注都无处施用；
+- 而这份标注是 agent 预标、`confirmed_by` 全 null（B4），门槛也没标对（B3）。
 
-倾向**退役**：标注是 agent 预标、未复核（B4），而它想解决的问题（推荐质量）现在由
-「语义召回 + LLM 判定」直接面对，少一层不可审计的先验反而更干净。
+**要接受的后果**：古籍佐证与证型脱钩，同一患者换个说法结果会变；两首同样对证的方，
+可能因功效措辞差异排序相差很大。这是「相似推荐」的固有属性，不是缺陷——但要写进答辩口径。
+
+### A6-1 归档清单（文件保留，不再进线）
+
+| 资产 | 处置 |
+|---|---|
+| `knowledge/syndrome_formula_fit.json`（780 条：首推 31 / 可用 234） | 归档保留，答辩可讲「验证后否掉」 |
+| `.cache/fit_index.json` | 不再生成 |
+| `etl/build_fit_batch.py` `build_fit_index.py` `build_fit_knowledge.py` `build_fit_review_sheet.py` `build_full_fit_batch.py` `derive_fit_tiers.py` `build_primary_specificity.py` `propose_anchors.py` | 死代码（索引废弃后无调用方） |
+| `eval/FIT_STANDARD.md` `eval/fit_full_review_sheet.md` `eval/ancient_relevance*.jsonl` | 历史材料 |
+| `TCM_MATCHES` / `TCM_CANDIDATE_FOR` 边 | 已归零（`snapshot.build()` 对新包 matches=0 / candidates=0） |
+| `feat/formula-fit-labels` 分支 | **不删**：它还承载国标数据（26 证型），决赛要用 |
+
+后端已无任何消费方：`grep formula_fit\|fit_tier\|fit_index` 在 `src/` `etl/` `scripts/` 全空。
 
 原描述（保留作记录）：
 
