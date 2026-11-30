@@ -6,7 +6,7 @@
 2. 制造合成退化（模糊/偏暗/过曝/过小/非舌头），验证规则能否分开
 3. 输出 markdown 记录，供 agent/tongue_quality.py 的阈值引用
 
-    /d/workspace/env/miniconda3/envs/py310/python.exe eval/calib_quality.py
+    python eval/calib_quality.py
 """
 from __future__ import annotations
 

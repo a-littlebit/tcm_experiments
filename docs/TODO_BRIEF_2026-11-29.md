@@ -14,7 +14,7 @@
 | 后端 artifacts | `vectors.npy` + `vectors.manifest.json` + `formulas.jsonl`（语料已发布到这里） |
 | 后端测试 | 322 passed / 20 skipped（跑全量前先 `mv .env .env.bak`） |
 | 后端最近提交 | `4700845`（废索引）→ `76d0202`（snapshot 容缺）→ `2188cf4`（文档同步） |
-| `.cache` 重建 | 只能 conda `py310`（`D:/workspace/env/miniconda3/envs/py310/python.exe`）+ `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1`，18 秒，产出与原件字节一致 |
+| `.cache` 重建 | 只能 conda `py310`（`python`）+ `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1`，18 秒，产出与原件字节一致 |
 
 ## 1. 四项待办
 

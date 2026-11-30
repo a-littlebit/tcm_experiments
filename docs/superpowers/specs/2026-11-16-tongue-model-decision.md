@@ -298,7 +298,7 @@ TongueAtlas-4K 是唯一能连「0 引用」的舌绛、苔燥一起补齐的。
 
 ## 9. 隔离训练项目
 
-为免训练代码污染主仓，另建 `D:\workspace\src\tongue-train`（独立 git、独立产物目录），  
+为免训练代码污染主仓，另建 `tongue-train`（独立 git、独立产物目录），  
 主仓只通过两个约定与它交互：读 `knowledge.json` 的原子表、吃 `predict.py --json`  
 的输出。详见该项目 README。
 
@@ -306,7 +306,7 @@ TongueAtlas-4K 是唯一能连「0 引用」的舌绛、苔燥一起补齐的。
 
 ## 10. 首个可训版本的结果（v2，2026-11-16）
 
-隔离项目 `D:\workspace\src\tongue-train`，ResNet50 + 4 轴头 + 8 二分类头，  
+隔离项目 `tongue-train`，ResNet50 + 4 轴头 + 8 二分类头，  
 百度集 1,901 张（四轴全标注）+ train4 5,762 张（仅舌形四项）。  
 train 5,369 / val 1,147 / test 1,147，按 (来源, 舌色) 分层。
 
@@ -2575,7 +2575,7 @@ TMC 与 TongueDx 的标注一致性明显更好（红 .93、淡 .96）。
 ### 40.3 但刷新预测暴露了砍 v5 的代价
 
 顺带发现：`eval/e2e_pairs.jsonl` 等四个文件里的图片路径仍是迁移前的
-`D:/workspace/tongue-train/...`（迁移时只替换了 .py/.json/.md，漏了 .jsonl），
+`tongue-train/...`（迁移时只替换了 .py/.json/.md，漏了 .jsonl），
 26/51 张图找不到、预测原子为空。修正路径并**用当前模型（v17+v24）重新推理**后：
 
 | 组 | 指标 | 旧报告 | 现报告 |

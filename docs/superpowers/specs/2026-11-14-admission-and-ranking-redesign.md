@@ -308,11 +308,11 @@ sem2 = max( sim(证型标签串, 候选功效段),
 ```bash
 # 准入审计（全库独立打分 + 分类 + 反向抽样）
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
-  D:/workspace/env/miniconda3/envs/py310/python.exe eval/verify_admission.py
+  python eval/verify_admission.py
 
 # 四配置对比实验（anchors 金标准召回 + 他科方噪声占比）
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
-  D:/workspace/env/miniconda3/envs/py310/python.exe eval/admission_experiment.py
+  python eval/admission_experiment.py
 ```
 
 结果快照：`eval/admission_check.json`、`.tmp/admission_experiment.json`

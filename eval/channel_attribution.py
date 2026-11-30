@@ -8,7 +8,7 @@
 
 用法（需要 torch + DASHSCOPE_API_KEY，缓存命中时不消耗额度）：
 
-    /d/workspace/env/miniconda3/envs/py310/python.exe eval/channel_attribution.py \
+    python eval/channel_attribution.py \
         --cases eval/atom_extracting/labeled_all.jsonl --workers 6
 """
 from __future__ import annotations

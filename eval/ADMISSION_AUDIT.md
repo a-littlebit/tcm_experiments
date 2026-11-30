@@ -23,7 +23,7 @@
 
 ```bash
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
-  D:/workspace/env/miniconda3/envs/py310/python.exe eval/verify_admission.py
+  python eval/verify_admission.py
 # 结果快照（无需重跑 GPU 即可复核）：eval/admission_check.json
 ```
 

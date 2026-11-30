@@ -2,8 +2,8 @@
 
 日期：2026-11-23
 状态：待评审
-原型：`D:/workspace/src/tcm`（主推理）、`D:/workspace/src/tongue-train`（舌象）
-目标：`D:/workspace/src/tcm_backend/{inference,tongue}`，两个独立仓库
+原型：`.`（主推理）、`tongue-train`（舌象）
+目标：`tcm_backend/{inference,tongue}`，两个独立仓库
 
 ## 0. 摘要
 
@@ -278,7 +278,7 @@ audit 事件记录 step、耗时、LLM token、失效原因；结果快照带 `k
 ### 9.2 依赖（不重装 torch）
 
 ```bash
-uv pip install --python D:/workspace/env/miniconda3/envs/py310/python.exe -r requirements.lock
+uv pip install --python python -r requirements.lock
 ```
 
 已满足的包跳过；换机器用同一 lock 复原。训练、数据加载、评测全部留在原型。

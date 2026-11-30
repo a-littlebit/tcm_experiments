@@ -48,13 +48,13 @@ counts 与 producer 一致，只有 `bundle_version` / `created_at` 不同。
 ```bash
 cd tcm_experiments
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
-  D:/workspace/env/miniconda3/envs/py310/python.exe etl/build_ancient_index.py
+  python etl/build_ancient_index.py
 # 18 秒（RTX 4060），输出 .cache/ancient_index.json
 ```
 
 | 项 | 值 |
 |---|---|
-| 解释器 | `D:/workspace/env/miniconda3/envs/py310/python.exe`（**本机唯一带 GPU torch 的环境**） |
+| 解释器 | `python`（**本机唯一带 GPU torch 的环境**） |
 | torch | 2.10.0+cu128，CUDA 可用 |
 | sentence-transformers | 5.6.0 |
 | 模型 | `BAAI/bge-small-zh-v1.5`，已在 HF 缓存（92M） |
@@ -63,7 +63,7 @@ HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
 ### 两个环境陷阱（都踩到了）
 
 1. **项目自带 `.venv`（py3.13）跑不了**：没有 numpy / torch。
-2. **`D:/workspace/env/Python/Python311` 也不行**：torch 是 `2.6.0+**cpu**`，且没装
+2. **`Python311` 也不行**：torch 是 `2.6.0+**cpu**`，且没装
    sentence-transformers。CPU 重算等于换了一条浮点路径，不能用来验证可复现性。
 
 ### 结论的边界

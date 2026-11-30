@@ -15,7 +15,7 @@
 ## 0. 前置约定
 
 - 原型仓库改动走分支 `feat/export-bundle`，其余在 `master`。
-- 两个新仓库：`D:/workspace/src/tcm_backend/inference`、`D:/workspace/src/tcm_backend/tongue`，各自 `git init`。
+- 两个新仓库：`tcm_backend/inference`、`tcm_backend/tongue`，各自 `git init`。
 - 所有命令在各自仓库根目录执行；Windows 下用 `bash`（Git Bash）。
 - 每个 Task 结束必须提交；提交信息按任务给的字面量。
 
@@ -26,8 +26,8 @@
 ### Task 1: export_bundle 脚本
 
 **Files:**
-- Create: `D:/workspace/src/tcm/etl/export_bundle.py`
-- Test: `D:/workspace/src/tcm/tests/test_export_bundle.py`
+- Create: `tcm_experiments/etl/export_bundle.py`
+- Test: `tcm_experiments/tests/test_export_bundle.py`
 
 **Step 1: 写失败测试**
 
@@ -211,7 +211,7 @@ git commit -m "feat(etl): export_bundle 产出带 manifest 的发布包
 ### Task 2: 生成基线发布包
 
 **Files:**
-- Create: `D:/workspace/src/tcm/dist/bundle-2026.11.23.1/`（不入 git，`dist/` 加进 `.gitignore`）
+- Create: `tcm_experiments/dist/bundle-2026.11.23.1/`（不入 git，`dist/` 加进 `.gitignore`）
 
 **Step 1: 确认 `.gitignore`**
 
@@ -236,14 +236,14 @@ Expected: `2026.11.23.1 10`
 ### Task 3: 仓库初始化
 
 **Files:**
-- Create: `D:/workspace/src/tcm_backend/inference/pyproject.toml`
+- Create: `tcm_backend/inference/pyproject.toml`
 - Create: `.env.example`、`.gitignore`、`README.md`
 
 **Step 1: 建目录与仓库**
 
 ```bash
-mkdir -p /d/workspace/src/tcm_backend/inference
-cd /d/workspace/src/tcm_backend/inference && git init -b main
+mkdir -p tcm_backend/inference
+cd tcm_backend/inference && git init -b main
 mkdir -p src/tcm_inference/{domain,graph,text,retrieval,steps,llm} tests etl contracts
 ```
 
@@ -559,7 +559,7 @@ Expected: SKIPPED 或 FAIL（模块不存在）
 
 Run:
 ```bash
-export TCM_BUNDLE_DIR=/d/workspace/src/tcm/dist/bundle-2026.11.23.1
+export TCM_BUNDLE_DIR=tcm_experiments/dist/bundle-2026.11.23.1
 uv run python -m etl.import_graph && uv run python -m etl.verify
 ```
 Expected: `atoms=102 syndromes=23 ... verify ok`
@@ -800,10 +800,10 @@ def test_encode_shape_and_norm():
 **Step 3: 生成 ONNX（在 tongue/py310 环境，有 torch）**
 
 ```bash
-/d/workspace/env/miniconda3/envs/py310/python.exe -m pip install -q "optimum[exporters]"
-mkdir -p /d/workspace/src/tcm_backend/inference/artifacts/bge-small-zh-v1.5
-OUT=/d/workspace/src/tcm_backend/inference/artifacts/bge-small-zh-v1.5
-/d/workspace/env/miniconda3/envs/py310/python.exe -m optimum.exporters.onnx --model BAAI/bge-small-zh-v1.5 --task feature-extraction "$OUT"
+python -m pip install -q "optimum[exporters]"
+mkdir -p tcm_backend/inference/artifacts/bge-small-zh-v1.5
+OUT=tcm_backend/inference/artifacts/bge-small-zh-v1.5
+python -m optimum.exporters.onnx --model BAAI/bge-small-zh-v1.5 --task feature-extraction "$OUT"
 ```
 导出目录应含 `model.onnx` 与 `tokenizer.json`；把 `TCM_EMBED_ONNX_PATH` 指到 `model.onnx`。
 完成后跑 Task 12 测试，并抽样与 torch 向量比对余弦 ≥0.999（脚本写在 `etl/compare_onnx.py`）。
@@ -900,11 +900,11 @@ git commit -m "feat(service): 状态机编排与 55 例回放（51/51、51/52）
 **Step 1: 建仓库并复制**
 
 ```bash
-mkdir -p /d/workspace/src/tcm_backend/tongue
-cd /d/workspace/src/tcm_backend/tongue && git init -b main
+mkdir -p tcm_backend/tongue
+cd tcm_backend/tongue && git init -b main
 mkdir -p src/tcm_tongue models contracts tests
-cp /d/workspace/src/tongue-train/src/model.py src/tcm_tongue/model.py
-cp /d/workspace/src/tongue-train/configs/shape_thresholds.json src/tcm_tongue/thresholds.json
+cp tongue-train/src/model.py src/tcm_tongue/model.py
+cp tongue-train/configs/shape_thresholds.json src/tcm_tongue/thresholds.json
 ```
 
 `predictor.py`：从 `tongue-train/src/predict_dual.py` 抽加载与前向，去掉 argparse/打印；`quality.py` 复制原型 `agent/tongue_quality.py`（改 import）。
@@ -926,20 +926,20 @@ def test_payload_matches_schema():
 py310 环境没有 pytest/jsonschema，先补（不影响 torch）：
 
 ```bash
-uv pip install --python /d/workspace/env/miniconda3/envs/py310/python.exe pytest jsonschema
+uv pip install --python python pytest jsonschema
 ```
 
 `requirements.in` 写 `torch>=2.0`、`torchvision>=0.15`、`numpy`、`Pillow`；用 `uv pip compile requirements.in -o requirements.lock`（在 py310 环境）；安装：
 
 ```bash
-uv pip install --python /d/workspace/env/miniconda3/envs/py310/python.exe -r requirements.lock
+uv pip install --python python -r requirements.lock
 ```
 
 CLI：`python -m tcm_tongue.cli img.jpg --json` 输出契约 payload。
 
 **Step 4: 跑通并提交**
 
-Run: `/d/workspace/env/miniconda3/envs/py310/python.exe -m pytest tests -q` → PASS
+Run: `python -m pytest tests -q` → PASS
 
 ```bash
 git add -A && git commit -m "feat(tongue): 只推理的舌象服务与契约"
@@ -961,7 +961,7 @@ git add -A && git commit -m "feat(tongue): 只推理的舌象服务与契约"
 **Step 2: 真实环境跑**
 
 ```bash
-export TCM_BUNDLE_DIR=/d/workspace/src/tcm/dist/bundle-2026.11.23.1
+export TCM_BUNDLE_DIR=tcm_experiments/dist/bundle-2026.11.23.1
 uv run python -m etl.import_graph && uv run python -m etl.build_vectors && uv run python -m etl.verify
 uv run python scripts/acceptance.py
 ```

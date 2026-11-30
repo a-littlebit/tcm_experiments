@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PY310 = "D:/workspace/env/miniconda3/envs/py310/python.exe"
+PY310 = "python"
 TMP_IDX = ROOT / ".tmp" / "sweep_index.json"
 
 sys.path.insert(0, str(ROOT / "eval"))

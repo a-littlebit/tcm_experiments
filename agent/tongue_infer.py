@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """舌象推理：双分辨率模型（224 + 384）接入。
 
-为什么不把训练代码搬进来：训练在独立项目 `D:/workspace/src/tongue-train`，
+为什么不把训练代码搬进来：训练在独立项目 `tongue-train`，
 主仓只需要「图片 → 原子」这一步。这里只保留推理必需的部分（网络结构、
 预处理、按头取用规则），权重与 cap 表通过路径引用，不复制进仓库。
 
@@ -13,8 +13,8 @@
 
 模型与 cap 的位置
 ----------------
-默认在上级目录里找同级的 `tongue-train/out`（当前为
-`D:/workspace/src/tongue-train/out`），可用环境变量 `TCM_TONGUE_DIR` 覆盖。
+默认在上级目录里找同级的 `../tongue-train/out`（当前为
+`../tongue-train/out`），可用环境变量 `TCM_TONGUE_DIR` 覆盖。
 该目录下需有 `v17_tdx/model.pt`（四轴）、`v24_shape_only/model.pt`（舌形）、
 `dual_caps.json`；舌形阈值可选 `shape_thresholds.json`。
 
@@ -119,7 +119,7 @@ def model_dir() -> Path:
     if env:
         return Path(env)
     here = Path(__file__).resolve()
-    # 训练项目与主仓同属 src 目录：D:/workspace/src/tongue-train/out
+    # 训练项目与主仓同属 src 目录：../tongue-train/out
     for up in (3, 2):
         cand = here.parents[up] / "tongue-train" / "out"
         if cand.exists():
@@ -145,7 +145,7 @@ def available() -> tuple[bool, str]:
 
 
 def _build_net():
-    """与训练端 `tongue-train/src/model.py::TongueNet` 结构一致。
+    """与训练端 `../tongue-train/src/model.py::TongueNet` 结构一致。
 
     这里不加载 ImageNet 预训练权重：推理时会被 checkpoint 全量覆盖，
     用 `weights=None` 可以离线构建，避免首次调用去下载 98 MB。
@@ -424,7 +424,7 @@ def _candidates() -> list[str]:
     if env:
         out.append(env)
     out += [
-        r"D:/workspace/env/miniconda3/envs/py310/python.exe",
+        r"python",
         "python",
     ]
     return out

@@ -8,7 +8,7 @@
 
 **Tech Stack:** Python 3.13 + `uv`、`neo4j` 官方 driver、Neo4j 4.2.1（bolt://localhost:7687）、`unittest`、标准库 `hashlib`/`json`。凭据来自 `NEO4J_PASSWORD`。
 
-依据：`docs/superpowers/specs/2026-11-14-neo4j-migration-design.md`。项目根 `D:/workspace/src/tcm`，以下命令均在此目录执行。
+依据：`docs/superpowers/specs/2026-11-14-neo4j-migration-design.md`。项目根 `.`，以下命令均在此目录执行。
 
 ---
 

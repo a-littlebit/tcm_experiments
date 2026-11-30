@@ -4,7 +4,7 @@
 输入 eval/e2e_seeds.jsonl（case↔image 一一对应），输出
 eval/e2e_gen_pairs.jsonl，schema 与 e2e_pairs.jsonl 一致，便于 e2e_eval 复用。
 
-    /d/workspace/env/miniconda3/envs/py310/python.exe eval/gen_pred_atoms.py
+    python eval/gen_pred_atoms.py
 """
 from __future__ import annotations
 

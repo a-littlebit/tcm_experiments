@@ -1,6 +1,6 @@
 """构建典籍功效段向量索引（离线侧，需 py310 + numpy + sentence-transformers）。
 
-    HF_HUB_OFFLINE=1 D:/workspace/env/miniconda3/envs/py310/python.exe \
+    HF_HUB_OFFLINE=1 python \
         etl/build_ancient_func_index.py
 
 产物（均不入库、可重建）：

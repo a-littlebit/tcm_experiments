@@ -120,7 +120,7 @@ Run: `uv run python -m unittest tests.test_embed -v`
 Expected: PASS（无 torch 时 1 skipped）
 
 再确认短清单没被破坏：
-Run: `HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe -c "import sys;sys.path.insert(0,'.');from agent.atom_shortlist import build;from agent.store import load_knowledge;kb=load_knowledge();print(len(build('吃完就鼓包',kb)))"`
+Run: `HF_HUB_OFFLINE=1 python -c "import sys;sys.path.insert(0,'.');from agent.atom_shortlist import build;from agent.store import load_knowledge;kb=load_knowledge();print(len(build('吃完就鼓包',kb)))"`
 Expected: 打印一个 >0 的整数
 
 **Step 5: 提交**
@@ -145,7 +145,7 @@ git commit -m "refactor(embed): 抽出共享的 bge 编码器，供短清单与�
 ```python
 """构建典籍功效段向量索引（离线侧，需 py310 + numpy + sentence-transformers）。
 
-    HF_HUB_OFFLINE=1 D:/workspace/env/miniconda3/envs/py310/python.exe \
+    HF_HUB_OFFLINE=1 python \
         etl/build_ancient_func_index.py
 
 产物（均不入库、可重建）：
@@ -241,14 +241,14 @@ if __name__ == "__main__":
 
 **Step 2: 运行**
 
-Run: `HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe etl/build_ancient_func_index.py`
+Run: `HF_HUB_OFFLINE=1 python etl/build_ancient_func_index.py`
 Expected: 打印 `形态清洗后 14835 / 20989 首`，随后 `写出 (14835, 512) ...`，耗时约 40–60 秒
 
 **Step 3: 校验体积与内容**
 
 Run:
 ```bash
-cd /d/workspace/src/tcm && uv run python -c "
+cd . && uv run python -c "
 import json; from pathlib import Path
 m=json.loads(Path('.cache/ancient_func_meta.json').read_text(encoding='utf-8'))
 print('rows',len(m['rows']),'| 首个',m['rows'][0]['name'],'|',m['rows'][0]['function'][:20])
@@ -598,7 +598,7 @@ Expected: PASS（11 项）
 
 Run:
 ```bash
-cd /d/workspace/src/tcm && HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe -c "
+cd . && HF_HUB_OFFLINE=1 python -c "
 import sys; sys.path.insert(0,'.')
 from agent.store import load_knowledge
 from agent.normalize import normalize
@@ -1733,7 +1733,7 @@ Expected: `OK`
 
 Run:
 ```bash
-cd /d/workspace/src/tcm && HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe main.py \
+cd . && HF_HUB_OFFLINE=1 python main.py \
   "胃隐隐地疼，捂着热乎乎的能好些，一吃凉的就加重，手脚总是凉，还老吐清水" \
   --llm-atoms --fusion --trace 2>&1 | head -40
 ```
@@ -1843,7 +1843,7 @@ if __name__ == "__main__":
 
 **Step 2: 跑 ①**
 
-Run: `HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/fusion_eval.py recall`
+Run: `HF_HUB_OFFLINE=1 python eval/fusion_eval.py recall`
 Expected: 打印总召回率与按证型明细。
 
 **判据（与随机基线比较，不拍一个凭空的绝对值）：** 每证型隐藏 10 首、候选池 14,835、
@@ -1882,7 +1882,7 @@ git commit -m "feat(eval): 融合仲裁四实验（留一边/负向注入/错误
 
 ```bash
 uv run python main.py "..." --llm-atoms --fusion   # 语义召回 + 融合仲裁
-D:/workspace/env/miniconda3/envs/py310/python.exe etl/build_ancient_func_index.py  # 离线建向量
+python etl/build_ancient_func_index.py  # 离线建向量
 ```
 
 **Step 2: 规格补「§15 实施结果」**
@@ -1893,7 +1893,7 @@ D:/workspace/env/miniconda3/envs/py310/python.exe etl/build_ancient_func_index.p
 **Step 3: 跑全量回归并提交**
 
 ```bash
-cd /d/workspace/src/tcm
+cd .
 uv run python -m unittest discover -s tests -t . 2>&1 | grep -E "^Ran|^OK|^FAILED"
 uv run python eval/run_eval.py 2>&1 | grep -E "完整链路"
 git add -A

@@ -31,7 +31,7 @@ uv run python etl/build_corpus.py
 uv run python etl/derive_caps.py --write
 # 改了知识层后要同步派生数据，否则图谱/古籍索引的哈希校验会失败：
 uv run python -c "from graph.export_snapshot import export; from pathlib import Path; export(Path('graph/snapshot'))"
-/d/workspace/env/miniconda3/envs/py310/python.exe etl/build_ancient_index.py   # 需 GPU
+python etl/build_ancient_index.py   # 需 GPU
 
 # 2. 校验 + 测试
 uv run python etl/validate_knowledge.py     # 交叉校验，应 ERR 0
@@ -67,20 +67,20 @@ uv run python eval/atom_eval.py --llm-atoms # 同上，启用 LLM 仲裁层
 uv run python eval/atom_eval.py --llm-atoms --model qwen3.8-27b   # 换模型
 uv run python eval/model_compare.py --n 44  # 模型横评（消耗额度）
 # 融合仲裁四实验：①零额度，②③需 LLM（py310 环境跑），④纯本地
-HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/fusion_eval.py recall   # ① 索引外方剂，零额度
-HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/fusion_eval.py recall --judge --n 20  # ① + 随机对照
-HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/fusion_eval.py opposite
-HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/fusion_eval.py injection
+HF_HUB_OFFLINE=1 python eval/fusion_eval.py recall   # ① 索引外方剂，零额度
+HF_HUB_OFFLINE=1 python eval/fusion_eval.py recall --judge --n 20  # ① + 随机对照
+HF_HUB_OFFLINE=1 python eval/fusion_eval.py opposite
+HF_HUB_OFFLINE=1 python eval/fusion_eval.py injection
 uv run python eval/fusion_eval.py regress
 # verdict 判别力探针（规格 §20 / §21 / §23，均需 LLM）
 # --atoms lex 复现历史数字；--atoms llm 用生产「粗筛+LLM精排」口径
-HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/verdict_probe.py --n 20 --atoms llm --workers 4 --skip-p2
-HF_HUB_OFFLINE=1 /d/workspace/env/miniconda3/envs/py310/python.exe eval/stealth_probe.py --n 20 --atoms llm --workers 4
+HF_HUB_OFFLINE=1 python eval/verdict_probe.py --n 20 --atoms llm --workers 4 --skip-p2
+HF_HUB_OFFLINE=1 python eval/stealth_probe.py --n 20 --atoms llm --workers 4
 uv run python eval/eval_all.py              # 全部指标 + 阶段验收（退出码 0 = 全过）
 
 # 舌象模型评测（决策文档 2026-11-16-tongue-model-decision.md）
 uv run python model/tongue/probe/label_coverage.py    # 15 标签 → 22 原子覆盖核算（纯 CPU）
-/d/workspace/env/miniconda3/envs/py310/python.exe model/tongue/probe/eval_tongue.py --mode both
+python model/tongue/probe/eval_tongue.py --mode both
 # 上一条需先把 data/舌象.zip 解到 .cache/tongue_probe/full（脚本会自动做）
 ```
 
@@ -119,7 +119,7 @@ uv run python main.py "最近工作忙，天天加班到很晚" --trace   # 无�
 # 离线构建：需 conda py310 + GPU，模型用本地缓存的 BAAI/bge-small-zh-v1.5
 # 默认每证型落盘 top100（去重 612 首 / 2.4 MB）；--top-n 50|100|200 可调
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
-  D:/workspace/env/miniconda3/envs/py310/python.exe etl/build_ancient_index.py
+  python etl/build_ancient_index.py
 
 # 在线默认仍输出 2 首；--ancient-k 可按需展开更大的候选池
 uv run python main.py "胃脘隐痛，喜温喜按，手脚凉，大便稀" --ancient-k 10
@@ -154,7 +154,7 @@ uv run python main.py "胃脘隐痛，喜温喜按，手脚凉，大便稀" --an
 ```bash
 # 离线构建功效段向量（约 40 秒）：产物 15.2 MB 向量 + 5.7 MB 元数据，均不入库
 HF_HUB_OFFLINE=1 \
-  D:/workspace/env/miniconda3/envs/py310/python.exe etl/build_ancient_func_index.py
+  python etl/build_ancient_func_index.py
 ```
 
 设计见 `docs/superpowers/specs/2026-11-15-fusion-and-semantic-ancient-retrieval-design.md`。

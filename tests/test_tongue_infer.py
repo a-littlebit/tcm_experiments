@@ -66,9 +66,9 @@ class TestDegrade(unittest.TestCase):
 
     def test_model_dir_env_override(self):
         old = os.environ.get("TCM_TONGUE_DIR")
-        os.environ["TCM_TONGUE_DIR"] = "D:/tmp/tongue"
+        os.environ["TCM_TONGUE_DIR"] = ".tmp/tongue"
         try:
-            self.assertEqual(Path(model_dir()), Path("D:/tmp/tongue"))
+            self.assertEqual(Path(model_dir()), Path(".tmp/tongue"))
         finally:
             if old is None:
                 os.environ.pop("TCM_TONGUE_DIR", None)

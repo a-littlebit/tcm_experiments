@@ -1,7 +1,7 @@
 """验证准入粗筛是否漏掉高质量方：对全库 20989 首跑与构建脚本相同的三路打分。
 
     HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
-      D:/workspace/env/miniconda3/envs/py310/python.exe eval/verify_admission.py
+      python eval/verify_admission.py
 
 只读验证：不修改索引、知识库或任何入库数据文件。
 中间结果写 .tmp/admission_check.json；复核用的快照见 eval/admission_check.json。

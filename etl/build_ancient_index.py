@@ -1,6 +1,6 @@
 """构建古籍同类方静态索引（离线侧，需 conda py310 + GPU）。
 
-    D:/workspace/env/miniconda3/envs/py310/python.exe etl/build_ancient_index.py
+    python etl/build_ancient_index.py
 
 设计见 docs/superpowers/specs/2026-11-14-ancient-retrieval-index-design.md。
 

@@ -12,7 +12,7 @@
   3. 每例取距离最小的 5 张，固定随机种子；距离记为 d
   4. 输出 eval/e2e_pairs.jsonl，供 e2e_eval.py（uv 环境）三臂评测
 
-    /d/workspace/env/miniconda3/envs/py310/python.exe eval/pair_images.py
+    python eval/pair_images.py
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, r"D:/workspace/src/tongue-train/src")
+sys.path.insert(0, r"../tongue-train/src")
 
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
@@ -34,9 +34,9 @@ from model import TongueNet  # noqa: E402
 from schema import AXES, BINARIES  # noqa: E402
 from train import Cfg, split  # noqa: E402
 
-T4 = Path(r"D:/workspace/src/tcm/model/tongue")
-SPLIT = Path(r"D:/workspace/src/tongue-train/configs/phone_split.json")
-CKPT = Path(r"D:/workspace/src/tongue-train/out/v17_tdx/model.pt")
+T4 = Path(r"model/tongue")
+SPLIT = Path(r"../tongue-train/configs/phone_split.json")
+CKPT = Path(r"../tongue-train/out/v17_tdx/model.pt")
 OUT = ROOT / "eval" / "e2e_pairs.jsonl"
 K_PER_CASE = 5
 

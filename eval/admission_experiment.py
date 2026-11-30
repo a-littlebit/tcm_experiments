@@ -1,7 +1,7 @@
 """准入配置对比实验：相关度判定能否完全交给融合检索？
 
     HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
-      D:/workspace/env/miniconda3/envs/py310/python.exe eval/admission_experiment.py
+      python eval/admission_experiment.py
 
 配置：
   A 现状       ①词表 +②名 +③说明书 +④科属 +⑤药味>=3      池 1830

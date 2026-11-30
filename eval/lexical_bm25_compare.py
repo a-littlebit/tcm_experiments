@@ -8,7 +8,7 @@
     R@k = 金标准原子出现在该通路 top-k 的比例
 并集指标 = 语义两路 + 修饰常驻 + 该字面通路，是否覆盖金标准。
 
-    /d/workspace/env/miniconda3/envs/py310/python.exe eval/lexical_bm25_compare.py
+    python eval/lexical_bm25_compare.py
 """
 from __future__ import annotations
 

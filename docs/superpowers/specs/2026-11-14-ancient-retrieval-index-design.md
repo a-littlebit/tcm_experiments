@@ -327,7 +327,7 @@ score = 0.35·s_sem + 0.25·s_lex + 0.25·s_comp + 0.15·authority
 ```bash
 # 离线构建（只需跑一次；数据或权重变更后重跑）
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
-  D:/workspace/env/miniconda3/envs/py310/python.exe etl/build_ancient_index.py
+  python etl/build_ancient_index.py
 
 # 在线（零依赖，自动读索引；索引缺失/过期自动回退 BM25）
 uv run python main.py "胃脘隐痛，喜温喜按，手脚凉，大便稀" --trace

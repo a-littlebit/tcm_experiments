@@ -81,7 +81,7 @@
 
 ```bash
 # 需要 torch（短清单要 bge）+ 可用额度
-/d/workspace/env/miniconda3/envs/py310/python.exe eval/channel_attribution.py \
+python eval/channel_attribution.py \
     --cases eval/atom_extracting/labeled_all.jsonl --model kimi-k3.1-pro --workers 6
 ```
 
