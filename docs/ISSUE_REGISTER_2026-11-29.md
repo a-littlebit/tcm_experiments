@@ -105,7 +105,7 @@ glm / 千帆的 prefix cache 全部失效。
 
 ---
 
-### A5 缺「患者否认」通道　`未修`　方案已定，待与前端口径一起改
+### A5 缺「患者否认」通道　`已修（2026-11-30，commit 区间 b2152b6…f32410a）`　前后端口径已同步
 
 **现象**：`EvidenceStatus` 只有 `active / removed_by_agent / removed_by_doctor`。
 `remove` 的语义是「撤回自己录错的」，**不是否认**。Agent 无法表达「患者明确说没有」。
@@ -142,6 +142,24 @@ glm / 千帆的 prefix cache 全部失效。
 
 **为什么暂缓**：会牵动前端面板的证据分区与文案口径，要和前端一起改，避免口径分叉。
 「不参与辨证」这句话必须与库外表述用同一套表述。
+
+**实施结果（2026-11-30）**：
+
+- **状态字段**：`EvidenceStatus` 加 `denied_by_agent`，`Evidence.reason` 留原话与理由；
+  `active=False` 自动不进辨证（`b2152b6`）。
+- **工具**：新增 `exclude_symptom`，只收库内精确 `atom_id`/`name`，库外名报 `unknown_atom`；
+  否认后可被 `add_symptoms` 覆盖（翻供），红旗仍扫原话（`b8b1d4a`、`ae480eb`）。
+- **追问过滤**：`_questions_from_candidates` 跳过 `matched_atoms` 全被否认的判据；
+  部分否认仍问，问过未答下一轮仍可问（`1c3eab1`）。
+- **渲染**：`render_context` 输出「患者否认（不参与辨证）：原子名（原话/理由）」，
+  空则不输出，且**不输出「已问过」段**（`6815b5c`）。
+- **前端分区**：证据页签在「原文摘录」前加「患者否认」灰显区（复用 `.row.removed`，
+  无删除按钮），固定文案「只用于追问避重与留档，不参与辨证。」；
+  `EvidenceView` 透出 `reason` 供前端展示（`f32410a`、前端 `33383f9`）。
+- **A12**：「已问过（未答）跨轮重问」已单独定为**不修**（话术交 LLM），
+  本次未引入 `asked_history`，不改 `asked` 集合来源。
+- **验证**：后端全量 449 passed / 5 skipped；`tests/test_repo_parity.py` 18 passed；
+  前端 `npm run build` 通过。
 
 ### A6 典籍先验标注已退役　`已定（2026-11-29）`
 
@@ -756,7 +774,7 @@ A6 的「首推优先排序」也一并失效——两件事必须一起定。
 1. **A3 主诉改 agent 填** —— `已修`（`f3a3655`）
 2. **A2 `render_context` 挪末尾** —— `已修`（`f3a3655`）
 3. **A4 删四层词面匹配** —— `已修`（`5605d00`）
-4. **A5 补 `exclude_symptom`** —— 未做，需动证据状态与判据打分，风险偏高
+4. **A5 补 `exclude_symptom`** —— `已修`（2026-11-30，`b2152b6…f32410a`），判据打分未动
 
 ### 决赛前（按序）
 
