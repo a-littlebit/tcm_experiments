@@ -177,4 +177,4 @@ L5 LLM 闭集仲裁（0.85）；低于 0.85 只是线索，证据不足时不出
 实施计划与设计文档在 `docs/archive/plans/`、`docs/archive/specs/`；
 演示脚本见 `docs/DEMO.md`，答辩口径见 `docs/MEETING_BRIEF_2026-11-22.md`。
 
-网盘链接见工作区根目录 `ASSET_LINKS.md`，链接待回填。
+网盘资产包：`tcm_experiments_assets_2026-11-30.zip`（含原始数据 `data/` 与舌象图像）。[tcm_netdisk](https://pan.baidu.com/s/1TCW1O7FQbFr1inlm1aJPLg?pwd=sd2q)，提取码 `sd2q`；解压到工作区根目录。
