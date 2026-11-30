@@ -747,7 +747,7 @@ R@10 81.4%、R@3 54.9%，比原来的 Dice 分别高 5.8pp / 4.8pp，且不引�
 
 | 内容 | 出处 |
 |---|---|
-| 分辨率阶梯、单任务拆分、砍 v5、质量门控、医生修正、脉象、分来源 | `docs/superpowers/specs/2026-11-16-tongue-model-decision.md` §16–§39 |
+| 分辨率阶梯、单任务拆分、砍 v5、质量门控、医生修正、脉象、分来源 | `docs/archive/specs/2026-11-16-tongue-model-decision.md` §16–§39 |
 | 55 例消融、分证型 Top-1、失败明细 | `eval/report.md` |
 | 三组端到端（自足/配对/歧义） | `eval/e2e_report_gen.md`、`eval/e2e_report.md`、`eval/e2e_report_ambig.md` |
 | 归一/口语/融合实验 | `eval/COLLOQUIAL_CHANGELOG.md` |

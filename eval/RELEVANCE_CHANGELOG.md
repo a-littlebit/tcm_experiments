@@ -1,7 +1,7 @@
 # 古籍方检索：标注与调参记录
 
 日期：2026-11-14
-对应规格：`docs/superpowers/specs/2026-11-14-ancient-retrieval-index-design.md` §7
+对应规格：`docs/archive/specs/2026-11-14-ancient-retrieval-index-design.md` §7
 标注集：`eval/ancient_relevance.jsonl`（230 条 = 23 证型 × top5 × 两套实现）
 标注脚本：`eval/label_relevance.py`（含逐条标签与理由码，可复现）
 

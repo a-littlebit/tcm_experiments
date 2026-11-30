@@ -2,7 +2,7 @@
 
 日期：2026-11-15
 状态：记录，暂不实施（比赛截止优先）
-关联：`eval/e2e/README.md`（D 组与归因数据）、`docs/superpowers/specs/2026-11-15-atom-prompt-and-shortlist-design.md`
+关联：`eval/e2e/README.md`（D 组与归因数据）、`docs/archive/specs/2026-11-15-atom-prompt-and-shortlist-design.md`
 
 ## 1. 为什么误差必然传播
 

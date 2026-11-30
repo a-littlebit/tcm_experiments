@@ -2,8 +2,8 @@
 
 日期：2026-11-14
 状态：设计稿，待书面审阅后进入实施
-关联：`2026-11-14-ancient-retrieval-index-design.md`（现有索引）、
-`2026-11-14-neo4j-migration-design.md`（图谱迁移）、
+关联：`docs/archive/specs/2026-11-14-ancient-retrieval-index-design.md`（现有索引）、
+`docs/archive/specs/2026-11-14-neo4j-migration-design.md`（图谱迁移）、
 `eval/ADMISSION_AUDIT.md`（准入审计，本轮实验依据）
 
 ---

@@ -8,7 +8,7 @@
 
 **Tech Stack:** Python 3.10+、纯标准库为主；离线与语义召回用 `sentence-transformers`（bge-small-zh-v1.5）+ numpy；在线默认路径不引入新依赖（语义层不可用即回退）。
 
-**规格：** `docs/superpowers/specs/2026-11-15-fusion-and-semantic-ancient-retrieval-design.md`
+**规格：** `docs/archive/specs/2026-11-15-fusion-and-semantic-ancient-retrieval-design.md`
 
 **总原则（贯穿所有任务）：**
 
@@ -1876,7 +1876,7 @@ git commit -m "feat(eval): 融合仲裁四实验（留一边/负向注入/错误
 
 **Files:**
 - Modify: `README.md`、`eval/COLLOQUIAL_CHANGELOG.md`
-- Create: `docs/superpowers/specs/` 内补一节「实施结果」
+- Create: `docs/archive/specs/` 内补一节「实施结果」
 
 **Step 1: README 补两条命令**
 

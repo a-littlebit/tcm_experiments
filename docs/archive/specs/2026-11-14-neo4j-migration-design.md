@@ -2,7 +2,7 @@
 
 日期：2026-11-14
 状态：设计已逐节确认，待书面规格审阅后进入实施计划
-关联：`2026-11-14-ancient-retrieval-index-design.md`（现有静态索引设计）
+关联：`docs/archive/specs/2026-11-14-ancient-retrieval-index-design.md`（现有静态索引设计）
 
 ---
 

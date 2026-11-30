@@ -2,7 +2,7 @@
 
 日期：2026-11-15
 状态：设计已确认，待实现
-上游：`2026-11-14-ancient-retrieval-index-design.md`（§11.2 已预留「增加另一条在线检索路径」）
+上游：`docs/archive/specs/2026-11-14-ancient-retrieval-index-design.md`（§11.2 已预留「增加另一条在线检索路径」）
 
 ---
 
@@ -303,7 +303,7 @@ D1 与 D3 都是「不写死」的：实现上留开关，具体档位待实测�
 
 ## 15. 实施结果（2026-11-15）
 
-按 `docs/plans/2026-11-15-fusion-and-semantic-ancient-retrieval.md` 的 11 个任务
+按 `docs/archive/plans/2026-11-15-fusion-and-semantic-ancient-retrieval.md` 的 11 个任务
 实现完毕。全部提交见 git log（`2d9a8a7` … `9ef6651`、`2fb5333`）。
 
 ### 15.1 核心数字

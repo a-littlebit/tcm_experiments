@@ -2,7 +2,7 @@
 
 日期：2026-11-15
 状态：已定稿（用户确认按 2026-11-15 汇总表实施）
-前置：`2026-11-14-symptom-atom-matching-design.md`（四层词法 + LLM 仲裁层的原始设计）
+前置：`docs/archive/specs/2026-11-14-symptom-atom-matching-design.md`（四层词法 + LLM 仲裁层的原始设计）
 
 ## 1. 背景与目标
 

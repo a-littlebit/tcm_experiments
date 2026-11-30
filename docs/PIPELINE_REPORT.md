@@ -313,7 +313,7 @@ uv run python eval/eval_all.py --no-graph # 跳过需要 Neo4j 的检查
 | 图谱性能 | 图谱后端单次查询 **49ms**、JSON 后端 **25ms**；堆峰值 3,868KiB vs 13,573KiB（↓72%）。图谱慢在 Cypher 往返，**原型规模（2.8 万节点）下这个绝对值不构成瓶颈**，但延迟随并发上升的曲线未测 | 正式作品需要连接池 + 查询结果缓存；本轮未做压测 |
 | 内存常驻 | `GraphKnowledge` 仍保留四个原始 dict（证型 / 症状 / 药材 / 规则）做兜底查询，未做成纯图查询 | 原型取舍：保证两后端行为逐字段一致优先于内存最优 |
 
-### 7.2 上游链路（2026-11-14 已改造，见 `docs/superpowers/specs/2026-11-14-symptom-atom-matching-design.md`）
+### 7.2 上游链路（2026-11-14 已改造，见 `docs/archive/specs/2026-11-14-symptom-atom-matching-design.md`）
 
 | 项 | 改造前 | 现状 |
 |---|---|---|
@@ -356,9 +356,9 @@ uv run python eval/eval_all.py --no-graph # 跳过需要 Neo4j 的检查
 - `eval/RELEVANCE_CHANGELOG.md` — 全部迭代记录
 
 **文档**
-- `docs/superpowers/specs/2026-11-14-ancient-retrieval-index-design.md` — 静态索引设计
-- `docs/superpowers/specs/2026-11-14-neo4j-migration-design.md` — 图谱迁移设计
-- `docs/superpowers/specs/2026-11-14-admission-and-ranking-redesign.md` — 准入与排序改造设计（含 10.6–10.9 实施结果）
+- `docs/archive/specs/2026-11-14-ancient-retrieval-index-design.md` — 静态索引设计
+- `docs/archive/specs/2026-11-14-neo4j-migration-design.md` — 图谱迁移设计
+- `docs/archive/specs/2026-11-14-admission-and-ranking-redesign.md` — 准入与排序改造设计（含 10.6–10.9 实施结果）
 - `eval/ADMISSION_AUDIT.md` — 准入审计
 - `graph/EQUIVALENCE_REPORT.md` — 两后端等价报告
 

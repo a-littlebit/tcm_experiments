@@ -8,7 +8,7 @@
 
 **Tech Stack:** Python 3.12 + uv、pydantic v2、pydantic-settings、neo4j 6.x、langchain-core/langchain-openai、onnxruntime、numpy、pytest；tongue 复用 py310 + torch。
 
-**设计文档:** `docs/superpowers/specs/2026-11-23-backend-extraction-design.md`
+**设计文档:** `docs/archive/specs/2026-11-23-backend-extraction-design.md`
 
 ---
 

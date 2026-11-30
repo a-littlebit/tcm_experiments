@@ -208,7 +208,7 @@ FP 中约 60% 是标注缺失、20% 近义边界、20% 真误判。
 
 ## 第六批：prompt 契约重构（2026-11-15）
 
-按 `2026-11-15-atom-prompt-and-shortlist-design.md` 实施：短清单、名称当标识、
+按 `docs/archive/specs/2026-11-15-atom-prompt-and-shortlist-design.md` 实施：短清单、名称当标识、
 删分句列表、不发定义、保留 span、LLM 路径不并入词法。
 
 **同一句话的 prompt：2,192 → 600 token（−73%）**
@@ -312,8 +312,8 @@ C 组阴性对照暴露两处安全 false negative，均因红旗是**纯子串�
 
 ## 第八批：典籍语义召回 + 最终融合仲裁（2026-11-15）
 
-规格 `2026-11-15-fusion-and-semantic-ancient-retrieval-design.md`，
-计划 `2026-11-15-fusion-and-semantic-ancient-retrieval.md`。
+规格 `docs/archive/specs/2026-11-15-fusion-and-semantic-ancient-retrieval-design.md`，
+计划 `docs/archive/plans/2026-11-15-fusion-and-semantic-ancient-retrieval.md`。
 
 **动机**：证型映射路径只覆盖全库 20,989 首中的 1,180 首（5.6%），
 且选方完全取决于判成哪个证型，患者原话中未被原子承载的信息在选方阶段丢失。

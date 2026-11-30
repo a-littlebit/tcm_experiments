@@ -1,8 +1,8 @@
 # 知识图谱后端（原型验证阶段）
 
 本目录承载"JSON 数据完整镜像进 Neo4j + 等价推理路线"的原型验证产物。
-设计见 `docs/superpowers/specs/2026-11-14-neo4j-migration-design.md`，
-实施步骤见 `docs/plans/2026-11-14-neo4j-migration.md`。
+设计见 `docs/archive/specs/2026-11-14-neo4j-migration-design.md`，
+实施步骤见 `docs/archive/plans/2026-11-14-neo4j-migration.md`。
 
 **默认后端仍是 `json`**，图谱路线需显式启用；本目录的脚本不会改变默认行为。
 

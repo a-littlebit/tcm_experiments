@@ -2,7 +2,7 @@
 
 日期：2026-11-14
 状态：设计已确认，待实现
-关联：`docs/superpowers/specs/2026-11-13-tcm-diagnosis-agent-design.md` §11 已知局限
+关联：`docs/archive/specs/2026-11-13-tcm-diagnosis-agent-design.md` §11 已知局限
 
 ## 1. 问题与目标
 
