@@ -1547,13 +1547,7 @@
           "src": "CG-2023",
           "alternatives": [
             {
-              "atom": "L1-S003"
-            }
-          ],
-          "modifiers": [
-            {
-              "atom": "L1-S009",
-              "label": "灼痛/嘈杂"
+              "atom": "L1-S070"
             }
           ]
         },
@@ -3160,7 +3154,7 @@
           "src": "GERD-2023",
           "alternatives": [
             {
-              "atom": "L1-S003"
+              "atom": "L1-S070"
             }
           ]
         },
