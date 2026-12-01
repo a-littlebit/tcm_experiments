@@ -1,33 +1,32 @@
-"""每词保底名额：修「各 term 分数尺度不可比」导致的窗口垄断。
+"""在 baseline 上叠加「每词保底名额」，看能否把窗口缩到 10–15。
 
-问题
-----
-现行做法是各关键词各自打分，取 `max` 合成一个全局分再排序。但各 term 的分数
-不在同一尺度上：
+baseline（见 `rank_baseline.py`）
+--------------------------------
+全量 L1-S 原子、每个关键词各算一路语义 + 一路字面、多词取 max、降序取 top_k。
+不含名称档、不含分句、不含预筛池。
 
-- 名称档命中的词，单个原子就拿 0.4 起；
-- 纯语义召回的近义词（纳差→纳呆 sem .488、眠差→失眠 sem .626），乘 0.2 只有 0.10。
+这个脚本只改一件事：**合成方式**。baseline 是全部原子放在一起按全局分排；这里
+先让每个关键词保底 `quota` 个名额（它自己的 top-quota），剩余名额再按全局分补满。
 
-实测：`纳差→纳呆`、`眠差→失眠`、`善太息→善叹息`、`情志诱发→情志不畅加重`
-这四个词单独查时目标原子都排第 1，但合成全局分后掉出 top10——被别的词的
-名称档候选挤掉了。746 个 term-top1 里有 45 个（6.0%）如此。
-
-做法
-----
-每个关键词先保底 `quota` 个名额（默认 1，即该词自己的 top1），去重后剩余名额
-再按全局分补满 `top_k`。这样任何一个关键词的「最强候选」都不会因为其它词
-分数高而被整段挤掉。
+为什么需要它
+------------
+各关键词的分数不在同一尺度：靠语义命中的近义词（纳差→纳呆 sem .488、
+眠差→失眠 .626）只有 0.1 上下，而某个词若字面命中更顺，能到 0.2+。
+混在一起排时后者会占满窗口，前者被挤到 10 名外。实测 746 个 term-top1 里
+有 45 个（6.0%）如此。
 
 用法
 ----
     python eval/quota_eval.py
     python eval/quota_eval.py --quotas 1 2 3 --ks 10 15 20
+    python eval/quota_eval.py --w-name 0.4        # 复核名称档是否还有增量
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import statistics
 import sys
 from pathlib import Path
 
@@ -35,7 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 WORKSPACE = ROOT.parent
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from vendor import BundleAtoms, build_shortlist, rank_candidates, split_terms  # noqa: E402
+from vendor import BundleAtoms, split_terms  # noqa: E402
 from vendor.onnx_embed import OnnxEmbeddings  # noqa: E402
 from vendor.recall import _compact, _name_tier  # noqa: E402
 from vendor.shortlist import _atoms, lex_scores, semantic_scores  # noqa: E402
@@ -44,7 +43,6 @@ EMBEDDER_CANDIDATES = [
     WORKSPACE / "tcm_backend" / "inference" / "artifacts" / "bge-small-zh-v1.5",
     ROOT / "model" / "bge-small-zh-v1.5",
 ]
-W = (0.4, 0.2, 0.15)   # 现行权重，保持不变，只改「怎么合成」
 
 
 def latest_bundle() -> Path:
@@ -63,41 +61,32 @@ def resolve_embedder(explicit: Path | None) -> Path:
     raise SystemExit("找不到 ONNX 模型，用 --embedder 指定")
 
 
-def per_term_scores(term: str, names: list[str], repo, embedder) -> dict[int, float]:
-    """单个关键词对全量原子的加权分。"""
+def per_term_scores(term: str, names: list[str], repo, embedder,
+                    w_name: float, w_sem: float, w_lex: float) -> dict[int, float]:
+    """单个关键词对全量原子的分数。一次 embed + 一次 BM25，不切分。"""
     sem = semantic_scores(term, repo, embedder)
     lex = lex_scores(term, repo)
     compact = _compact(term)
     out = {}
     for i, name in enumerate(names):
-        out[i] = (W[0] * _name_tier(compact, _compact(name))
-                  + W[1] * max(0.0, sem.get(name, 0.0))
-                  + W[2] * max(0.0, lex.get(name, 0.0)))
+        value = w_sem * max(0.0, sem.get(name, 0.0)) + w_lex * max(0.0, lex.get(name, 0.0))
+        if w_name:
+            value += w_name * _name_tier(compact, _compact(name))
+        out[i] = value
     return out
 
 
-def build_ranked(per: list[dict[int, float]], top_k: int, quota: int,
-                 scope_pool: set[int] | None) -> list[int]:
-    """先各词保底，再按全局分补满。
-
-    ``scope_pool`` 非空时只在预筛池内选（对应现行实现的候选范围）。
-    """
-    allowed = scope_pool if scope_pool is not None else None
+def merge(per: list[dict[int, float]], top_k: int, quota: int) -> list[int]:
+    """先各词保底 quota 个，再按全局分补满 top_k。"""
     glob: dict[int, float] = {}
     for scores in per:
         for i, v in scores.items():
-            if allowed is not None and i not in allowed:
-                continue
             if v > glob.get(i, -1.0):
                 glob[i] = v
-    if not glob:
-        return []
     taken: list[int] = []
     seen: set[int] = set()
     for scores in per:
-        own = sorted((i for i in scores if allowed is None or i in allowed),
-                     key=lambda i: -scores[i])[:quota]
-        for i in own:
+        for i in sorted(scores, key=lambda i: -scores[i])[:quota]:
             if i not in seen:
                 seen.add(i)
                 taken.append(i)
@@ -116,6 +105,9 @@ def main() -> int:
     ap.add_argument("--embedder", type=Path)
     ap.add_argument("--quotas", nargs="+", type=int, default=[0, 1, 2, 3])
     ap.add_argument("--ks", nargs="+", type=int, default=[10, 15, 20, 25, 30])
+    ap.add_argument("--w-name", type=float, default=0.0, help="名称档权重，默认 0（不参与）")
+    ap.add_argument("--w-sem", type=float, default=0.2)
+    ap.add_argument("--w-lex", type=float, default=0.15)
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
 
@@ -133,72 +125,64 @@ def main() -> int:
     names = [a["name"] for a in atoms]
     index = {n: i for i, n in enumerate(names)}
     aname = {aid: r["name"] for aid, r in repo.atoms().items()}
-    print(f"bundle={repo.version} L1-S={len(names)}")
+    print(f"bundle={repo.version} L1-S={len(names)} 名称档权重={args.w_name}")
 
     pos = [r for r in rows if r["atoms"]]
     prepared = []
     for r in pos:
         terms = split_terms(kws[r["id"]])
-        per = [per_term_scores(t, names, repo, embedder) for t in terms]
-        pool: set[int] = set()
-        for t in terms:
-            for n in build_shortlist(t, repo, embedder):
-                if n in index:
-                    pool.add(index[n])
+        per = [per_term_scores(t, names, repo, embedder, args.w_name, args.w_sem, args.w_lex)
+               for t in terms]
         prepared.append({
             "gold": {index[aname[a]] for a in r["atoms"] if aname.get(a) in index},
-            "per": per, "pool": pool,
+            "per": per, "n_terms": len(terms),
         })
-    print(f"预计算完成：{len(prepared)} 例")
+    total = sum(len(p["gold"]) for p in prepared)
+    print(f"正例={len(prepared)} 金标准原子={total} "
+          f"平均关键词数={statistics.mean(p['n_terms'] for p in prepared):.2f}\n")
 
-    # 对照：现行实现
-    print(f"\n{'配置':<26}" + "".join(f"{'@'+str(k):>9}" for k in args.ks))
-    base_hit = {k: 0 for k in args.ks}
-    base_full = {k: 0 for k in args.ks}
-    total = 0
-    for r, item in zip(pos, prepared):
-        gold = item["gold"]
-        total += len(gold)
-        got = [x["atom_id"] for x in rank_candidates(kws[r["id"]], repo, embedder, max(args.ks))]
-        got_idx = [index[aname[g]] for g in got if aname.get(g) in index]
-        for k in args.ks:
-            win = set(got_idx[:k])
-            base_hit[k] += len(gold & win)
-            base_full[k] += int(gold <= win)
-    print(f"{'现行 0.4/0.2/0.15':<26}"
-          + "".join(f"{base_hit[k]/total:>9.4f}" for k in args.ks))
-
+    print(f"{'配置':<16}" + "".join(f"{'@'+str(k):>9}" for k in args.ks)
+          + f"{'全对@10':>10}{'MRR':>9}{'Top1':>8}")
     results = []
-    for scope in ("full", "pool"):
-        for quota in args.quotas:
-            hit = {k: 0 for k in args.ks}
-            full = {k: 0 for k in args.ks}
-            for item in prepared:
-                gold = item["gold"]
-                pool = item["pool"] if scope == "pool" else None
-                for k in args.ks:
-                    win = set(build_ranked(item["per"], k, quota, pool))
-                    hit[k] += len(gold & win)
-                    full[k] += int(gold <= win)
-            tag = f"{scope} quota={quota}"
-            print(f"{tag:<26}" + "".join(f"{hit[k]/total:>9.4f}" for k in args.ks))
-            results.append({"scope": scope, "quota": quota,
-                            "recall": {k: hit[k] / total for k in args.ks},
-                            "full_rate": {k: full[k] / len(prepared) for k in args.ks}})
+    for quota in args.quotas:
+        hit = {k: 0 for k in args.ks}
+        full10 = 0
+        ranks: list[int] = []
+        mrr = 0.0
+        top1 = 0
+        for item in prepared:
+            gold = item["gold"]
+            order = merge(item["per"], max(args.ks), quota)
+            pos_of = {i: p + 1 for p, i in enumerate(order)}
+            for g in gold:
+                rk = pos_of.get(g, len(names) + 1)
+                ranks.append(rk)
+                mrr += 1.0 / rk
+            for k in args.ks:
+                win = set(order[:k])
+                hit[k] += len(gold & win)
+            full10 += int(gold <= set(order[:10]))
+            if order and order[0] in gold:
+                top1 += 1
+        tag = f"quota={quota}"
+        print(f"{tag:<16}" + "".join(f"{hit[k]/total:>9.4f}" for k in args.ks)
+              + f"{full10/len(prepared):>10.1%}{mrr/total:>9.4f}{top1/len(prepared):>8.1%}")
+        results.append({
+            "quota": quota,
+            "recall": {k: hit[k] / total for k in args.ks},
+            "full_rate_at10": full10 / len(prepared),
+            "mrr": mrr / total, "top1": top1 / len(prepared),
+        })
 
-    best = max(results, key=lambda x: x["recall"][10])
-    print(f"\n@10 最优：{best['scope']} quota={best['quota']}  "
-          f"@10={best['recall'][10]:.4f}（现行 {base_hit[10]/total:.4f}）")
-    bestf = max(results, key=lambda x: x["full_rate"][10])
-    print(f"@10 全对率最优：{bestf['scope']} quota={bestf['quota']}  "
-          f"{bestf['full_rate'][10]:.1%}（现行 {base_full[10]/len(prepared):.1%}）")
-    b20 = max(results, key=lambda x: x["recall"][20])
-    print(f"@20 最优：{b20['scope']} quota={b20['quota']}  "
-          f"@20={b20['recall'][20]:.4f}（现行 {base_hit[20]/total:.4f}）")
+    best10 = max(results, key=lambda x: x["recall"][10])
+    base = next(r for r in results if r["quota"] == 0)
+    print(f"\n@10 最优 quota={best10['quota']}  {best10['recall'][10]:.4f}"
+          f"（baseline {base['recall'][10]:.4f}，+{(best10['recall'][10]-base['recall'][10])*100:.2f}pp）")
 
     if args.out:
-        args.out.write_text(json.dumps({"bundle": repo.version, "results": results},
-                                       ensure_ascii=False, indent=2), encoding="utf-8")
+        args.out.write_text(json.dumps({"bundle": repo.version, "w_name": args.w_name,
+                                        "results": results}, ensure_ascii=False, indent=2),
+                            encoding="utf-8")
         print("明细已写入", args.out)
     return 0
 
