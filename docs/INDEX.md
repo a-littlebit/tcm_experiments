@@ -31,6 +31,7 @@
 | [`graph/EQUIVALENCE_REPORT.md`](../graph/EQUIVALENCE_REPORT.md) | JSON 与 Neo4j 双后端 55/55 例逐字段等价校验，以及堆峰值 / 延迟实测。 |
 | [`eval/report.md`](../eval/report.md) | 55 例 gold set × 5 组配置的消融结果主报告。 |
 | [`eval/INVERSION_REPORT.md`](../eval/INVERSION_REPORT.md) | 门控与评分一致性审计：208 个候选对、逆序率 3.37%、Top-1 未变。 |
+| [`eval/ONLINE_RECALL_REPORT.md`](../eval/ONLINE_RECALL_REPORT.md) | 线上召回形态还原：Agent 写关键词 vs 原句，池口径 98.35%、top20 窗口 92.94%；损失主要来自窗口截断而非写词。 |
 | [`eval/e2e_report*.md`](../eval/) | 端到端报告及歧义集 / 生成集对照。 |
 | [`eval/atom_extracting/`](../eval/atom_extracting/) | 原子标签规范与各轮独立评测结果。 |
 | [`eval/COLLOQUIAL_CHANGELOG.md`](../eval/COLLOQUIAL_CHANGELOG.md)、[`eval/RELEVANCE_CHANGELOG.md`](../eval/RELEVANCE_CHANGELOG.md)、[`eval/ADMISSION_AUDIT.md`](../eval/ADMISSION_AUDIT.md)、[`eval/SHORTLIST_ATTRIBUTION.md`](../eval/SHORTLIST_ATTRIBUTION.md) | 专项实验与变更记录，详见各文件内小节。 |

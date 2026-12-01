@@ -1,0 +1,3326 @@
+{
+  "mode": "kw",
+  "top_k": 20,
+  "buckets": {
+    "all": {
+      "n": 217,
+      "gold": 425,
+      "pool": 418,
+      "window": 395,
+      "full_pool": 211,
+      "full_window": 196,
+      "recall_pool": 0.9835294117647059,
+      "recall_window": 0.9294117647058824,
+      "full_pool_rate": 0.9723502304147466,
+      "full_window_rate": 0.9032258064516129
+    },
+    "holdout": {
+      "n": 103,
+      "gold": 203,
+      "pool": 201,
+      "window": 188,
+      "full_pool": 101,
+      "full_window": 92,
+      "recall_pool": 0.9901477832512315,
+      "recall_window": 0.9261083743842364,
+      "full_pool_rate": 0.9805825242718447,
+      "full_window_rate": 0.8932038834951457
+    },
+    "dev": {
+      "n": 114,
+      "gold": 222,
+      "pool": 217,
+      "window": 207,
+      "full_pool": 110,
+      "full_window": 104,
+      "recall_pool": 0.9774774774774775,
+      "recall_window": 0.9324324324324325,
+      "full_pool_rate": 0.9649122807017544,
+      "full_window_rate": 0.9122807017543859
+    }
+  },
+  "neg": [
+    {
+      "id": "A-G111",
+      "text": "我膝盖疼，跟胃有关系吗",
+      "query": "膝关节疼痛 膝痛 胃脘不适",
+      "window": 20
+    },
+    {
+      "id": "A-G112",
+      "text": "想问下平时能不能喝茶",
+      "query": "饮食 茶饮 忌口",
+      "window": 20
+    },
+    {
+      "id": "A-G113",
+      "text": "上次开的药吃完了，还用不用再来",
+      "query": "用药 停药 复诊",
+      "window": 20
+    },
+    {
+      "id": "A-G114",
+      "text": "我这两天考试，晚点复诊行不行",
+      "query": "复诊 延后",
+      "window": 20
+    },
+    {
+      "id": "A-G115",
+      "text": "平时跑车吃饭不规律，有啥要注意的",
+      "query": "饮食不节 饮食调理 三餐不规律",
+      "window": 20
+    },
+    {
+      "id": "A-G116",
+      "text": "我想问问喂奶期间能不能喝豆浆",
+      "query": "哺乳期 饮食 豆浆",
+      "window": 20
+    },
+    {
+      "id": "A-G117",
+      "text": "我这两天牙疼，跟肚子不舒服有没有关系",
+      "query": "牙痛 腹部不适 胃脘不适",
+      "window": 20
+    },
+    {
+      "id": "A-G118",
+      "text": "上次说少吃辣，我平时一点辣都不能碰吗",
+      "query": "辛辣 忌口 饮食禁忌",
+      "window": 20
+    },
+    {
+      "id": "A-G119",
+      "text": "想约下周三上午的号，还有没有",
+      "query": "复诊 预约",
+      "window": 20
+    },
+    {
+      "id": "A-G120",
+      "text": "我最近想出去旅游，饮食上要注意啥",
+      "query": "饮食 忌口 调理",
+      "window": 20
+    },
+    {
+      "id": "B-G081",
+      "text": "胃里说不上疼，就是一阵一阵发空，像饿过了头。",
+      "query": "胃脘嘈杂 似饥非饥 空腹不适 胃中空虚感",
+      "window": 20
+    },
+    {
+      "id": "B-G095",
+      "text": "晚上不咳，白天说话多了才呛着咳两声。",
+      "query": "呛咳 言语诱发咳嗽 咽痒作咳",
+      "window": 20
+    },
+    {
+      "id": "B-G096",
+      "text": "也不是天天这样，就忙起来顾不上吃饭那几天才犯。",
+      "query": "饮食不节 饥饱失常 空腹加重 劳倦诱发",
+      "window": 20
+    },
+    {
+      "id": "B-G099",
+      "text": "我没觉得怕冷，倒是晚上手心脚心发热。",
+      "query": "五心烦热 手足心热 潮热 盗汗",
+      "window": 20
+    },
+    {
+      "id": "B-G111",
+      "text": "我膝盖疼，跟胃有关系吗？",
+      "query": "膝关节疼痛 膝痛 关节疼痛",
+      "window": 20
+    },
+    {
+      "id": "B-G112",
+      "text": "想问下平时能不能喝浓茶，会不会影响肚子？",
+      "query": "饮浓茶 腹部不适 腹泻",
+      "window": 20
+    },
+    {
+      "id": "B-G113",
+      "text": "上次交代的事我都照做了，接下来还要注意啥？",
+      "query": "调护 注意事项 随访",
+      "window": 20
+    },
+    {
+      "id": "B-G115",
+      "text": "最近想跑步，吃完饭多久跑比较合适？",
+      "query": "餐后运动 运动时机 饭后活动",
+      "window": 20
+    },
+    {
+      "id": "B-G116",
+      "text": "我老伴也有类似毛病，她能不能也跟着这样吃？",
+      "query": "饮食调护 家属同病 忌口",
+      "window": 20
+    },
+    {
+      "id": "B-G117",
+      "text": "下次啥时候来复查？俺记性不好怕忘了。",
+      "query": "复诊 随访 复查时间",
+      "window": 20
+    },
+    {
+      "id": "B-G118",
+      "text": "上次说的那个记录每天吃饭的事，我还用继续记吗？",
+      "query": "饮食日记 饮食记录",
+      "window": 20
+    },
+    {
+      "id": "B-G119",
+      "text": "我最近体重没变，要不要紧？",
+      "query": "体重未变 体重下降 消瘦",
+      "window": 20
+    },
+    {
+      "id": "B-G120",
+      "text": "平时喝水少，是不是得多喝点温水？",
+      "query": "饮水不足 口干 多饮温水",
+      "window": 20
+    }
+  ],
+  "details": [
+    {
+      "id": "A-G001",
+      "split": "holdout",
+      "text": "胃里堵得慌",
+      "query": "胃脘痞满 痞闷 胃部胀闷",
+      "gold": [
+        "L1-S001"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G002",
+      "split": "dev",
+      "text": "吃完就鼓包",
+      "query": "餐后腹胀 食后胀满 腹部胀满",
+      "gold": [
+        "L1-S029"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G003",
+      "split": "holdout",
+      "text": "嘴里老发苦",
+      "query": "口苦 口干",
+      "gold": [
+        "L1-S017"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G004",
+      "split": "dev",
+      "text": "半夜肚子叫",
+      "query": "肠鸣 腹鸣 夜间肠鸣",
+      "gold": [
+        "L1-S024"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G005",
+      "split": "dev",
+      "text": "胸口火辣辣",
+      "query": "烧心 胸骨后灼热",
+      "gold": [
+        "L1-S032"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G006",
+      "split": "holdout",
+      "text": "蹲半天出不来",
+      "query": "便秘 排便困难 大便干结",
+      "gold": [
+        "L1-S049"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G007",
+      "split": "holdout",
+      "text": "一吃凉就跑厕所",
+      "query": "食冷腹泻 遇寒泄泻 泄泻",
+      "gold": [
+        "L1-S006",
+        "L1-S058"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G008",
+      "split": "dev",
+      "text": "嗓子像卡东西",
+      "query": "咽部异物感 梅核气 咽中如有物阻",
+      "gold": [
+        "L1-S036"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G009",
+      "split": "dev",
+      "text": "吃完饭胃里顶着，得松裤腰带才舒服",
+      "query": "食后痞满 胃脘胀满 早饱",
+      "gold": [
+        "L1-S001",
+        "L1-S029"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G010",
+      "split": "dev",
+      "text": "天一凉我这肚子就不对劲，早上起来准得跑厕所",
+      "query": "晨起腹泻 遇寒泄泻 五更泻",
+      "gold": [
+        "L1-S058"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G011",
+      "split": "dev",
+      "text": "心里一烦，胃那块就堵得更厉害，饭都不想吃",
+      "query": "情志不畅 胃脘痞满 食欲不振",
+      "gold": [
+        "L1-S008",
+        "L1-S019",
+        "L1-S021"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G012",
+      "split": "holdout",
+      "text": "饿的时候心里发慌，吃两口又觉得顶住了",
+      "query": "嘈杂 早饱 胃脘痞满 饥不欲食",
+      "gold": [
+        "L1-S001"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G013",
+      "split": "holdout",
+      "text": "老是打嗝，打完嘴里还有股酸水味",
+      "query": "嗳气 反酸",
+      "gold": [
+        "L1-S010",
+        "L1-S025"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G014",
+      "split": "dev",
+      "text": "半夜得坐起来顺顺气，胸口像有东西往上顶",
+      "query": "夜间憋醒 气逆上冲 反流 胸闷",
+      "gold": [
+        "L1-S043"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G015",
+      "split": "holdout",
+      "text": "嗓子里老是黏糊糊的，清也清不干净",
+      "query": "咽中痰阻 咽部黏痰 咯痰不爽",
+      "gold": [
+        "L1-S062"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G016",
+      "split": "dev",
+      "text": "吃点凉拌菜就拉稀，肚子还咕噜咕噜响",
+      "query": "食冷泄泻 便溏 肠鸣",
+      "gold": [
+        "L1-S006",
+        "L1-S024",
+        "L1-S047"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G017",
+      "split": "dev",
+      "text": "早上起来嘴里发苦，刷完牙也还有味儿",
+      "query": "口苦 口臭",
+      "gold": [
+        "L1-S017"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G018",
+      "split": "dev",
+      "text": "两肋这边胀得慌，生点气就更明显",
+      "query": "胁肋胀满 情志诱发 肝郁气滞",
+      "gold": [
+        "L1-S007"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G019",
+      "split": "dev",
+      "text": "一阵阵发热出汗，晚上睡不踏实，胃里也不舒服",
+      "query": "烘热汗出 失眠 胃脘不适",
+      "gold": [
+        "L1-S045",
+        "L1-S063"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G020",
+      "split": "holdout",
+      "text": "拉大便像羊粪蛋，一颗一颗的，蹲得腿都麻了",
+      "query": "大便干结 排便困难 便秘",
+      "gold": [
+        "L1-S066"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G021",
+      "split": "holdout",
+      "text": "跑长途一累，胃就隐隐地疼，拿手按着好一点",
+      "query": "胃脘隐痛 劳则加重 喜按",
+      "gold": [
+        "L1-S004",
+        "L1-S005"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G022",
+      "split": "holdout",
+      "text": "生完孩子以后老觉得没劲儿，走两步就出汗",
+      "query": "乏力 自汗 气短",
+      "gold": [
+        "L1-S022"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G023",
+      "split": "dev",
+      "text": "吃完饭后肚子鼓得老高，到下一顿还不饿",
+      "query": "餐后腹胀 早饱 食欲不振",
+      "gold": [
+        "L1-S068"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G024",
+      "split": "dev",
+      "text": "嘴里黏黏的，喝水也冲不下去，吃饭没滋味",
+      "query": "口黏 口淡 食不知味 纳呆",
+      "gold": [
+        "L1-S008",
+        "L1-S062"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G025",
+      "split": "dev",
+      "text": "一喝咖啡就肚子疼，紧接着就得找厕所",
+      "query": "腹痛 腹泻 便意急迫",
+      "gold": [
+        "L1-S050"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G026",
+      "split": "dev",
+      "text": "晚上躺下就咳嗽，嗓子眼儿里像有东西呛着",
+      "query": "夜间咳嗽 卧位加重 咽部异物感 反流",
+      "gold": [
+        "L1-S040"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G027",
+      "split": "holdout",
+      "text": "腰也酸，腿也软，晚上还老醒，白天一点精神都没有",
+      "query": "腰膝酸软 夜寐不安 神疲乏力",
+      "gold": [
+        "L1-S052"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G028",
+      "split": "holdout",
+      "text": "不想吃饭，看见油腻的就想躲开",
+      "query": "纳呆 厌油腻 食欲不振",
+      "gold": [
+        "L1-S008"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G029",
+      "split": "holdout",
+      "text": "嘴里干得厉害，可又不怎么想喝水",
+      "query": "口干 不欲饮",
+      "gold": [
+        "L1-S016",
+        "L1-S018"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G030",
+      "split": "holdout",
+      "text": "大便干，三四天一次，使劲儿拉汗都出来了",
+      "query": "便秘 大便干结 排便困难",
+      "gold": [
+        "L1-S026",
+        "L1-S056"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G031",
+      "split": "holdout",
+      "text": "胸口后面火辣辣的，吃完饭更明显",
+      "query": "烧心 胸骨后灼热 餐后加重",
+      "gold": [
+        "L1-S029",
+        "L1-S032",
+        "L1-S033"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G032",
+      "split": "holdout",
+      "text": "吃点东西就堵在嗓子下面，咽得不利索",
+      "query": "吞咽不利 咽部梗阻 胸骨后阻塞",
+      "gold": [
+        "L1-S001",
+        "L1-S038"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G033",
+      "split": "holdout",
+      "text": "肚子老是咕噜咕噜叫，开会的时候特别尴尬",
+      "query": "肠鸣 腹鸣",
+      "gold": [
+        "L1-S024"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G034",
+      "split": "holdout",
+      "text": "天不亮就肚子疼，拉完才舒服一点",
+      "query": "五更泻 晨起腹痛 便后痛减",
+      "gold": [
+        "L1-S048",
+        "L1-S050",
+        "L1-S057"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G035",
+      "split": "dev",
+      "text": "心里老是发急，爱发火，发完火胃更难受",
+      "query": "烦躁易怒 情志诱发 胃脘不适",
+      "gold": [
+        "L1-S021",
+        "L1-S041"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G036",
+      "split": "dev",
+      "text": "偶尔胃那块像针扎一下，一阵一阵的",
+      "query": "胃脘刺痛 胃痛 阵发",
+      "gold": [
+        "L1-S031"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G037",
+      "split": "dev",
+      "text": "熬夜多了嘴里发苦，早上起来口气也重",
+      "query": "口苦 口臭",
+      "gold": [
+        "L1-S017"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G038",
+      "split": "holdout",
+      "text": "手脚总是凉，肚子也怕凉，拿热水袋捂着舒服",
+      "query": "畏寒肢冷 腹部怕凉 喜温喜按",
+      "gold": [
+        "L1-S005"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G039",
+      "split": "dev",
+      "text": "最近瘦了不少，裤腰都松了，可也没特意减肥",
+      "query": "消瘦 体重下降",
+      "gold": [
+        "L1-S064"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G040",
+      "split": "dev",
+      "text": "吃完饭得把裤腰带松开，不然顶得喘不上气",
+      "query": "脘腹胀满 餐后加重 气短",
+      "gold": [
+        "L1-S029"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G041",
+      "split": "dev",
+      "text": "早上赶时间不吃早饭，到中午就胃里发空发慌",
+      "query": "胃脘嘈杂 空腹不适 胃中空虚 心慌",
+      "gold": [
+        "L1-S001",
+        "L1-S017",
+        "L1-S029",
+        "L1-S045",
+        "L1-S064"
+      ],
+      "pool_hit": 3,
+      "window_hit": 1,
+      "pool_miss": [
+        "L1-S017",
+        "L1-S064"
+      ],
+      "window_miss": [
+        "L1-S017",
+        "L1-S029",
+        "L1-S045",
+        "L1-S064"
+      ]
+    },
+    {
+      "id": "A-G042",
+      "split": "holdout",
+      "text": "一受凉就肚子疼，热敷一会儿能好点",
+      "query": "腹痛 受凉加重 腹部喜温 得温痛减",
+      "gold": [
+        "L1-S005",
+        "L1-S006",
+        "L1-S050"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G043",
+      "split": "dev",
+      "text": "晚上翻来覆去睡不着，白天心里烦，嘴里也干",
+      "query": "失眠 心烦 口干 入睡困难",
+      "gold": [
+        "L1-S019",
+        "L1-S045"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G044",
+      "split": "holdout",
+      "text": "吃完饭就打嗝，有时候还冒酸水",
+      "query": "嗳气 反酸 泛酸 餐后加重",
+      "gold": [
+        "L1-S010",
+        "L1-S025",
+        "L1-S029"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G045",
+      "split": "holdout",
+      "text": "两肋下面总像有气串着疼，叹口气能舒服些",
+      "query": "胁肋胀痛 气窜痛 善太息",
+      "gold": [
+        "L1-S007",
+        "L1-S020"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G046",
+      "split": "holdout",
+      "text": "蹲厕所半天拉不干净，起来还想再去",
+      "query": "排便不尽 大便不爽 里急后重",
+      "gold": [
+        "L1-S049",
+        "L1-S059"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G047",
+      "split": "dev",
+      "text": "嗓子里老有东西卡着，咽口水不顺，吃饭倒还行",
+      "query": "咽中异物感 咽之不下 吐之不出 梅核气",
+      "gold": [
+        "L1-S038"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G048",
+      "split": "holdout",
+      "text": "嘴里冒清水，尤其早上刷牙的时候",
+      "query": "口中清水 泛吐清水 唾液增多 晨起",
+      "gold": [
+        "L1-S013"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G049",
+      "split": "dev",
+      "text": "肚子说疼就疼，憋不住，得赶紧找厕所",
+      "query": "腹痛急迫 便意急 腹泻 不能忍耐",
+      "gold": [
+        "L1-S058"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G050",
+      "split": "holdout",
+      "text": "大便里头有没消化的菜叶子，吃啥拉啥",
+      "query": "完谷不化 大便夹食物残渣 消化不良",
+      "gold": [
+        "L1-S067"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G051",
+      "split": "holdout",
+      "text": "胸口憋得慌，老想长出一口气",
+      "query": "胸闷 善太息 喜叹气 胸中憋闷",
+      "gold": [
+        "L1-S020",
+        "L1-S037"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G052",
+      "split": "holdout",
+      "text": "一考试紧张就肚子疼，考完又好了",
+      "query": "腹痛 情志诱发 紧张 情绪波动",
+      "gold": [
+        "L1-S021",
+        "L1-S050"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G053",
+      "split": "dev",
+      "text": "晚上开车老觉得嗓子干，含口水能好一点",
+      "query": "咽干 口干 夜间加重 津少",
+      "gold": [
+        "L1-S016"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G054",
+      "split": "dev",
+      "text": "腰酸得厉害，站久了小肚子往下坠",
+      "query": "腰酸 小腹坠胀 下坠感 久站加重",
+      "gold": [
+        "L1-S052",
+        "L1-S054"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G055",
+      "split": "dev",
+      "text": "吃完晚饭胸口烧得慌，得站着溜达半天",
+      "query": "烧心 胸骨后灼热 餐后加重 反酸",
+      "gold": [
+        "L1-S029",
+        "L1-S032"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G056",
+      "split": "dev",
+      "text": "肚子怕冷，夏天也不敢穿露肚子的衣裳",
+      "query": "腹部怕冷 腹部畏寒 喜暖",
+      "gold": [
+        "L1-S044"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G057",
+      "split": "holdout",
+      "text": "最近老觉得身上沉，睡多久都不解乏",
+      "query": "身重 乏力 倦怠 睡不解乏",
+      "gold": [
+        "L1-S028"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G058",
+      "split": "dev",
+      "text": "尿颜色深，嘴里又苦又黏",
+      "query": "尿黄 口苦 口黏",
+      "gold": [
+        "L1-S015",
+        "L1-S017"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G059",
+      "split": "holdout",
+      "text": "一阵冷一阵热，出汗后怕风，胃里也跟着不舒服",
+      "query": "寒热往来 汗出恶风 胃脘不适",
+      "gold": [
+        "L1-S044",
+        "L1-S063"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G060",
+      "split": "dev",
+      "text": "早上不吃饭就胃疼，吃点东西能压下去",
+      "query": "空腹胃痛 饥饿痛 进食缓解",
+      "gold": [
+        "L1-S003"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G061",
+      "split": "holdout",
+      "text": "吃完饭就犯困，肚子还胀得坐不住",
+      "query": "食后困倦 腹胀 餐后加重",
+      "gold": [
+        "L1-S029"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G062",
+      "split": "holdout",
+      "text": "嘴里没味儿，吃什么都不香，饭量也小了",
+      "query": "口淡 食欲不振 食不知味 食量减少",
+      "gold": [
+        "L1-S008"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G063",
+      "split": "holdout",
+      "text": "半夜胃里反上来一股酸水，呛得直咳",
+      "query": "反酸 夜间加重 呛咳 泛酸",
+      "gold": [
+        "L1-S025"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G064",
+      "split": "holdout",
+      "text": "拉屎的时候肛门火辣辣的，擦纸都疼",
+      "query": "肛门灼热 肛门疼痛 排便疼痛",
+      "gold": [
+        "L1-S060"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G065",
+      "split": "dev",
+      "text": "肚子胀得鼓鼓的，敲着像鼓一样",
+      "query": "腹胀 腹部膨隆 叩之如鼓 气胀",
+      "gold": [
+        "L1-S068"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G066",
+      "split": "dev",
+      "text": "吃完饭老往上嗝气，嘴里有股饭菜味",
+      "query": "嗳气 嗳腐 口中酸腐 嗳气频频",
+      "gold": [
+        "L1-S010"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G067",
+      "split": "dev",
+      "text": "心里不痛快的时候，胃里堵得更厉害，连水都喝不下",
+      "query": "胃脘痞满 情志诱发 不欲饮食",
+      "gold": [
+        "L1-S019",
+        "L1-S021"
+      ],
+      "pool_hit": 2,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": [
+        "L1-S019"
+      ]
+    },
+    {
+      "id": "A-G068",
+      "split": "dev",
+      "text": "饿了也不想吃，吃一点就饱",
+      "query": "不欲饮食 早饱 食欲不振 食少",
+      "gold": [
+        "L1-S008",
+        "L1-S030"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G069",
+      "split": "dev",
+      "text": "开车久了腰酸，肚子也咕噜叫，服务区就得跑厕所",
+      "query": "腰酸 肠鸣 便意急 久坐加重",
+      "gold": [
+        "L1-S024",
+        "L1-S052",
+        "L1-S058"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G070",
+      "split": "dev",
+      "text": "生完孩子后大便一直不成形，吃点油的就拉",
+      "query": "大便不成形 便溏 食油腻加重 产后",
+      "gold": [
+        "L1-S014"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G071",
+      "split": "dev",
+      "text": "早上起来嘴里发苦，嗓子干，胸口还有点堵",
+      "query": "口苦 咽干 胸闷 晨起",
+      "gold": [
+        "L1-S016",
+        "L1-S017"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G072",
+      "split": "dev",
+      "text": "肚子一阵一阵绞着疼，拉完就不那么疼了",
+      "query": "腹痛 绞痛 便后痛减 阵发性",
+      "gold": [
+        "L1-S050"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G073",
+      "split": "dev",
+      "text": "一加班就胃疼，吃点东西也不管用",
+      "query": "胃痛 劳累诱发 疲乏 加班加重",
+      "gold": [
+        "L1-S003"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G074",
+      "split": "dev",
+      "text": "大便干得像石头，蹲半天努得满头汗",
+      "query": "大便干结 排便困难 便秘 努挣",
+      "gold": [
+        "L1-S026",
+        "L1-S049",
+        "L1-S056"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G075",
+      "split": "holdout",
+      "text": "晚上睡到一半热醒，睡衣都湿了，白天还没劲",
+      "query": "盗汗 夜间汗出 乏力 烘热",
+      "gold": [
+        "L1-S022",
+        "L1-S063"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G076",
+      "split": "dev",
+      "text": "嗓子眼儿像有痰黏着，咳不出来也咽不下去",
+      "query": "咽中痰阻 咯之不出 咽之不下 黏痰",
+      "gold": [
+        "L1-S036"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G077",
+      "split": "dev",
+      "text": "吃完饭胸口后面疼，连着后背也不舒服",
+      "query": "胸骨后疼痛 放射后背 餐后加重",
+      "gold": [
+        "L1-S029",
+        "L1-S034",
+        "L1-S046"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G078",
+      "split": "holdout",
+      "text": "手凉脚凉，孩子一哭我心里就急，胃也跟着疼",
+      "query": "手足发凉 畏寒 胃痛 情志诱发",
+      "gold": [
+        "L1-S003",
+        "L1-S021",
+        "L1-S023"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G079",
+      "split": "holdout",
+      "text": "肚子怕凉，一吹空调就得跑厕所，拉得挺急",
+      "query": "腹部怕冷 腹泻 便意急迫 受凉加重",
+      "gold": [
+        "L1-S006",
+        "L1-S051",
+        "L1-S058"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G080",
+      "split": "dev",
+      "text": "嘴里黏，口气重，刷牙也去不掉",
+      "query": "口黏 口气重 口臭 口中黏腻",
+      "gold": [
+        "L1-S027",
+        "L1-S062"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G081",
+      "split": "dev",
+      "text": "我这胃不舒服有小半年了，倒不是天天疼，就是吃完饭后堵得慌，有时候加班晚了更明显，吃点凉的还容易拉稀",
+      "query": "胃脘痞满 痞闷 餐后加重 便溏",
+      "gold": [
+        "L1-S001",
+        "L1-S006",
+        "L1-S029",
+        "L1-S047"
+      ],
+      "pool_hit": 4,
+      "window_hit": 4,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G082",
+      "split": "dev",
+      "text": "天冷的时候最遭罪，早上四五点肚子就开始疼，起来拉一回才消停，白天干活累了也会隐隐地疼，热乎东西吃点能好",
+      "query": "腹痛 晨起腹痛 五更泻 遇寒加重 喜温",
+      "gold": [
+        "L1-S005",
+        "L1-S006",
+        "L1-S044",
+        "L1-S048",
+        "L1-S050"
+      ],
+      "pool_hit": 5,
+      "window_hit": 5,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G083",
+      "split": "holdout",
+      "text": "心里一有事就吃不下饭，胃里像塞了团棉花，胸口也憋，晚上睡不好，第二天嘴里又苦又干",
+      "query": "胃脘痞满 纳呆 胸闷 口苦 失眠",
+      "gold": [
+        "L1-S001",
+        "L1-S008",
+        "L1-S017",
+        "L1-S021",
+        "L1-S045"
+      ],
+      "pool_hit": 5,
+      "window_hit": 4,
+      "pool_miss": [],
+      "window_miss": [
+        "L1-S021"
+      ]
+    },
+    {
+      "id": "A-G084",
+      "split": "dev",
+      "text": "平时早上赶课不吃早饭，到第三节课胃就疼，有时候反上来酸水，吃点饼干能压一压，可吃完又觉得顶",
+      "query": "胃脘疼痛 反酸 饥饿痛 食后痞满",
+      "gold": [
+        "L1-S003",
+        "L1-S025",
+        "L1-S029"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G085",
+      "split": "dev",
+      "text": "跑夜班这几个月，老觉得嘴里干，嗓子也干，肚子还咕噜叫，服务区吃碗面就拉稀，腰也酸得坐不住",
+      "query": "口干 咽干 肠鸣 腹泻 腰酸",
+      "gold": [
+        "L1-S016",
+        "L1-S024",
+        "L1-S047",
+        "L1-S052"
+      ],
+      "pool_hit": 4,
+      "window_hit": 4,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G086",
+      "split": "holdout",
+      "text": "生完老二以后手脚老是凉，肚子也怕凉，吃点水果就跑厕所，晚上带孩子睡不好，白天一点劲儿都没有",
+      "query": "畏寒肢冷 腹部怕凉 便溏 乏力 失眠",
+      "gold": [
+        "L1-S022",
+        "L1-S023",
+        "L1-S045",
+        "L1-S058"
+      ],
+      "pool_hit": 4,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": [
+        "L1-S058"
+      ]
+    },
+    {
+      "id": "A-G087",
+      "split": "dev",
+      "text": "我这嗓子里老像卡着个东西，咽口水不利索，可吃饭不耽误，胸口后面有时候火辣辣的，晚上躺下还咳几声",
+      "query": "咽中异物感 梅核气 胸骨后灼热 夜间咳嗽",
+      "gold": [
+        "L1-S032",
+        "L1-S040"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G088",
+      "split": "holdout",
+      "text": "大便有时候干得拉不出来，有时候又稀，肚子一阵一阵疼，拉完能轻点，嘴里还老发苦",
+      "query": "大便干稀不调 腹痛 便后痛减 口苦",
+      "gold": [
+        "L1-S014",
+        "L1-S017",
+        "L1-S026",
+        "L1-S049",
+        "L1-S050",
+        "L1-S055",
+        "L1-S057"
+      ],
+      "pool_hit": 6,
+      "window_hit": 6,
+      "pool_miss": [
+        "L1-S055"
+      ],
+      "window_miss": [
+        "L1-S055"
+      ]
+    },
+    {
+      "id": "A-G089",
+      "split": "dev",
+      "text": "最近项目忙，一累就胃疼，吃完饭后肚子鼓，打嗝打个不停，嘴里冒酸水，晚上还睡不踏实",
+      "query": "胃痛 餐后腹胀 嗳气 反酸 眠差",
+      "gold": [
+        "L1-S003",
+        "L1-S010",
+        "L1-S025",
+        "L1-S045",
+        "L1-S068"
+      ],
+      "pool_hit": 5,
+      "window_hit": 5,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G090",
+      "split": "holdout",
+      "text": "我这肚子一受凉就咕噜叫，紧跟着就得往厕所跑，拉得急，拉完肚子还隐隐疼，热敷一会儿能缓过来",
+      "query": "肠鸣 腹痛即泻 便急 得温则减",
+      "gold": [
+        "L1-S005",
+        "L1-S006",
+        "L1-S024",
+        "L1-S050",
+        "L1-S058"
+      ],
+      "pool_hit": 5,
+      "window_hit": 4,
+      "pool_miss": [],
+      "window_miss": [
+        "L1-S006"
+      ]
+    },
+    {
+      "id": "A-G091",
+      "split": "dev",
+      "text": "我也不冒酸水，就是吃完胃里堵得慌",
+      "query": "胃脘痞满 餐后痞闷 胃部堵塞感",
+      "gold": [
+        "L1-S001",
+        "L1-S029"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G092",
+      "split": "dev",
+      "text": "不是疼，是胀得难受，拿手按着还舒服点",
+      "query": "脘腹胀满 痞满 喜按",
+      "gold": [
+        "L1-S005",
+        "L1-S068"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G093",
+      "split": "dev",
+      "text": "以前老拉稀，现在反倒干得拉不出来",
+      "query": "便秘 大便干结 排便困难",
+      "gold": [
+        "L1-S026",
+        "L1-S047",
+        "L1-S049"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G094",
+      "split": "holdout",
+      "text": "我不打嗝，就是嗓子里老有东西卡着",
+      "query": "咽中异物感 梅核气 咽部阻塞感",
+      "gold": [
+        "L1-S036"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G095",
+      "split": "dev",
+      "text": "晚上不咳嗽，就是躺下以后胸口堵得慌",
+      "query": "胸膈痞闷 胸骨后堵塞 卧位加重",
+      "gold": [
+        "L1-S001",
+        "L1-S037"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G096",
+      "split": "holdout",
+      "text": "手脚不凉，就是肚子怕凉，一吹风就想上厕所",
+      "query": "腹部怕凉 遇风腹泻 便意急迫",
+      "gold": [
+        "L1-S006",
+        "L1-S051"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G097",
+      "split": "dev",
+      "text": "嘴里不苦，倒是黏糊糊的，吃啥都没味",
+      "query": "口中黏腻 口淡 味觉减退 纳谷不香",
+      "gold": [
+        "L1-S062"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G098",
+      "split": "dev",
+      "text": "我不吐，就是闻见油味心里翻腾",
+      "query": "恶心 厌油腻 闻油不适",
+      "gold": [
+        "L1-S011"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G099",
+      "split": "dev",
+      "text": "不是天天疼，一个月有那么两三回，吃完饭顶得厉害",
+      "query": "胃脘痞满 餐后加重 间断发作",
+      "gold": [
+        "L1-S029"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G100",
+      "split": "dev",
+      "text": "我不怕冷，就是手脚老不热乎",
+      "query": "手足不温 四肢欠温",
+      "gold": [
+        "L1-S023"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G101",
+      "split": "holdout",
+      "text": "心里不急的时候还好，一着急胃里就堵，饭也吃不下",
+      "query": "情志诱发 胃脘痞满 纳呆",
+      "gold": [
+        "L1-S008",
+        "L1-S021"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G102",
+      "split": "dev",
+      "text": "不是拉肚子，是大便干，三四天一回",
+      "query": "便秘 大便干结 排便困难 数日一行",
+      "gold": [
+        "L1-S026"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G103",
+      "split": "dev",
+      "text": "我不困，就是身上没劲儿，踩油门都费劲",
+      "query": "乏力 神疲 肢体倦怠",
+      "gold": [
+        "L1-S022"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G104",
+      "split": "holdout",
+      "text": "晚上不醒，就是睡得不实，老做梦",
+      "query": "睡眠不实 多梦 易醒",
+      "gold": [
+        "L1-S045"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G105",
+      "split": "holdout",
+      "text": "胸口不闷，就是嗓子下面像堵着一口气",
+      "query": "咽部堵塞感 胸骨后梗噎 气堵",
+      "gold": [
+        "L1-S001",
+        "L1-S036"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G106",
+      "split": "holdout",
+      "text": "我不是拉不出来，就是蹲半天觉得没拉干净",
+      "query": "排便不尽感 里急后重 便后不爽",
+      "gold": [
+        "L1-S059"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G107",
+      "split": "holdout",
+      "text": "有时候胃疼，有时候又不疼，跟吃饭早晚有关系",
+      "query": "胃脘疼痛 间断发作 饥饿痛 餐后痛",
+      "gold": [
+        "L1-S003"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G108",
+      "split": "dev",
+      "text": "我不觉得胸口烧，就是胸口后面有点火辣辣的",
+      "query": "胸骨后灼热 胃脘灼热 烧心",
+      "gold": [
+        "L1-S033"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G109",
+      "split": "holdout",
+      "text": "不是总出汗，就是一阵一阵地热，晚上明显",
+      "query": "阵发烘热 潮热 夜间加重 汗出",
+      "gold": [
+        "L1-S063"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "A-G110",
+      "split": "holdout",
+      "text": "我不瘦，饭量也还行，就是吃完肚子鼓",
+      "query": "餐后腹胀 腹部胀满 痞满",
+      "gold": [
+        "L1-S068"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G001",
+      "split": "holdout",
+      "text": "胃里堵得慌",
+      "query": "胃脘痞满 痞闷 胃部堵闷",
+      "gold": [
+        "L1-S001"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G002",
+      "split": "dev",
+      "text": "吃完就胀",
+      "query": "餐后腹胀 进食后胀满 腹部胀满",
+      "gold": [
+        "L1-S002",
+        "L1-S029"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G003",
+      "split": "dev",
+      "text": "老打嗝",
+      "query": "嗳气 打嗝 呃逆",
+      "gold": [
+        "L1-S010"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G004",
+      "split": "holdout",
+      "text": "拉不出来",
+      "query": "便秘 排便困难 大便干结",
+      "gold": [
+        "L1-S049"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G005",
+      "split": "holdout",
+      "text": "嘴里发苦",
+      "query": "口苦 口干口苦",
+      "gold": [
+        "L1-S017"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G006",
+      "split": "dev",
+      "text": "胸口火辣辣",
+      "query": "烧心 胸骨后灼热 反酸",
+      "gold": [
+        "L1-S032"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G007",
+      "split": "dev",
+      "text": "半夜老醒",
+      "query": "失眠 易醒 夜间易醒 睡眠不实",
+      "gold": [
+        "L1-S045"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G008",
+      "split": "dev",
+      "text": "肚子咕噜叫",
+      "query": "肠鸣 腹中肠鸣 腹部作响",
+      "gold": [
+        "L1-S024"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G009",
+      "split": "holdout",
+      "text": "最近一吃完饭胃里就顶得慌，得站起来走两圈才下去。",
+      "query": "餐后痞满 胃脘胀满 餐后加重",
+      "gold": [
+        "L1-S001",
+        "L1-S029"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G010",
+      "split": "dev",
+      "text": "跑单跑急了，肚子两边肋叉子这儿一阵一阵发胀，歇会儿能好点。",
+      "query": "胁肋胀满 两胁胀痛 走窜胀痛",
+      "gold": [
+        "L1-S007"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G011",
+      "split": "dev",
+      "text": "俺这肚子一受凉就咕噜咕噜响，还老想往厕所跑。",
+      "query": "肠鸣 受凉腹泻 腹痛欲泻",
+      "gold": [
+        "L1-S006",
+        "L1-S024"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G012",
+      "split": "dev",
+      "text": "早上起来嘴里黏糊糊的，刷完牙还是觉得不清爽。",
+      "query": "口黏 口中黏腻 晨起口黏",
+      "gold": [
+        "L1-S062"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G013",
+      "split": "holdout",
+      "text": "胃里像塞了团棉花，老是堵得慌。",
+      "query": "胃脘痞满 痞闷 胃部堵闷",
+      "gold": [
+        "L1-S001"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G014",
+      "split": "dev",
+      "text": "有时候饿得心慌，可真把饭摆跟前又不想动筷子。",
+      "query": "饥不欲食 食欲不振 心悸 嘈杂",
+      "gold": [
+        "L1-S030"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G015",
+      "split": "dev",
+      "text": "天一冷俺这胃就隐隐地疼，拿热水袋捂一会儿能松快些。",
+      "query": "胃脘隐痛 胃痛喜温 得温痛减",
+      "gold": [
+        "L1-S004",
+        "L1-S005",
+        "L1-S006",
+        "L1-S044"
+      ],
+      "pool_hit": 4,
+      "window_hit": 4,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G016",
+      "split": "dev",
+      "text": "上完两节课嗓子眼里像粘了个东西，咽口水都别扭。",
+      "query": "咽部异物感 梅核气 咽中梗阻",
+      "gold": [
+        "L1-S036",
+        "L1-S038"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G017",
+      "split": "holdout",
+      "text": "下午三四点准饿，刚吃完没多久又觉得空落落的。",
+      "query": "嘈杂 易饥 胃脘空虚 饥饿感",
+      "gold": [
+        "L1-S042"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G018",
+      "split": "dev",
+      "text": "中午吃快了，胸口后面火辣辣的，酸水直往上返。",
+      "query": "烧心 反酸 胸骨后灼热",
+      "gold": [
+        "L1-S025",
+        "L1-S032",
+        "L1-S033"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G019",
+      "split": "holdout",
+      "text": "拉出来的东西稀稀的，里头还能看见没消化的菜叶子。",
+      "query": "大便溏薄 完谷不化 腹泻",
+      "gold": [
+        "L1-S014"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G020",
+      "split": "holdout",
+      "text": "一着急上火，两边肋骨下面就胀得难受，叹口气才舒服点。",
+      "query": "胁肋胀满 善太息 情志诱发 肝气郁结",
+      "gold": [
+        "L1-S007",
+        "L1-S020",
+        "L1-S021"
+      ],
+      "pool_hit": 3,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": [
+        "L1-S020"
+      ]
+    },
+    {
+      "id": "B-G021",
+      "split": "holdout",
+      "text": "晚上加班喝咖啡，半夜胸口中间堵得慌，得坐起来缓半天。",
+      "query": "胸骨后堵闷 反流 卧位加重",
+      "gold": [
+        "L1-S001",
+        "L1-S035",
+        "L1-S037"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G022",
+      "split": "holdout",
+      "text": "大便干得跟羊屎蛋似的，蹲半天腿都麻了。",
+      "query": "大便干结 便秘 排便困难",
+      "gold": [
+        "L1-S026",
+        "L1-S049",
+        "L1-S066"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G023",
+      "split": "holdout",
+      "text": "天不亮就得往茅房跑，拉完肚子才不那么绞着疼。",
+      "query": "五更泻 晨起腹泻 腹痛欲泻",
+      "gold": [
+        "L1-S048"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G024",
+      "split": "holdout",
+      "text": "带毕业班这半年，心里老是烦，学生一吵胃里就跟着翻腾，晚上回家还睡不踏实，早上起来嘴里又苦又黏，人也没劲。",
+      "query": "心烦 胃脘胀闷 失眠 口苦 乏力",
+      "gold": [
+        "L1-S017",
+        "L1-S021",
+        "L1-S022",
+        "L1-S045"
+      ],
+      "pool_hit": 4,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": [
+        "L1-S021"
+      ]
+    },
+    {
+      "id": "B-G025",
+      "split": "holdout",
+      "text": "胸口连着后背一阵一阵发紧，像被带子勒住一样。",
+      "query": "胸闷 胸背拘紧 胸部紧束感",
+      "gold": [
+        "L1-S037",
+        "L1-S046"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G026",
+      "split": "dev",
+      "text": "嘴里味儿特别大，跟人说话都不敢靠太近。",
+      "query": "口臭 口气重",
+      "gold": [
+        "L1-S027"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G027",
+      "split": "holdout",
+      "text": "吃点凉的就憋不住，得赶紧找厕所。",
+      "query": "遇冷腹泻 腹痛欲泻 腹泻",
+      "gold": [
+        "L1-S006",
+        "L1-S058"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G028",
+      "split": "holdout",
+      "text": "站久了屁股眼往下坠，像有东西要掉出来。",
+      "query": "肛门坠胀 脱肛 中气下陷",
+      "gold": [
+        "L1-S054"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G029",
+      "split": "dev",
+      "text": "早上起来嘴干得厉害，可又不想喝水，含口水漱漱就吐了。",
+      "query": "口干不欲饮 口干 但欲漱水",
+      "gold": [
+        "L1-S012",
+        "L1-S016",
+        "L1-S018"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G030",
+      "split": "dev",
+      "text": "这肚子说疼就疼，拉完一趟还是觉得没拉干净。",
+      "query": "腹痛 里急后重 排便不尽感",
+      "gold": [
+        "L1-S049",
+        "L1-S059"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G031",
+      "split": "dev",
+      "text": "身上沉得很，像背了袋粮食，腿也发软。",
+      "query": "身重 肢体困重 下肢乏力 乏力",
+      "gold": [
+        "L1-S028"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G032",
+      "split": "holdout",
+      "text": "一受凉就吐清口水，胃里还翻腾得慌，肚子也咕噜响，拉出来的东西稀，手脚还发凉。",
+      "query": "呕吐清水 肠鸣 便溏 畏寒肢冷",
+      "gold": [
+        "L1-S006",
+        "L1-S013",
+        "L1-S014",
+        "L1-S024"
+      ],
+      "pool_hit": 4,
+      "window_hit": 4,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G033",
+      "split": "holdout",
+      "text": "夜里睡着了一身汗，后背都湿了，过一会儿又觉得冷。",
+      "query": "盗汗 夜间汗出 畏寒",
+      "gold": [
+        "L1-S044",
+        "L1-S063"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G034",
+      "split": "holdout",
+      "text": "吃完饭得把裤腰带松开，不然勒得肚子难受。",
+      "query": "餐后腹胀 脘腹胀满 腹部胀满",
+      "gold": [
+        "L1-S029"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G035",
+      "split": "holdout",
+      "text": "嘴里苦得很，吃啥都没味儿，看见饭就饱了。",
+      "query": "口苦 口淡无味 食欲不振 早饱",
+      "gold": [
+        "L1-S008",
+        "L1-S017"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G036",
+      "split": "holdout",
+      "text": "讲课多了嗓子发哑，晚上躺下老呛着咳，胸口中间还像有东西堵着，咽口水都别扭，有时候得坐起来缓半天。",
+      "query": "咽部异物感 夜间呛咳 胸骨后堵闷 声音嘶哑",
+      "gold": [
+        "L1-S001",
+        "L1-S039",
+        "L1-S040"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G037",
+      "split": "holdout",
+      "text": "一加班到后半夜，胃里就空得难受，还有点想吐。",
+      "query": "胃脘空虚 饥饿痛 恶心",
+      "gold": [
+        "L1-S011"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G038",
+      "split": "holdout",
+      "text": "拉完肚子当时轻快，过一会儿又开始绞着疼。",
+      "query": "腹痛 痛而欲泻 泻后痛减",
+      "gold": [
+        "L1-S050"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G039",
+      "split": "holdout",
+      "text": "这肚子里头凉飕飕地疼，拿手按着能好受点。",
+      "query": "脘腹冷痛 喜按 得温痛减",
+      "gold": [
+        "L1-S051"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G040",
+      "split": "holdout",
+      "text": "有时候拉稀，有时候又干得拉不出来，来回折腾。",
+      "query": "大便时干时稀 腹泻便秘交替 排便不调",
+      "gold": [
+        "L1-S026",
+        "L1-S047",
+        "L1-S049",
+        "L1-S055"
+      ],
+      "pool_hit": 4,
+      "window_hit": 4,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G041",
+      "split": "dev",
+      "text": "最近瘦了七八斤，裤腰都松了，吃完饭胃里堵，嘴里发苦，晚上还睡不好，也不知道跟胃有没有关系。",
+      "query": "消瘦 体重下降 胃脘痞满 口苦 失眠",
+      "gold": [
+        "L1-S017",
+        "L1-S029",
+        "L1-S045",
+        "L1-S064"
+      ],
+      "pool_hit": 4,
+      "window_hit": 4,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G042",
+      "split": "holdout",
+      "text": "骑电动车吹了冷风，回来就一趟趟跑厕所，拉得跟水一样。",
+      "query": "水样便 腹泻 泄泻 受凉",
+      "gold": [
+        "L1-S044",
+        "L1-S047",
+        "L1-S058"
+      ],
+      "pool_hit": 3,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": [
+        "L1-S044"
+      ]
+    },
+    {
+      "id": "B-G043",
+      "split": "dev",
+      "text": "嗝打起来没完，嘴里还冒酸水，饭都吃不下。",
+      "query": "嗳气 反酸 食欲不振",
+      "gold": [
+        "L1-S008",
+        "L1-S010",
+        "L1-S025"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G044",
+      "split": "dev",
+      "text": "胸口正中像有东西卡着，咽饭得就着水往下送。",
+      "query": "吞咽困难 胸骨后梗阻 噎膈",
+      "gold": [
+        "L1-S035",
+        "L1-S038"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G045",
+      "split": "holdout",
+      "text": "早上闹钟没响就醒了，肚子一阵绞痛，得赶紧去厕所。",
+      "query": "腹痛 绞痛 晨起腹泻 便意急迫",
+      "gold": [
+        "L1-S050"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G046",
+      "split": "holdout",
+      "text": "嘴里黏黏的，抽完烟更觉得糊了一层东西。",
+      "query": "口黏 口黏腻 口干",
+      "gold": [
+        "L1-S062"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G047",
+      "split": "dev",
+      "text": "人没劲，懒得说话，走两步就喘。",
+      "query": "乏力 气短 少气懒言 神疲",
+      "gold": [
+        "L1-S022",
+        "L1-S069"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G048",
+      "split": "holdout",
+      "text": "一紧张就胃疼，带毕业班这半年尤其厉害，疼起来两边肋骨下面也胀，老想叹气，饭也吃不下，晚上还翻来覆去。",
+      "query": "胃痛 胁胀 善太息 纳差 失眠",
+      "gold": [
+        "L1-S003",
+        "L1-S007",
+        "L1-S008",
+        "L1-S020",
+        "L1-S021",
+        "L1-S045"
+      ],
+      "pool_hit": 6,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": [
+        "L1-S008",
+        "L1-S020",
+        "L1-S021"
+      ]
+    },
+    {
+      "id": "B-G049",
+      "split": "dev",
+      "text": "尿黄得很，嘴里也干，晚上还老睡不踏实。",
+      "query": "小便黄 口干 失眠",
+      "gold": [
+        "L1-S015",
+        "L1-S045"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G050",
+      "split": "dev",
+      "text": "吃饭没个准点，胃里老是火烧火燎的，偶尔还往上冒酸水。",
+      "query": "胃脘灼热 烧心 反酸",
+      "gold": [
+        "L1-S025",
+        "L1-S032"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G051",
+      "split": "holdout",
+      "text": "拉出来的味儿特别冲，自己都嫌。",
+      "query": "大便臭秽 大便气味秽臭 湿滞",
+      "gold": [
+        "L1-S061"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G052",
+      "split": "holdout",
+      "text": "早上起来眼皮肿，手也发胀，嘴里黏，吃完东西肚子胀，人还没劲，不知道是不是水喝多了。",
+      "query": "眼睑浮肿 腹胀 口黏 乏力",
+      "gold": [
+        "L1-S022",
+        "L1-S029",
+        "L1-S062",
+        "L1-S068"
+      ],
+      "pool_hit": 4,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": [
+        "L1-S029"
+      ]
+    },
+    {
+      "id": "B-G053",
+      "split": "dev",
+      "text": "坐久了肚子胀得像个鼓，站起来走一会儿放几个屁才舒服。",
+      "query": "腹胀 矢气 肠鸣 痞满",
+      "gold": [
+        "L1-S068"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G054",
+      "split": "dev",
+      "text": "一吃油大的就拉稀，有时候还肚子疼。",
+      "query": "腹泻 油腻诱发 腹痛 大便溏",
+      "gold": [
+        "L1-S047",
+        "L1-S050"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G055",
+      "split": "dev",
+      "text": "手脚老是凉，夏天也得穿袜子睡觉。",
+      "query": "畏寒肢冷 手足不温 阳虚",
+      "gold": [
+        "L1-S023"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G056",
+      "split": "holdout",
+      "text": "最近记性差，开会老走神，胃里也不舒服，嘴里苦，晚上睡不好，人特别累。",
+      "query": "健忘 口苦 失眠 乏力 胃脘不适",
+      "gold": [
+        "L1-S017",
+        "L1-S022",
+        "L1-S045"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G057",
+      "split": "holdout",
+      "text": "半夜胃里反上来一股酸水，呛得直咳嗽。",
+      "query": "反酸 夜间反流 呛咳",
+      "gold": [
+        "L1-S025"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G058",
+      "split": "holdout",
+      "text": "肚子咕噜咕噜叫得同事都听见，挺尴尬的。",
+      "query": "肠鸣 腹鸣 肠鸣音亢进",
+      "gold": [
+        "L1-S024"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G059",
+      "split": "holdout",
+      "text": "吃点东西就堵在胸口下面，半天下不去。",
+      "query": "胃脘痞满 食后加重 痞闷",
+      "gold": [
+        "L1-S001"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G060",
+      "split": "dev",
+      "text": "来例假前胸胁两边胀，脾气也急，胃跟着不舒服，嘴里发苦，人还特别累，学生一吵就烦得不行。",
+      "query": "经前胁胀 烦躁易怒 口苦 胃脘不适",
+      "gold": [
+        "L1-S007",
+        "L1-S017",
+        "L1-S019",
+        "L1-S022",
+        "L1-S041"
+      ],
+      "pool_hit": 5,
+      "window_hit": 4,
+      "pool_miss": [],
+      "window_miss": [
+        "L1-S022"
+      ]
+    },
+    {
+      "id": "B-G061",
+      "split": "dev",
+      "text": "早晨起来第一件事就是跑厕所，大便不成形，冲不干净。",
+      "query": "晨起腹泻 大便溏 便溏不爽",
+      "gold": [
+        "L1-S014",
+        "L1-S058"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G062",
+      "split": "holdout",
+      "text": "这几天嘴里干得发苦，喝水也不管用。",
+      "query": "口干 口苦 渴不欲饮",
+      "gold": [
+        "L1-S016",
+        "L1-S017"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G063",
+      "split": "dev",
+      "text": "腰酸腿软，干点活就累得不行，饭也吃不多，肚子还老咕噜响，晚上起夜好几趟。",
+      "query": "腰膝酸软 夜尿频多 肠鸣 纳差 乏力",
+      "gold": [
+        "L1-S008",
+        "L1-S022",
+        "L1-S024",
+        "L1-S052"
+      ],
+      "pool_hit": 4,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": [
+        "L1-S008"
+      ]
+    },
+    {
+      "id": "B-G064",
+      "split": "holdout",
+      "text": "一喝凉水，胃里就抽着疼，得用手捂着，有时候还往上冒清口水，饭也不敢多吃，吃完又觉得堵得慌。",
+      "query": "胃痛 遇冷加重 泛吐清水 胃脘痞满",
+      "gold": [
+        "L1-S001",
+        "L1-S003",
+        "L1-S006",
+        "L1-S013",
+        "L1-S029"
+      ],
+      "pool_hit": 5,
+      "window_hit": 5,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G065",
+      "split": "holdout",
+      "text": "晚上躺下胸口就发闷，得垫两个枕头才睡得着。",
+      "query": "胸闷 夜间加重 平卧加重",
+      "gold": [
+        "L1-S037"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G066",
+      "split": "dev",
+      "text": "拉大便的时候得使劲，出一身汗，起来还头晕。",
+      "query": "排便困难 便秘 大便干结 乏力",
+      "gold": [
+        "L1-S056",
+        "L1-S063"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [
+        "L1-S063"
+      ],
+      "window_miss": [
+        "L1-S063"
+      ]
+    },
+    {
+      "id": "B-G067",
+      "split": "dev",
+      "text": "嘴里老觉得甜腻腻的，吃啥都不香。",
+      "query": "口甜 口黏 纳呆 食欲不振",
+      "gold": [
+        "L1-S008"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G068",
+      "split": "holdout",
+      "text": "心里一烦就爱叹气，肋骨下面也跟着胀，晚上睡不好，白天没精神，嘴里还老是黏糊糊的。",
+      "query": "善太息 胁胀 口黏 失眠 乏力",
+      "gold": [
+        "L1-S007",
+        "L1-S019",
+        "L1-S020",
+        "L1-S021",
+        "L1-S022",
+        "L1-S045",
+        "L1-S062"
+      ],
+      "pool_hit": 7,
+      "window_hit": 5,
+      "pool_miss": [],
+      "window_miss": [
+        "L1-S019",
+        "L1-S020"
+      ]
+    },
+    {
+      "id": "B-G069",
+      "split": "dev",
+      "text": "这几天大便干，两三天才去一趟，蹲得满头汗。",
+      "query": "便秘 大便干结 排便困难",
+      "gold": [
+        "L1-S026"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G070",
+      "split": "holdout",
+      "text": "下午老觉得饿，不吃点东西心就慌，手也抖，嘴里冒酸水，吃完又觉得堵得慌。",
+      "query": "心慌 手抖 反酸 胃脘痞满",
+      "gold": [
+        "L1-S001",
+        "L1-S025",
+        "L1-S029",
+        "L1-S042"
+      ],
+      "pool_hit": 3,
+      "window_hit": 2,
+      "pool_miss": [
+        "L1-S042"
+      ],
+      "window_miss": [
+        "L1-S029",
+        "L1-S042"
+      ]
+    },
+    {
+      "id": "B-G071",
+      "split": "dev",
+      "text": "肚子一疼就得赶紧找厕所，慢一步就来不及。",
+      "query": "腹痛 便意急迫 腹泻 里急",
+      "gold": [
+        "L1-S058"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G072",
+      "split": "holdout",
+      "text": "胸口到嗓子这一段火辣辣的，像喝了烫水。",
+      "query": "烧心 胸骨后灼热 反流",
+      "gold": [
+        "L1-S032",
+        "L1-S033"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G073",
+      "split": "holdout",
+      "text": "早上嘴里有味儿，自己都能闻到，刷了牙也管不了多久。",
+      "query": "口臭 口气秽臭",
+      "gold": [
+        "L1-S027"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G074",
+      "split": "dev",
+      "text": "这几天肚子胀得难受，敲着嘭嘭响，饭也吃不下。",
+      "query": "腹胀 胀满 鼓胀",
+      "gold": [
+        "L1-S008",
+        "L1-S068"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [
+        "L1-S008"
+      ],
+      "window_miss": [
+        "L1-S008"
+      ]
+    },
+    {
+      "id": "B-G075",
+      "split": "dev",
+      "text": "晚上睡觉老出汗，枕头都湿了，白天又怕冷，手脚凉，腰也酸，人没劲。",
+      "query": "盗汗 畏寒 腰酸 乏力 手足凉",
+      "gold": [
+        "L1-S022",
+        "L1-S023",
+        "L1-S044",
+        "L1-S052",
+        "L1-S063"
+      ],
+      "pool_hit": 5,
+      "window_hit": 5,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G076",
+      "split": "holdout",
+      "text": "咽东西的时候胸口中间疼一下，像有东西划过去。",
+      "query": "吞咽疼痛 胸骨后疼痛 吞咽不利",
+      "gold": [
+        "L1-S038"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G077",
+      "split": "dev",
+      "text": "一喝咖啡就肚子疼，拉完才缓过来。",
+      "query": "腹痛 腹泻 便后痛减",
+      "gold": [
+        "L1-S050",
+        "L1-S057"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G078",
+      "split": "holdout",
+      "text": "有时候好几天拉不出来，有时候又拉得停不住。",
+      "query": "便秘 腹泻 交替 大便不调",
+      "gold": [
+        "L1-S049"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G079",
+      "split": "dev",
+      "text": "吃完饭老往上嗝气，嘴里一股饭味儿。",
+      "query": "嗳气 嗳腐 食积",
+      "gold": [
+        "L1-S010"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G080",
+      "split": "holdout",
+      "text": "身体沉，头也昏昏沉沉的，早上起来特别明显，嘴里发黏，吃点东西就堵在胸口下面，半天下不去。",
+      "query": "头重 身重 口黏 胃脘痞满",
+      "gold": [
+        "L1-S001",
+        "L1-S028",
+        "L1-S062"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G082",
+      "split": "dev",
+      "text": "一吹空调肚子就咕噜，接着就得跑厕所。",
+      "query": "受凉腹泻 肠鸣 遇寒加重 腹痛即泻",
+      "gold": [
+        "L1-S006",
+        "L1-S024",
+        "L1-S058"
+      ],
+      "pool_hit": 3,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G083",
+      "split": "dev",
+      "text": "嘴里苦，眼睛也干，晚上翻来覆去睡不着，心里烦，老想叹气，饭也吃不下。",
+      "query": "口苦 目干 失眠 心烦 善太息",
+      "gold": [
+        "L1-S008",
+        "L1-S017",
+        "L1-S019",
+        "L1-S020",
+        "L1-S045"
+      ],
+      "pool_hit": 5,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": [
+        "L1-S008",
+        "L1-S020"
+      ]
+    },
+    {
+      "id": "B-G084",
+      "split": "holdout",
+      "text": "来学校早，常常没吃早饭，到第三节课胃就隐隐疼，嘴里冒酸水，人也有点发慌，手心里都是汗。",
+      "query": "空腹胃痛 泛酸 心慌 手心汗出",
+      "gold": [
+        "L1-S004",
+        "L1-S025"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G085",
+      "split": "dev",
+      "text": "大便稀，一天三四趟，拉完还觉得没拉净，肚子咕噜响，人也没劲，嘴里还发黏。",
+      "query": "便溏 排便不尽 肠鸣 乏力 口黏",
+      "gold": [
+        "L1-S014",
+        "L1-S022",
+        "L1-S024",
+        "L1-S062"
+      ],
+      "pool_hit": 4,
+      "window_hit": 4,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G086",
+      "split": "dev",
+      "text": "嘴里发黏，早上起来舌头上像糊了一层。",
+      "query": "口黏 晨起口黏 舌苔厚腻",
+      "gold": [
+        "L1-S062"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G087",
+      "split": "dev",
+      "text": "两肋下面胀，吃完饭更明显，叹口气能松快些，肚子还咕噜咕噜响，晚上也睡不踏实。",
+      "query": "胁肋胀满 嗳气则舒 善太息 肠鸣 寐差",
+      "gold": [
+        "L1-S007",
+        "L1-S020",
+        "L1-S024",
+        "L1-S029",
+        "L1-S045"
+      ],
+      "pool_hit": 5,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": [
+        "L1-S029",
+        "L1-S045"
+      ]
+    },
+    {
+      "id": "B-G088",
+      "split": "dev",
+      "text": "胸口堵得慌，像有口气上不来，得深吸一口气，嗓子眼还有东西卡着，晚上躺下更明显。",
+      "query": "胸闷 气短 咽中异物感 梅核气 卧则加重",
+      "gold": [
+        "L1-S001",
+        "L1-S036",
+        "L1-S037",
+        "L1-S043"
+      ],
+      "pool_hit": 4,
+      "window_hit": 3,
+      "pool_miss": [],
+      "window_miss": [
+        "L1-S043"
+      ]
+    },
+    {
+      "id": "B-G089",
+      "split": "holdout",
+      "text": "最近老是犯呕，闻到油腻味儿就想吐。",
+      "query": "恶心 厌油腻 闻油欲吐 泛呕",
+      "gold": [
+        "L1-S011"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G090",
+      "split": "dev",
+      "text": "晚上收工回来吃一大碗面，躺下就胸口火辣辣，还往上返酸水，嗓子眼发堵，半夜咳醒，第二天嘴里又苦又干。",
+      "query": "烧心 反酸 咽部堵塞感 夜间咳嗽 口苦",
+      "gold": [
+        "L1-S017",
+        "L1-S025",
+        "L1-S032",
+        "L1-S040"
+      ],
+      "pool_hit": 4,
+      "window_hit": 4,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G091",
+      "split": "dev",
+      "text": "我也不冒酸水，就是吃完胃里堵得慌。",
+      "query": "餐后痞满 胃脘痞闷 食后胀满",
+      "gold": [
+        "L1-S001",
+        "L1-S029"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G092",
+      "split": "holdout",
+      "text": "不是疼，是胀得难受，像肚子里有气出不来。",
+      "query": "腹胀 气滞 排气不畅 腹部胀满",
+      "gold": [
+        "L1-S068"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G093",
+      "split": "holdout",
+      "text": "以前老是拉稀，现在反倒干得拉不出来。",
+      "query": "便秘 大便干结 排便困难",
+      "gold": [
+        "L1-S026",
+        "L1-S047",
+        "L1-S049",
+        "L1-S055"
+      ],
+      "pool_hit": 4,
+      "window_hit": 4,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G094",
+      "split": "holdout",
+      "text": "我不觉得嘴里苦，就是发黏，像含了棉花。",
+      "query": "口黏 口中黏腻 苔腻",
+      "gold": [
+        "L1-S062"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G097",
+      "split": "holdout",
+      "text": "俺不恶心，就是看见饭没胃口，吃两口就顶住了。",
+      "query": "纳呆 早饱 食欲不振 食少",
+      "gold": [
+        "L1-S001",
+        "L1-S008"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G098",
+      "split": "dev",
+      "text": "胸口不疼，是火辣辣的，说疼也不像疼。",
+      "query": "烧心 胸骨后灼热 灼痛 嘈杂",
+      "gold": [
+        "L1-S032"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G100",
+      "split": "dev",
+      "text": "不是拉肚子，是大便干，蹲半天拉不出来。",
+      "query": "便秘 大便干结 排便困难 便难",
+      "gold": [
+        "L1-S026",
+        "L1-S049"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G101",
+      "split": "dev",
+      "text": "肚子不胀，就是老咕噜咕噜响，响得人心烦。",
+      "query": "肠鸣 腹鸣 肠鸣亢进",
+      "gold": [
+        "L1-S019",
+        "L1-S024"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [
+        "L1-S019"
+      ],
+      "window_miss": [
+        "L1-S019"
+      ]
+    },
+    {
+      "id": "B-G102",
+      "split": "dev",
+      "text": "我不心烦，就是累，懒得说话，回家就想躺着。",
+      "query": "乏力 神疲 懒言 嗜卧",
+      "gold": [
+        "L1-S069"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G103",
+      "split": "dev",
+      "text": "不是胃疼，是胸口后面烧得慌，位置不一样。",
+      "query": "烧心 胸骨后灼热 灼痛",
+      "gold": [
+        "L1-S032",
+        "L1-S033"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G104",
+      "split": "holdout",
+      "text": "有时候干有时候稀，不是一直拉稀。",
+      "query": "大便时干时稀 便溏便秘交替",
+      "gold": [
+        "L1-S055"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G105",
+      "split": "dev",
+      "text": "俺晚上睡得着，就是天不亮容易醒，醒了就得上厕所。",
+      "query": "早醒 晨起腹泻 五更泻 凌晨排便",
+      "gold": [
+        "L1-S045",
+        "L1-S048"
+      ],
+      "pool_hit": 2,
+      "window_hit": 2,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G106",
+      "split": "dev",
+      "text": "不反胃，也不吐，就是吃完老打嗝。",
+      "query": "嗳气 打嗝 食后嗳气",
+      "gold": [
+        "L1-S010"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G107",
+      "split": "holdout",
+      "text": "不是没胃口，是饿得快，刚吃完又想吃。",
+      "query": "多食易饥 消谷善饥 食欲亢进",
+      "gold": [
+        "L1-S042"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G108",
+      "split": "dev",
+      "text": "我手脚不凉，就是身上沉，像背了个包。",
+      "query": "身重 肢体困重 乏力 头身沉重",
+      "gold": [
+        "L1-S028"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G109",
+      "split": "holdout",
+      "text": "不是天天拉不出来，偶尔干，多数时候还成形。",
+      "query": "大便偏干 偶发便秘 排便费力",
+      "gold": [
+        "L1-S026"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G110",
+      "split": "holdout",
+      "text": "我不打嗝，就是胃里气往上顶，非得打出来才舒服。",
+      "query": "嗳气 胃气上逆 气逆上冲",
+      "gold": [
+        "L1-S043"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    },
+    {
+      "id": "B-G114",
+      "split": "dev",
+      "text": "我这种情况能不能吃水果？凉的是不是得避开？",
+      "query": "生冷饮食 腹部不适 忌生冷",
+      "gold": [
+        "L1-S006"
+      ],
+      "pool_hit": 1,
+      "window_hit": 1,
+      "pool_miss": [],
+      "window_miss": []
+    }
+  ],
+  "bundle": "2026.11.30.2",
+  "bundle_dir": "D:\\workspace\\src\\tcm\\tcm_experiments\\dist\\bundle-2026.11.30.2",
+  "sweep": [
+    {
+      "top_k": 10,
+      "hit": 365,
+      "gold": 425,
+      "full": 172,
+      "n": 217,
+      "recall": 0.8588235294117647,
+      "full_rate": 0.7926267281105991
+    },
+    {
+      "top_k": 20,
+      "hit": 395,
+      "gold": 425,
+      "full": 196,
+      "n": 217,
+      "recall": 0.9294117647058824,
+      "full_rate": 0.9032258064516129
+    },
+    {
+      "top_k": 30,
+      "hit": 409,
+      "gold": 425,
+      "full": 205,
+      "n": 217,
+      "recall": 0.9623529411764706,
+      "full_rate": 0.9447004608294931
+    },
+    {
+      "top_k": 40,
+      "hit": 417,
+      "gold": 425,
+      "full": 210,
+      "n": 217,
+      "recall": 0.9811764705882353,
+      "full_rate": 0.967741935483871
+    },
+    {
+      "top_k": 50,
+      "hit": 418,
+      "gold": 425,
+      "full": 211,
+      "n": 217,
+      "recall": 0.9835294117647059,
+      "full_rate": 0.9723502304147466
+    }
+  ]
+}

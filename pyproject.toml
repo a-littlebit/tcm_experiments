@@ -9,3 +9,11 @@ dependencies = [
     "numpy>=2.5.5",
     "opencv-python-headless>=5.1.0.95",
 ]
+
+[project.optional-dependencies]
+# 召回实验需要与线上同一份 ONNX 推理；主流程用不到，故列为可选。
+#   uv pip install --python .venv -e ".[eval]"
+eval = [
+    "onnxruntime>=1.32",
+    "tokenizers>=0.23",
+]
