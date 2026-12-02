@@ -33,6 +33,7 @@
 | [`eval/INVERSION_REPORT.md`](../eval/INVERSION_REPORT.md) | 门控与评分一致性审计：208 个候选对、逆序率 3.37%、Top-1 未变。 |
 | [`eval/ONLINE_RECALL_REPORT.md`](../eval/ONLINE_RECALL_REPORT.md) | 线上召回形态还原：Agent 写关键词 vs 原句，池口径 98.35%、top20 窗口 92.94%；损失主要来自窗口截断而非写词。 |
 | [`eval/RANKING_REPORT.md`](../eval/RANKING_REPORT.md) | 排序：先修三个逻辑 bug（分句冗余、单 term 三次 embed、名称档硬分层），给出 baseline（@20 91.76%），再叠加每词保底名额（@10 85.88%→90.82%）。 |
+| [`eval/FOLLOWUP_REPORT.md`](../eval/FOLLOWUP_REPORT.md) | 追问策略效率：need 策略把总追问项数从 8.17 降到 3.33，每轮上限 k=2 是拐点；问超过 need 反而增加复合。 |
 | [`eval/e2e_report*.md`](../eval/) | 端到端报告及歧义集 / 生成集对照。 |
 | [`eval/atom_extracting/`](../eval/atom_extracting/) | 原子标签规范与各轮独立评测结果。 |
 | [`eval/COLLOQUIAL_CHANGELOG.md`](../eval/COLLOQUIAL_CHANGELOG.md)、[`eval/RELEVANCE_CHANGELOG.md`](../eval/RELEVANCE_CHANGELOG.md)、[`eval/ADMISSION_AUDIT.md`](../eval/ADMISSION_AUDIT.md)、[`eval/SHORTLIST_ATTRIBUTION.md`](../eval/SHORTLIST_ATTRIBUTION.md) | 专项实验与变更记录，详见各文件内小节。 |
