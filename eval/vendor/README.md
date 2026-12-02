@@ -10,10 +10,10 @@
 | `onnx_embed.py` | `tcm_inference_backend:src/tcm_inference/retrieval/onnx_embed.py` |
 | `snapshot.py` | 复刻 `src/tcm_inference/graph/memory.py` 的 `atoms()` 数据形状 |
 | `followup_shared.py` | `tcm_inference_backend:src/tcm_inference/steps/followup.py`（commit `00efe50`，改造前的对照） |
-| `followup_need.py` | `tcm_inference_backend:src/tcm_inference/steps/followup.py`（commit `4843a6a`，按 need 排序 + 目标集内稀缺度） |
+| `followup_need.py` | `tcm_inference_backend:src/tcm_inference/steps/followup.py`（commit `78e5d3b`，按 need 排序 + 目标集内稀缺度 + 否认/撤回过滤） |
 
 - **快照源 commit**：召回四件为 `ee0ca18`（2026-12-01）；两个追问策略分别为
-  `00efe50` 与 `4843a6a`（2026-12-02）。
+  `00efe50` 与 `78e5d3b`（2026-12-02）。
 - **改动范围**：只把 `KnowledgeRepository` / `Embedder` 的类型注解换成 `Any`，
   删掉对仓储各方法的调用以外的 import。**算法与常量逐行未改。**
 - **为什么抄而不是引用**：正式项目按自己的节奏迭代，实验要能独立复现。

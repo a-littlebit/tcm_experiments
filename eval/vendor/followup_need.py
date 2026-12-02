@@ -1,6 +1,6 @@
 """need 追问策略快照：只问 need 最小的目标，多目标取特异原子集。
 
-来源：`tcm_inference_backend` commit `4843a6a` 的
+来源：`tcm_inference_backend` commit `78e5d3b` 的
 `src/tcm_inference/steps/followup.py`。只去掉正式项目的领域对象依赖，改为鸭子类型；
 缺口拆分、特异集、稀有度回退的规则逐字保留。
 
@@ -16,7 +16,7 @@ FALLBACK_QUESTIONS = (
 )
 
 
-def _eligible(item, asked: set[str], denied: set[str]) -> bool:
+def _eligible(item, asked: set[str], unavailable: set[str]) -> bool:
     if item.satisfied or item.kind not in ("primary", "secondary"):
         return False
     text = (item.text or "").strip()
@@ -24,13 +24,13 @@ def _eligible(item, asked: set[str], denied: set[str]) -> bool:
         return False
     if text in asked:
         return False
-    if all(atom in denied for atom in item.matched_atoms):
+    if all(atom in unavailable for atom in item.matched_atoms):
         return False
     return True
 
 
-def _missing_items(cand, asked: set[str], denied: set[str]) -> list:
-    return [e for e in cand.evidence if _eligible(e, asked, denied)]
+def _missing_items(cand, asked: set[str], unavailable: set[str]) -> list:
+    return [e for e in cand.evidence if _eligible(e, asked, unavailable)]
 
 
 def _gap_items(cand, items: list) -> list:
@@ -68,19 +68,21 @@ def questions_for(
     targets,
     limit: int = 5,
     asked: set[str] | None = None,
-    denied: set[str] | None = None,
+    unavailable: set[str] | None = None,
     coverage: dict[str, int] | None = None,
 ) -> list[str]:
     """`targets` 必须已经是「need 相同且最小」的那批候选。"""
     asked = asked or set()
-    denied = denied or set()
+    unavailable = unavailable or set()
     targets = list(targets)
     if not targets:
         return []
 
     if len(targets) == 1:
-        items = _gap_items(targets[0], _missing_items(targets[0], asked, denied))
+        items = _gap_items(targets[0], _missing_items(targets[0], asked, unavailable))
         return [e.text for e in items][:limit]
 
-    per_target = {c.syndrome_id: _missing_items(c, asked, denied) for c in targets}
+    per_target = {
+        c.syndrome_id: _missing_items(c, asked, unavailable) for c in targets
+    }
     return _multi_target(per_target, coverage or {}, limit)
