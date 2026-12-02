@@ -1,261 +1,170 @@
 {
  "cases": {
-  "cases": 79,
+  "cases": 46,
   "by_need": {
-   "1": 43,
-   "2": 36
+   "1": 23,
+   "2": 23
   },
-  "skipped": 9,
+  "skipped": 2227,
   "skipped_examples": [
-   "S-02/p_only: 找不到能造出 >=2 suspect 的邻居",
-   "S-03/p_only: 找不到能造出 >=2 suspect 的邻居",
-   "S-04/p_only: 找不到能造出 >=2 suspect 的邻居",
-   "S-06/s_only: 目标未到 suspected need=2",
-   "S-07/p_only: 找不到能造出 >=2 suspect 的邻居",
-   "S-07/s_only: 目标未到 suspected need=2",
-   "S-08/s_gap: 目标未到 suspected need=1",
-   "S-08/s_only: 目标未到 suspected need=2",
-   "S-14/p_only: 找不到能造出 >=2 suspect 的邻居"
+   "S-01/s_gap/S-03: 补齐后是指南多证",
+   "S-01/s_gap/S-03: 补齐后是指南多证",
+   "S-01/s_gap/S-03: 补齐后是指南多证",
+   "S-01/s_gap/S-03: 补齐后是指南多证",
+   "S-01/s_gap/S-03: 补齐后是指南多证",
+   "S-01/s_gap/S-03: 补齐后是指南多证",
+   "S-01/s_gap/S-05: 补齐后是指南多证",
+   "S-01/s_gap/S-05: 补齐后是指南多证",
+   "S-01/s_gap/S-05: 补齐后是指南多证",
+   "S-01/s_gap/S-05: 补齐后是指南多证"
   ]
  },
  "policies": [
   {
-   "cases": 79,
-   "success": 52,
-   "composite": 19,
+   "cases": 46,
+   "success": 44,
+   "composite": 0,
    "wrong": 0,
    "no_target": 0,
-   "no_question": 8,
+   "no_question": 2,
    "no_progress": 0,
    "timeout": 0,
-   "success_rate": 0.6582,
-   "avg_rounds": 1.63,
-   "avg_items_per_round": 5,
-   "avg_total_items": 8.17,
+   "success_rate": 0.9565,
+   "avg_rounds": 1.8,
+   "avg_items_per_round": 4.95,
+   "avg_total_items": 8.89,
    "policy": "shared",
    "limit": 5
   },
   {
-   "cases": 79,
-   "success": 69,
-   "composite": 5,
-   "wrong": 3,
+   "cases": 46,
+   "success": 44,
+   "composite": 0,
+   "wrong": 0,
    "no_target": 0,
-   "no_question": 2,
+   "no_question": 0,
    "no_progress": 0,
-   "timeout": 0,
-   "success_rate": 0.8734,
-   "avg_rounds": 2.99,
+   "timeout": 2,
+   "success_rate": 0.9565,
+   "avg_rounds": 2.64,
    "avg_items_per_round": 1,
-   "avg_total_items": 2.99,
+   "avg_total_items": 2.64,
    "policy": "need-1",
    "limit": 1
   },
   {
-   "cases": 79,
-   "success": 68,
-   "composite": 5,
-   "wrong": 3,
+   "cases": 46,
+   "success": 45,
+   "composite": 0,
+   "wrong": 0,
    "no_target": 0,
-   "no_question": 2,
+   "no_question": 1,
    "no_progress": 0,
-   "timeout": 1,
-   "success_rate": 0.8608,
-   "avg_rounds": 2.21,
-   "avg_items_per_round": 1.79,
-   "avg_total_items": 3.96,
+   "timeout": 0,
+   "success_rate": 0.9783,
+   "avg_rounds": 2.09,
+   "avg_items_per_round": 1.73,
+   "avg_total_items": 3.62,
    "policy": "need-2",
    "limit": 2
   },
   {
-   "cases": 79,
-   "success": 68,
-   "composite": 5,
-   "wrong": 3,
+   "cases": 46,
+   "success": 45,
+   "composite": 0,
+   "wrong": 0,
    "no_target": 0,
-   "no_question": 2,
+   "no_question": 1,
    "no_progress": 0,
-   "timeout": 1,
-   "success_rate": 0.8608,
-   "avg_rounds": 1.93,
-   "avg_items_per_round": 2.26,
-   "avg_total_items": 4.35,
+   "timeout": 0,
+   "success_rate": 0.9783,
+   "avg_rounds": 1.82,
+   "avg_items_per_round": 2.1,
+   "avg_total_items": 3.82,
    "policy": "need-3",
    "limit": 3
   },
   {
-   "cases": 79,
-   "success": 68,
-   "composite": 5,
-   "wrong": 3,
+   "cases": 46,
+   "success": 45,
+   "composite": 0,
+   "wrong": 0,
    "no_target": 0,
-   "no_question": 2,
+   "no_question": 1,
    "no_progress": 0,
-   "timeout": 1,
-   "success_rate": 0.8608,
+   "timeout": 0,
+   "success_rate": 0.9783,
    "avg_rounds": 1.69,
-   "avg_items_per_round": 2.47,
-   "avg_total_items": 4.18,
+   "avg_items_per_round": 2.2,
+   "avg_total_items": 3.71,
    "policy": "need-5",
    "limit": 5
   },
   {
-   "cases": 79,
-   "success": 69,
-   "composite": 5,
-   "wrong": 3,
+   "cases": 46,
+   "success": 45,
+   "composite": 0,
+   "wrong": 0,
    "no_target": 0,
-   "no_question": 2,
+   "no_question": 1,
    "no_progress": 0,
    "timeout": 0,
-   "success_rate": 0.8734,
-   "avg_rounds": 1.68,
-   "avg_items_per_round": 2.55,
-   "avg_total_items": 4.29,
+   "success_rate": 0.9783,
+   "avg_rounds": 1.64,
+   "avg_items_per_round": 2.16,
+   "avg_total_items": 3.56,
    "policy": "need-all",
    "limit": 99
   },
   {
-   "cases": 79,
-   "success": 45,
-   "composite": 34,
+   "cases": 46,
+   "success": 46,
+   "composite": 0,
    "wrong": 0,
    "no_target": 0,
    "no_question": 0,
    "no_progress": 0,
    "timeout": 0,
-   "success_rate": 0.5696,
+   "success_rate": 1.0,
    "avg_rounds": 1,
-   "avg_items_per_round": 12.22,
-   "avg_total_items": 12.22,
+   "avg_items_per_round": 11.48,
+   "avg_total_items": 11.48,
    "policy": "greedy",
    "limit": 99
   }
  ],
  "by_need_need_all": {
   "1": {
-   "cases": 43,
-   "success": 37,
-   "composite": 4,
-   "wrong": 2,
+   "cases": 23,
+   "success": 23,
+   "composite": 0,
+   "wrong": 0,
    "no_target": 0,
    "no_question": 0,
    "no_progress": 0,
    "timeout": 0,
-   "success_rate": 0.8605,
-   "avg_rounds": 1.16,
-   "avg_items_per_round": 2.53,
-   "avg_total_items": 2.95
+   "success_rate": 1.0,
+   "avg_rounds": 1.13,
+   "avg_items_per_round": 2,
+   "avg_total_items": 2.26
   },
   "2": {
-   "cases": 36,
-   "success": 32,
-   "composite": 1,
-   "wrong": 1,
+   "cases": 23,
+   "success": 22,
+   "composite": 0,
+   "wrong": 0,
    "no_target": 0,
-   "no_question": 2,
+   "no_question": 1,
    "no_progress": 0,
    "timeout": 0,
-   "success_rate": 0.8889,
-   "avg_rounds": 2.28,
-   "avg_items_per_round": 2.56,
-   "avg_total_items": 5.84
+   "success_rate": 0.9565,
+   "avg_rounds": 2.18,
+   "avg_items_per_round": 2.25,
+   "avg_total_items": 4.91
   }
  },
  "detail": {
   "shared": [
-   {
-    "case": "S-01-s_gap-S-03",
-    "target": "S-01",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-01-p_gap-S-03",
-    "target": "S-01",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-01-p_only-S-17",
-    "target": "S-01",
-    "need": 2,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-01-s_only-S-03",
-    "target": "S-01",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-02-s_gap-S-01",
-    "target": "S-02",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-02-p_gap-S-01",
-    "target": "S-02",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-02-s_only-S-01",
-    "target": "S-02",
-    "need": 2,
-    "result": {
-     "status": "composite",
-     "rounds": 2,
-     "items_per_round": [
-      5,
-      5
-     ],
-     "total_items": 10
-    }
-   },
    {
     "case": "S-03-s_gap-S-01",
     "target": "S-03",
@@ -285,6 +194,21 @@
     }
    },
    {
+    "case": "S-03-p_only-S-01",
+    "target": "S-03",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 3,
+     "items_per_round": [
+      5,
+      5,
+      4
+     ],
+     "total_items": 14
+    }
+   },
+   {
     "case": "S-03-s_only-S-01",
     "target": "S-03",
     "need": 2,
@@ -296,168 +220,6 @@
       5
      ],
      "total_items": 10
-    }
-   },
-   {
-    "case": "S-04-s_gap-S-01",
-    "target": "S-04",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-04-p_gap-S-03",
-    "target": "S-04",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-04-s_only-S-03",
-    "target": "S-04",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-05-s_gap-S-01",
-    "target": "S-05",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-05-p_gap-S-01",
-    "target": "S-05",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-05-p_only-S-01",
-    "target": "S-05",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      5,
-      5
-     ],
-     "total_items": 10
-    }
-   },
-   {
-    "case": "S-05-s_only-S-01",
-    "target": "S-05",
-    "need": 2,
-    "result": {
-     "status": "no_question",
-     "rounds": 5,
-     "items_per_round": [
-      5,
-      5,
-      5,
-      5,
-      3
-     ],
-     "total_items": 23
-    }
-   },
-   {
-    "case": "S-06-s_gap-S-03",
-    "target": "S-06",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-06-p_gap-S-03",
-    "target": "S-06",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-06-p_only-S-04",
-    "target": "S-06",
-    "need": 2,
-    "result": {
-     "status": "composite",
-     "rounds": 2,
-     "items_per_round": [
-      5,
-      5
-     ],
-     "total_items": 10
-    }
-   },
-   {
-    "case": "S-07-s_gap-S-03",
-    "target": "S-07",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-07-p_gap-S-03",
-    "target": "S-07",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
     }
    },
    {
@@ -476,68 +238,20 @@
     }
    },
    {
-    "case": "S-08-p_only-S-06",
+    "case": "S-08-p_only-S-05",
     "target": "S-08",
     "need": 2,
     "result": {
-     "status": "composite",
-     "rounds": 1,
+     "status": "success",
+     "rounds": 5,
      "items_per_round": [
-      5
+      5,
+      5,
+      5,
+      5,
+      3
      ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-10-s_gap-S-11",
-    "target": "S-10",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-10-p_gap-S-06",
-    "target": "S-10",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-10-p_only-S-11",
-    "target": "S-10",
-    "need": 2,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-10-s_only-S-08",
-    "target": "S-10",
-    "need": 2,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
+     "total_items": 23
     }
    },
    {
@@ -580,17 +294,20 @@
     }
    },
    {
-    "case": "S-11-s_only-S-08",
+    "case": "S-11-s_only-S-06",
     "target": "S-11",
     "need": 2,
     "result": {
-     "status": "success",
-     "rounds": 2,
+     "status": "no_question",
+     "rounds": 5,
      "items_per_round": [
       5,
-      5
+      5,
+      5,
+      1,
+      3
      ],
-     "total_items": 10
+     "total_items": 19
     }
    },
    {
@@ -641,117 +358,11 @@
     "need": 2,
     "result": {
      "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      5,
-      5
-     ],
-     "total_items": 10
-    }
-   },
-   {
-    "case": "S-13-s_gap-S-06",
-    "target": "S-13",
-    "need": 1,
-    "result": {
-     "status": "success",
      "rounds": 1,
      "items_per_round": [
       5
      ],
      "total_items": 5
-    }
-   },
-   {
-    "case": "S-13-p_gap-S-06",
-    "target": "S-13",
-    "need": 1,
-    "result": {
-     "status": "no_question",
-     "rounds": 6,
-     "items_per_round": [
-      5,
-      5,
-      5,
-      5,
-      5,
-      3
-     ],
-     "total_items": 28
-    }
-   },
-   {
-    "case": "S-13-p_only-S-11",
-    "target": "S-13",
-    "need": 2,
-    "result": {
-     "status": "composite",
-     "rounds": 2,
-     "items_per_round": [
-      5,
-      5
-     ],
-     "total_items": 10
-    }
-   },
-   {
-    "case": "S-13-s_only-S-06",
-    "target": "S-13",
-    "need": 2,
-    "result": {
-     "status": "no_question",
-     "rounds": 7,
-     "items_per_round": [
-      5,
-      5,
-      5,
-      5,
-      5,
-      1,
-      3
-     ],
-     "total_items": 29
-    }
-   },
-   {
-    "case": "S-14-s_gap-S-10",
-    "target": "S-14",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      5,
-      5
-     ],
-     "total_items": 10
-    }
-   },
-   {
-    "case": "S-14-p_gap-S-08",
-    "target": "S-14",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-14-s_only-S-10",
-    "target": "S-14",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      5,
-      5
-     ],
-     "total_items": 10
     }
    },
    {
@@ -760,20 +371,6 @@
     "need": 1,
     "result": {
      "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      5,
-      5
-     ],
-     "total_items": 10
-    }
-   },
-   {
-    "case": "S-15-p_gap-S-01",
-    "target": "S-15",
-    "need": 1,
-    "result": {
-     "status": "success",
      "rounds": 1,
      "items_per_round": [
       5
@@ -782,17 +379,35 @@
     }
    },
    {
+    "case": "S-15-p_gap-S-01",
+    "target": "S-15",
+    "need": 1,
+    "result": {
+     "status": "no_question",
+     "rounds": 5,
+     "items_per_round": [
+      5,
+      5,
+      5,
+      5,
+      3
+     ],
+     "total_items": 23
+    }
+   },
+   {
     "case": "S-15-p_only-S-01",
     "target": "S-15",
     "need": 2,
     "result": {
      "status": "success",
-     "rounds": 2,
+     "rounds": 3,
      "items_per_round": [
+      5,
       5,
       5
      ],
-     "total_items": 10
+     "total_items": 15
     }
    },
    {
@@ -810,22 +425,8 @@
     }
    },
    {
-    "case": "S-16-s_gap-S-01",
-    "target": "S-16",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      5,
-      5
-     ],
-     "total_items": 10
-    }
-   },
-   {
-    "case": "S-16-p_gap-S-01",
-    "target": "S-16",
+    "case": "S-17-s_gap-S-01",
+    "target": "S-17",
     "need": 1,
     "result": {
      "status": "success",
@@ -834,52 +435,6 @@
       5
      ],
      "total_items": 5
-    }
-   },
-   {
-    "case": "S-16-p_only-S-22",
-    "target": "S-16",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      5,
-      5
-     ],
-     "total_items": 10
-    }
-   },
-   {
-    "case": "S-16-s_only-S-01",
-    "target": "S-16",
-    "need": 2,
-    "result": {
-     "status": "no_question",
-     "rounds": 6,
-     "items_per_round": [
-      5,
-      5,
-      5,
-      5,
-      2,
-      3
-     ],
-     "total_items": 25
-    }
-   },
-   {
-    "case": "S-17-s_gap-S-01",
-    "target": "S-17",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      5,
-      5
-     ],
-     "total_items": 10
     }
    },
    {
@@ -915,16 +470,15 @@
     "need": 2,
     "result": {
      "status": "success",
-     "rounds": 2,
+     "rounds": 1,
      "items_per_round": [
-      5,
       5
      ],
-     "total_items": 10
+     "total_items": 5
     }
    },
    {
-    "case": "S-18-s_gap-S-15",
+    "case": "S-18-s_gap-S-01",
     "target": "S-18",
     "need": 1,
     "result": {
@@ -937,52 +491,44 @@
     }
    },
    {
-    "case": "S-18-p_gap-S-15",
+    "case": "S-18-p_gap-S-01",
     "target": "S-18",
     "need": 1,
     "result": {
-     "status": "no_question",
-     "rounds": 5,
+     "status": "success",
+     "rounds": 1,
      "items_per_round": [
-      5,
-      5,
-      5,
-      5,
-      3
+      5
      ],
-     "total_items": 23
+     "total_items": 5
     }
    },
    {
-    "case": "S-18-p_only-S-19",
+    "case": "S-18-p_only-S-01",
     "target": "S-18",
     "need": 2,
     "result": {
      "status": "success",
-     "rounds": 3,
+     "rounds": 2,
      "items_per_round": [
-      5,
       5,
       5
      ],
-     "total_items": 15
+     "total_items": 10
     }
    },
    {
-    "case": "S-18-s_only-S-16",
+    "case": "S-18-s_only-S-01",
     "target": "S-18",
     "need": 2,
     "result": {
-     "status": "no_question",
-     "rounds": 5,
+     "status": "success",
+     "rounds": 2,
      "items_per_round": [
       5,
-      5,
-      5,
-      4,
-      3
+      5
      ],
-     "total_items": 22
+     "total_items": 10
     }
    },
    {
@@ -1028,25 +574,21 @@
     }
    },
    {
-    "case": "S-19-s_only-S-18",
+    "case": "S-19-s_only-S-01",
     "target": "S-19",
     "need": 2,
     "result": {
-     "status": "no_question",
-     "rounds": 6,
+     "status": "success",
+     "rounds": 2,
      "items_per_round": [
       5,
-      5,
-      5,
-      5,
-      2,
-      3
+      5
      ],
-     "total_items": 25
+     "total_items": 10
     }
    },
    {
-    "case": "S-20-s_gap-S-15",
+    "case": "S-20-s_gap-S-01",
     "target": "S-20",
     "need": 1,
     "result": {
@@ -1063,7 +605,35 @@
     "target": "S-20",
     "need": 1,
     "result": {
-     "status": "composite",
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      5
+     ],
+     "total_items": 5
+    }
+   },
+   {
+    "case": "S-20-p_only-S-01",
+    "target": "S-20",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 3,
+     "items_per_round": [
+      5,
+      5,
+      4
+     ],
+     "total_items": 14
+    }
+   },
+   {
+    "case": "S-20-s_only-S-01",
+    "target": "S-20",
+    "need": 2,
+    "result": {
+     "status": "success",
      "rounds": 2,
      "items_per_round": [
       5,
@@ -1073,46 +643,17 @@
     }
    },
    {
-    "case": "S-20-p_only-S-16",
-    "target": "S-20",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-20-s_only-S-16",
-    "target": "S-20",
-    "need": 2,
-    "result": {
-     "status": "no_question",
-     "rounds": 5,
-     "items_per_round": [
-      5,
-      5,
-      5,
-      4,
-      3
-     ],
-     "total_items": 22
-    }
-   },
-   {
-    "case": "S-21-s_gap-S-15",
+    "case": "S-21-s_gap-S-01",
     "target": "S-21",
     "need": 1,
     "result": {
      "status": "success",
-     "rounds": 1,
+     "rounds": 2,
      "items_per_round": [
+      5,
       5
      ],
-     "total_items": 5
+     "total_items": 10
     }
    },
    {
@@ -1120,17 +661,16 @@
     "target": "S-21",
     "need": 1,
     "result": {
-     "status": "composite",
-     "rounds": 2,
+     "status": "success",
+     "rounds": 1,
      "items_per_round": [
-      5,
       5
      ],
-     "total_items": 10
+     "total_items": 5
     }
    },
    {
-    "case": "S-21-p_only-S-23",
+    "case": "S-21-p_only-S-01",
     "target": "S-21",
     "need": 2,
     "result": {
@@ -1143,7 +683,7 @@
     }
    },
    {
-    "case": "S-21-s_only-S-16",
+    "case": "S-21-s_only-S-01",
     "target": "S-21",
     "need": 2,
     "result": {
@@ -1269,111 +809,6 @@
   ],
   "need-1": [
    {
-    "case": "S-01-s_gap-S-03",
-    "target": "S-01",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
-    "case": "S-01-p_gap-S-03",
-    "target": "S-01",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 4,
-     "items_per_round": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "total_items": 4
-    }
-   },
-   {
-    "case": "S-01-p_only-S-17",
-    "target": "S-01",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      1,
-      1
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-01-s_only-S-03",
-    "target": "S-01",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 5,
-     "items_per_round": [
-      1,
-      1,
-      1,
-      1,
-      1
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-02-s_gap-S-01",
-    "target": "S-02",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
-    "case": "S-02-p_gap-S-01",
-    "target": "S-02",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      1,
-      1
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-02-s_only-S-01",
-    "target": "S-02",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 6,
-     "items_per_round": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
-     ],
-     "total_items": 6
-    }
-   },
-   {
     "case": "S-03-s_gap-S-01",
     "target": "S-03",
     "need": 1,
@@ -1401,7 +836,7 @@
     }
    },
    {
-    "case": "S-03-s_only-S-01",
+    "case": "S-03-p_only-S-01",
     "target": "S-03",
     "need": 2,
     "result": {
@@ -1416,144 +851,8 @@
     }
    },
    {
-    "case": "S-04-s_gap-S-01",
-    "target": "S-04",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      1,
-      1
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-04-p_gap-S-03",
-    "target": "S-04",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 9,
-     "items_per_round": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
-     ],
-     "total_items": 9
-    }
-   },
-   {
-    "case": "S-04-s_only-S-03",
-    "target": "S-04",
-    "need": 2,
-    "result": {
-     "status": "no_question",
-     "rounds": 6,
-     "items_per_round": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
-     ],
-     "total_items": 6
-    }
-   },
-   {
-    "case": "S-05-s_gap-S-01",
-    "target": "S-05",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
-    "case": "S-05-p_gap-S-01",
-    "target": "S-05",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
-    "case": "S-05-p_only-S-01",
-    "target": "S-05",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      1,
-      1
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-05-s_only-S-01",
-    "target": "S-05",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 5,
-     "items_per_round": [
-      1,
-      1,
-      1,
-      1,
-      1
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-06-s_gap-S-03",
-    "target": "S-06",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
-    "case": "S-06-p_gap-S-03",
-    "target": "S-06",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
-    "case": "S-06-p_only-S-04",
-    "target": "S-06",
+    "case": "S-03-s_only-S-01",
+    "target": "S-03",
     "need": 2,
     "result": {
      "status": "success",
@@ -1564,41 +863,6 @@
       1
      ],
      "total_items": 3
-    }
-   },
-   {
-    "case": "S-07-s_gap-S-03",
-    "target": "S-07",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
-    "case": "S-07-p_gap-S-03",
-    "target": "S-07",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 10,
-     "items_per_round": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
-     ],
-     "total_items": 10
     }
    },
    {
@@ -1616,88 +880,18 @@
     }
    },
    {
-    "case": "S-08-p_only-S-06",
+    "case": "S-08-p_only-S-05",
     "target": "S-08",
     "need": 2,
     "result": {
      "status": "success",
-     "rounds": 5,
+     "rounds": 3,
      "items_per_round": [
-      1,
-      1,
       1,
       1,
       1
      ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-10-s_gap-S-11",
-    "target": "S-10",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 2,
-     "items_per_round": [
-      1,
-      1
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-10-p_gap-S-06",
-    "target": "S-10",
-    "need": 1,
-    "result": {
-     "status": "wrong",
-     "rounds": 6,
-     "items_per_round": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
-     ],
-     "total_items": 6
-    }
-   },
-   {
-    "case": "S-10-p_only-S-11",
-    "target": "S-10",
-    "need": 2,
-    "result": {
-     "status": "composite",
-     "rounds": 2,
-     "items_per_round": [
-      1,
-      1
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-10-s_only-S-08",
-    "target": "S-10",
-    "need": 2,
-    "result": {
-     "status": "wrong",
-     "rounds": 10,
-     "items_per_round": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
-     ],
-     "total_items": 10
+     "total_items": 3
     }
    },
    {
@@ -1742,18 +936,20 @@
     }
    },
    {
-    "case": "S-11-s_only-S-08",
+    "case": "S-11-s_only-S-06",
     "target": "S-11",
     "need": 2,
     "result": {
      "status": "success",
-     "rounds": 3,
+     "rounds": 5,
      "items_per_round": [
+      1,
+      1,
       1,
       1,
       1
      ],
-     "total_items": 3
+     "total_items": 5
     }
    },
    {
@@ -1803,70 +999,10 @@
     "target": "S-12",
     "need": 2,
     "result": {
-     "status": "success",
-     "rounds": 4,
+     "status": "timeout",
+     "rounds": 12,
      "items_per_round": [
       1,
-      1,
-      1,
-      1
-     ],
-     "total_items": 4
-    }
-   },
-   {
-    "case": "S-13-s_gap-S-06",
-    "target": "S-13",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
-    "case": "S-13-p_gap-S-06",
-    "target": "S-13",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 5,
-     "items_per_round": [
-      1,
-      1,
-      1,
-      1,
-      1
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-13-p_only-S-11",
-    "target": "S-13",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 3,
-     "items_per_round": [
-      1,
-      1,
-      1
-     ],
-     "total_items": 3
-    }
-   },
-   {
-    "case": "S-13-s_only-S-06",
-    "target": "S-13",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 11,
-     "items_per_round": [
       1,
       1,
       1,
@@ -1879,62 +1015,7 @@
       1,
       1
      ],
-     "total_items": 11
-    }
-   },
-   {
-    "case": "S-14-s_gap-S-10",
-    "target": "S-14",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      1,
-      1
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-14-p_gap-S-08",
-    "target": "S-14",
-    "need": 1,
-    "result": {
-     "status": "wrong",
-     "rounds": 6,
-     "items_per_round": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
-     ],
-     "total_items": 6
-    }
-   },
-   {
-    "case": "S-14-s_only-S-10",
-    "target": "S-14",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 11,
-     "items_per_round": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
-     ],
-     "total_items": 11
+     "total_items": 12
     }
    },
    {
@@ -1956,11 +1037,15 @@
     "need": 1,
     "result": {
      "status": "success",
-     "rounds": 1,
+     "rounds": 5,
      "items_per_round": [
+      1,
+      1,
+      1,
+      1,
       1
      ],
-     "total_items": 1
+     "total_items": 5
     }
    },
    {
@@ -1969,12 +1054,13 @@
     "need": 2,
     "result": {
      "status": "success",
-     "rounds": 2,
+     "rounds": 3,
      "items_per_round": [
+      1,
       1,
       1
      ],
-     "total_items": 2
+     "total_items": 3
     }
    },
    {
@@ -1994,65 +1080,6 @@
       1
      ],
      "total_items": 7
-    }
-   },
-   {
-    "case": "S-16-s_gap-S-01",
-    "target": "S-16",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
-    "case": "S-16-p_gap-S-01",
-    "target": "S-16",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      1,
-      1
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-16-p_only-S-22",
-    "target": "S-16",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      1,
-      1
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-16-s_only-S-01",
-    "target": "S-16",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 6,
-     "items_per_round": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
-     ],
-     "total_items": 6
     }
    },
    {
@@ -2087,12 +1114,13 @@
     "need": 2,
     "result": {
      "status": "success",
-     "rounds": 2,
+     "rounds": 3,
      "items_per_round": [
+      1,
       1,
       1
      ],
-     "total_items": 2
+     "total_items": 3
     }
    },
    {
@@ -2111,7 +1139,7 @@
     }
    },
    {
-    "case": "S-18-s_gap-S-15",
+    "case": "S-18-s_gap-S-01",
     "target": "S-18",
     "need": 1,
     "result": {
@@ -2124,23 +1152,20 @@
     }
    },
    {
-    "case": "S-18-p_gap-S-15",
+    "case": "S-18-p_gap-S-01",
     "target": "S-18",
     "need": 1,
     "result": {
      "status": "success",
-     "rounds": 4,
+     "rounds": 1,
      "items_per_round": [
-      1,
-      1,
-      1,
       1
      ],
-     "total_items": 4
+     "total_items": 1
     }
    },
    {
-    "case": "S-18-p_only-S-19",
+    "case": "S-18-p_only-S-01",
     "target": "S-18",
     "need": 2,
     "result": {
@@ -2155,21 +1180,19 @@
     }
    },
    {
-    "case": "S-18-s_only-S-16",
+    "case": "S-18-s_only-S-01",
     "target": "S-18",
     "need": 2,
     "result": {
      "status": "success",
-     "rounds": 6,
+     "rounds": 4,
      "items_per_round": [
-      1,
-      1,
       1,
       1,
       1,
       1
      ],
-     "total_items": 6
+     "total_items": 4
     }
    },
    {
@@ -2215,13 +1238,14 @@
     }
    },
    {
-    "case": "S-19-s_only-S-18",
+    "case": "S-19-s_only-S-01",
     "target": "S-19",
     "need": 2,
     "result": {
-     "status": "success",
-     "rounds": 11,
+     "status": "timeout",
+     "rounds": 12,
      "items_per_round": [
+      1,
       1,
       1,
       1,
@@ -2234,21 +1258,20 @@
       1,
       1
      ],
-     "total_items": 11
+     "total_items": 12
     }
    },
    {
-    "case": "S-20-s_gap-S-15",
+    "case": "S-20-s_gap-S-01",
     "target": "S-20",
     "need": 1,
     "result": {
      "status": "success",
-     "rounds": 2,
+     "rounds": 1,
      "items_per_round": [
-      1,
       1
      ],
-     "total_items": 2
+     "total_items": 1
     }
    },
    {
@@ -2256,38 +1279,35 @@
     "target": "S-20",
     "need": 1,
     "result": {
-     "status": "composite",
-     "rounds": 5,
+     "status": "success",
+     "rounds": 1,
      "items_per_round": [
-      1,
-      1,
-      1,
-      1,
       1
      ],
-     "total_items": 5
+     "total_items": 1
     }
    },
    {
-    "case": "S-20-p_only-S-16",
+    "case": "S-20-p_only-S-01",
     "target": "S-20",
     "need": 2,
     "result": {
      "status": "success",
-     "rounds": 2,
+     "rounds": 3,
      "items_per_round": [
+      1,
       1,
       1
      ],
-     "total_items": 2
+     "total_items": 3
     }
    },
    {
-    "case": "S-20-s_only-S-16",
+    "case": "S-20-s_only-S-01",
     "target": "S-20",
     "need": 2,
     "result": {
-     "status": "no_question",
+     "status": "success",
      "rounds": 7,
      "items_per_round": [
       1,
@@ -2302,7 +1322,7 @@
     }
    },
    {
-    "case": "S-21-s_gap-S-15",
+    "case": "S-21-s_gap-S-01",
     "target": "S-21",
     "need": 1,
     "result": {
@@ -2321,7 +1341,7 @@
     "target": "S-21",
     "need": 1,
     "result": {
-     "status": "composite",
+     "status": "success",
      "rounds": 4,
      "items_per_round": [
       1,
@@ -2333,7 +1353,7 @@
     }
    },
    {
-    "case": "S-21-p_only-S-23",
+    "case": "S-21-p_only-S-01",
     "target": "S-21",
     "need": 2,
     "result": {
@@ -2348,7 +1368,7 @@
     }
    },
    {
-    "case": "S-21-s_only-S-16",
+    "case": "S-21-s_only-S-01",
     "target": "S-21",
     "need": 2,
     "result": {
@@ -2483,104 +1503,6 @@
   ],
   "need-2": [
    {
-    "case": "S-01-s_gap-S-03",
-    "target": "S-01",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-01-p_gap-S-03",
-    "target": "S-01",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 3,
-     "items_per_round": [
-      2,
-      2,
-      2
-     ],
-     "total_items": 6
-    }
-   },
-   {
-    "case": "S-01-p_only-S-17",
-    "target": "S-01",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      2,
-      1
-     ],
-     "total_items": 3
-    }
-   },
-   {
-    "case": "S-01-s_only-S-03",
-    "target": "S-01",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 4,
-     "items_per_round": [
-      2,
-      2,
-      2,
-      1
-     ],
-     "total_items": 7
-    }
-   },
-   {
-    "case": "S-02-s_gap-S-01",
-    "target": "S-02",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-02-p_gap-S-01",
-    "target": "S-02",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-02-s_only-S-01",
-    "target": "S-02",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      2,
-      2
-     ],
-     "total_items": 4
-    }
-   },
-   {
     "case": "S-03-s_gap-S-01",
     "target": "S-03",
     "need": 1,
@@ -2607,7 +1529,7 @@
     }
    },
    {
-    "case": "S-03-s_only-S-01",
+    "case": "S-03-p_only-S-01",
     "target": "S-03",
     "need": 2,
     "result": {
@@ -2621,170 +1543,11 @@
     }
    },
    {
-    "case": "S-04-s_gap-S-01",
-    "target": "S-04",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-04-p_gap-S-03",
-    "target": "S-04",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 8,
-     "items_per_round": [
-      2,
-      2,
-      2,
-      2,
-      2,
-      2,
-      2,
-      2
-     ],
-     "total_items": 16
-    }
-   },
-   {
-    "case": "S-04-s_only-S-03",
-    "target": "S-04",
-    "need": 2,
-    "result": {
-     "status": "no_question",
-     "rounds": 5,
-     "items_per_round": [
-      2,
-      2,
-      2,
-      2,
-      1
-     ],
-     "total_items": 9
-    }
-   },
-   {
-    "case": "S-05-s_gap-S-01",
-    "target": "S-05",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
-    "case": "S-05-p_gap-S-01",
-    "target": "S-05",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-05-p_only-S-01",
-    "target": "S-05",
+    "case": "S-03-s_only-S-01",
+    "target": "S-03",
     "need": 2,
     "result": {
      "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      2,
-      1
-     ],
-     "total_items": 3
-    }
-   },
-   {
-    "case": "S-05-s_only-S-01",
-    "target": "S-05",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 3,
-     "items_per_round": [
-      2,
-      2,
-      2
-     ],
-     "total_items": 6
-    }
-   },
-   {
-    "case": "S-06-s_gap-S-03",
-    "target": "S-06",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-06-p_gap-S-03",
-    "target": "S-06",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
-    "case": "S-06-p_only-S-04",
-    "target": "S-06",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 3,
-     "items_per_round": [
-      2,
-      1,
-      2
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-07-s_gap-S-03",
-    "target": "S-07",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-07-p_gap-S-03",
-    "target": "S-07",
-    "need": 1,
-    "result": {
-     "status": "composite",
      "rounds": 2,
      "items_per_round": [
       2,
@@ -2808,79 +1571,17 @@
     }
    },
    {
-    "case": "S-08-p_only-S-06",
+    "case": "S-08-p_only-S-05",
     "target": "S-08",
     "need": 2,
     "result": {
      "status": "success",
-     "rounds": 3,
-     "items_per_round": [
-      2,
-      2,
-      2
-     ],
-     "total_items": 6
-    }
-   },
-   {
-    "case": "S-10-s_gap-S-11",
-    "target": "S-10",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-10-p_gap-S-06",
-    "target": "S-10",
-    "need": 1,
-    "result": {
-     "status": "wrong",
-     "rounds": 5,
-     "items_per_round": [
-      2,
-      2,
-      2,
-      2,
-      2
-     ],
-     "total_items": 10
-    }
-   },
-   {
-    "case": "S-10-p_only-S-11",
-    "target": "S-10",
-    "need": 2,
-    "result": {
-     "status": "composite",
      "rounds": 2,
      "items_per_round": [
       2,
       2
      ],
      "total_items": 4
-    }
-   },
-   {
-    "case": "S-10-s_only-S-08",
-    "target": "S-10",
-    "need": 2,
-    "result": {
-     "status": "wrong",
-     "rounds": 5,
-     "items_per_round": [
-      2,
-      2,
-      2,
-      2,
-      2
-     ],
-     "total_items": 10
     }
    },
    {
@@ -2924,17 +1625,19 @@
     }
    },
    {
-    "case": "S-11-s_only-S-08",
+    "case": "S-11-s_only-S-06",
     "target": "S-11",
     "need": 2,
     "result": {
      "status": "success",
-     "rounds": 2,
+     "rounds": 4,
      "items_per_round": [
+      2,
+      2,
       2,
       1
      ],
-     "total_items": 3
+     "total_items": 7
     }
    },
    {
@@ -2983,19 +1686,26 @@
     "target": "S-12",
     "need": 2,
     "result": {
-     "status": "success",
-     "rounds": 3,
+     "status": "no_question",
+     "rounds": 10,
      "items_per_round": [
       2,
       2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
       1
      ],
-     "total_items": 5
+     "total_items": 15
     }
    },
    {
-    "case": "S-13-s_gap-S-06",
-    "target": "S-13",
+    "case": "S-15-s_gap-S-01",
+    "target": "S-15",
     "need": 1,
     "result": {
      "status": "success",
@@ -3007,8 +1717,8 @@
     }
    },
    {
-    "case": "S-13-p_gap-S-06",
-    "target": "S-13",
+    "case": "S-15-p_gap-S-01",
+    "target": "S-15",
     "need": 1,
     "result": {
      "status": "success",
@@ -3020,122 +1730,6 @@
       2
      ],
      "total_items": 8
-    }
-   },
-   {
-    "case": "S-13-p_only-S-11",
-    "target": "S-13",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      2,
-      2
-     ],
-     "total_items": 4
-    }
-   },
-   {
-    "case": "S-13-s_only-S-06",
-    "target": "S-13",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 10,
-     "items_per_round": [
-      2,
-      2,
-      2,
-      2,
-      2,
-      2,
-      2,
-      2,
-      2,
-      2
-     ],
-     "total_items": 20
-    }
-   },
-   {
-    "case": "S-14-s_gap-S-10",
-    "target": "S-14",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-14-p_gap-S-08",
-    "target": "S-14",
-    "need": 1,
-    "result": {
-     "status": "wrong",
-     "rounds": 5,
-     "items_per_round": [
-      2,
-      2,
-      2,
-      2,
-      2
-     ],
-     "total_items": 10
-    }
-   },
-   {
-    "case": "S-14-s_only-S-10",
-    "target": "S-14",
-    "need": 2,
-    "result": {
-     "status": "timeout",
-     "rounds": 12,
-     "items_per_round": [
-      2,
-      2,
-      2,
-      2,
-      2,
-      2,
-      2,
-      2,
-      2,
-      2,
-      2,
-      1
-     ],
-     "total_items": 23
-    }
-   },
-   {
-    "case": "S-15-s_gap-S-01",
-    "target": "S-15",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
-    "case": "S-15-p_gap-S-01",
-    "target": "S-15",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
     }
    },
    {
@@ -3168,62 +1762,6 @@
       1
      ],
      "total_items": 11
-    }
-   },
-   {
-    "case": "S-16-s_gap-S-01",
-    "target": "S-16",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-16-p_gap-S-01",
-    "target": "S-16",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-16-p_only-S-22",
-    "target": "S-16",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      2,
-      1
-     ],
-     "total_items": 3
-    }
-   },
-   {
-    "case": "S-16-s_only-S-01",
-    "target": "S-16",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 4,
-     "items_per_round": [
-      2,
-      2,
-      2,
-      2
-     ],
-     "total_items": 8
     }
    },
    {
@@ -3281,35 +1819,33 @@
     }
    },
    {
-    "case": "S-18-s_gap-S-15",
+    "case": "S-18-s_gap-S-01",
     "target": "S-18",
     "need": 1,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      2
+      1
      ],
-     "total_items": 2
+     "total_items": 1
     }
    },
    {
-    "case": "S-18-p_gap-S-15",
+    "case": "S-18-p_gap-S-01",
     "target": "S-18",
     "need": 1,
     "result": {
      "status": "success",
-     "rounds": 3,
+     "rounds": 1,
      "items_per_round": [
-      2,
-      2,
-      2
+      1
      ],
-     "total_items": 6
+     "total_items": 1
     }
    },
    {
-    "case": "S-18-p_only-S-19",
+    "case": "S-18-p_only-S-01",
     "target": "S-18",
     "need": 2,
     "result": {
@@ -3323,19 +1859,18 @@
     }
    },
    {
-    "case": "S-18-s_only-S-16",
+    "case": "S-18-s_only-S-01",
     "target": "S-18",
     "need": 2,
     "result": {
      "status": "success",
-     "rounds": 4,
+     "rounds": 3,
      "items_per_round": [
       2,
       2,
-      2,
-      2
+      1
      ],
-     "total_items": 8
+     "total_items": 5
     }
    },
    {
@@ -3379,7 +1914,7 @@
     }
    },
    {
-    "case": "S-19-s_only-S-18",
+    "case": "S-19-s_only-S-01",
     "target": "S-19",
     "need": 2,
     "result": {
@@ -3397,7 +1932,7 @@
     }
    },
    {
-    "case": "S-20-s_gap-S-15",
+    "case": "S-20-s_gap-S-01",
     "target": "S-20",
     "need": 1,
     "result": {
@@ -3414,19 +1949,16 @@
     "target": "S-20",
     "need": 1,
     "result": {
-     "status": "composite",
-     "rounds": 4,
+     "status": "success",
+     "rounds": 1,
      "items_per_round": [
-      2,
-      2,
-      2,
-      2
+      1
      ],
-     "total_items": 8
+     "total_items": 1
     }
    },
    {
-    "case": "S-20-p_only-S-16",
+    "case": "S-20-p_only-S-01",
     "target": "S-20",
     "need": 2,
     "result": {
@@ -3440,25 +1972,23 @@
     }
    },
    {
-    "case": "S-20-s_only-S-16",
+    "case": "S-20-s_only-S-01",
     "target": "S-20",
     "need": 2,
     "result": {
-     "status": "no_question",
-     "rounds": 6,
+     "status": "success",
+     "rounds": 4,
      "items_per_round": [
       2,
       2,
       2,
-      1,
-      1,
       1
      ],
-     "total_items": 9
+     "total_items": 7
     }
    },
    {
-    "case": "S-21-s_gap-S-15",
+    "case": "S-21-s_gap-S-01",
     "target": "S-21",
     "need": 1,
     "result": {
@@ -3476,18 +2006,17 @@
     "target": "S-21",
     "need": 1,
     "result": {
-     "status": "composite",
-     "rounds": 3,
+     "status": "success",
+     "rounds": 2,
      "items_per_round": [
-      2,
       2,
       2
      ],
-     "total_items": 6
+     "total_items": 4
     }
    },
    {
-    "case": "S-21-p_only-S-23",
+    "case": "S-21-p_only-S-01",
     "target": "S-21",
     "need": 2,
     "result": {
@@ -3501,18 +2030,17 @@
     }
    },
    {
-    "case": "S-21-s_only-S-16",
+    "case": "S-21-s_only-S-01",
     "target": "S-21",
     "need": 2,
     "result": {
      "status": "success",
-     "rounds": 3,
+     "rounds": 2,
      "items_per_round": [
       2,
-      2,
-      1
+      2
      ],
-     "total_items": 5
+     "total_items": 4
     }
    },
    {
@@ -3633,102 +2161,6 @@
   ],
   "need-3": [
    {
-    "case": "S-01-s_gap-S-03",
-    "target": "S-01",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      3
-     ],
-     "total_items": 3
-    }
-   },
-   {
-    "case": "S-01-p_gap-S-03",
-    "target": "S-01",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      2,
-      3
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-01-p_only-S-17",
-    "target": "S-01",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      3,
-      1
-     ],
-     "total_items": 4
-    }
-   },
-   {
-    "case": "S-01-s_only-S-03",
-    "target": "S-01",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 3,
-     "items_per_round": [
-      2,
-      3,
-      1
-     ],
-     "total_items": 6
-    }
-   },
-   {
-    "case": "S-02-s_gap-S-01",
-    "target": "S-02",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      3
-     ],
-     "total_items": 3
-    }
-   },
-   {
-    "case": "S-02-p_gap-S-01",
-    "target": "S-02",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      3
-     ],
-     "total_items": 3
-    }
-   },
-   {
-    "case": "S-02-s_only-S-01",
-    "target": "S-02",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      3,
-      3
-     ],
-     "total_items": 6
-    }
-   },
-   {
     "case": "S-03-s_gap-S-01",
     "target": "S-03",
     "need": 1,
@@ -3755,7 +2187,7 @@
     }
    },
    {
-    "case": "S-03-s_only-S-01",
+    "case": "S-03-p_only-S-01",
     "target": "S-03",
     "need": 2,
     "result": {
@@ -3769,173 +2201,17 @@
     }
    },
    {
-    "case": "S-04-s_gap-S-01",
-    "target": "S-04",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      3
-     ],
-     "total_items": 3
-    }
-   },
-   {
-    "case": "S-04-p_gap-S-03",
-    "target": "S-04",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 7,
-     "items_per_round": [
-      2,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3
-     ],
-     "total_items": 20
-    }
-   },
-   {
-    "case": "S-04-s_only-S-03",
-    "target": "S-04",
-    "need": 2,
-    "result": {
-     "status": "no_question",
-     "rounds": 4,
-     "items_per_round": [
-      2,
-      3,
-      3,
-      1
-     ],
-     "total_items": 9
-    }
-   },
-   {
-    "case": "S-05-s_gap-S-01",
-    "target": "S-05",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
-    "case": "S-05-p_gap-S-01",
-    "target": "S-05",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-05-p_only-S-01",
-    "target": "S-05",
+    "case": "S-03-s_only-S-01",
+    "target": "S-03",
     "need": 2,
     "result": {
      "status": "success",
      "rounds": 2,
      "items_per_round": [
       2,
-      1
-     ],
-     "total_items": 3
-    }
-   },
-   {
-    "case": "S-05-s_only-S-01",
-    "target": "S-05",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      3,
       2
      ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-06-s_gap-S-03",
-    "target": "S-06",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-06-p_gap-S-03",
-    "target": "S-06",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
-    "case": "S-06-p_only-S-04",
-    "target": "S-06",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 3,
-     "items_per_round": [
-      3,
-      1,
-      2
-     ],
-     "total_items": 6
-    }
-   },
-   {
-    "case": "S-07-s_gap-S-03",
-    "target": "S-07",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-07-p_gap-S-03",
-    "target": "S-07",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 2,
-     "items_per_round": [
-      3,
-      3
-     ],
-     "total_items": 6
+     "total_items": 4
     }
    },
    {
@@ -3953,77 +2229,17 @@
     }
    },
    {
-    "case": "S-08-p_only-S-06",
+    "case": "S-08-p_only-S-05",
     "target": "S-08",
     "need": 2,
     "result": {
      "status": "success",
-     "rounds": 3,
-     "items_per_round": [
-      2,
-      2,
-      2
-     ],
-     "total_items": 6
-    }
-   },
-   {
-    "case": "S-10-s_gap-S-11",
-    "target": "S-10",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-10-p_gap-S-06",
-    "target": "S-10",
-    "need": 1,
-    "result": {
-     "status": "wrong",
-     "rounds": 4,
-     "items_per_round": [
-      2,
-      2,
-      3,
-      3
-     ],
-     "total_items": 10
-    }
-   },
-   {
-    "case": "S-10-p_only-S-11",
-    "target": "S-10",
-    "need": 2,
-    "result": {
-     "status": "composite",
      "rounds": 2,
      "items_per_round": [
       2,
-      2
-     ],
-     "total_items": 4
-    }
-   },
-   {
-    "case": "S-10-s_only-S-08",
-    "target": "S-10",
-    "need": 2,
-    "result": {
-     "status": "wrong",
-     "rounds": 4,
-     "items_per_round": [
-      2,
-      2,
-      2,
       3
      ],
-     "total_items": 9
+     "total_items": 5
     }
    },
    {
@@ -4067,17 +2283,18 @@
     }
    },
    {
-    "case": "S-11-s_only-S-08",
+    "case": "S-11-s_only-S-06",
     "target": "S-11",
     "need": 2,
     "result": {
      "status": "success",
-     "rounds": 2,
+     "rounds": 3,
      "items_per_round": [
-      2,
+      3,
+      3,
       1
      ],
-     "total_items": 3
+     "total_items": 7
     }
    },
    {
@@ -4125,31 +2342,39 @@
     "target": "S-12",
     "need": 2,
     "result": {
-     "status": "success",
-     "rounds": 2,
+     "status": "no_question",
+     "rounds": 10,
      "items_per_round": [
-      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
       1
      ],
-     "total_items": 4
+     "total_items": 15
     }
    },
    {
-    "case": "S-13-s_gap-S-06",
-    "target": "S-13",
+    "case": "S-15-s_gap-S-01",
+    "target": "S-15",
     "need": 1,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      3
+      2
      ],
-     "total_items": 3
+     "total_items": 2
     }
    },
    {
-    "case": "S-13-p_gap-S-06",
-    "target": "S-13",
+    "case": "S-15-p_gap-S-01",
+    "target": "S-15",
     "need": 1,
     "result": {
      "status": "success",
@@ -4163,120 +2388,6 @@
     }
    },
    {
-    "case": "S-13-p_only-S-11",
-    "target": "S-13",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      3,
-      2
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-13-s_only-S-06",
-    "target": "S-13",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 9,
-     "items_per_round": [
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3
-     ],
-     "total_items": 27
-    }
-   },
-   {
-    "case": "S-14-s_gap-S-10",
-    "target": "S-14",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-14-p_gap-S-08",
-    "target": "S-14",
-    "need": 1,
-    "result": {
-     "status": "wrong",
-     "rounds": 4,
-     "items_per_round": [
-      2,
-      2,
-      3,
-      3
-     ],
-     "total_items": 10
-    }
-   },
-   {
-    "case": "S-14-s_only-S-10",
-    "target": "S-14",
-    "need": 2,
-    "result": {
-     "status": "timeout",
-     "rounds": 12,
-     "items_per_round": [
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      2,
-      1,
-      1,
-      1
-     ],
-     "total_items": 29
-    }
-   },
-   {
-    "case": "S-15-s_gap-S-01",
-    "target": "S-15",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
-    "case": "S-15-p_gap-S-01",
-    "target": "S-15",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
     "case": "S-15-p_only-S-01",
     "target": "S-15",
     "need": 2,
@@ -4284,10 +2395,10 @@
      "status": "success",
      "rounds": 2,
      "items_per_round": [
-      2,
+      3,
       1
      ],
-     "total_items": 3
+     "total_items": 4
     }
    },
    {
@@ -4303,61 +2414,6 @@
       3
      ],
      "total_items": 9
-    }
-   },
-   {
-    "case": "S-16-s_gap-S-01",
-    "target": "S-16",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-16-p_gap-S-01",
-    "target": "S-16",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-16-p_only-S-22",
-    "target": "S-16",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      3,
-      1
-     ],
-     "total_items": 4
-    }
-   },
-   {
-    "case": "S-16-s_only-S-01",
-    "target": "S-16",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 3,
-     "items_per_round": [
-      3,
-      3,
-      2
-     ],
-     "total_items": 8
     }
    },
    {
@@ -4415,34 +2471,47 @@
     }
    },
    {
-    "case": "S-18-s_gap-S-15",
+    "case": "S-18-s_gap-S-01",
     "target": "S-18",
     "need": 1,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      2
+      1
      ],
-     "total_items": 2
+     "total_items": 1
     }
    },
    {
-    "case": "S-18-p_gap-S-15",
+    "case": "S-18-p_gap-S-01",
     "target": "S-18",
     "need": 1,
     "result": {
      "status": "success",
-     "rounds": 2,
+     "rounds": 1,
      "items_per_round": [
-      3,
-      3
+      1
      ],
-     "total_items": 6
+     "total_items": 1
     }
    },
    {
-    "case": "S-18-p_only-S-19",
+    "case": "S-18-p_only-S-01",
+    "target": "S-18",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      2,
+      1
+     ],
+     "total_items": 3
+    }
+   },
+   {
+    "case": "S-18-s_only-S-01",
     "target": "S-18",
     "need": 2,
     "result": {
@@ -4453,21 +2522,6 @@
       1
      ],
      "total_items": 4
-    }
-   },
-   {
-    "case": "S-18-s_only-S-16",
-    "target": "S-18",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 3,
-     "items_per_round": [
-      3,
-      3,
-      2
-     ],
-     "total_items": 8
     }
    },
    {
@@ -4511,7 +2565,7 @@
     }
    },
    {
-    "case": "S-19-s_only-S-18",
+    "case": "S-19-s_only-S-01",
     "target": "S-19",
     "need": 2,
     "result": {
@@ -4528,16 +2582,16 @@
     }
    },
    {
-    "case": "S-20-s_gap-S-15",
+    "case": "S-20-s_gap-S-01",
     "target": "S-20",
     "need": 1,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      3
+      2
      ],
-     "total_items": 3
+     "total_items": 2
     }
    },
    {
@@ -4545,18 +2599,16 @@
     "target": "S-20",
     "need": 1,
     "result": {
-     "status": "composite",
-     "rounds": 3,
+     "status": "success",
+     "rounds": 1,
      "items_per_round": [
-      3,
-      3,
-      3
+      1
      ],
-     "total_items": 9
+     "total_items": 1
     }
    },
    {
-    "case": "S-20-p_only-S-16",
+    "case": "S-20-p_only-S-01",
     "target": "S-20",
     "need": 2,
     "result": {
@@ -4570,24 +2622,22 @@
     }
    },
    {
-    "case": "S-20-s_only-S-16",
+    "case": "S-20-s_only-S-01",
     "target": "S-20",
     "need": 2,
     "result": {
-     "status": "no_question",
-     "rounds": 5,
+     "status": "success",
+     "rounds": 3,
      "items_per_round": [
       3,
       3,
-      1,
-      1,
       1
      ],
-     "total_items": 9
+     "total_items": 7
     }
    },
    {
-    "case": "S-21-s_gap-S-15",
+    "case": "S-21-s_gap-S-01",
     "target": "S-21",
     "need": 1,
     "result": {
@@ -4604,17 +2654,17 @@
     "target": "S-21",
     "need": 1,
     "result": {
-     "status": "composite",
+     "status": "success",
      "rounds": 2,
      "items_per_round": [
-      3,
-      3
+      2,
+      2
      ],
-     "total_items": 6
+     "total_items": 4
     }
    },
    {
-    "case": "S-21-p_only-S-23",
+    "case": "S-21-p_only-S-01",
     "target": "S-21",
     "need": 2,
     "result": {
@@ -4628,15 +2678,15 @@
     }
    },
    {
-    "case": "S-21-s_only-S-16",
+    "case": "S-21-s_only-S-01",
     "target": "S-21",
     "need": 2,
     "result": {
      "status": "success",
      "rounds": 2,
      "items_per_round": [
-      3,
-      1
+      2,
+      2
      ],
      "total_items": 4
     }
@@ -4757,102 +2807,6 @@
   ],
   "need-5": [
    {
-    "case": "S-01-s_gap-S-03",
-    "target": "S-01",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      3
-     ],
-     "total_items": 3
-    }
-   },
-   {
-    "case": "S-01-p_gap-S-03",
-    "target": "S-01",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      2,
-      3
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-01-p_only-S-17",
-    "target": "S-01",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      5,
-      1
-     ],
-     "total_items": 6
-    }
-   },
-   {
-    "case": "S-01-s_only-S-03",
-    "target": "S-01",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 3,
-     "items_per_round": [
-      2,
-      3,
-      1
-     ],
-     "total_items": 6
-    }
-   },
-   {
-    "case": "S-02-s_gap-S-01",
-    "target": "S-02",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      4
-     ],
-     "total_items": 4
-    }
-   },
-   {
-    "case": "S-02-p_gap-S-01",
-    "target": "S-02",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      4
-     ],
-     "total_items": 4
-    }
-   },
-   {
-    "case": "S-02-s_only-S-01",
-    "target": "S-02",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      4,
-      4
-     ],
-     "total_items": 8
-    }
-   },
-   {
     "case": "S-03-s_gap-S-01",
     "target": "S-03",
     "need": 1,
@@ -4879,7 +2833,7 @@
     }
    },
    {
-    "case": "S-03-s_only-S-01",
+    "case": "S-03-p_only-S-01",
     "target": "S-03",
     "need": 2,
     "result": {
@@ -4893,170 +2847,17 @@
     }
    },
    {
-    "case": "S-04-s_gap-S-01",
-    "target": "S-04",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      3
-     ],
-     "total_items": 3
-    }
-   },
-   {
-    "case": "S-04-p_gap-S-03",
-    "target": "S-04",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 4,
-     "items_per_round": [
-      2,
-      3,
-      3,
-      5
-     ],
-     "total_items": 13
-    }
-   },
-   {
-    "case": "S-04-s_only-S-03",
-    "target": "S-04",
-    "need": 2,
-    "result": {
-     "status": "no_question",
-     "rounds": 4,
-     "items_per_round": [
-      2,
-      3,
-      4,
-      1
-     ],
-     "total_items": 10
-    }
-   },
-   {
-    "case": "S-05-s_gap-S-01",
-    "target": "S-05",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
-    "case": "S-05-p_gap-S-01",
-    "target": "S-05",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-05-p_only-S-01",
-    "target": "S-05",
+    "case": "S-03-s_only-S-01",
+    "target": "S-03",
     "need": 2,
     "result": {
      "status": "success",
      "rounds": 2,
      "items_per_round": [
       2,
-      1
-     ],
-     "total_items": 3
-    }
-   },
-   {
-    "case": "S-05-s_only-S-01",
-    "target": "S-05",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      3,
       2
      ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-06-s_gap-S-03",
-    "target": "S-06",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-06-p_gap-S-03",
-    "target": "S-06",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
-    "case": "S-06-p_only-S-04",
-    "target": "S-06",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 3,
-     "items_per_round": [
-      4,
-      1,
-      2
-     ],
-     "total_items": 7
-    }
-   },
-   {
-    "case": "S-07-s_gap-S-03",
-    "target": "S-07",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-07-p_gap-S-03",
-    "target": "S-07",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 2,
-     "items_per_round": [
-      5,
-      5
-     ],
-     "total_items": 10
+     "total_items": 4
     }
    },
    {
@@ -5074,76 +2875,17 @@
     }
    },
    {
-    "case": "S-08-p_only-S-06",
+    "case": "S-08-p_only-S-05",
     "target": "S-08",
     "need": 2,
     "result": {
      "status": "success",
-     "rounds": 3,
-     "items_per_round": [
-      2,
-      2,
-      2
-     ],
-     "total_items": 6
-    }
-   },
-   {
-    "case": "S-10-s_gap-S-11",
-    "target": "S-10",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-10-p_gap-S-06",
-    "target": "S-10",
-    "need": 1,
-    "result": {
-     "status": "wrong",
-     "rounds": 3,
-     "items_per_round": [
-      2,
-      2,
-      4
-     ],
-     "total_items": 8
-    }
-   },
-   {
-    "case": "S-10-p_only-S-11",
-    "target": "S-10",
-    "need": 2,
-    "result": {
-     "status": "composite",
      "rounds": 2,
      "items_per_round": [
       2,
-      2
+      3
      ],
-     "total_items": 4
-    }
-   },
-   {
-    "case": "S-10-s_only-S-08",
-    "target": "S-10",
-    "need": 2,
-    "result": {
-     "status": "wrong",
-     "rounds": 4,
-     "items_per_round": [
-      2,
-      2,
-      2,
-      4
-     ],
-     "total_items": 10
+     "total_items": 5
     }
    },
    {
@@ -5187,17 +2929,17 @@
     }
    },
    {
-    "case": "S-11-s_only-S-08",
+    "case": "S-11-s_only-S-06",
     "target": "S-11",
     "need": 2,
     "result": {
      "status": "success",
      "rounds": 2,
      "items_per_round": [
-      2,
+      4,
       1
      ],
-     "total_items": 3
+     "total_items": 5
     }
    },
    {
@@ -5245,75 +2987,26 @@
     "target": "S-12",
     "need": 2,
     "result": {
-     "status": "success",
-     "rounds": 2,
+     "status": "no_question",
+     "rounds": 10,
      "items_per_round": [
-      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
       1
      ],
-     "total_items": 4
+     "total_items": 15
     }
    },
    {
-    "case": "S-13-s_gap-S-06",
-    "target": "S-13",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      3
-     ],
-     "total_items": 3
-    }
-   },
-   {
-    "case": "S-13-p_gap-S-06",
-    "target": "S-13",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      3,
-      5
-     ],
-     "total_items": 8
-    }
-   },
-   {
-    "case": "S-13-p_only-S-11",
-    "target": "S-13",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      3,
-      2
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-13-s_only-S-06",
-    "target": "S-13",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 4,
-     "items_per_round": [
-      5,
-      5,
-      3,
-      5
-     ],
-     "total_items": 18
-    }
-   },
-   {
-    "case": "S-14-s_gap-S-10",
-    "target": "S-14",
+    "case": "S-15-s_gap-S-01",
+    "target": "S-15",
     "need": 1,
     "result": {
      "status": "success",
@@ -5325,68 +3018,17 @@
     }
    },
    {
-    "case": "S-14-p_gap-S-08",
-    "target": "S-14",
-    "need": 1,
-    "result": {
-     "status": "wrong",
-     "rounds": 3,
-     "items_per_round": [
-      2,
-      2,
-      5
-     ],
-     "total_items": 9
-    }
-   },
-   {
-    "case": "S-14-s_only-S-10",
-    "target": "S-14",
-    "need": 2,
-    "result": {
-     "status": "timeout",
-     "rounds": 12,
-     "items_per_round": [
-      3,
-      4,
-      5,
-      5,
-      5,
-      3,
-      2,
-      1,
-      1,
-      1,
-      1,
-      1
-     ],
-     "total_items": 32
-    }
-   },
-   {
-    "case": "S-15-s_gap-S-01",
-    "target": "S-15",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
     "case": "S-15-p_gap-S-01",
     "target": "S-15",
     "need": 1,
     "result": {
      "status": "success",
-     "rounds": 1,
+     "rounds": 2,
      "items_per_round": [
-      1
+      4,
+      4
      ],
-     "total_items": 1
+     "total_items": 8
     }
    },
    {
@@ -5397,10 +3039,10 @@
      "status": "success",
      "rounds": 2,
      "items_per_round": [
-      2,
+      3,
       1
      ],
-     "total_items": 3
+     "total_items": 4
     }
    },
    {
@@ -5416,60 +3058,6 @@
       3
      ],
      "total_items": 9
-    }
-   },
-   {
-    "case": "S-16-s_gap-S-01",
-    "target": "S-16",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-16-p_gap-S-01",
-    "target": "S-16",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-16-p_only-S-22",
-    "target": "S-16",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      3,
-      1
-     ],
-     "total_items": 4
-    }
-   },
-   {
-    "case": "S-16-s_only-S-01",
-    "target": "S-16",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      4,
-      2
-     ],
-     "total_items": 6
     }
    },
    {
@@ -5527,33 +3115,47 @@
     }
    },
    {
-    "case": "S-18-s_gap-S-15",
+    "case": "S-18-s_gap-S-01",
     "target": "S-18",
     "need": 1,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      2
+      1
      ],
-     "total_items": 2
+     "total_items": 1
     }
    },
    {
-    "case": "S-18-p_gap-S-15",
+    "case": "S-18-p_gap-S-01",
     "target": "S-18",
     "need": 1,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      4
+      1
      ],
-     "total_items": 4
+     "total_items": 1
     }
    },
    {
-    "case": "S-18-p_only-S-19",
+    "case": "S-18-p_only-S-01",
+    "target": "S-18",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      2,
+      1
+     ],
+     "total_items": 3
+    }
+   },
+   {
+    "case": "S-18-s_only-S-01",
     "target": "S-18",
     "need": 2,
     "result": {
@@ -5564,20 +3166,6 @@
       1
      ],
      "total_items": 4
-    }
-   },
-   {
-    "case": "S-18-s_only-S-16",
-    "target": "S-18",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      4,
-      2
-     ],
-     "total_items": 6
     }
    },
    {
@@ -5621,31 +3209,31 @@
     }
    },
    {
-    "case": "S-19-s_only-S-18",
+    "case": "S-19-s_only-S-01",
     "target": "S-19",
     "need": 2,
     "result": {
      "status": "success",
      "rounds": 3,
      "items_per_round": [
+      3,
       4,
-      5,
       5
      ],
-     "total_items": 14
+     "total_items": 12
     }
    },
    {
-    "case": "S-20-s_gap-S-15",
+    "case": "S-20-s_gap-S-01",
     "target": "S-20",
     "need": 1,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      5
+      2
      ],
-     "total_items": 5
+     "total_items": 2
     }
    },
    {
@@ -5653,17 +3241,16 @@
     "target": "S-20",
     "need": 1,
     "result": {
-     "status": "composite",
-     "rounds": 2,
+     "status": "success",
+     "rounds": 1,
      "items_per_round": [
-      3,
-      4
+      1
      ],
-     "total_items": 7
+     "total_items": 1
     }
    },
    {
-    "case": "S-20-p_only-S-16",
+    "case": "S-20-p_only-S-01",
     "target": "S-20",
     "need": 2,
     "result": {
@@ -5677,32 +3264,31 @@
     }
    },
    {
-    "case": "S-20-s_only-S-16",
+    "case": "S-20-s_only-S-01",
     "target": "S-20",
     "need": 2,
     "result": {
-     "status": "no_question",
-     "rounds": 4,
+     "status": "success",
+     "rounds": 3,
      "items_per_round": [
-      4,
-      1,
-      1,
+      3,
+      3,
       1
      ],
      "total_items": 7
     }
    },
    {
-    "case": "S-21-s_gap-S-15",
+    "case": "S-21-s_gap-S-01",
     "target": "S-21",
     "need": 1,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      5
+      3
      ],
-     "total_items": 5
+     "total_items": 3
     }
    },
    {
@@ -5710,17 +3296,17 @@
     "target": "S-21",
     "need": 1,
     "result": {
-     "status": "composite",
+     "status": "success",
      "rounds": 2,
      "items_per_round": [
-      3,
-      3
+      2,
+      2
      ],
-     "total_items": 6
+     "total_items": 4
     }
    },
    {
-    "case": "S-21-p_only-S-23",
+    "case": "S-21-p_only-S-01",
     "target": "S-21",
     "need": 2,
     "result": {
@@ -5734,15 +3320,15 @@
     }
    },
    {
-    "case": "S-21-s_only-S-16",
+    "case": "S-21-s_only-S-01",
     "target": "S-21",
     "need": 2,
     "result": {
      "status": "success",
      "rounds": 2,
      "items_per_round": [
-      3,
-      1
+      2,
+      2
      ],
      "total_items": 4
     }
@@ -5861,102 +3447,6 @@
   ],
   "need-all": [
    {
-    "case": "S-01-s_gap-S-03",
-    "target": "S-01",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      3
-     ],
-     "total_items": 3
-    }
-   },
-   {
-    "case": "S-01-p_gap-S-03",
-    "target": "S-01",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      2,
-      3
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-01-p_only-S-17",
-    "target": "S-01",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      5,
-      1
-     ],
-     "total_items": 6
-    }
-   },
-   {
-    "case": "S-01-s_only-S-03",
-    "target": "S-01",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 3,
-     "items_per_round": [
-      2,
-      3,
-      1
-     ],
-     "total_items": 6
-    }
-   },
-   {
-    "case": "S-02-s_gap-S-01",
-    "target": "S-02",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      4
-     ],
-     "total_items": 4
-    }
-   },
-   {
-    "case": "S-02-p_gap-S-01",
-    "target": "S-02",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      4
-     ],
-     "total_items": 4
-    }
-   },
-   {
-    "case": "S-02-s_only-S-01",
-    "target": "S-02",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      4,
-      4
-     ],
-     "total_items": 8
-    }
-   },
-   {
     "case": "S-03-s_gap-S-01",
     "target": "S-03",
     "need": 1,
@@ -5983,7 +3473,7 @@
     }
    },
    {
-    "case": "S-03-s_only-S-01",
+    "case": "S-03-p_only-S-01",
     "target": "S-03",
     "need": 2,
     "result": {
@@ -5997,170 +3487,17 @@
     }
    },
    {
-    "case": "S-04-s_gap-S-01",
-    "target": "S-04",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      3
-     ],
-     "total_items": 3
-    }
-   },
-   {
-    "case": "S-04-p_gap-S-03",
-    "target": "S-04",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 4,
-     "items_per_round": [
-      2,
-      3,
-      3,
-      7
-     ],
-     "total_items": 15
-    }
-   },
-   {
-    "case": "S-04-s_only-S-03",
-    "target": "S-04",
-    "need": 2,
-    "result": {
-     "status": "no_question",
-     "rounds": 4,
-     "items_per_round": [
-      2,
-      3,
-      4,
-      1
-     ],
-     "total_items": 10
-    }
-   },
-   {
-    "case": "S-05-s_gap-S-01",
-    "target": "S-05",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
-    "case": "S-05-p_gap-S-01",
-    "target": "S-05",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-05-p_only-S-01",
-    "target": "S-05",
+    "case": "S-03-s_only-S-01",
+    "target": "S-03",
     "need": 2,
     "result": {
      "status": "success",
      "rounds": 2,
      "items_per_round": [
       2,
-      1
-     ],
-     "total_items": 3
-    }
-   },
-   {
-    "case": "S-05-s_only-S-01",
-    "target": "S-05",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      3,
       2
      ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-06-s_gap-S-03",
-    "target": "S-06",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-06-p_gap-S-03",
-    "target": "S-06",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
-    "case": "S-06-p_only-S-04",
-    "target": "S-06",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 3,
-     "items_per_round": [
-      4,
-      1,
-      2
-     ],
-     "total_items": 7
-    }
-   },
-   {
-    "case": "S-07-s_gap-S-03",
-    "target": "S-07",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-07-p_gap-S-03",
-    "target": "S-07",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 2,
-     "items_per_round": [
-      7,
-      8
-     ],
-     "total_items": 15
+     "total_items": 4
     }
    },
    {
@@ -6178,76 +3515,17 @@
     }
    },
    {
-    "case": "S-08-p_only-S-06",
+    "case": "S-08-p_only-S-05",
     "target": "S-08",
     "need": 2,
     "result": {
      "status": "success",
-     "rounds": 3,
-     "items_per_round": [
-      2,
-      2,
-      2
-     ],
-     "total_items": 6
-    }
-   },
-   {
-    "case": "S-10-s_gap-S-11",
-    "target": "S-10",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-10-p_gap-S-06",
-    "target": "S-10",
-    "need": 1,
-    "result": {
-     "status": "wrong",
-     "rounds": 3,
-     "items_per_round": [
-      2,
-      2,
-      4
-     ],
-     "total_items": 8
-    }
-   },
-   {
-    "case": "S-10-p_only-S-11",
-    "target": "S-10",
-    "need": 2,
-    "result": {
-     "status": "composite",
      "rounds": 2,
      "items_per_round": [
       2,
-      2
+      3
      ],
-     "total_items": 4
-    }
-   },
-   {
-    "case": "S-10-s_only-S-08",
-    "target": "S-10",
-    "need": 2,
-    "result": {
-     "status": "wrong",
-     "rounds": 4,
-     "items_per_round": [
-      2,
-      2,
-      2,
-      4
-     ],
-     "total_items": 10
+     "total_items": 5
     }
    },
    {
@@ -6291,17 +3569,17 @@
     }
    },
    {
-    "case": "S-11-s_only-S-08",
+    "case": "S-11-s_only-S-06",
     "target": "S-11",
     "need": 2,
     "result": {
      "status": "success",
      "rounds": 2,
      "items_per_round": [
-      2,
+      4,
       1
      ],
-     "total_items": 3
+     "total_items": 5
     }
    },
    {
@@ -6349,74 +3627,26 @@
     "target": "S-12",
     "need": 2,
     "result": {
-     "status": "success",
-     "rounds": 2,
+     "status": "no_question",
+     "rounds": 10,
      "items_per_round": [
-      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
       1
      ],
-     "total_items": 4
+     "total_items": 15
     }
    },
    {
-    "case": "S-13-s_gap-S-06",
-    "target": "S-13",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      3
-     ],
-     "total_items": 3
-    }
-   },
-   {
-    "case": "S-13-p_gap-S-06",
-    "target": "S-13",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      3,
-      6
-     ],
-     "total_items": 9
-    }
-   },
-   {
-    "case": "S-13-p_only-S-11",
-    "target": "S-13",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      3,
-      2
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-13-s_only-S-06",
-    "target": "S-13",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 3,
-     "items_per_round": [
-      7,
-      3,
-      6
-     ],
-     "total_items": 16
-    }
-   },
-   {
-    "case": "S-14-s_gap-S-10",
-    "target": "S-14",
+    "case": "S-15-s_gap-S-01",
+    "target": "S-15",
     "need": 1,
     "result": {
      "status": "success",
@@ -6428,60 +3658,17 @@
     }
    },
    {
-    "case": "S-14-p_gap-S-08",
-    "target": "S-14",
-    "need": 1,
-    "result": {
-     "status": "wrong",
-     "rounds": 3,
-     "items_per_round": [
-      2,
-      2,
-      5
-     ],
-     "total_items": 9
-    }
-   },
-   {
-    "case": "S-14-s_only-S-10",
-    "target": "S-14",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 4,
-     "items_per_round": [
-      3,
-      4,
-      8,
-      2
-     ],
-     "total_items": 17
-    }
-   },
-   {
-    "case": "S-15-s_gap-S-01",
-    "target": "S-15",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      1
-     ],
-     "total_items": 1
-    }
-   },
-   {
     "case": "S-15-p_gap-S-01",
     "target": "S-15",
     "need": 1,
     "result": {
      "status": "success",
-     "rounds": 1,
+     "rounds": 2,
      "items_per_round": [
-      1
+      4,
+      4
      ],
-     "total_items": 1
+     "total_items": 8
     }
    },
    {
@@ -6492,10 +3679,10 @@
      "status": "success",
      "rounds": 2,
      "items_per_round": [
-      2,
+      3,
       1
      ],
-     "total_items": 3
+     "total_items": 4
     }
    },
    {
@@ -6511,60 +3698,6 @@
       3
      ],
      "total_items": 9
-    }
-   },
-   {
-    "case": "S-16-s_gap-S-01",
-    "target": "S-16",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-16-p_gap-S-01",
-    "target": "S-16",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      2
-     ],
-     "total_items": 2
-    }
-   },
-   {
-    "case": "S-16-p_only-S-22",
-    "target": "S-16",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      3,
-      1
-     ],
-     "total_items": 4
-    }
-   },
-   {
-    "case": "S-16-s_only-S-01",
-    "target": "S-16",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      4,
-      2
-     ],
-     "total_items": 6
     }
    },
    {
@@ -6622,33 +3755,47 @@
     }
    },
    {
-    "case": "S-18-s_gap-S-15",
+    "case": "S-18-s_gap-S-01",
     "target": "S-18",
     "need": 1,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      2
+      1
      ],
-     "total_items": 2
+     "total_items": 1
     }
    },
    {
-    "case": "S-18-p_gap-S-15",
+    "case": "S-18-p_gap-S-01",
     "target": "S-18",
     "need": 1,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      4
+      1
      ],
-     "total_items": 4
+     "total_items": 1
     }
    },
    {
-    "case": "S-18-p_only-S-19",
+    "case": "S-18-p_only-S-01",
+    "target": "S-18",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      2,
+      1
+     ],
+     "total_items": 3
+    }
+   },
+   {
+    "case": "S-18-s_only-S-01",
     "target": "S-18",
     "need": 2,
     "result": {
@@ -6659,20 +3806,6 @@
       1
      ],
      "total_items": 4
-    }
-   },
-   {
-    "case": "S-18-s_only-S-16",
-    "target": "S-18",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 2,
-     "items_per_round": [
-      4,
-      2
-     ],
-     "total_items": 6
     }
    },
    {
@@ -6716,31 +3849,31 @@
     }
    },
    {
-    "case": "S-19-s_only-S-18",
+    "case": "S-19-s_only-S-01",
     "target": "S-19",
     "need": 2,
     "result": {
      "status": "success",
      "rounds": 3,
      "items_per_round": [
+      3,
       4,
-      5,
       5
      ],
-     "total_items": 14
+     "total_items": 12
     }
    },
    {
-    "case": "S-20-s_gap-S-15",
+    "case": "S-20-s_gap-S-01",
     "target": "S-20",
     "need": 1,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      5
+      2
      ],
-     "total_items": 5
+     "total_items": 2
     }
    },
    {
@@ -6748,17 +3881,16 @@
     "target": "S-20",
     "need": 1,
     "result": {
-     "status": "composite",
-     "rounds": 2,
+     "status": "success",
+     "rounds": 1,
      "items_per_round": [
-      3,
-      4
+      1
      ],
-     "total_items": 7
+     "total_items": 1
     }
    },
    {
-    "case": "S-20-p_only-S-16",
+    "case": "S-20-p_only-S-01",
     "target": "S-20",
     "need": 2,
     "result": {
@@ -6772,32 +3904,31 @@
     }
    },
    {
-    "case": "S-20-s_only-S-16",
+    "case": "S-20-s_only-S-01",
     "target": "S-20",
     "need": 2,
     "result": {
-     "status": "no_question",
-     "rounds": 4,
+     "status": "success",
+     "rounds": 3,
      "items_per_round": [
-      4,
-      1,
-      1,
+      3,
+      3,
       1
      ],
      "total_items": 7
     }
    },
    {
-    "case": "S-21-s_gap-S-15",
+    "case": "S-21-s_gap-S-01",
     "target": "S-21",
     "need": 1,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      6
+      3
      ],
-     "total_items": 6
+     "total_items": 3
     }
    },
    {
@@ -6805,17 +3936,17 @@
     "target": "S-21",
     "need": 1,
     "result": {
-     "status": "composite",
+     "status": "success",
      "rounds": 2,
      "items_per_round": [
-      3,
-      3
+      2,
+      2
      ],
-     "total_items": 6
+     "total_items": 4
     }
    },
    {
-    "case": "S-21-p_only-S-23",
+    "case": "S-21-p_only-S-01",
     "target": "S-21",
     "need": 2,
     "result": {
@@ -6829,15 +3960,15 @@
     }
    },
    {
-    "case": "S-21-s_only-S-16",
+    "case": "S-21-s_only-S-01",
     "target": "S-21",
     "need": 2,
     "result": {
      "status": "success",
      "rounds": 2,
      "items_per_round": [
-      3,
-      1
+      2,
+      2
      ],
      "total_items": 4
     }
@@ -6954,97 +4085,6 @@
   ],
   "greedy": [
    {
-    "case": "S-01-s_gap-S-03",
-    "target": "S-01",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      19
-     ],
-     "total_items": 19
-    }
-   },
-   {
-    "case": "S-01-p_gap-S-03",
-    "target": "S-01",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      13
-     ],
-     "total_items": 13
-    }
-   },
-   {
-    "case": "S-01-p_only-S-17",
-    "target": "S-01",
-    "need": 2,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      35
-     ],
-     "total_items": 35
-    }
-   },
-   {
-    "case": "S-01-s_only-S-03",
-    "target": "S-01",
-    "need": 2,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      15
-     ],
-     "total_items": 15
-    }
-   },
-   {
-    "case": "S-02-s_gap-S-01",
-    "target": "S-02",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      20
-     ],
-     "total_items": 20
-    }
-   },
-   {
-    "case": "S-02-p_gap-S-01",
-    "target": "S-02",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      19
-     ],
-     "total_items": 19
-    }
-   },
-   {
-    "case": "S-02-s_only-S-01",
-    "target": "S-02",
-    "need": 2,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      21
-     ],
-     "total_items": 21
-    }
-   },
-   {
     "case": "S-03-s_gap-S-01",
     "target": "S-03",
     "need": 1,
@@ -7071,6 +4111,19 @@
     }
    },
    {
+    "case": "S-03-p_only-S-01",
+    "target": "S-03",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      14
+     ],
+     "total_items": 14
+    }
+   },
+   {
     "case": "S-03-s_only-S-01",
     "target": "S-03",
     "need": 2,
@@ -7081,162 +4134,6 @@
       15
      ],
      "total_items": 15
-    }
-   },
-   {
-    "case": "S-04-s_gap-S-01",
-    "target": "S-04",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      19
-     ],
-     "total_items": 19
-    }
-   },
-   {
-    "case": "S-04-p_gap-S-03",
-    "target": "S-04",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      10
-     ],
-     "total_items": 10
-    }
-   },
-   {
-    "case": "S-04-s_only-S-03",
-    "target": "S-04",
-    "need": 2,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      12
-     ],
-     "total_items": 12
-    }
-   },
-   {
-    "case": "S-05-s_gap-S-01",
-    "target": "S-05",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      5
-     ],
-     "total_items": 5
-    }
-   },
-   {
-    "case": "S-05-p_gap-S-01",
-    "target": "S-05",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      9
-     ],
-     "total_items": 9
-    }
-   },
-   {
-    "case": "S-05-p_only-S-01",
-    "target": "S-05",
-    "need": 2,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      16
-     ],
-     "total_items": 16
-    }
-   },
-   {
-    "case": "S-05-s_only-S-01",
-    "target": "S-05",
-    "need": 2,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      22
-     ],
-     "total_items": 22
-    }
-   },
-   {
-    "case": "S-06-s_gap-S-03",
-    "target": "S-06",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      11
-     ],
-     "total_items": 11
-    }
-   },
-   {
-    "case": "S-06-p_gap-S-03",
-    "target": "S-06",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      9
-     ],
-     "total_items": 9
-    }
-   },
-   {
-    "case": "S-06-p_only-S-04",
-    "target": "S-06",
-    "need": 2,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      25
-     ],
-     "total_items": 25
-    }
-   },
-   {
-    "case": "S-07-s_gap-S-03",
-    "target": "S-07",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      6
-     ],
-     "total_items": 6
-    }
-   },
-   {
-    "case": "S-07-p_gap-S-03",
-    "target": "S-07",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      24
-     ],
-     "total_items": 24
     }
    },
    {
@@ -7253,68 +4150,16 @@
     }
    },
    {
-    "case": "S-08-p_only-S-06",
+    "case": "S-08-p_only-S-05",
     "target": "S-08",
     "need": 2,
     "result": {
-     "status": "composite",
+     "status": "success",
      "rounds": 1,
      "items_per_round": [
-      12
+      13
      ],
-     "total_items": 12
-    }
-   },
-   {
-    "case": "S-10-s_gap-S-11",
-    "target": "S-10",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      11
-     ],
-     "total_items": 11
-    }
-   },
-   {
-    "case": "S-10-p_gap-S-06",
-    "target": "S-10",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      9
-     ],
-     "total_items": 9
-    }
-   },
-   {
-    "case": "S-10-p_only-S-11",
-    "target": "S-10",
-    "need": 2,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      10
-     ],
-     "total_items": 10
-    }
-   },
-   {
-    "case": "S-10-s_only-S-08",
-    "target": "S-10",
-    "need": 2,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      9
-     ],
-     "total_items": 9
+     "total_items": 13
     }
    },
    {
@@ -7357,16 +4202,16 @@
     }
    },
    {
-    "case": "S-11-s_only-S-08",
+    "case": "S-11-s_only-S-06",
     "target": "S-11",
     "need": 2,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      14
+      20
      ],
-     "total_items": 14
+     "total_items": 20
     }
    },
    {
@@ -7413,103 +4258,12 @@
     "target": "S-12",
     "need": 2,
     "result": {
-     "status": "composite",
+     "status": "success",
      "rounds": 1,
      "items_per_round": [
-      18
+      11
      ],
-     "total_items": 18
-    }
-   },
-   {
-    "case": "S-13-s_gap-S-06",
-    "target": "S-13",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      14
-     ],
-     "total_items": 14
-    }
-   },
-   {
-    "case": "S-13-p_gap-S-06",
-    "target": "S-13",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      14
-     ],
-     "total_items": 14
-    }
-   },
-   {
-    "case": "S-13-p_only-S-11",
-    "target": "S-13",
-    "need": 2,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      14
-     ],
-     "total_items": 14
-    }
-   },
-   {
-    "case": "S-13-s_only-S-06",
-    "target": "S-13",
-    "need": 2,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      44
-     ],
-     "total_items": 44
-    }
-   },
-   {
-    "case": "S-14-s_gap-S-10",
-    "target": "S-14",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      12
-     ],
-     "total_items": 12
-    }
-   },
-   {
-    "case": "S-14-p_gap-S-08",
-    "target": "S-14",
-    "need": 1,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      13
-     ],
-     "total_items": 13
-    }
-   },
-   {
-    "case": "S-14-s_only-S-10",
-    "target": "S-14",
-    "need": 2,
-    "result": {
-     "status": "composite",
-     "rounds": 1,
-     "items_per_round": [
-      17
-     ],
-     "total_items": 17
+     "total_items": 11
     }
    },
    {
@@ -7520,9 +4274,9 @@
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      2
+      4
      ],
-     "total_items": 2
+     "total_items": 4
     }
    },
    {
@@ -7533,9 +4287,9 @@
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      2
+      15
      ],
-     "total_items": 2
+     "total_items": 15
     }
    },
    {
@@ -7546,9 +4300,9 @@
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      14
+      15
      ],
-     "total_items": 14
+     "total_items": 15
     }
    },
    {
@@ -7562,58 +4316,6 @@
       20
      ],
      "total_items": 20
-    }
-   },
-   {
-    "case": "S-16-s_gap-S-01",
-    "target": "S-16",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      10
-     ],
-     "total_items": 10
-    }
-   },
-   {
-    "case": "S-16-p_gap-S-01",
-    "target": "S-16",
-    "need": 1,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      9
-     ],
-     "total_items": 9
-    }
-   },
-   {
-    "case": "S-16-p_only-S-22",
-    "target": "S-16",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      11
-     ],
-     "total_items": 11
-    }
-   },
-   {
-    "case": "S-16-s_only-S-01",
-    "target": "S-16",
-    "need": 2,
-    "result": {
-     "status": "success",
-     "rounds": 1,
-     "items_per_round": [
-      25
-     ],
-     "total_items": 25
     }
    },
    {
@@ -7650,9 +4352,9 @@
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      14
+      11
      ],
-     "total_items": 14
+     "total_items": 11
     }
    },
    {
@@ -7663,52 +4365,52 @@
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      14
+      11
      ],
-     "total_items": 14
+     "total_items": 11
     }
    },
    {
-    "case": "S-18-s_gap-S-15",
+    "case": "S-18-s_gap-S-01",
     "target": "S-18",
     "need": 1,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      4
+      2
      ],
-     "total_items": 4
+     "total_items": 2
     }
    },
    {
-    "case": "S-18-p_gap-S-15",
+    "case": "S-18-p_gap-S-01",
     "target": "S-18",
     "need": 1,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      14
+      1
      ],
-     "total_items": 14
+     "total_items": 1
     }
    },
    {
-    "case": "S-18-p_only-S-19",
+    "case": "S-18-p_only-S-01",
     "target": "S-18",
     "need": 2,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      15
+      10
      ],
-     "total_items": 15
+     "total_items": 10
     }
    },
    {
-    "case": "S-18-s_only-S-16",
+    "case": "S-18-s_only-S-01",
     "target": "S-18",
     "need": 2,
     "result": {
@@ -7760,29 +4462,29 @@
     }
    },
    {
-    "case": "S-19-s_only-S-18",
+    "case": "S-19-s_only-S-01",
     "target": "S-19",
     "need": 2,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      25
+      21
      ],
-     "total_items": 25
+     "total_items": 21
     }
    },
    {
-    "case": "S-20-s_gap-S-15",
+    "case": "S-20-s_gap-S-01",
     "target": "S-20",
     "need": 1,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      16
+      4
      ],
-     "total_items": 16
+     "total_items": 4
     }
    },
    {
@@ -7790,51 +4492,51 @@
     "target": "S-20",
     "need": 1,
     "result": {
-     "status": "composite",
+     "status": "success",
      "rounds": 1,
      "items_per_round": [
-      17
+      2
      ],
-     "total_items": 17
+     "total_items": 2
     }
    },
    {
-    "case": "S-20-p_only-S-16",
+    "case": "S-20-p_only-S-01",
     "target": "S-20",
     "need": 2,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      15
+      24
      ],
-     "total_items": 15
+     "total_items": 24
     }
    },
    {
-    "case": "S-20-s_only-S-16",
+    "case": "S-20-s_only-S-01",
     "target": "S-20",
     "need": 2,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      22
+      21
      ],
-     "total_items": 22
+     "total_items": 21
     }
    },
    {
-    "case": "S-21-s_gap-S-15",
+    "case": "S-21-s_gap-S-01",
     "target": "S-21",
     "need": 1,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      18
+      11
      ],
-     "total_items": 18
+     "total_items": 11
     }
    },
    {
@@ -7842,16 +4544,16 @@
     "target": "S-21",
     "need": 1,
     "result": {
-     "status": "composite",
+     "status": "success",
      "rounds": 1,
      "items_per_round": [
-      17
+      11
      ],
-     "total_items": 17
+     "total_items": 11
     }
    },
    {
-    "case": "S-21-p_only-S-23",
+    "case": "S-21-p_only-S-01",
     "target": "S-21",
     "need": 2,
     "result": {
@@ -7864,16 +4566,16 @@
     }
    },
    {
-    "case": "S-21-s_only-S-16",
+    "case": "S-21-s_only-S-01",
     "target": "S-21",
     "need": 2,
     "result": {
      "status": "success",
      "rounds": 1,
      "items_per_round": [
-      12
+      13
      ],
-     "total_items": 12
+     "total_items": 13
     }
    },
    {

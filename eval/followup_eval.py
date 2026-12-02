@@ -17,6 +17,7 @@ oracle：问到的判据项属于目标证型就答「是」并补上对应原�
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import statistics
 import sys
@@ -197,36 +198,51 @@ def build_cases(kb) -> tuple[list[Case], dict]:
 
             made = None
             for nb in neighbors:
-                extra: list[str] = []
-                for it in nb.get("secondary") or []:
-                    for a in _refs(kb, it):
-                        if a not in all_target and a not in extra:
-                            extra.append(a)
-                    if len(extra) >= 2:
-                        break
-                if len(extra) < 2:
-                    continue
-                trial = list(dict.fromkeys(atoms + extra[:2]))
-                tc = _diagnose(kb, set(trial), syns, judgeable)
-                tme = next((c for c in tc if c.syndrome_id == sid), None)
-                if tme is None or (tme.m, tme.s) != (me.m, me.s):
-                    continue
-                if any(c.tier == "confirmed" for c in tc):
-                    continue
-                suspects = [c.syndrome_id for c in tc if c.tier == "suspected"]
-                if len(suspects) < 2:
-                    continue
-                if tme.syndrome_id not in {c.syndrome_id for c in _targets(tc)}:
-                    continue
-                made = Case(
-                    case_id=f"{sid}-{name}-{nb['id']}",
-                    target=sid,
-                    target_name=syn["name"],
-                    atoms=trial,
-                    need=tme.need or 0,
-                    suspects=suspects,
-                )
-                break
+                sec_atoms = list(dict.fromkeys(
+                    a for it in nb.get("secondary") or [] for a in _refs(kb, it)
+                ))
+                pri_atoms = list(dict.fromkeys(
+                    a for it in nb.get("primary") or [] for a in _refs(kb, it)
+                ))
+                pairs = list(itertools.combinations(sec_atoms, 2))
+                pairs += list(itertools.combinations(pri_atoms, 2))
+                for pair in pairs:
+                    extra = [a for a in pair if a not in all_target]
+                    if len(extra) < 2:
+                        continue
+                    trial = list(dict.fromkeys(atoms + extra))
+                    tc = _diagnose(kb, set(trial), syns, judgeable)
+                    tme = next((c for c in tc if c.syndrome_id == sid), None)
+                    if tme is None or (tme.m, tme.s) != (me.m, me.s):
+                        continue
+                    if any(c.tier == "confirmed" for c in tc):
+                        continue
+                    suspects = [c.syndrome_id for c in tc if c.tier == "suspected"]
+                    if len(suspects) < 2:
+                        continue
+                    if tme.syndrome_id not in {c.syndrome_id for c in _targets(tc)}:
+                        continue
+
+                    # 关键约束：把目标证型的全部判据补齐后，指南判定必须「只有它一个
+                    # confirmed」。否则这条 case 在指南层面本来就是多证，用单标签判
+                    # 对错就变成了超出指南的构造，不能算策略失败。
+                    full = list(dict.fromkeys(sorted(all_target) + extra))
+                    fc = _diagnose(kb, set(full), syns, judgeable)
+                    fconf = [c for c in fc if c.tier == "confirmed"]
+                    if len(fconf) != 1 or fconf[0].syndrome_id != sid:
+                        skipped.append(f"{sid}/{name}/{nb['id']}: 补齐后是指南多证")
+                        continue
+                    made = Case(
+                        case_id=f"{sid}-{name}-{nb['id']}",
+                        target=sid,
+                        target_name=syn["name"],
+                        atoms=trial,
+                        need=tme.need or 0,
+                        suspects=suspects,
+                    )
+                    break
+                if made is not None:
+                    break
             if made is None:
                 skipped.append(f"{sid}/{name}: 找不到能造出 >=2 suspect 的邻居")
             else:
