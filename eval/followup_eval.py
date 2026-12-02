@@ -368,7 +368,7 @@ def summarize(rows: list[dict], cases: list[Case]) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=ROOT / "eval" / "followup_eval_result.json")
-    ap.add_argument("--ks", nargs="+", type=int, default=[1, 2, 3, 5])
+    ap.add_argument("--ks", nargs="+", type=int, default=[1, 2, 3, 4, 5])
     args = ap.parse_args()
 
     kb = load_knowledge()

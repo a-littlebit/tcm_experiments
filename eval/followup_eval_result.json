@@ -94,6 +94,22 @@
    "no_progress": 0,
    "timeout": 0,
    "success_rate": 0.9783,
+   "avg_rounds": 1.73,
+   "avg_items_per_round": 2.19,
+   "avg_total_items": 3.8,
+   "policy": "need-4",
+   "limit": 4
+  },
+  {
+   "cases": 46,
+   "success": 45,
+   "composite": 0,
+   "wrong": 0,
+   "no_target": 0,
+   "no_question": 1,
+   "no_progress": 0,
+   "timeout": 0,
+   "success_rate": 0.9783,
    "avg_rounds": 1.69,
    "avg_items_per_round": 2.2,
    "avg_total_items": 3.71,
@@ -2802,6 +2818,648 @@
       1
      ],
      "total_items": 18
+    }
+   }
+  ],
+  "need-4": [
+   {
+    "case": "S-03-s_gap-S-01",
+    "target": "S-03",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      3
+     ],
+     "total_items": 3
+    }
+   },
+   {
+    "case": "S-03-p_gap-S-01",
+    "target": "S-03",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      2
+     ],
+     "total_items": 2
+    }
+   },
+   {
+    "case": "S-03-p_only-S-01",
+    "target": "S-03",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      2,
+      2
+     ],
+     "total_items": 4
+    }
+   },
+   {
+    "case": "S-03-s_only-S-01",
+    "target": "S-03",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      2,
+      2
+     ],
+     "total_items": 4
+    }
+   },
+   {
+    "case": "S-08-p_gap-S-03",
+    "target": "S-08",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      2,
+      3
+     ],
+     "total_items": 5
+    }
+   },
+   {
+    "case": "S-08-p_only-S-05",
+    "target": "S-08",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      2,
+      3
+     ],
+     "total_items": 5
+    }
+   },
+   {
+    "case": "S-11-s_gap-S-06",
+    "target": "S-11",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      2
+     ],
+     "total_items": 2
+    }
+   },
+   {
+    "case": "S-11-p_gap-S-06",
+    "target": "S-11",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      2
+     ],
+     "total_items": 2
+    }
+   },
+   {
+    "case": "S-11-p_only-S-06",
+    "target": "S-11",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      2,
+      1
+     ],
+     "total_items": 3
+    }
+   },
+   {
+    "case": "S-11-s_only-S-06",
+    "target": "S-11",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      4,
+      1
+     ],
+     "total_items": 5
+    }
+   },
+   {
+    "case": "S-12-s_gap-S-06",
+    "target": "S-12",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      3
+     ],
+     "total_items": 3
+    }
+   },
+   {
+    "case": "S-12-p_gap-S-06",
+    "target": "S-12",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      3
+     ],
+     "total_items": 3
+    }
+   },
+   {
+    "case": "S-12-p_only-S-06",
+    "target": "S-12",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      3,
+      1
+     ],
+     "total_items": 4
+    }
+   },
+   {
+    "case": "S-12-s_only-S-10",
+    "target": "S-12",
+    "need": 2,
+    "result": {
+     "status": "no_question",
+     "rounds": 10,
+     "items_per_round": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "total_items": 15
+    }
+   },
+   {
+    "case": "S-15-s_gap-S-01",
+    "target": "S-15",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      2
+     ],
+     "total_items": 2
+    }
+   },
+   {
+    "case": "S-15-p_gap-S-01",
+    "target": "S-15",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      4,
+      4
+     ],
+     "total_items": 8
+    }
+   },
+   {
+    "case": "S-15-p_only-S-01",
+    "target": "S-15",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      3,
+      1
+     ],
+     "total_items": 4
+    }
+   },
+   {
+    "case": "S-15-s_only-S-01",
+    "target": "S-15",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 3,
+     "items_per_round": [
+      3,
+      3,
+      3
+     ],
+     "total_items": 9
+    }
+   },
+   {
+    "case": "S-17-s_gap-S-01",
+    "target": "S-17",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      1
+     ],
+     "total_items": 1
+    }
+   },
+   {
+    "case": "S-17-p_gap-S-01",
+    "target": "S-17",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      1
+     ],
+     "total_items": 1
+    }
+   },
+   {
+    "case": "S-17-p_only-S-01",
+    "target": "S-17",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      2,
+      1
+     ],
+     "total_items": 3
+    }
+   },
+   {
+    "case": "S-17-s_only-S-01",
+    "target": "S-17",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      2,
+      1
+     ],
+     "total_items": 3
+    }
+   },
+   {
+    "case": "S-18-s_gap-S-01",
+    "target": "S-18",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      1
+     ],
+     "total_items": 1
+    }
+   },
+   {
+    "case": "S-18-p_gap-S-01",
+    "target": "S-18",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      1
+     ],
+     "total_items": 1
+    }
+   },
+   {
+    "case": "S-18-p_only-S-01",
+    "target": "S-18",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      2,
+      1
+     ],
+     "total_items": 3
+    }
+   },
+   {
+    "case": "S-18-s_only-S-01",
+    "target": "S-18",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      3,
+      1
+     ],
+     "total_items": 4
+    }
+   },
+   {
+    "case": "S-19-s_gap-S-01",
+    "target": "S-19",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      2
+     ],
+     "total_items": 2
+    }
+   },
+   {
+    "case": "S-19-p_gap-S-01",
+    "target": "S-19",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      2
+     ],
+     "total_items": 2
+    }
+   },
+   {
+    "case": "S-19-p_only-S-01",
+    "target": "S-19",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      3,
+      2
+     ],
+     "total_items": 5
+    }
+   },
+   {
+    "case": "S-19-s_only-S-01",
+    "target": "S-19",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 4,
+     "items_per_round": [
+      3,
+      4,
+      4,
+      4
+     ],
+     "total_items": 15
+    }
+   },
+   {
+    "case": "S-20-s_gap-S-01",
+    "target": "S-20",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      2
+     ],
+     "total_items": 2
+    }
+   },
+   {
+    "case": "S-20-p_gap-S-01",
+    "target": "S-20",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      1
+     ],
+     "total_items": 1
+    }
+   },
+   {
+    "case": "S-20-p_only-S-01",
+    "target": "S-20",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      4,
+      1
+     ],
+     "total_items": 5
+    }
+   },
+   {
+    "case": "S-20-s_only-S-01",
+    "target": "S-20",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 3,
+     "items_per_round": [
+      3,
+      3,
+      1
+     ],
+     "total_items": 7
+    }
+   },
+   {
+    "case": "S-21-s_gap-S-01",
+    "target": "S-21",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      3
+     ],
+     "total_items": 3
+    }
+   },
+   {
+    "case": "S-21-p_gap-S-01",
+    "target": "S-21",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      2,
+      2
+     ],
+     "total_items": 4
+    }
+   },
+   {
+    "case": "S-21-p_only-S-01",
+    "target": "S-21",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      2,
+      1
+     ],
+     "total_items": 3
+    }
+   },
+   {
+    "case": "S-21-s_only-S-01",
+    "target": "S-21",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      2,
+      2
+     ],
+     "total_items": 4
+    }
+   },
+   {
+    "case": "S-22-s_gap-S-01",
+    "target": "S-22",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      1
+     ],
+     "total_items": 1
+    }
+   },
+   {
+    "case": "S-22-p_gap-S-01",
+    "target": "S-22",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      1
+     ],
+     "total_items": 1
+    }
+   },
+   {
+    "case": "S-22-p_only-S-01",
+    "target": "S-22",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      2,
+      1
+     ],
+     "total_items": 3
+    }
+   },
+   {
+    "case": "S-22-s_only-S-01",
+    "target": "S-22",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      3,
+      1
+     ],
+     "total_items": 4
+    }
+   },
+   {
+    "case": "S-23-s_gap-S-01",
+    "target": "S-23",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      1
+     ],
+     "total_items": 1
+    }
+   },
+   {
+    "case": "S-23-p_gap-S-01",
+    "target": "S-23",
+    "need": 1,
+    "result": {
+     "status": "success",
+     "rounds": 1,
+     "items_per_round": [
+      1
+     ],
+     "total_items": 1
+    }
+   },
+   {
+    "case": "S-23-p_only-S-01",
+    "target": "S-23",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 2,
+     "items_per_round": [
+      2,
+      1
+     ],
+     "total_items": 3
+    }
+   },
+   {
+    "case": "S-23-s_only-S-01",
+    "target": "S-23",
+    "need": 2,
+    "result": {
+     "status": "success",
+     "rounds": 6,
+     "items_per_round": [
+      2,
+      4,
+      4,
+      4,
+      4,
+      1
+     ],
+     "total_items": 19
     }
    }
   ],
