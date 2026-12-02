@@ -274,7 +274,7 @@ def simulate(kb, case: Case, syns, judgeable, policy, limit: int) -> dict:
         targets = _targets(cands)
         if not targets:
             return _result("no_target", rounds, per_round, total_items)
-        questions = policy(cands, targets, limit, asked, _coverage(cands), rounds)
+        questions = policy(cands, targets, limit, asked, _coverage(targets), rounds)
         questions = [q for q in questions if q not in asked]
         if not questions:
             return _result("no_question", rounds, per_round, total_items)
@@ -303,6 +303,21 @@ def _policy_shared(cands, targets, limit, asked, cov, offset=0):
     pool = [c for c in cands if c.tier != "excluded"]
     pool.sort(key=lambda c: c.order)
     return followup_shared.questions_for(pool, limit=limit, asked=asked)
+
+
+def _policy_greedy(cands, targets, limit, asked, cov, offset=0):
+    """负面对照：把所有目标的缺口一次问完。"""
+    out: list[str] = []
+    for cand in targets:
+        for item in cand.evidence:
+            if item.satisfied or item.kind not in ("primary", "secondary"):
+                continue
+            text = (item.text or "").strip()
+            if not text or not item.matched_atoms or text in asked:
+                continue
+            if text not in out:
+                out.append(text)
+    return out
 
 
 def _policy_need(cands, targets, limit, asked, cov, offset=0):
@@ -351,7 +366,7 @@ def main() -> None:
 
     policies = [("shared", 5, _policy_shared)]
     policies += [(f"need-{k}", k, _policy_need) for k in args.ks]
-    policies += [("need-all", 99, _policy_need)]
+    policies += [("need-all", 99, _policy_need), ("greedy", 99, _policy_greedy)]
 
     results = []
     for name, limit, fn in policies:

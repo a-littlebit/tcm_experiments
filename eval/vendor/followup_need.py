@@ -1,6 +1,6 @@
 """need 追问策略快照：只问 need 最小的目标，多目标取特异原子集。
 
-来源：`tcm_inference_backend` commit `4a47523` 的
+来源：`tcm_inference_backend` commit `4843a6a` 的
 `src/tcm_inference/steps/followup.py`。只去掉正式项目的领域对象依赖，改为鸭子类型；
 缺口拆分、特异集、稀有度回退的规则逐字保留。
 
@@ -41,21 +41,27 @@ def _gap_items(cand, items: list) -> list:
     return primary + secondary
 
 
-def _spec_items(items: list, other_atoms: set[str]) -> list:
-    return [e for e in items if set(e.matched_atoms) - other_atoms]
+def _item_key(item, coverage: dict[str, int]):
+    return min((coverage.get(a, 1 << 30), a) for a in item.matched_atoms)
 
 
-def _rarest(items: list, coverage: dict[str, int]) -> str | None:
-    best = None
-    for item in items:
-        text = (item.text or "").strip()
-        if not text:
+def _multi_target(per_target: dict[str, list], coverage: dict[str, int], limit: int) -> list[str]:
+    # 每个目标按「原子在目标集内的稀缺度」排序后轮转；覆盖度 1 即特异项。
+    ranked = [
+        sorted(items, key=lambda e: _item_key(e, coverage))
+        for items in per_target.values()
+    ]
+    out: list[str] = []
+    # 每轮每个目标只问 1 项：多问共享项不会加快收敛，反而把别的证型推过门槛。
+    for items in ranked:
+        if len(out) >= limit:
+            break
+        if not items:
             continue
-        for atom in item.matched_atoms:
-            key = (coverage.get(atom, 1 << 30), atom)
-            if best is None or key < best[0]:
-                best = (key, text)
-    return best[1] if best is not None else None
+        text = (items[0].text or "").strip()
+        if text and text not in out:
+            out.append(text)
+    return out
 
 
 def questions_for(
@@ -77,28 +83,4 @@ def questions_for(
         return [e.text for e in items][:limit]
 
     per_target = {c.syndrome_id: _missing_items(c, asked, denied) for c in targets}
-    specs: list[list] = []
-    for cand in targets:
-        others: set[str] = set()
-        for sid, items in per_target.items():
-            if sid == cand.syndrome_id:
-                continue
-            for item in items:
-                others.update(item.matched_atoms)
-        specs.append(_spec_items(per_target[cand.syndrome_id], others))
-
-    questions: list[str] = []
-    if any(specs):
-        depth = 0
-        while len(questions) < limit and any(depth < len(s) for s in specs):
-            for spec in specs:
-                if depth < len(spec) and len(questions) < limit:
-                    text = (spec[depth].text or "").strip()
-                    if text and text not in questions:
-                        questions.append(text)
-            depth += 1
-        return questions
-
-    pool = [item for items in per_target.values() for item in items]
-    rarest = _rarest(pool, coverage or {})
-    return [rarest] if rarest else []
+    return _multi_target(per_target, coverage or {}, limit)
